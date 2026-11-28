@@ -1,0 +1,838 @@
+{
+  "format": 1,
+  "name": "AI 2027: Intelligence Victory",
+  "status": "experimental-playtest",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "AI2027/Ai2027.dep",
+      "size": 1114,
+      "sha256": "e522eca7b988a1a73ad5b73d765025aacb20d7b1904fe32d9b0734997e373c08"
+    },
+    {
+      "path": "AI2027/AI2027.modinfo",
+      "size": 21379,
+      "sha256": "8fd33b01516d1e316a1e550f7130d8896b368ed0d4c0a56bf7cb288ea050274d"
+    },
+    {
+      "path": "AI2027/ArtDefs/Buildings.artdef",
+      "size": 5368,
+      "sha256": "fd3c3f7b05907bdc9833b38e603a02c283b7d54f3592c5a62f344487f832b37c"
+    },
+    {
+      "path": "AI2027/ArtDefs/Landmarks.artdef",
+      "size": 5412,
+      "sha256": "90516c68b318abac7f6ae7a2b81d22dddfd48ffb2c59a8979b41ecf7f15f2fe4"
+    },
+    {
+      "path": "AI2027/ArtDefs/Units.artdef",
+      "size": 161243,
+      "sha256": "94bd3a49c1062601559452dc01dca3fc805cabf816ea0114be6bcb9850c24ec9"
+    },
+    {
+      "path": "AI2027/Config/Ai2027_Config.sql",
+      "size": 1019,
+      "sha256": "61991ed28915efe64602c14cde063622363187253ba34543e14836528701c521"
+    },
+    {
+      "path": "AI2027/Cyberdyne.dep",
+      "size": 1580,
+      "sha256": "db39a1bf8737e800dc8c612372530f1732c2b9b2f56445f052c36d36dfa60e64"
+    },
+    {
+      "path": "AI2027/Data/Ai2027.sql",
+      "size": 16811,
+      "sha256": "7b004b9db03fe8fab2036225732fb334442dddf12a352d7d064d063a2c9e38c4"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_AI.sql",
+      "size": 3215,
+      "sha256": "6e303c814de280c3b4647ba46d01dfb166d1dc945a39e487c4802f90dd35501e"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Autonomy.sql",
+      "size": 8439,
+      "sha256": "e67b03493bf92f18cc3428ec347c248ba80dce59ecbdf1edef27c1f7d15b9b43"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_City01.sql",
+      "size": 6646,
+      "sha256": "2e9526a021e644230107354fcecbd46ce0dd9b7a8d18e18d9403252178f71b49"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_City01Colors.sql",
+      "size": 234,
+      "sha256": "dc0ecf1fa0860dab4d352e35f272ff5036ebec7ae88a86315ab6eeab86b9a7d0"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Civilopedia.sql",
+      "size": 2600,
+      "sha256": "f0f91928f0ecb08f60fe4ffa2c613ec5f9fc7b970a1f5ffac52520b3ba8baaef"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Endings.sql",
+      "size": 3915,
+      "sha256": "8c740d83b86fa3a2919ce91583e2dc67013de288d5142bcd862cbeb94ad16707"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_ExpandedUnits.sql",
+      "size": 9603,
+      "sha256": "66eb7a429ae8f80aeca764a7f5e02b0fec8ba0852878369739c7f930165b4761"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Glow.sql",
+      "size": 382,
+      "sha256": "3c710bf3ace26c2f059b2a37ef30a4efe409182c4cd37b42391a037aadc1575a"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Icons.sql",
+      "size": 18693,
+      "sha256": "e6ef5f2f66dbfa967b7c605ccb94a47126c7ef4187ca7337130358ebd910a1de"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Medical.sql",
+      "size": 2454,
+      "sha256": "71733f4c0feda0a6619dbc4452153490e368429194154eb2ac85f247f57ebad9"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Replicant.sql",
+      "size": 2389,
+      "sha256": "04e3a6ea0a9d5246a79b80df8faa1f69b836983407208208719ca562d5114630"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Simulacrum.sql",
+      "size": 1957,
+      "sha256": "872e6a4121de1e3e17bff031baa82fbcd71249f5734d115fdcc65c39ef048c19"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_Units.sql",
+      "size": 5699,
+      "sha256": "37e5370587905ac81e4bc5b5119922302febe0627c8479160c36efdb67681522"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_WorkerPolicies.sql",
+      "size": 2716,
+      "sha256": "7d292dae7280336a13818d5041996a90fa67b8f320370081d9b2c4acc5384bf2"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Autonomy.lua",
+      "size": 23418,
+      "sha256": "3d588ed666ac9d50a2335296c9cd2b9d429779e441075c6cb9fd584411c3b84e"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027City01.lua",
+      "size": 16495,
+      "sha256": "92dec88e5dd5089a0542a2bdc56dff625465a8207fc8e56df75a5b101131972e"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027City01Runtime.lua",
+      "size": 27502,
+      "sha256": "c371656f77c4fc1b691da6f8786048aae5056d6bcba516efcb7394183b583612"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Core.lua",
+      "size": 21807,
+      "sha256": "338e877e7f44364ac97a5eede61046c1eea2b0d7eb4016903adc26db3c272037"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Endings.lua",
+      "size": 17081,
+      "sha256": "b7fe38f48346d15774c3f72a16a20132003847094c6abc2b156cfdc699ec0d1a"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Gameplay.lua",
+      "size": 38753,
+      "sha256": "fd3ad3fab3f08a907ed8192cb52f75d62af4813fbab85fb88c7ed5362881a57f"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Glow.lua",
+      "size": 4587,
+      "sha256": "c7e9f29d8846159d7b82c95825c562c0bac2fa909c6df96339ef8a4b9fd8c688"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027GlowRuntime.lua",
+      "size": 68,
+      "sha256": "9ae945e9df61a8b07d76ee0db291fb59ac5cc627f017c443d32d3b21d8d4b85d"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Moments.lua",
+      "size": 5086,
+      "sha256": "955023712103411fa088d4541cdf82dda328711e8837715c0cb326b816595b5f"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Patrol.lua",
+      "size": 1942,
+      "sha256": "2a5db2c1708f1dd8183a1f72251c8ef93ae170f751174ec82683d02fcb290dad"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027PatrolRuntime.lua",
+      "size": 71,
+      "sha256": "18f71889fe3fe3ebe257833c9a4ac04bf7940d382949d6f22e1a38b35e5b3191"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Replicant.lua",
+      "size": 4267,
+      "sha256": "6ebc8b583a83bd267cfd1ff1b8e24c37db5f267a68df4565633ad048508f3c79"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027ReplicantRuntime.lua",
+      "size": 53,
+      "sha256": "aa0ee753f92c5fb2b1959e525e17891a8875f52ea9ba33ca0c33f3644d25918a"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Simulacrum.lua",
+      "size": 3692,
+      "sha256": "650303799918cb8f203f13d4f9fe5cea8f7384179b7ee9cfa54fefa84581e0f0"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027SimulacrumRuntime.lua",
+      "size": 1865,
+      "sha256": "5b5ff1f84fadedf22c9904032b4294abb0090f82429567b5bf70ea3a4d9a5985"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Strategy.lua",
+      "size": 5967,
+      "sha256": "cf515a7ab6494bc35aa51b433b0ee61287557c68cc38667ca853c6d2b01feccb"
+    },
+    {
+      "path": "AI2027/Gameplay/Ai2027Text.lua",
+      "size": 700,
+      "sha256": "470288e0664b283b07c071cf62e1d33c1e4dd0aa4fedb3071fe8a4c75bada929"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_128.dds",
+      "size": 2097280,
+      "sha256": "e8c6389b004e5c4971e755ed50b8ec65f4cf6bf1f76fa336c24a02f618e0c2bb"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_16.dds",
+      "size": 32896,
+      "sha256": "273883621409c329a6f5ad21170504537271ddbad2a74b03429d4b1d48a04ae8"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_200.dds",
+      "size": 5120128,
+      "sha256": "a644e077cb95cb2ace9e84543d3c6a29d28dc0ea77d344245468335a9f5b5d1a"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_22.dds",
+      "size": 62080,
+      "sha256": "7498185e3fd11afa57a821f9c21eab18b7e4ce46aa5276317d9935bf69d4bbc2"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_24.dds",
+      "size": 73856,
+      "sha256": "0ccdb7a8956f113133de3ee4b03204ec76f1b6b4ca530ddb5f41f2f02b448d67"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_256.dds",
+      "size": 8388736,
+      "sha256": "f20a6fe3c6c323fcec7432466569f288bda8575365ae3a98ceab039655c906d1"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_30.dds",
+      "size": 115328,
+      "sha256": "9a98f701d0f4c27e5d26a3eaf21d81ed9fd7f26ec471ded185ca87f616c5c6b3"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_32.dds",
+      "size": 131200,
+      "sha256": "8051cccd94752d206f9d1ee4ed009bce1230c4c7abdacf3d64caf29ae5bf09b4"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_36.dds",
+      "size": 166016,
+      "sha256": "2fa2724e0f69c0097162da8855e35225b19cd103bf45a737fe3a31e962ed7223"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_38.dds",
+      "size": 184960,
+      "sha256": "16c55a7b295fa4559091aae993fb9954e94c38151be54b8be637e8db7c8e38d4"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_40.dds",
+      "size": 204928,
+      "sha256": "7e385e32a14f3cd3669714275d058d6ada047cb1c0d588653813b1f49763090e"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_44.dds",
+      "size": 247936,
+      "sha256": "c0b9d1db2fd515c728273d50ae7560bdb7510193b33b143e2ed18af6330aeacb"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_48.dds",
+      "size": 295040,
+      "sha256": "a274a8423f13be02347f4a846bb11f387f694c2ebe9bc74fad9e318c2162f141"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_50.dds",
+      "size": 320128,
+      "sha256": "da87e585695e428ab49df47ade6e6c61730182d7411ce170d750bc3c19560620"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_64.dds",
+      "size": 524416,
+      "sha256": "bc053f85fbdf0a1d1892910ad8571979e17fa0a28275a010ac40d7707ba4af6f"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_70.dds",
+      "size": 627328,
+      "sha256": "65664cebce518235a0da7c3c0bed53ec041ed2c86308fd001cb691b478a570d6"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_80.dds",
+      "size": 819328,
+      "sha256": "a8892123987998b4ceb3b393e1cc471dd044e2e5b03e48d4aa7b3be876e6fd09"
+    },
+    {
+      "path": "AI2027/Icons/A27_Illustrations_95.dds",
+      "size": 1155328,
+      "sha256": "8e888846a7544732e90a22b3bff96b1fd5559143a5d04671621e589de998742e"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_200.dds",
+      "size": 5120128,
+      "sha256": "0d20040bbc925b2511f03e47dfafae7031c21057b950c5138fd5058a949a29a3"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_256.dds",
+      "size": 8388736,
+      "sha256": "2220df6371a836150c5286a9f37baee69855fe29a2bbe5ce58a667d84ac429d6"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_38.dds",
+      "size": 184960,
+      "sha256": "42acd47b995d604265647d86ca7c2e63f281e8f2634b6faa57b3317b11ea96ce"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_50.dds",
+      "size": 320128,
+      "sha256": "ea56247dde10b8be2c641b844031dd6b16ba803d0edf5c3e1387bc5788d9396a"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_70.dds",
+      "size": 627328,
+      "sha256": "0e69576efaa05ab5fe8d1829cc8d79b9ba6dde6eef4c7bfd79231de04a26144c"
+    },
+    {
+      "path": "AI2027/Icons/A27_Portraits_95.dds",
+      "size": 1155328,
+      "sha256": "198294bd25697b26f5ec8577cfd00eb0657af4d0f672cbeab8dca5f786dc03a4"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_128.dds",
+      "size": 4194432,
+      "sha256": "79dbdad9aad5a72be356a742902741c994db0403339d965a970b3d8dbcb90b0a"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_16.dds",
+      "size": 65664,
+      "sha256": "fc347225e3bc9abf4e099c15b578f13b91f82a0a7e29001f1c7af57a7f1f3999"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_200.dds",
+      "size": 10240128,
+      "sha256": "87b1d6984174d13e2ccd3583f6b73160b8fc8557cf84ef7fc328d4f5de579095"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_22.dds",
+      "size": 124032,
+      "sha256": "de4f6f54c7cbe6cbdf82b712d018c13628773588f394de3b8a7d61ebba4caaab"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_24.dds",
+      "size": 147584,
+      "sha256": "15d7129f61e6790e901df7a42b49b97caf5a9c806b977edb4f7d9662f3c7964e"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_256.dds",
+      "size": 16777344,
+      "sha256": "fa7efa4244c8f01ee556d95328defd48d83fa361ea1d3780fbdc6d442d973f9c"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_30.dds",
+      "size": 230528,
+      "sha256": "ff48bc9a9a6d528aaa6ac4c6c77bcaa223a9049264bb9aeff130d972c36ceefb"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_32.dds",
+      "size": 262272,
+      "sha256": "f515be4d883e6ee8a8c2c3693732562f2d0d9fcdf20937dd8adbbdceeeb2fe2f"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_36.dds",
+      "size": 331904,
+      "sha256": "dc87c1cd72c4000c2c81a3ca1779b77ada1c536ce953b30fc0d87758673d3b6d"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_38.dds",
+      "size": 369792,
+      "sha256": "48d1845af997723e61c2b2d220ecfae8d33a6f5afad4339f3fc0de9cc6ecefce"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_40.dds",
+      "size": 409728,
+      "sha256": "75d475444cf103443f1ba1f0172ed7b7316631a04e0549674771c3c62340e403"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_44.dds",
+      "size": 495744,
+      "sha256": "2af530bc30a67f09b9e8c41cbe395d8d400fc86d12db1d51ead9c833978e8e72"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_48.dds",
+      "size": 589952,
+      "sha256": "90d6e77de65a8c261f8c9b75f12419180f7a01d2169460b1c781a02015e75f0c"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_50.dds",
+      "size": 640128,
+      "sha256": "a17eceef840643c4cf860446b2bb5d06eb15d38e30ecc29a5b36c02fdb87d723"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_64.dds",
+      "size": 1048704,
+      "sha256": "8211da38b45c5e5c239bb753acac53a09b3162585a9c5e59f3e290e64be48032"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_70.dds",
+      "size": 1254528,
+      "sha256": "ab123be44d0a3bcd20ba35993c422aaff6bda99d98d149f54a25f3ccc88b6c4e"
+    },
+    {
+      "path": "AI2027/Icons/A27_Symbols_80.dds",
+      "size": 1638528,
+      "sha256": "a4db393d0dddf68d16cd4c08defc0d913c08bf1b46eeafe69798bb836780db61"
+    },
+    {
+      "path": "AI2027/LICENSE",
+      "size": 1081,
+      "sha256": "77ccbf0e85db5ecac8b412f6053cb8ed821f498fb5572a2ad5062b18e453e4c5"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/a27_cyberdyne.blp",
+      "size": 391680,
+      "sha256": "5ac709065f19daa6343eafde54cdc4906026ebd7f1b43e4b7ff020c0473a481f"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_ao",
+      "size": 512,
+      "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_burned_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_edge_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_edge_burned_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_edge_gloss",
+      "size": 512,
+      "sha256": "95f31607b4e150f4d5eac5f97d51609ab6123391e418695f96c0609cf35000c6"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_edge_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_gloss",
+      "size": 512,
+      "sha256": "5e3a8827bd2217cd6428005a7688021c6fe8bcf2acb021164e472104b5f3d7bf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_concrete_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_door_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_door_burned_metal",
+      "size": 512,
+      "sha256": "8d3da88b980407174e045a4e3aea749b07dba63053a42f91319bbf1038966944"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_door_gloss",
+      "size": 512,
+      "sha256": "5d6b2ae21bf19e5b84ae61fd19548a1b0cccc351b400d09a2930e7a3a5cbc239"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_door_metal",
+      "size": 512,
+      "sha256": "8d3da88b980407174e045a4e3aea749b07dba63053a42f91319bbf1038966944"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_entry_emission",
+      "size": 512,
+      "sha256": "17e54ea20eaadf237d036bb770285fe437cb0eab5801a58a01df3063ec264d12"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_burned_metal",
+      "size": 512,
+      "sha256": "d1dab1d4f7b62bb28b8ca4e0c7ba7c01d449acdd0fe803f60f1f08dd3b846232"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_dark_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_dark_burned_metal",
+      "size": 512,
+      "sha256": "8d3da88b980407174e045a4e3aea749b07dba63053a42f91319bbf1038966944"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_dark_gloss",
+      "size": 512,
+      "sha256": "5d6b2ae21bf19e5b84ae61fd19548a1b0cccc351b400d09a2930e7a3a5cbc239"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_dark_metal",
+      "size": 512,
+      "sha256": "8d3da88b980407174e045a4e3aea749b07dba63053a42f91319bbf1038966944"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_gloss",
+      "size": 512,
+      "sha256": "8059aebc170c7465fdaeac1feaf56bfa030be072f7e1902033c2584e940cb8e4"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_light_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_light_burned_metal",
+      "size": 512,
+      "sha256": "d1dab1d4f7b62bb28b8ca4e0c7ba7c01d449acdd0fe803f60f1f08dd3b846232"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_light_gloss",
+      "size": 512,
+      "sha256": "bae8a2ebf9821f114d55adde7c079ece522173efe26fa03f946f1b82307d300b"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_light_metal",
+      "size": 512,
+      "sha256": "d1dab1d4f7b62bb28b8ca4e0c7ba7c01d449acdd0fe803f60f1f08dd3b846232"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_glass_metal",
+      "size": 512,
+      "sha256": "d1dab1d4f7b62bb28b8ca4e0c7ba7c01d449acdd0fe803f60f1f08dd3b846232"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_light_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_light_burned_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_light_gloss",
+      "size": 512,
+      "sha256": "61673fed9732e5e867a24c6bf3535a8f502cc7d9665a4c1925bd0b7a8ce5d0ec"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_light_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_no_emission",
+      "size": 512,
+      "sha256": "86d77e7b76021c46f080d9a5c5ae1961eaa5eae2da6c1513d7f8ed917f3e0500"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_normal0",
+      "size": 512,
+      "sha256": "d8aebaa23cff2015ed13b218908d8590e07d19a5dbbaa3421e680c3fdc8e3028"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_normal1",
+      "size": 512,
+      "sha256": "4733c4bb262196f6928c3609135c332cdf0e95622efe9b96449d96423ee3c71c"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_opaque",
+      "size": 512,
+      "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_roof_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_roof_burned_metal",
+      "size": 512,
+      "sha256": "101b1cb513ddf2661684298efe3c953f329eb629c8f79b2257aa5b08e13a1053"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_roof_gloss",
+      "size": 512,
+      "sha256": "cbc712ffda8b8b0f72be91b1813833ac3b94be18e487ddcd76cb30eba8759ccb"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_roof_metal",
+      "size": 512,
+      "sha256": "101b1cb513ddf2661684298efe3c953f329eb629c8f79b2257aa5b08e13a1053"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_silver_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_silver_burned_metal",
+      "size": 512,
+      "sha256": "2c773f608bbfccc5a7885d34a2fcb67e3d2516f7f20ab613048c5464539b18c0"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_silver_gloss",
+      "size": 512,
+      "sha256": "985cd4c78b222dc955f857f3c5868e6b7b21c242dbee74da156b9bcbb9787279"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_silver_metal",
+      "size": 512,
+      "sha256": "2c773f608bbfccc5a7885d34a2fcb67e3d2516f7f20ab613048c5464539b18c0"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_burned_gloss",
+      "size": 512,
+      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_burned_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_gloss",
+      "size": 512,
+      "sha256": "6be8f6f4b5751f12a1eb4efc7d96ad080b73643b036a3a6a43bcfb454aab7f08"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_metal",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_concrete_burned_color_null",
+      "size": 512,
+      "sha256": "58c37a552efa6649a8c7bfd540d40aecc6cb67f32068e98d09072ab422aae2bf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_concrete_color_null",
+      "size": 512,
+      "sha256": "4f987ec78b4bb9679913c5e901607187b88516056a9704dba52ae47cf8a42117"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_concrete_edge_burned_color_null",
+      "size": 512,
+      "sha256": "6e78a6885471f8f476847955991adb755ff0743f2d21ae54469bf5ccc5e46b9c"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_concrete_edge_color_null",
+      "size": 512,
+      "sha256": "3b4308a28a30500f5f2602a8a069b2ea27a21d2557b0f4e3c1e8f20143a3f1af"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_door_burned_color_null",
+      "size": 512,
+      "sha256": "cce5796eb6edcd3f0242694e2a47d8eba37b36fe9e07bbf3366feb66a3cda738"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_door_color_null",
+      "size": 512,
+      "sha256": "60c79ffb65b7329c3fbd44f10543299e326d4a446ad05fd339682a707055d78a"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_burned_color_null",
+      "size": 512,
+      "sha256": "99ac8f457ac6fd7b57bb5c50fc76384443f4a08a74c516821302e88758638865"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_color_null",
+      "size": 512,
+      "sha256": "40b6bdd10bdb2b5a9409be78f2c9891d5915ceb6b7ca26b1faa047e9128f193f"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_dark_burned_color_null",
+      "size": 512,
+      "sha256": "5fd34ba2d854416b3e990507c78881ea241fafda4811e3b6259ca6d2eef0f8ac"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_dark_color_null",
+      "size": 512,
+      "sha256": "9de1f935286dabdc5a67acbf61ce13ea48466a9c477510b75885d3840142321d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_light_burned_color_null",
+      "size": 512,
+      "sha256": "85ad68dddba1de677544bdab5203d6a60d11a72541dc9fd436dce9b4a27a0075"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_glass_light_color_null",
+      "size": 512,
+      "sha256": "e2cb8e9963d3adfe61a6e7d88ffc5ffc2ad6168b224e51c3af5bc9da15ceaaf7"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_light_burned_color_null",
+      "size": 512,
+      "sha256": "4dc0e79ecac29d826a06fa9da0e0bb7231067e07c443eddf359c4da1590b0122"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_light_color_null",
+      "size": 512,
+      "sha256": "ff38d5056255a377bd1b995d3c36fd63bafe99f6e8d766aa5c0220cec0db0a62"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_roof_burned_color_null",
+      "size": 512,
+      "sha256": "c5dba084333f9a63079c02b966993f9c9dca067ae3769af6ee6dca3decd9412e"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_roof_color_null",
+      "size": 512,
+      "sha256": "eb433c55130e960e34524c15cebf984890cd59696582dbad18cd385882195d19"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_silver_burned_color_null",
+      "size": 512,
+      "sha256": "b3a406f9a1b36e455a89854671f737012de4a7834b8231ddbade2c4c862f7489"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_silver_color_null",
+      "size": 512,
+      "sha256": "a07a9b38a5473a89bd6dc09967750db7b00e8bc7b06484e847d6cf6bf36d7637"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_tile_burned_color_null",
+      "size": 512,
+      "sha256": "1f271c0cf9750cfefef6cdf6a7a46a460df354e01a3f72e89121bfb5e93b14b1"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_tile_color_null",
+      "size": 512,
+      "sha256": "8888cdf98f0d6dbe234044091f58926e11547aa85cb2a7d9833d4082789797c9"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_ProceduralNoiseTexture2D_0x304656c5",
+      "size": 87552,
+      "sha256": "a1c755480a0f0e19526710796daf8c8d36aa2b74c418832fa5f2155d617176bc"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_Glow.xml",
+      "size": 2569,
+      "sha256": "0f62d2a731b0007d7264cf7f567880b1d3d64259c1f97341e710ebf67b4f5037"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_Replicant.xml",
+      "size": 1978,
+      "sha256": "ff6da4420e98374c6eec08bd3baa7d6580cc8e387388a7382dbf9767efb969b5"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_Simulacrum.xml",
+      "size": 2515,
+      "sha256": "d482ea5e7e8e700db0662705b256fe19403835941d1e8bb317dded6546cdd216"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_Text.xml",
+      "size": 105319,
+      "sha256": "36b1994d66a3e5035dce35bc7278c1c2d589b29fa1e159bd665fdb20ee38d9bf"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
+      "size": 34045,
+      "sha256": "780bdba8db87717a9e3598f7a8ae16554674abb2ffa045a31b3913a2d0fa2c8a"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_VictoryCivilopedia.xml",
+      "size": 26120,
+      "sha256": "fdbdf50449815716a7f73b56fd45c7f99575b2a8a828bbdb82a01ffdfb777610"
+    },
+    {
+      "path": "AI2027/UI/Ai2027Autopilot.lua",
+      "size": 11684,
+      "sha256": "10fab3eef3ea8ab05583dbeb1f709fb4e0bd63b1c22d9be4b62283eb78dc7f62"
+    },
+    {
+      "path": "AI2027/UI/Ai2027GlowPanel.lua",
+      "size": 6125,
+      "sha256": "244e7ab5b41efe3516d17fce9d864b60501399a2b753fb1f2a514451ad0a5a62"
+    },
+    {
+      "path": "AI2027/UI/Ai2027GlowPanel.xml",
+      "size": 2122,
+      "sha256": "0b8d0123d54385427a6ae4efc253ac6da1572f75d42b3181f53d89421e9112e5"
+    },
+    {
+      "path": "AI2027/UI/Ai2027GlowVisuals.lua",
+      "size": 4448,
+      "sha256": "b737fe4139d3f4e0dc02acfd0f126da10c621e59500586f2722ed0681e03136d"
+    },
+    {
+      "path": "AI2027/UI/Ai2027Panel.lua",
+      "size": 26907,
+      "sha256": "ce8ce865274b8335aeb050280442205a60e18de58a0b2726d2b2710554b3714e"
+    },
+    {
+      "path": "AI2027/UI/Ai2027Panel.xml",
+      "size": 6026,
+      "sha256": "a8e04a1959672234d432b886b2d43adeb7d36b536bcca10845654c6d99e74c14"
+    },
+    {
+      "path": "AI2027/UI/Ai2027PatrolPanel.lua",
+      "size": 9381,
+      "sha256": "1e6159c6702f9ec79f104fba5c7cb40524a2a3ba1cf364fbe5ec81e7c22ae58f"
+    },
+    {
+      "path": "AI2027/UI/Ai2027PatrolPanel.xml",
+      "size": 614,
+      "sha256": "02dacde178bab68f3f4a7795191f6ec6f75e8e338fbb76555bd46f2c57517532"
+    },
+    {
+      "path": "AI2027/UI/Ai2027PatrolPlanner.lua",
+      "size": 1857,
+      "sha256": "d164ef31ed8319c4214373bc6daabfa4bca8c81c67ca50dac3d4c37093fed7c6"
+    },
+    {
+      "path": "AI2027/UI/Ai2027Planner.lua",
+      "size": 5186,
+      "sha256": "94167eb457ff2e8753571e8fe063bbd22e2cb5617311fc4f64653a37f1920f10"
+    },
+    {
+      "path": "AI2027/UI/EndGameMenu_Ai2027.lua",
+      "size": 1387,
+      "sha256": "5ad82fbc2aa0edee8e7e1dd4529388d3c591d3035278c5254bbc3425e86a8442"
+    }
+  ]
+}

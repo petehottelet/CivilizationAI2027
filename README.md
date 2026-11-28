@@ -1,0 +1,79 @@
+# Civilization AI 2027
+
+**Build intelligence. Share abundance. Retain control.**
+
+A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
+Research Applied AI, Agentic AI, AGI and ASI, build compute infrastructure, and
+choose among five new victories: Machines of Loving Grace, Situational Awareness,
+The Intelligence Curse, The Velvet Cage and The Long Accord.
+
+[Explore the mod](https://civ2027.com/) ·
+[Agent installation instructions](https://civ2027.com/install-agent.txt)
+
+## Requirements
+
+- Civilization VI with the Gathering Storm expansion.
+- Windows for this playtest distribution. The package includes Windows-specific
+  art; compatibility with macOS and Linux has not been verified.
+- A new campaign. Adding or removing this mod during an existing game is unsupported.
+
+Gameplay systems are experimental. Full campaign balance and native gameplay
+validation remain in progress. Some units use clearly identified game-model
+placeholders supplied by the installed game.
+
+## Install
+
+1. Close Civilization VI. Download this repository using **Code → Download ZIP**,
+   or clone it. Extract the download into a temporary folder.
+2. Find your game's user-data **Mods** directory. On Windows it is normally under
+   **Documents / My Games / Sid Meier's Civilization VI / Mods**. Use your actual
+   Documents location, including any folder redirection.
+3. Copy just the **AI2027** folder into Mods. The final layout must be
+   `Mods/AI2027/AI2027.modinfo`; do not copy the outer repository folder.
+4. Open Civilization VI and enable **AI 2027: Intelligence Victory** in
+   **Additional Content**.
+5. Start a new **Gathering Storm** game and enable the AI 2027 victories you want.
+
+For an update, back up the existing AI2027 folder outside Mods before replacing
+it. Do not merge different versions or change other mods, settings or saves.
+No compiler, package manager or executable installer is needed.
+
+You can also give [the website](https://civ2027.com/) to an agent with access to
+your computer. Its installation guide explains downloading, verifying, installing
+and enabling the mod. The agent must report activation separately from file copying.
+
+## Verify the download
+
+`distribution-manifest.json` lists every file inside AI2027 with its size and
+SHA-256 digest. Check the downloaded and installed files against this list.
+Checksums detect incomplete or damaged copies; they are not an independent
+signature of authenticity. Record the GitHub commit to identify your version.
+
+## Begin the AI race
+
+Research **Computers**, build a **Campus Research Lab** and a powered
+**Compute Center**, then complete **Train Applied AI**. Open the **Intelligence**
+report near the upper-right game controls to inspect your program and available
+choices. Ordinary victory paths remain available alongside the five new ones.
+
+## Troubleshooting and removal
+
+If the mod does not appear, check the folder layout and required expansion.
+For loading errors, inspect the first relevant entries in `Database.log`,
+`Modding.log` and `Lua.log`. Remove personal information before sharing excerpts.
+Try a new game with other gameplay and UI mods disabled to isolate conflicts.
+
+To remove the mod, close the game and remove only its AI2027 folder, or restore
+your previous backup. Preserve other mods and saves. A campaign using this mod
+may require that same version to continue.
+
+## License
+
+All original code, documentation and artwork included in this distribution are
+licensed under the [MIT License](LICENSE). Keep the copyright and license notice
+with copies and modifications.
+
+This is an independent fan project, not an official Firaxis expansion. Civilization
+VI and third-party names, trademarks and assets loaded from the installed game
+remain the property of their respective rights holders; the MIT license does not
+grant rights to them. No endorsement or affiliation is implied.

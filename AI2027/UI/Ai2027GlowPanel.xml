@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027GlowPanel">
+    <Grid ID="GlowPanel" Anchor="R,B" Offset="20,300" Size="304,314"
+          Style="EventPopupFrame" ConsumeMouse="1" Hidden="1">
+        <Label Anchor="C,T" Offset="0,12" Style="FontFlair18" String="LOC_A27_GLOW_TITLE"/>
+        <ScrollPanel ID="GlowScroll" Anchor="L,T" Offset="14,42" Size="276,258"
+                     Vertical="1" AutoScrollBar="1">
+            <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="I,I"/>
+            <Stack ID="GlowStack" Anchor="L,T" Size="256,0" StackGrowth="Bottom" Padding="8">
+                <Label ID="GlowCurrent" Style="FontNormal14" WrapWidth="252"/>
+                <Label ID="GlowStatus" Style="FontNormal14" WrapWidth="252"/>
+                <Stack StackGrowth="Right" Padding="8">
+                    <Box ID="GlowSwatchDEFAULT" Size="12,12" Anchor="L,C" Color="255,255,255,255"/>
+                    <GridButton ID="GlowDEFAULT" Size="236,32" Style="TabButton"/>
+                </Stack>
+                <Stack StackGrowth="Right" Padding="8">
+                    <Box ID="GlowSwatchRED" Size="12,12" Anchor="L,C" Color="255,255,255,255"/>
+                    <GridButton ID="GlowRED" Size="236,32" Style="TabButton"/>
+                </Stack>
+                <Stack StackGrowth="Right" Padding="8">
+                    <Box ID="GlowSwatchBLUE" Size="12,12" Anchor="L,C" Color="255,255,255,255"/>
+                    <GridButton ID="GlowBLUE" Size="236,32" Style="TabButton"/>
+                </Stack>
+                <Stack StackGrowth="Right" Padding="8">
+                    <Box ID="GlowSwatchYELLOW" Size="12,12" Anchor="L,C" Color="255,255,255,255"/>
+                    <GridButton ID="GlowYELLOW" Size="236,32" Style="TabButton"/>
+                </Stack>
+                <Stack StackGrowth="Right" Padding="8">
+                    <Box ID="GlowSwatchGREEN" Size="12,12" Anchor="L,C" Color="255,255,255,255"/>
+                    <GridButton ID="GlowGREEN" Size="236,32" Style="TabButton"/>
+                </Stack>
+            </Stack>
+        </ScrollPanel>
+    </Grid>
+</Context>

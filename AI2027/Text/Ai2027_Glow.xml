@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_A27_GLOW_TITLE" Language="en_US"><Text>Glow colors</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_RED" Language="en_US"><Text>Red</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_BLUE" Language="en_US"><Text>Blue</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_YELLOW" Language="en_US"><Text>Yellow</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_GREEN" Language="en_US"><Text>Green</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_PURPLE" Language="en_US"><Text>Purple</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_AMBER" Language="en_US"><Text>Amber</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_CYAN" Language="en_US"><Text>Cyan</Text></Row>
+        <Row Tag="LOC_A27_GLOW_COLOR_WHITE" Language="en_US"><Text>White</Text></Row>
+        <Row Tag="LOC_A27_GLOW_ORIGINAL" Language="en_US"><Text>Original ({1_Color})</Text></Row>
+        <Row Tag="LOC_A27_GLOW_CURRENT" Language="en_US"><Text>Equipped: {1_Color}</Text></Row>
+        <Row Tag="LOC_A27_GLOW_SELECTED" Language="en_US"><Text>Selected: {1_Color}</Text></Row>
+        <Row Tag="LOC_A27_GLOW_EQUIPPED" Language="en_US"><Text>{1_Color} (equipped)</Text></Row>
+        <Row Tag="LOC_A27_GLOW_EQUIP" Language="en_US"><Text>Equip {1_Color}</Text></Row>
+        <Row Tag="LOC_A27_GLOW_BUY" Language="en_US"><Text>Buy {1_Color} · {2_Cost} [ICON_Gold]</Text></Row>
+        <Row Tag="LOC_A27_GLOW_HELP" Language="en_US"><Text>Unlock colors for this unit. Cosmetic only.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_PURCHASE_HELP" Language="en_US"><Text>Pay {1_Cost} [ICON_Gold] once to unlock and equip this glow color for this unit. Switch between unlocked colors for free. Combat strength and movement stay the same.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_FREE" Language="en_US"><Text>Equip this unlocked color for free.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_NEED_GOLD" Language="en_US"><Text>You need {1_Cost} [ICON_Gold] to unlock this color.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_UNAVAILABLE" Language="en_US"><Text>Glow customization is unavailable for this model. No Gold will be spent.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_WAIT_TURN" Language="en_US"><Text>Choose a glow color during your turn.</Text></Row>
+        <Row Tag="LOC_A27_GLOW_PENDING" Language="en_US"><Text>Applying glow color…</Text></Row>
+        <Row Tag="LOC_A27_GLOW_RETRY" Language="en_US"><Text>The color could not be applied. Select a color to try again.</Text></Row>
+    </LocalizedText>
+</GameData>

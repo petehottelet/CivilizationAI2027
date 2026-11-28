@@ -1,0 +1,2703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetObjects..ArtDefSet>
+    <m_Version>
+        <major>4</major>
+        <minor>0</minor>
+        <build>238</build>
+        <revision>243</revision>
+    </m_Version>
+    <m_TemplateName text="Units" />
+    <m_RootCollections>
+        <Element>
+            <m_CollectionName text="Units" />
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Scattered" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Drone" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Drone" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="DRONE" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_SENTINEL_DRONE" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="ModernArmor" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="ModernArmor" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MODERNARMOR" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_AUTONOMOUS_ARMOR" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Warrior" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Tank" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="RocketArtillery" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="RocketArtillery" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="ROCKETARTILLERY" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_ADAPTIVE_SIEGE" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Builder" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Builder_Modern01" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Builder" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="BUILDER_MODERN01" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_HUMANOID_WORKER" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Medic_Industrial" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Medic" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MEDIC_INDUSTRIAL" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_SERVICE_HUMANOID" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Infantry" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>3</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Infantry" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Infantry" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="INFANTRY" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_GUARDIAN" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Infantry" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>3</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Infantry" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Infantry" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="INFANTRY" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_AUTONOMOUS_INFANTRY" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Infantry" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>3</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="MechanizedInfantry" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="MechanizedInfantry" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MECHANIZEDINFANTRY" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_VANGUARD" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="MachineGun" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="HoldFormation_Mid" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="MachineGun" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Machinegun" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MACHINEGUN" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_SUPPRESSOR" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Infantry" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.100000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="MechanizedInfantry" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="MechanizedInfantry" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MECHANIZEDINFANTRY" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_T800" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Scattered" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Tank" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Tank" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Tank" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="TANK" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_REMOTE_ARMOR" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Warrior" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Default_Biped" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="AT_Crew_Modern" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="AntiTank" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="AT_CREW_MODERN" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_ADVANCED_FRAME" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="ModernArmor" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="ModernArmor" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MODERNARMOR" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_ADVANCED_ARMOR" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Bomber" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Bomber" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="BOMBER" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_PRECISION_DRONE" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Air_Fighters" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>0.750000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>2</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="JetFighter" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="JetFighter" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="JETFIGHTER" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_HUNTER_INTERCEPTOR" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Builder" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="CombatEngineer_Modern01" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="MilitaryEngineerIndustrial" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="COMBATENGINEER_MODERN01" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_COORDINATION_FRAME" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.050000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="JetBomber" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="JetBomber" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="JETBOMBER" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_ASI_DRAGON" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="ModernArmor" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>0.650000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Helicopter" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Helicopter" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="HELICOPTER" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_AERIAL_HUNTER_KILLER" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Scattered" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Tank" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Tank" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Tank" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="TANK" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_HUNTER_KILLER_TANK" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Scout" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Scout" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Scout" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="SCOUT" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_PATHFINDER_SCOUT" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Archer" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Formation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCombat" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="UnitCombat" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitFormationTypes" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EscortFormation" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="UNIT_MODERNEMBARK" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="EmbarkedUnit" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="UnitCulture" />
+                            <m_ArtDefPath text="Cultures.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Culture" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Era" />
+                            <m_ArtDefPath text="Eras.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="Era" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="Units" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="ProxyUnit" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DoNotDisplayCharges" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="PlayDeathOnDestroy" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>0</m_nValue>
+                            <m_ParamName text="DisplayLevel" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections>
+                    <Element>
+                        <m_CollectionName text="Members" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..FloatValue">
+                                        <m_fValue>1.000000</m_fValue>
+                                        <m_ParamName text="Scale" />
+                                    </Element>
+                                    <Element class="AssetObjects..IntValue">
+                                        <m_nValue>1</m_nValue>
+                                        <m_ParamName text="Count" />
+                                    </Element>
+                                    <Element class="AssetObjects..ArtDefReferenceValue">
+                                        <m_ElementName text="Medic_Industrial" />
+                                        <m_RootCollectionName text="UnitMemberTypes" />
+                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                        <m_TemplateName text="" />
+                                        <m_ParamName text="Type" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="Primary" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="Audio" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                        <Element>
+                            <m_Fields>
+                                <m_Values>
+                                    <Element class="AssetObjects..StringValue">
+                                        <m_Value text="Medic" />
+                                        <m_ParamName text="XrefName" />
+                                    </Element>
+                                </m_Values>
+                            </m_Fields>
+                            <m_ChildCollections />
+                            <m_Name text="MEDIC_INDUSTRIAL" />
+                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+                        </Element>
+                    </Element>
+                    <Element>
+                        <m_CollectionName text="AttachmentVisibility" />
+                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+                    </Element>
+                </m_ChildCollections>
+                <m_Name text="UNIT_A27_REPLICANT" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+        </Element>
+    </m_RootCollections>
+</AssetObjects..ArtDefSet>
