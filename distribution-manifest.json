@@ -302,117 +302,117 @@
     {
       "path": "AI2027/Icons/A27_Portraits_200.dds",
       "size": 5120128,
-      "sha256": "f9d2681433b8a858f8ad2ac168dc5111d60725ee94bfaaaf2895a1df0e4818f8"
+      "sha256": "0009cd51e20d602187913f9723f98e9c5d6fe86b84394f0f9a0015959caeca53"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_256.dds",
       "size": 8388736,
-      "sha256": "ab021f83d335ba7f921c312178e725966ddc739293a158075072f5f7136d90ff"
+      "sha256": "51ae623647a9a3ce4efd11090e43cc9b28952442cbdc61402f116bc01d2795b9"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_38.dds",
       "size": 184960,
-      "sha256": "ced8b3f7e7303b8b38bda166e24bbe58ecd234ad1ce83f0efb8d747ac83817f6"
+      "sha256": "07843fd8665ca24ed1483cc49d7bea91850bd10404f2fcf254d77b599ba214df"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_50.dds",
       "size": 320128,
-      "sha256": "2699d65a7784a1dc1ac4f8db59f8deb8da6eb3b452a287c3a828aefb942672ce"
+      "sha256": "3dda7cc124aaaf097e2bac8b383d59b843eb696fb497b7674735b2ce4e6b6aab"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_70.dds",
       "size": 627328,
-      "sha256": "34295dabc9d54cdcd1e70e094e25cdabae06750125184614f15c3d60e6b889d0"
+      "sha256": "94b88eb80380364c8e4969da83c908221bc3216309efe79975a4947f7888d63c"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_95.dds",
       "size": 1155328,
-      "sha256": "9a4c9cbce79ffbae7ed0297386b5672541a37fe5e2cf1ca15fb0b6cc2722bb74"
+      "sha256": "a286c6f1ce98063b8da0da10a7580f9228fc574044d88a3b294f0403b3fdefc8"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_128.dds",
       "size": 4194432,
-      "sha256": "53cb848281fb57f4651df30db4b5b8b22f68912b12e01343cf2d342d758bcf7e"
+      "sha256": "31ccadfac766865b5ec0074f6cd210a793860e8d214fd860b2d53228080d2f9b"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_16.dds",
       "size": 65664,
-      "sha256": "5a9435125643a76884b2ee915a5eed02453501d225c43014597ee562b8fc3e03"
+      "sha256": "0a7a2328b1595e214f9a3f58f410c65c810572d91a6c42338f8b439c73907291"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_200.dds",
       "size": 10240128,
-      "sha256": "401634f338d72c54706739051782ee1ee374fefa6469d00d58059f932930fad7"
+      "sha256": "68089a919ccf8131306b8b811b6d93475bd4278822162022a0f9d40c0d9ba78a"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_22.dds",
       "size": 124032,
-      "sha256": "8308e85d7f81a1f5ba4045701dcaeb668b8254da717ad42259732f051d8802e0"
+      "sha256": "caec64d3fb816b13ed1fee86ddd3d229470f8ca7727dab5a2e9f0af07ee0cdec"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_24.dds",
       "size": 147584,
-      "sha256": "a434c6e48a865377702f6d27c9540899e19f9432e113ee3bdd2c22d021dff837"
+      "sha256": "a10122f0544b9bbb916b1392cc05083ad8a87040fb45537cdafb69afc0db1221"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_256.dds",
       "size": 16777344,
-      "sha256": "b6ee1a4553496fa841e70ddd9c0d3c434a43da5e02d6323243bd5e8afc7612b4"
+      "sha256": "da5b0a3d97020fb85a5f1485bc2493e565aadc4ddeed6a1bdb8ed8dee2065efe"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_30.dds",
       "size": 230528,
-      "sha256": "ba032be172f1c4cd880db3c56412731a05ba11d34f205a61898cd0e3b6e7b6f4"
+      "sha256": "2578488ec270ab7150e3a0800384479959e27a18846fd8c7c5aefb02011017ce"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_32.dds",
       "size": 262272,
-      "sha256": "3d1d9708a01a961aa288b7a87a2d9cf2395246fb9fbf487eed57c50a2e5ed11b"
+      "sha256": "248597726238c596809cdcfb00c30461762faa057c4d2ce35608295d23f1c6dd"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_36.dds",
       "size": 331904,
-      "sha256": "04d0f6df131e44360908a36e2338efcf555d9edd83639e9421dadee3650a66ff"
+      "sha256": "53d880d62ce4a3064923a8e8e1f1d447ffb3d23bc17ac438f773f0746c3efc8f"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_38.dds",
       "size": 369792,
-      "sha256": "e0a7dcaad6fdfaba28f02096d74e3335db6f93ae23186cc8ac96dd87ab951992"
+      "sha256": "940685073c793c436cbaaa3ed4903fb17c981069d3a2cd230f993367cb582015"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_40.dds",
       "size": 409728,
-      "sha256": "c84cacb46e2b7d33f1a65f9e211904c5ff458e598876a02f5c95f95c598982ae"
+      "sha256": "dd91299f51d0fec26467e43d680dae67fd6d5f2b6d245601ff39d3f6e42c2a50"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_44.dds",
       "size": 495744,
-      "sha256": "478e55bb6d8690b56a67c8a3fa0a5a28c2c6489ba89ee21ca4d99fc7ebd903ad"
+      "sha256": "0558eb1c6f9b97b1d2dd3a3b37bf3a0961fab0c2a41a8cc0de099a2608ab93a4"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_48.dds",
       "size": 589952,
-      "sha256": "f098965a423cbb8d86190616be457073492f7c5fd5ef4b21110d3c127ee599c1"
+      "sha256": "5f0b83493a30465308a714e582b3819e34cbbe72527990e14a947553b2520930"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_50.dds",
       "size": 640128,
-      "sha256": "8252dda6c1e98b951c7635f0b595b9517badc2cead7fc68ba884b88693b29a6e"
+      "sha256": "65bbeaf5e06d528e2b032dd9ac45d550fec4f4320c3f871a870ab06d32f9ebb7"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_64.dds",
       "size": 1048704,
-      "sha256": "04195e0e883c113abb64c04e1ccb9bdaf74ed7832b1a9fe8c72e99c4315e1444"
+      "sha256": "ff69f6bb4731cdb0594e3e21c561f0213211a4272f951888c401eac9465f4ce7"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_70.dds",
       "size": 1254528,
-      "sha256": "1e1e5a5a93071de24a2f0801ef78e3fbe9934eae50e5e0c61c1691f1ec4f20d7"
+      "sha256": "307f95b783987a3aec3900d75ed117754b732c8e5a14d46c5b68f93d53603e7e"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_80.dds",
       "size": 1638528,
-      "sha256": "0e245b690695c983aa933f4e1b8dee0c149cb8c14cccc2978825851c3aa214db"
+      "sha256": "6ca8910c82d6c64e415d2e59e67a53a384ff27ff7f9ad46959b600ff0b7e1053"
     },
     {
       "path": "AI2027/LICENSE",
