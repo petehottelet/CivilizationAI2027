@@ -11,7 +11,9 @@ E.PROJECTS = {PROJECT_A27_SECURE_COMPUTE = "SECURE", PROJECT_A27_NATIONAL_MANDAT
     PROJECT_A27_OPEN_INSPECTION = "INSPECTION", PROJECT_A27_VERIFIABLE_ALIGNMENT = "ALIGNMENT"}
 E.RULES = {hold = 12, secureCities = 3, computeShare = 40, leadPercent = 125,
     clientShare = 40, clients = 2, dependency = 6, fee = 12,
-    members = 3, accordShare = 60, research = 6, inspection = 12, researchPerMember = 3}
+    members = 3, accordShare = 60, research = 6, inspection = 12, researchPerMember = 3,
+    -- A verified City 01 member shortens the Accord's proof period.
+    machineHold = 8}
 E.WEIGHTS = {[0] = 0, 1, 2, 4, 8}
 
 function E.NewState()
@@ -194,7 +196,7 @@ function E.Evaluate(record, world)
     local compute, secured = E.Compute(record)
     local total, rivals, foreignPop, clientPop, clients, teams = 0, {}, 0, 0, 0, {}
     local members, research, memberCompute, memberTeams, memberKeys = 0, 0, 0, {}, {}
-    local clientKeys, researchMembers, civTeams = {}, 0, {}
+    local clientKeys, researchMembers, civTeams, machineMember = {}, 0, {}, false
     for _, other in pairs(world.players) do
         local amount = E.Compute(other)
         total = total + amount
@@ -226,6 +228,7 @@ function E.Evaluate(record, world)
                 memberTeams[other.team] = true
                 memberKeys[#memberKeys + 1] = tostring(other.id)
                 if other.ending.research > 0 then researchMembers = researchMembers + 1 end
+                if other.city01 then machineMember = true end
             end
         end
     end
@@ -241,7 +244,8 @@ function E.Evaluate(record, world)
         clientShare = Percent(clientPop, foreignPop), members = members, coalitionTeams = coalitionTeams,
         -- With no civilization partner left, a verified City 01 can still complete the pair.
         membersRequired = math.min(E.RULES.members, math.max(1, civTeamCount) + 1), research = research,
-        accordShare = Percent(memberCompute, total)}
+        accordShare = Percent(memberCompute, total), machineMember = machineMember,
+        accordHold = E.Scale(machineMember and E.RULES.machineHold or E.RULES.hold, world.speed)}
     local common = E.Online(record) and E.HumanLed(record)
     local statuses = {}
     if not state.mandate then statuses.AWARENESS = "NEEDS_MANDATE"
@@ -296,7 +300,8 @@ function E.Tick(saved, world, playerID)
     for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
         local holds = state.footprints[route] == footprints[route] and (state.holds[route] or 0) or 0
         state.holds[route] = statuses[route] == "HOLD" and holds + 1 or 0
-        state.winners[route] = statuses[route] == "HOLD" and state.holds[route] >= E.Scale(E.RULES.hold, world.speed)
+        local required = route == "ACCORD" and metrics.accordHold or E.Scale(E.RULES.hold, world.speed)
+        state.winners[route] = statuses[route] == "HOLD" and state.holds[route] >= required
     end
     state.statuses, state.metrics, state.footprints = statuses, metrics, footprints
     return state, true, "APPLIED"

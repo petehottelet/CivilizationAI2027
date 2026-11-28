@@ -1,14 +1,20 @@
-# Civilization AI 2027
-
-**Build intelligence. Share abundance. Retain control.**
+<div align="center">
+  <h1><a href="https://civ2027.com/"><img src="assets/wordmark.svg" alt="Civilization: AI 2027" width="680"></a></h1>
+  <p><strong>One civilization. Five endings.</strong></p>
+  <p>
+    <a href="#requirements"><img src="assets/badges/playtest.svg" alt="Experimental playtest" width="60" height="20"></a>
+    <a href="#requirements"><img src="assets/badges/gathering-storm.svg" alt="Requires Gathering Storm" width="108" height="20"></a>
+    <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT" width="82" height="20"></a>
+  </p>
+  <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="https://civ2027.com/install-agent.txt">Install with your agent</a></p>
+</div>
 
 A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
 Research Applied AI, Agentic AI, AGI and ASI, build compute infrastructure, and
 choose among five new victories: Machines of Loving Grace, Situational Awareness,
 The Intelligence Curse, The Velvet Cage and The Long Accord.
 
-[Explore the mod](https://civ2027.com/) ·
-[Agent installation instructions](https://civ2027.com/install-agent.txt)
+**Not affiliated with Firaxis.**
 
 ## Requirements
 

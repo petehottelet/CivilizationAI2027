@@ -300,6 +300,10 @@ local function SyncBenefits(player, state, context, autonomy)
         if not SetBuilding(city, ROBOTICS_LICENSE, active and state.stage >= Stage.AGI) then allApplied = false end
         local engineer = lead and state.stage >= Stage.ASI and HasIntact(city, "BUILDING_ARMORY")
         if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_COORDINATION", engineer) then allApplied = false end
+        local asiCyberdyne = state.stage >= Stage.ASI and HasIntact(city, "BUILDING_A27_CYBERDYNE_LAB")
+        if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE", asiCyberdyne) then
+            allApplied = false
+        end
         for _, marker in ipairs(AVAILABILITY) do
             local allowed = Core.CanProject(state, marker[2], projectContext)
             if ending.sponsor >= 0 and (marker[2] == "PROJECT_A27_TRAIN_ASI"
@@ -485,7 +489,10 @@ local function AutoRespond(player, state, autonomy, context)
 end
 
 local function Refresh(playerID)
-    if A27City01Runtime.IsActor(playerID) then return end
+    if A27City01Runtime.IsActor(playerID) then
+        A27City01Runtime.RefreshUnitEligibility(playerID)
+        return
+    end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     local state, autonomy = ReadProgram(player)
@@ -514,6 +521,7 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex)
     -- visible prerequisites trigger this refresh; our hidden marker writes must
     -- never recurse into SyncBenefits.
     if row and (row.BuildingType == "BUILDING_ARMORY" or row.BuildingType == CENTER
+        or row.BuildingType == "BUILDING_A27_CYBERDYNE_LAB"
         or row.BuildingType == TRANSMITTER) then
         Refresh(playerID)
     end

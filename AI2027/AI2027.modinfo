@@ -72,7 +72,9 @@
             <File>Data/Ai2027_Simulacrum.sql</File>
             <File>Data/Ai2027_Units.sql</File>
             <File>Data/Ai2027_ExpandedUnits.sql</File>
+            <File>Data/Ai2027_ASIUnits.sql</File>
             <File>Data/Ai2027_Replicant.sql</File>
+            <File>Data/Ai2027_Hypebot.sql</File>
             <File>Data/Ai2027_Medical.sql</File>
             <File>Data/Ai2027_Glow.sql</File>
             <File>Data/Ai2027_WorkerPolicies.sql</File>
@@ -86,7 +88,9 @@
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_Simulacrum.xml</File>
             <File>Text/Ai2027_UnitCivilopedia.xml</File>
+            <File>Text/Ai2027_ASIUnits.xml</File>
             <File>Text/Ai2027_Replicant.xml</File>
+            <File>Text/Ai2027_Hypebot.xml</File>
             <File>Text/Ai2027_Glow.xml</File>
             <File>Text/Ai2027_VictoryCivilopedia.xml</File>
         </UpdateText>
@@ -105,6 +109,7 @@
             <File>UI/Ai2027GlowPanel.lua</File>
             <File>UI/Ai2027GlowVisuals.lua</File>
             <File>Gameplay/Ai2027Replicant.lua</File>
+            <File>UI/Ai2027HypebotPanel.lua</File>
             <File>Gameplay/Ai2027City01Runtime.lua</File>
             <File>Gameplay/Ai2027Strategy.lua</File>
             <File>Gameplay/Ai2027Text.lua</File>
@@ -134,6 +139,11 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties><Context>InGame</Context></Properties>
             <File>UI/Ai2027PatrolPanel.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_HYPEBOT_PANEL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties><Context>InGame</Context></Properties>
+            <File>UI/Ai2027HypebotPanel.xml</File>
         </AddUserInterfaces>
         <UpdateArt id="A27_UNIT_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -211,7 +221,9 @@
         <File>Data/Ai2027_Simulacrum.sql</File>
         <File>Data/Ai2027_Units.sql</File>
         <File>Data/Ai2027_ExpandedUnits.sql</File>
+            <File>Data/Ai2027_ASIUnits.sql</File>
         <File>Data/Ai2027_Replicant.sql</File>
+        <File>Data/Ai2027_Hypebot.sql</File>
         <File>Data/Ai2027_Medical.sql</File>
         <File>Data/Ai2027_WorkerPolicies.sql</File>
         <File>Data/Ai2027_AI.sql</File>
@@ -230,6 +242,8 @@
         <File>Gameplay/Ai2027City01.lua</File>
         <File>Gameplay/Ai2027Patrol.lua</File>
         <File>Gameplay/Ai2027Replicant.lua</File>
+        <File>UI/Ai2027HypebotPanel.lua</File>
+        <File>UI/Ai2027HypebotPanel.xml</File>
         <File>Gameplay/Ai2027City01Runtime.lua</File>
         <File>Gameplay/Ai2027Strategy.lua</File>
         <File>Gameplay/Ai2027Text.lua</File>
@@ -245,7 +259,9 @@
         <File>Text/Ai2027_Text.xml</File>
         <File>Text/Ai2027_Simulacrum.xml</File>
         <File>Text/Ai2027_UnitCivilopedia.xml</File>
+            <File>Text/Ai2027_ASIUnits.xml</File>
         <File>Text/Ai2027_Replicant.xml</File>
+        <File>Text/Ai2027_Hypebot.xml</File>
         <File>Text/Ai2027_VictoryCivilopedia.xml</File>
         <File>Ai2027.dep</File>
         <File>ArtDefs/Units.artdef</File>

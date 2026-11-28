@@ -128,7 +128,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Agentic AI: Long-range air strike[NEWLINE][NEWLINE]Endurance changes how an aircraft is used. A long-winged unmanned strike platform can wait for a target and cross considerable distance without the demands of a crew. The Precision Drone makes that reach available to an agentic program, while still depending on airfields, maintenance and targeting information.</Text>
+            <Text>Agentic AI: Long-range air strike[NEWLINE][NEWLINE]Endurance changes how an aircraft is used. A sleek unmanned jet can cross considerable distance without the demands of a crew. White armor covers a black airframe, with a dorsal intake and canted tail fins shaping its compact silhouette. The Precision Drone makes that reach available to an agentic program, while still depending on airfields, maintenance and targeting information.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Strategy[NEWLINE]Strike units and city defenses from distant bases. It combines the Bomber's attack role with extended reach; it cannot capture cities or provide fighter interception. Enemy fighters and anti-air defenses remain relevant. Coordinate with a ground force that can occupy what it attacks.</Text>
@@ -165,6 +165,21 @@
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REPLICANT_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train at the lead laboratory after AGI and Robotics. Costs 480 Production, 10 Aluminum and 4 Gold per turn, with 3 movement and no Aluminum upkeep. It is a capturable civilian and must remain on the district tile to provide its service.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_SUBTITLE" Language="en_US">
+            <Text>AGI: Touring cultural performer</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>AGI: Touring cultural performer[NEWLINE][NEWLINE]The Hypebot turns a machine built for work into a traveling performer. Its scuffed armor, painted panels and oversized chains give it an identity that an anonymous service chassis lacks. It takes that identity abroad, mixing familiar songs with local sounds and drawing foreign audiences into its civilization's culture.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Tour other civilizations and perform at valid Rock Band venues to generate Tourism toward a Culture Victory. Choose promotions that suit your route, inspect album sales and use Show concert venues to find legal stages. Performances can increase fame and album sales or end the tour through retirement. A venue cannot be used twice by the same performer. Five movement helps it travel between shows. Music Censorship blocks entry; Hallyu and Flower Power apply.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Purchase with Faith at the lead laboratory after AGI, Robotics and Cold War. It uses Rock Band purchase pricing and rising costs for previous copies, with 5 movement, no strategic resource requirement and no Gold upkeep. It retains Rock Band promotions, concert outcomes, foreign-territory entry and retreat behavior.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_VANGUARD_SUBTITLE" Language="en_US">
             <Text>AGI: Front-line melee</Text>
@@ -315,6 +330,96 @@
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Requires ASI, Stealth Technology and an Aerodrome at the lead laboratory. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_SUBTITLE" Language="en_US">
+            <Text>ASI: Front-line melee</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Front-line melee[NEWLINE][NEWLINE]An ASI-designed control system improves how the familiar Vanguard coordinates movement, armor and targeting. Its faceted black shell protects the same human-scale chassis; the advance is precision and reliability, not the ability to replace a whole army.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]A modestly stronger front-line melee android: 95 Combat Strength instead of 92. It still moves three tiles and has no ranged attack. Use terrain and supporting fire to take cities; the T-800 remains the stronger humanoid.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 750 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_SUBTITLE" Language="en_US">
+            <Text>ASI: Ranged fire support</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Ranged fire support[NEWLINE][NEWLINE]ASI fire-control models refine the Suppressor's timing and coordination without increasing the number of weapons it carries. Its black interlocking armor and violet focusing ring identify a more carefully integrated version of the existing fire-support chassis.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Provides 89 ranged strength and 75 melee defense, three above the AGI version in each case. Range stays two and movement stays three. Protect it with melee troops; it cannot capture cities and remains less effective against walls than siege weapons.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 795 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_SUBTITLE" Language="en_US">
+            <Text>ASI: Mobile heavy cavalry</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Mobile heavy cavalry[NEWLINE][NEWLINE]The ASI revision coordinates four legs, weapon stabilization and sensor interpretation more precisely. Its familiar low quadruped profile remains useful on a crowded battlefield, while recessed violet optics distinguish the upgraded machine from its amber-lit predecessor.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Heavy cavalry with 100 Combat Strength instead of 97. Five movement and two sight remain unchanged. Flank exposed positions and capture weakened cities, but preserve an infantry screen against anti-cavalry units. It receives no extra attack or terrain immunity.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 840 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_SUBTITLE" Language="en_US">
+            <Text>ASI: Air superiority</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Air superiority[NEWLINE][NEWLINE]ASI planning improves the Hunter's interception decisions and the coordination of its existing weapons. Cleaner black wing surfaces conceal refinements to sensors and control systems, while its airfield crews and supply chain remain as necessary as before.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Fighter combat and ranged strength rise from 115 to 118. Air range remains seven, with the same aircraft slots, basing and missions. It cannot capture cities or replace a bomber, and enemy interception and anti-air defenses still apply.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Lasers and an Aerodrome. Costs 790 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
+            <Text>ASI: Cyberdyne hovering raider</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Cyberdyne hovering raider[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter Killer's established twin-turbine chassis to an ASI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Hovering light cavalry with 99 Combat Strength instead of 96. Five movement and four sight remain unchanged. It moves tile by tile, can capture cities and keeps Helicopter hovering; it does not fly fighter missions and remains vulnerable to anti-cavalry counters.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes ASI and researches Advanced AI. Costs 860 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_SUBTITLE" Language="en_US">
+            <Text>ASI: Cyberdyne assault armor</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>ASI: Cyberdyne assault armor[NEWLINE][NEWLINE]The ASI Hunter Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Heavy cavalry with 103 Combat Strength instead of 100. It retains five movement and three sight, its paired visual weapons resolving as one normal attack. Anti-cavalry troops and concentrated fire remain effective, and its higher upkeep makes mass production costly.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes ASI and researches Advanced AI. Costs 990 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
     </LocalizedText>
 </GameData>

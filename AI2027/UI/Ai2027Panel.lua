@@ -262,8 +262,9 @@ local function EndingText(player, localID, speed)
             values = Text("ENDING_ACCORD", m.coalitionTeams or 0, m.membersRequired or 3,
                 m.accordShare or 0, m.research or 0)
         end
+        local required = route == "ACCORD" and m.accordHold or E.Scale(E.RULES.hold, speed)
         progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", state.holds[route] or 0,
-            E.Scale(E.RULES.hold, speed), Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
+            required, Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
     end
     if Game.IsVictoryEnabled and not Game.IsVictoryEnabled(E.VICTORIES[route]) then
         progress = Text("ENDING_STATUS_VICTORY_DISABLED") .. "[NEWLINE]" .. progress

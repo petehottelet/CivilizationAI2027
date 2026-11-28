@@ -52,6 +52,16 @@ function R.IsActor(id)
     return config and config:GetCivilizationTypeName() == M.CIV or false
 end
 function R.IsNode(city) return city.GetOwner and R.IsActor(city:GetOwner()) and Intact(city, NODE) end
+function R.RefreshUnitEligibility(id)
+    if busy or not R.IsActor(id) then return end
+    local state = Saved()
+    if not state then return end
+    for _, city in ipairs(Cities(Players[id])) do
+        Building(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE",
+            state.stage == 4 and state.phase ~= "ENDED"
+                and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
+    end
+end
 function R.Powered(city)
     local value = city:GetProperty("A27_CITY01_POWERED")
     return Intact(city, NODE) and Intact(city, REACTOR) and (tonumber(value) or 0) > 0
@@ -345,6 +355,9 @@ local function Benefits(state)
                 and city:GetID() == state.origin.id and M.Key(Info(city)) == M.Key(state.origin) or false)
             if state.phase == "ENDED" then Building(city, NODE, false); Building(city, REACTOR, false) end
             Building(city, "BUILDING_A27_STAGE_ASI", state.stage == 4 and state.phase ~= "ENDED")
+            Building(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE",
+                state.stage == 4 and state.phase ~= "ENDED"
+                    and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
         end
     end
 end
