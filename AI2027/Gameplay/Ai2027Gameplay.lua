@@ -18,11 +18,11 @@ local CENTER = "BUILDING_A27_COMPUTE_CENTER"
 local TRANSMITTER = "BUILDING_A27_TRANSMISSION_CENTER"
 local STAGE_BUILDINGS = {
     [Stage.AI] = "BUILDING_A27_STAGE_AI", [Stage.AGENTIC] = "BUILDING_A27_STAGE_AGENTIC",
-    [Stage.AGI] = "BUILDING_A27_STAGE_AGI", [Stage.ASI] = "BUILDING_A27_STAGE_ASI",
+    [Stage.AGI] = "BUILDING_A27_STAGE_AGI", [Stage.SI] = "BUILDING_A27_STAGE_SI",
 }
 local AUTOMATION_BUILDINGS = {
     [Stage.AI] = "BUILDING_A27_AUTOMATION_AI", [Stage.AGENTIC] = "BUILDING_A27_AUTOMATION_AGENTIC",
-    [Stage.AGI] = "BUILDING_A27_AUTOMATION_AGI", [Stage.ASI] = "BUILDING_A27_AUTOMATION_ASI",
+    [Stage.AGI] = "BUILDING_A27_AUTOMATION_AGI", [Stage.SI] = "BUILDING_A27_AUTOMATION_SI",
 }
 local PUBLIC_SERVICE = "BUILDING_A27_PUBLIC_SERVICE"
 local DELEGATED = "BUILDING_A27_DELEGATED"
@@ -34,7 +34,7 @@ local AVAILABILITY = {
     {"BUILDING_A27_CAN_TRAIN_AI", "PROJECT_A27_TRAIN_AI"},
     {"BUILDING_A27_CAN_TRAIN_AGENTIC", "PROJECT_A27_TRAIN_AGENTIC"},
     {"BUILDING_A27_CAN_TRAIN_AGI", "PROJECT_A27_TRAIN_AGI"},
-    {"BUILDING_A27_CAN_TRAIN_ASI", "PROJECT_A27_TRAIN_ASI"},
+    {"BUILDING_A27_CAN_TRAIN_SI", "PROJECT_A27_TRAIN_SI"},
     {"BUILDING_A27_CAN_AUDIT", "PROJECT_A27_AUDIT"},
     {"BUILDING_A27_CAN_CHARTER", "PROJECT_A27_CHARTER"},
     {"BUILDING_A27_CAN_DEPLOY", "PROJECT_A27_PUBLIC_DEPLOYMENT"},
@@ -43,6 +43,7 @@ local AVAILABILITY = {
     {"BUILDING_A27_CAN_CONTAIN", "PROJECT_A27_CONTAINMENT"},
     {"BUILDING_A27_CAN_RELOCATE", "PROJECT_A27_RELOCATE_LAB"},
     {"BUILDING_A27_CAN_RESOLVE_NAVIER", "PROJECT_A27_RESOLVE_NAVIER"},
+    {"BUILDING_A27_CAN_SOLVE_RIEMANN", "PROJECT_A27_SOLVE_RIEMANN"},
     {"BUILDING_A27_CAN_DEVELOP_LLM", "PROJECT_A27_DEVELOP_LLM"},
     {"BUILDING_A27_CAN_REASONING_MODELS", "PROJECT_A27_REASONING_MODELS"},
     {"BUILDING_A27_CAN_LONG_AGENTS", "PROJECT_A27_LONG_AGENTS"},
@@ -113,6 +114,31 @@ local function ReadState(player)
     player:SetProperty("A27_SAVE_BLOCKED", state and 0 or 1)
     if not state then player:SetProperty("A27_RUNTIME_ERROR", failure) end
     return state
+end
+
+local function CampaignReady()
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, id in ipairs(ids) do
+        local player = Players[id]
+        local state, failure = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
+        if not state then
+            -- Only diagnostic flags change; saved research, ledgers and world state stay intact.
+            for _, otherID in ipairs(ids) do
+                Players[otherID]:SetProperty("A27_SAVE_BLOCKED", 1)
+                Players[otherID]:SetProperty("A27_RUNTIME_ERROR", failure)
+            end
+            return false
+        end
+    end
+    return true
+end
+
+local function Compatible(callback)
+    return function(...)
+        if not CampaignReady() then return end
+        return callback(...)
+    end
 end
 
 local function ReadAutonomy(player)
@@ -284,7 +310,7 @@ local function SyncBenefits(player, state, context, autonomy)
         local projectContext = {city = info, turn = context.turn, speed = context.speed}
         local desired = not player:IsHuman() and Strategy.Project(state, ending, autonomy, projectContext) or nil
         local active = state.stage > Stage.NONE and info.center and info.powered and state.crisis ~= "BREACH"
-        for stage = Stage.AI, Stage.ASI do
+        for stage = Stage.AI, Stage.SI do
             if not SetBuilding(city, STAGE_BUILDINGS[stage], lead and state.stage >= stage) then
                 allApplied = false
             end
@@ -298,15 +324,15 @@ local function SyncBenefits(player, state, context, autonomy)
             and context.labActive and context.labPowered
         if not SetBuilding(city, DELEGATED, delegationOnline) then allApplied = false end
         if not SetBuilding(city, ROBOTICS_LICENSE, active and state.stage >= Stage.AGI) then allApplied = false end
-        local engineer = lead and state.stage >= Stage.ASI and HasIntact(city, "BUILDING_ARMORY")
+        local engineer = lead and state.stage >= Stage.SI and HasIntact(city, "BUILDING_ARMORY")
         if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_COORDINATION", engineer) then allApplied = false end
-        local asiCyberdyne = state.stage >= Stage.ASI and HasIntact(city, "BUILDING_A27_CYBERDYNE_LAB")
-        if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE", asiCyberdyne) then
+        local siCyberdyne = state.stage >= Stage.SI and HasIntact(city, "BUILDING_A27_CYBERDYNE_LAB")
+        if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE", siCyberdyne) then
             allApplied = false
         end
         for _, marker in ipairs(AVAILABILITY) do
             local allowed = Core.CanProject(state, marker[2], projectContext)
-            if ending.sponsor >= 0 and (marker[2] == "PROJECT_A27_TRAIN_ASI"
+            if ending.sponsor >= 0 and (marker[2] == "PROJECT_A27_TRAIN_SI"
                 or marker[2] == "PROJECT_A27_RECURSIVE_IMPROVEMENT") then allowed = false end
             if not player:IsHuman() then allowed = allowed and desired == marker[2] end
             if not SetBuilding(city, marker[1], allowed) then allApplied = false end
@@ -507,7 +533,7 @@ local refreshingCities = false
 local conquestPending = false
 
 local function RefreshAll()
-    if refreshingCities then return end
+    if refreshingCities or not CampaignReady() then return end
     refreshingCities = true
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
@@ -603,7 +629,7 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
     player:SetProperty("A27_LAST_PROJECT_RESULT", "APPLIED")
     -- A frontier project already queued when a treaty was signed is not erased.
     -- Its completion breaks the agreement and clears its inspection proof.
-    if row.ProjectType == "PROJECT_A27_TRAIN_ASI" or row.ProjectType == "PROJECT_A27_RECURSIVE_IMPROVEMENT" then
+    if row.ProjectType == "PROJECT_A27_TRAIN_SI" or row.ProjectType == "PROJECT_A27_RECURSIVE_IMPROVEMENT" then
         local ending = ReadEnding(player)
         if ending and ending.sponsor >= 0 then
             ending.sponsor, ending.inspected, ending.result = -1, -1, "ACCORD_BROKEN"
@@ -759,23 +785,23 @@ local function Initialize()
         print("AI 2027: gameplay data missing; runtime was not registered.")
         return
     end
-    Events.CityProjectCompleted.Add(OnProjectCompleted)
-    GameEvents.OnGameTurnStarted.Add(OnTurnStarted)
-    Events.CityAddedToMap.Add(OnCityChanged)
-    Events.CityRemovedFromMap.Add(OnCityChanged)
-    Events.CityTransfered.Add(RefreshAll)
-    Events.BuildingChanged.Add(OnBuildingChanged)
-    Events.BuildingAddedToMap.Add(OnBuildingChanged)
-    Events.BuildingRemovedFromMap.Add(OnBuildingChanged)
+    Events.CityProjectCompleted.Add(Compatible(OnProjectCompleted))
+    GameEvents.OnGameTurnStarted.Add(Compatible(OnTurnStarted))
+    Events.CityAddedToMap.Add(Compatible(OnCityChanged))
+    Events.CityRemovedFromMap.Add(Compatible(OnCityChanged))
+    Events.CityTransfered.Add(Compatible(RefreshAll))
+    Events.BuildingChanged.Add(Compatible(OnBuildingChanged))
+    Events.BuildingAddedToMap.Add(Compatible(OnBuildingChanged))
+    Events.BuildingRemovedFromMap.Add(Compatible(OnBuildingChanged))
     -- Gameplay pillage/repair uses GameEvents, as in the native Black Death scenario.
-    GameEvents.BuildingConstructed.Add(OnPrerequisiteChanged)
-    GameEvents.BuildingPillageStateChanged.Add(OnPrerequisiteChanged)
-    GameEvents.CityConquered.Add(OnCityConquered)
-    GameEvents.OnCombatOccurred.Add(OnCombatOccurred)
+    GameEvents.BuildingConstructed.Add(Compatible(OnPrerequisiteChanged))
+    GameEvents.BuildingPillageStateChanged.Add(Compatible(OnPrerequisiteChanged))
+    GameEvents.CityConquered.Add(Compatible(OnCityConquered))
+    GameEvents.OnCombatOccurred.Add(Compatible(OnCombatOccurred))
     -- Report buttons arrive as networked player operations (PlayerOperations.EXECUTE_SCRIPT).
-    GameEvents.A27_AutonomyResponse.Add(OnAutonomyResponse)
-    GameEvents.A27_AutonomyDirective.Add(OnAutonomyDirective)
-    GameEvents.A27_EndingAction.Add(OnEndingAction)
+    GameEvents.A27_AutonomyResponse.Add(Compatible(OnAutonomyResponse))
+    GameEvents.A27_AutonomyDirective.Add(Compatible(OnAutonomyDirective))
+    GameEvents.A27_EndingAction.Add(Compatible(OnEndingAction))
     -- Initial synchronization restores the read-only HUD after load without advancing a turn.
     RefreshAll()
 end

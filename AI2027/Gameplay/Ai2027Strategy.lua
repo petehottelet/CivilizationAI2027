@@ -90,7 +90,7 @@ function S.Project(main, state, autonomy, context)
             Want("VERIFIABLE_ALIGNMENT")
         elseif route == "ACCORD" then Want("ACCORD_SECRETARIAT")
         elseif route == "CAGE" then Want("GRANT_AUTONOMY") end
-        if route ~= "ACCORD" and state.sponsor < 0 then Want("TRAIN_ASI") end
+        if route ~= "ACCORD" and state.sponsor < 0 then Want("TRAIN_SI") end
         if route == "AWARENESS" then Want("SECURE_COMPUTE"); Want("NATIONAL_MANDATE")
         elseif route == "CURSE" then Want("COMPUTE_EXCHANGE")
         elseif route == "GRACE" then Want("CHARTER"); Want("PUBLIC_DEPLOYMENT") end

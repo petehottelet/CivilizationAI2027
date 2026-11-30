@@ -4,7 +4,7 @@ CREATE TEMP TABLE A27_UnitTemplates (UnitType TEXT, BaseType TEXT, StageBuilding
 INSERT INTO A27_UnitTemplates VALUES
 ('UNIT_A27_SENTINEL_DRONE', 'UNIT_DRONE', 'BUILDING_A27_STAGE_AI'),
 ('UNIT_A27_AUTONOMOUS_ARMOR', 'UNIT_MODERN_ARMOR', 'BUILDING_A27_STAGE_AGI'),
-('UNIT_A27_ADAPTIVE_SIEGE', 'UNIT_ROCKET_ARTILLERY', 'BUILDING_A27_STAGE_ASI'),
+('UNIT_A27_ADAPTIVE_SIEGE', 'UNIT_ROCKET_ARTILLERY', 'BUILDING_A27_STAGE_SI'),
 ('UNIT_A27_HUMANOID_WORKER', 'UNIT_BUILDER', 'BUILDING_A27_STAGE_AI'),
 ('UNIT_A27_SERVICE_HUMANOID', 'UNIT_MEDIC', 'BUILDING_A27_STAGE_AI'),
 ('UNIT_A27_GUARDIAN', 'UNIT_INFANTRY', 'BUILDING_A27_STAGE_AI'),
@@ -35,7 +35,9 @@ WHERE UnitType = 'UNIT_A27_SENTINEL_DRONE';
 UPDATE Units SET Cost = 760, Maintenance = 9, Combat = 97, BaseMoves = 5,
                  PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_AUTONOMOUS_ARMOR';
-UPDATE Units SET Cost = 1000, Maintenance = 11, Combat = 75, Bombard = 112,
+-- 160 bombard retains 143 strength against units after the native -17 penalty.
+-- A healthy T-rex can destroy conventional armor in one attack without network buffs.
+UPDATE Units SET Cost = 1000, Maintenance = 11, Combat = 120, Bombard = 160,
                  CanCapture = 0, PrereqTech = 'TECH_ADVANCED_AI',
                  StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_ADAPTIVE_SIEGE';

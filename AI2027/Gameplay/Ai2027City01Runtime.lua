@@ -5,6 +5,15 @@ local R, M, Core, E = A27City01Runtime, A27City01, A27Core, A27Endings
 local NODE, REACTOR = "BUILDING_A27_CITY01_NODE", "BUILDING_A27_CITY01_REACTOR"
 local DIPLOMACY = "BUILDING_A27_CITY01_DIPLOMACY"
 local busy = false
+local function CampaignReady()
+    for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+        local player = Players[id]
+        if not Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY)) then
+            return false
+        end
+    end
+    return true
+end
 local function Saved() return M.Normalize(Game:GetProperty(M.PROPERTY)) end
 local function Save(state) Game:SetProperty(M.PROPERTY, state) end
 local function Turn() return Game.GetCurrentGameTurn() end
@@ -53,11 +62,12 @@ function R.IsActor(id)
 end
 function R.IsNode(city) return city.GetOwner and R.IsActor(city:GetOwner()) and Intact(city, NODE) end
 function R.RefreshUnitEligibility(id)
+    if not CampaignReady() then return end
     if busy or not R.IsActor(id) then return end
     local state = Saved()
     if not state then return end
     for _, city in ipairs(Cities(Players[id])) do
-        Building(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE",
+        Building(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE",
             state.stage == 4 and state.phase ~= "ENDED"
                 and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
     end
@@ -354,8 +364,8 @@ local function Benefits(state)
             Building(city, DIPLOMACY, state.phase ~= "ENDED" and state.origin
                 and city:GetID() == state.origin.id and M.Key(Info(city)) == M.Key(state.origin) or false)
             if state.phase == "ENDED" then Building(city, NODE, false); Building(city, REACTOR, false) end
-            Building(city, "BUILDING_A27_STAGE_ASI", state.stage == 4 and state.phase ~= "ENDED")
-            Building(city, "BUILDING_A27_CAN_TRAIN_ASI_CYBERDYNE",
+            Building(city, "BUILDING_A27_STAGE_SI", state.stage == 4 and state.phase ~= "ENDED")
+            Building(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE",
                 state.stage == 4 and state.phase ~= "ENDED"
                     and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
         end
@@ -363,6 +373,7 @@ local function Benefits(state)
 end
 
 function R.Action(id, params)
+    if not CampaignReady() then return end
     if busy or type(params) ~= "table" or type(params.Action) ~= "string" then return end
     local player, state = Players[id], Saved()
     if not state or not player or not player:IsAlive() or not player:IsMajor() or R.IsActor(id) then return end
@@ -449,13 +460,13 @@ local function Tick()
             actor:GetResources():ChangeResourceAmount(GameInfo.Resources.RESOURCE_ALUMINUM.Index, M.RULES.alloyAmount)
             done, cost = Aluminum(actor) > before, M.RULES.alloyGold
         elseif action == "CAPACITY" then done, cost = true, M.RULES.capacityGold
-        elseif action == "ASI" then
+        elseif action == "SI" then
             Technology(actor, "TECH_ADVANCED_AI")
             local main = Core.Normalize(actor:GetProperty(Core.PROPERTY))
             main.stage = 4
             actor:SetProperty(Core.PROPERTY, main)
             actor:SetProperty("A27_STAGE", 4)
-            done, cost = true, M.RULES.asiGold
+            done, cost = true, M.RULES.siGold
         elseif action == "WAR" then
             local origin = actor:GetCities():FindID(nextState.origin.id)
             if origin and Building(origin, DIPLOMACY, false) then
@@ -482,6 +493,7 @@ local function Tick()
     busy = false
 end
 function R.Tick()
+    if not CampaignReady() then return end
     -- An unsupported native API must not disable ordinary AI research or victories.
     -- Error text can contain local paths, so only a stable public diagnostic is saved.
     local ok = pcall(Tick)
@@ -494,6 +506,7 @@ function R.Tick()
     end
 end
 function R.Observe()
+    if not CampaignReady() then return end
     if busy then return end
     local state = Saved()
     if not state or state.born < 0 or state.phase == "ENDED" or state.hold == 0 and not state.won then return end
@@ -506,6 +519,7 @@ function R.Observe()
     end
 end
 function R.Award()
+    if not CampaignReady() then return end
     local state = Saved()
     if not state or not state.won or not R.IsActor(state.actor) then return end
     local readable, world = pcall(R.World, state)

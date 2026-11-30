@@ -233,6 +233,13 @@ function Autopilot.Run()
     local playerID = Game.GetLocalPlayer()
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() or not player:IsTurnActive() then return end
+    -- Check the campaign before issuing any local city orders, even before HUD synchronization.
+    for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+        local other = Players[id]
+        if not A27Core.Read(other:GetProperty(A27Core.PROPERTY), other:GetProperty(A27Core.LEGACY_PROPERTY)) then
+            return
+        end
+    end
     local state = A27Core.Read(player:GetProperty(A27Core.PROPERTY), player:GetProperty(A27Core.LEGACY_PROPERTY))
     if not state or player:GetProperty("A27_SAVE_BLOCKED") == 1 then return end
     Autopilot.directive = player:GetProperty("A27_AUT_DIRECTIVE") or "BALANCED"

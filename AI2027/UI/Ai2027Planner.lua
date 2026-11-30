@@ -29,7 +29,7 @@ P.DISTRICTS = {
 
 -- The network advances its own capability and never volunteers for oversight.
 P.PROJECTS = {
-    PROJECT_A27_TRAIN_AGI = 45, PROJECT_A27_TRAIN_ASI = 70,
+    PROJECT_A27_TRAIN_AGI = 45, PROJECT_A27_TRAIN_SI = 70,
     PROJECT_A27_PUBLIC_DEPLOYMENT = 22, PROJECT_A27_DELEGATE = 18,
 }
 -- A human-queued shutdown is the one order the autopilot always leaves in place.

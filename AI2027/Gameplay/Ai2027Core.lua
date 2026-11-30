@@ -3,20 +3,21 @@
 A27Core = {}
 local Core = A27Core
 
-Core.VERSION = 2
+-- Keep the property key stable so prior database schemas are rejected, never reset.
+Core.VERSION = 3
 Core.PROPERTY = "A27_STATE_V2"
 Core.LEGACY_PROPERTY = "A27_STATE_V1"
-Core.STAGES = {NONE = 0, AI = 1, AGENTIC = 2, AGI = 3, ASI = 4}
+Core.STAGES = {NONE = 0, AI = 1, AGENTIC = 2, AGI = 3, SI = 4}
 local Stage = Core.STAGES
 local STAGE_REQUIREMENTS = {
     [Stage.AI] = "NEEDS_AI", [Stage.AGENTIC] = "NEEDS_AGENTIC",
-    [Stage.AGI] = "NEEDS_AGI", [Stage.ASI] = "NEEDS_ASI",
+    [Stage.AGI] = "NEEDS_AGI", [Stage.SI] = "NEEDS_SI",
 }
 Core.TRAINING = {
     [Stage.AI] = {stage = Stage.AI, previous = Stage.NONE, control = -8, exposure = 0},
     [Stage.AGENTIC] = {stage = Stage.AGENTIC, previous = Stage.AI, control = -10, exposure = 5},
     [Stage.AGI] = {stage = Stage.AGI, previous = Stage.AGENTIC, control = -15, exposure = 10},
-    [Stage.ASI] = {stage = Stage.ASI, previous = Stage.AGI, control = -20, exposure = 15},
+    [Stage.SI] = {stage = Stage.SI, previous = Stage.AGI, control = -20, exposure = 15},
 }
 -- Optional research milestones do not gate the main capability or victory paths.
 Core.BREAKTHROUGHS = {
@@ -25,8 +26,9 @@ Core.BREAKTHROUGHS = {
     LONG_AGENTS = {stage = Stage.AGENTIC, prerequisite = "REASONING"},
     SOFTWARE_FACTORY = {stage = Stage.AGENTIC, prerequisite = "LONG_AGENTS"},
     RSI = {stage = Stage.AGI, prerequisite = "SOFTWARE_FACTORY"},
+    RIEMANN = {stage = Stage.AGI},
 }
-Core.DELEGATED_EXPOSURE = {[Stage.AGI] = 4, [Stage.ASI] = 6}
+Core.DELEGATED_EXPOSURE = {[Stage.AGI] = 4, [Stage.SI] = 6}
 Core.VICTORY = "VICTORY_A27_INTELLIGENCE"
 Core.LIMITS = {
     control = 75, trust = 70, exposure = 25, coverage = 60,
@@ -37,7 +39,7 @@ Core.PROJECTS = {
     PROJECT_A27_TRAIN_AI = "AI",
     PROJECT_A27_TRAIN_AGENTIC = "AGENTIC",
     PROJECT_A27_TRAIN_AGI = "AGI",
-    PROJECT_A27_TRAIN_ASI = "ASI",
+    PROJECT_A27_TRAIN_SI = "SI",
     PROJECT_A27_AUDIT = "AUDIT",
     PROJECT_A27_PUBLIC_DEPLOYMENT = "DEPLOY",
     PROJECT_A27_CONTAINMENT = "CONTAIN",
@@ -46,6 +48,7 @@ Core.PROJECTS = {
     PROJECT_A27_DELEGATE = "DELEGATE",
     PROJECT_A27_OVERSIGHT = "OVERSIGHT",
     PROJECT_A27_RESOLVE_NAVIER = "NAVIER",
+    PROJECT_A27_SOLVE_RIEMANN = "RIEMANN",
     PROJECT_A27_DEVELOP_LLM = "LLM",
     PROJECT_A27_REASONING_MODELS = "REASONING",
     PROJECT_A27_LONG_AGENTS = "LONG_AGENTS",
@@ -97,7 +100,7 @@ function Core.Normalize(saved)
     end
     state.lab = type(saved.lab) == "table" and Core.Copy(saved.lab) or nil
     state.version = Core.VERSION
-    state.stage = Clamp(state.stage, Stage.NONE, Stage.ASI)
+    state.stage = Clamp(state.stage, Stage.NONE, Stage.SI)
     state.control = Clamp(state.control, 0, 100)
     state.trust = Clamp(state.trust, 0, 100)
     state.exposure = Clamp(state.exposure, 0, 100)
@@ -124,7 +127,7 @@ function Core.Normalize(saved)
     return state
 end
 
--- Check the old property before treating a missing V2 property as a new program.
+-- Check the legacy property before treating a missing current property as a new program.
 -- Existing campaigns are never migrated, reset or reinterpreted by this build.
 function Core.Read(saved, legacy)
     if legacy ~= nil then return nil, "INCOMPATIBLE_SAVE_VERSION" end
@@ -358,7 +361,7 @@ function Core.Evaluate(state, context)
     elseif not context.labPowered then reason = "NEEDS_POWER"
     elseif state.stage == Stage.AI then reason = "NEEDS_AGENTIC"
     elseif state.stage == Stage.AGENTIC then reason = "NEEDS_AGI"
-    elseif state.stage == Stage.AGI then reason = "NEEDS_ASI"
+    elseif state.stage == Stage.AGI then reason = "NEEDS_SI"
     elseif not state.charter then reason = "NEEDS_CHARTER"
     elseif state.control < Core.LIMITS.control then reason = "NEEDS_CONTROL"
     elseif state.trust < Core.LIMITS.trust then reason = "NEEDS_TRUST"

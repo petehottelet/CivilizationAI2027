@@ -249,7 +249,7 @@ function E.Evaluate(record, world)
     local common = E.Online(record) and E.HumanLed(record)
     local statuses = {}
     if not state.mandate then statuses.AWARENESS = "NEEDS_MANDATE"
-    elseif main.stage < 4 then statuses.AWARENESS = "NEEDS_ASI"
+    elseif main.stage < 4 then statuses.AWARENESS = "NEEDS_SI"
     elseif not common then statuses.AWARENESS = "NEEDS_SECURE_LAB"
     elseif main.control < 80 or main.exposure > 20 then statuses.AWARENESS = "NEEDS_SECURITY"
     elseif secured < E.RULES.secureCities then statuses.AWARENESS = "NEEDS_SECURED_CITIES"
@@ -257,7 +257,7 @@ function E.Evaluate(record, world)
         statuses.AWARENESS = "NEEDS_COMPUTE_LEAD"
     else statuses.AWARENESS = "HOLD" end
     if not state.exchange then statuses.CURSE = "NEEDS_EXCHANGE"
-    elseif main.stage < 4 then statuses.CURSE = "NEEDS_ASI"
+    elseif main.stage < 4 then statuses.CURSE = "NEEDS_SI"
     elseif not common or main.control < 60 then statuses.CURSE = "NEEDS_SECURE_LAB"
     elseif civTeamCount < 1 or clients < metrics.clientsRequired or metrics.clientShare < E.RULES.clientShare then
         statuses.CURSE = "NEEDS_CLIENTS"

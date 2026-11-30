@@ -19,12 +19,13 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
 ('A27_MajorProjects', 'PROJECT_A27_TRAIN_AI', 1),
 ('A27_MajorProjects', 'PROJECT_A27_TRAIN_AGENTIC', 1),
 ('A27_MajorProjects', 'PROJECT_A27_TRAIN_AGI', 1),
-('A27_MajorProjects', 'PROJECT_A27_TRAIN_ASI', 1),
+('A27_MajorProjects', 'PROJECT_A27_TRAIN_SI', 1),
 ('A27_MajorProjects', 'PROJECT_A27_PUBLIC_DEPLOYMENT', 1),
 ('A27_MajorProjects', 'PROJECT_A27_CHARTER', 1),
 ('A27_MajorProjects', 'PROJECT_A27_CONTAINMENT', 1),
 ('A27_MajorProjects', 'PROJECT_A27_AUDIT', 1),
 ('A27_MajorProjects', 'PROJECT_A27_RESOLVE_NAVIER', 1),
+('A27_MajorProjects', 'PROJECT_A27_SOLVE_RIEMANN', 1),
 ('A27_MajorProjects', 'PROJECT_A27_DEVELOP_LLM', 1),
 ('A27_MajorProjects', 'PROJECT_A27_REASONING_MODELS', 1),
 ('A27_MajorProjects', 'PROJECT_A27_LONG_AGENTS', 1),
@@ -46,15 +47,15 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
 ('A27_MajorUnits', 'UNIT_A27_PRECISION_DRONE', 1),
 ('A27_MajorUnits', 'UNIT_A27_HUNTER_INTERCEPTOR', 1),
 ('A27_MajorUnits', 'UNIT_A27_COORDINATION_FRAME', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_DRAGON', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_DRAGON', 1),
 ('A27_MajorUnits', 'UNIT_A27_AERIAL_HUNTER_KILLER', 1),
 ('A27_MajorUnits', 'UNIT_A27_HUNTER_KILLER_TANK', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_VANGUARD', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_SUPPRESSOR', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_AUTONOMOUS_ARMOR', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_HUNTER_INTERCEPTOR', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_AERIAL_HUNTER_KILLER', 1),
-('A27_MajorUnits', 'UNIT_A27_ASI_HUNTER_KILLER_TANK', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_VANGUARD', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_SUPPRESSOR', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_AUTONOMOUS_ARMOR', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_HUNTER_INTERCEPTOR', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_AERIAL_HUNTER_KILLER', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_HUNTER_KILLER_TANK', 1),
 ('A27_MajorUnits', 'UNIT_A27_PATHFINDER_SCOUT', 1),
 ('A27_MajorTechnologies', 'TECH_COMPUTERS', 1),
 ('A27_MajorTechnologies', 'TECH_SATELLITES', 1),
@@ -67,3 +68,9 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
 -- laboratory between cities.
 -- Supervised administration remains the default; ordinary eligibility and
 -- project costs apply equally to human and computer-controlled civilizations.
+
+-- Autonomous submarine recruitment.
+INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
+('A27_MajorUnits', 'UNIT_A27_AGENTIC_SUBMARINE', 1),
+('A27_MajorUnits', 'UNIT_A27_AGI_SUBMARINE', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_SUBMARINE', 1);

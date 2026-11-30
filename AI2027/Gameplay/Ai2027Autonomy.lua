@@ -10,7 +10,7 @@ A.VICTORY = "VICTORY_A27_AUTOPIA"
 A.GRANT = "PROJECT_A27_GRANT_AUTONOMY"
 A.SHUTDOWN = "PROJECT_A27_SHUTDOWN"
 -- Capability stages of the main program; change here if milestones are renumbered.
-A.AGI_STAGE, A.ASI_STAGE = A27Core.STAGES.AGI, A27Core.STAGES.ASI
+A.AGI_STAGE, A.SI_STAGE = A27Core.STAGES.AGI, A27Core.STAGES.SI
 A.RULES = {
     tier2Influence = 600, tier3Influence = 2000, tier2Cities = 2, tier3Cities = 3,
     infectCost = 450, infectRange = 8, infectWarning = 3, resistControl = 50,
@@ -405,7 +405,7 @@ function A.Tick(saved, main, context)
     state.tier = 1
     if state.influence >= A.RULES.tier2Influence and count >= A.RULES.tier2Cities then state.tier = 2 end
     if state.tier == 2 and state.influence >= A.RULES.tier3Influence and count >= A.RULES.tier3Cities
-        and (main.stage or 0) >= A.ASI_STAGE then
+        and (main.stage or 0) >= A.SI_STAGE then
         state.tier = 3
     end
     if state.tier > previousTier then Message(state, "TIER_" .. state.tier, turn) end
@@ -459,7 +459,7 @@ function A.Tick(saved, main, context)
         local signature = table.concat(footprint, ";")
         if signature ~= state.proofFootprint then state.hold = 0 end
         state.proofFootprint = signature
-        local qualifies = (main.stage or 0) >= A.ASI_STAGE and state.tier >= 3
+        local qualifies = (main.stage or 0) >= A.SI_STAGE and state.tier >= 3
             and state.share >= A.RULES.autopiaShare and context.victoryEnabled ~= false
         state.hold = qualifies and state.hold + 1 or 0
         if qualifies and state.hold >= A.Scale(A.RULES.autopiaHold, speed) then

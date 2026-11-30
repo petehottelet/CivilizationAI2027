@@ -10,7 +10,7 @@
 </div>
 
 A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
-Research Applied AI, Agentic AI, AGI and ASI, build compute infrastructure, and
+Research Applied AI, Agentic AI, AGI and SI, build compute infrastructure, and
 choose among five new victories: Machines of Loving Grace, Situational Awareness,
 The Intelligence Curse, The Velvet Cage and The Long Accord.
 
@@ -21,11 +21,18 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
 - Civilization VI with the Gathering Storm expansion.
 - Windows for this playtest distribution. The package includes Windows-specific
   art; compatibility with macOS and Linux has not been verified.
-- A new campaign. Adding or removing this mod during an existing game is unsupported.
+- A new campaign. Saves from earlier versions are not compatible; keep the
+  matching older mod to continue them. Adding or removing this mod during an
+  existing game is unsupported.
 
 Gameplay systems are experimental. Full campaign balance and native gameplay
-validation remain in progress. Some units use clearly identified game-model
-placeholders supplied by the installed game.
+validation remain in progress. The roster includes 31 new units, including 28
+military units and three submarine generations, with original artwork and custom
+animated models. Visual checks and campaign balance remain experimental.
+
+Known visual issue: R3X Siege Walker can show stray side and rear particles.
+The new hover, movement, running gear, compact models, carried rifle and aircraft
+landing behavior still need fresh-game visual verification.
 
 ## Install
 

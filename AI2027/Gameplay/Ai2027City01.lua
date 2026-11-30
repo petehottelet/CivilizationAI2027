@@ -6,8 +6,8 @@ M.CIV, M.LEADER = "CIVILIZATION_A27_CITY01", "LEADER_A27_CITY01"
 M.VICTORY = "VICTORY_A27_AUTOPIA"
 M.RULES = {delay = 3, grace = 12, contactGrace = 8, closed = 20, expansion = 35,
     security = 55, inspection = 18, hold = 10, warWarning = 8, truce = 12,
-    capacityCost = 90, colonyCost = 320, armyCost = 140, asiCost = 1200,
-    capacityGold = 40, colonyGold = 160, armyGold = 60, asiGold = 500,
+    capacityCost = 90, colonyCost = 320, armyCost = 140, siCost = 1200,
+    capacityGold = 40, colonyGold = 160, armyGold = 60, siGold = 500,
     inspectionGold = 60, maxCities = 8, maxCapacity = 16, supplyGold = 100,
     alloyCost = 40, alloyGold = 20, alloyAmount = 20}
 M.PHASES = {DORMANT = true, SIGNAL = true, SETTLEMENT = true, CLOSED = true,
@@ -274,8 +274,8 @@ function M.Tick(saved, world)
         return state, true, "ALLOY"
     end
     if state.stage == 3 and state.accord < 0 and state.research >= 2400
-        and #world.cities >= 3 and state.industry >= r.asiCost and world.gold >= r.asiGold then
-        return state, true, "ASI"
+        and #world.cities >= 3 and state.industry >= r.siCost and world.gold >= r.siGold then
+        return state, true, "SI"
     end
     if partners == 0 and state.isolation >= r.expansion and #world.cities < r.maxCities
         and world.turn >= state.colonyRetry and state.industry >= r.colonyCost
@@ -306,8 +306,8 @@ function M.Complete(saved, kind, city)
         state.capacities[Key(city)].value = state.capacities[Key(city)].value + 1
     elseif kind == "ARMY" then state.industry = state.industry - M.RULES.armyCost
     elseif kind == "ALLOY" then state.industry = state.industry - M.RULES.alloyCost
-    elseif kind == "ASI" then
-        state.industry, state.stage, state.phase = state.industry - M.RULES.asiCost, 4, "SUCCESSOR"
+    elseif kind == "SI" then
+        state.industry, state.stage, state.phase = state.industry - M.RULES.siCost, 4, "SUCCESSOR"
     end
     return state
 end

@@ -151,6 +151,21 @@
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PATHFINDER_SCOUT_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train at the lead laboratory after Agentic AI. Requires a small Aluminum construction investment and Gold upkeep, with no Aluminum consumed per turn. It is a land reconnaissance unit, not a civilian Builder or aircraft.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_SUBTITLE" Language="en_US">
+            <Text>Agentic AI: Stealth naval raider</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Agentic AI: Stealth naval raider[NEWLINE][NEWLINE]Removing the crew gives an underwater vehicle room for endurance, sensors and a compact pressure hull. The Agentic Submarine applies independent navigation to reconnaissance and maritime interdiction. Its smooth white-and-black shell and protected propulsion reflect a practical unmanned naval design.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding and naval-raider promotions. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory after Agentic AI and Satellites, with a legal naval deployment tile at the city or its Harbor. Costs 650 Production, 7 Gold per turn and 15 Aluminum initially, plus 1 Aluminum per turn. Strength is 70 defensive and 80 ranged, with 5 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
+        </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REPLICANT_SUBTITLE" Language="en_US">
             <Text>AGI: City district support</Text>
         </Row>
@@ -251,7 +266,7 @@
             <Text>AGI: Cyberdyne elite melee[NEWLINE][NEWLINE]Cyberdyne's elite endoskeleton dispenses with the reassuring shell of a service machine. The exposed frame makes every load path and actuator visible, presenting a human-sized figure with an unmistakably mechanical purpose. Such concentrated capability carries concentrated expense.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]The strongest attacking humanoid is an expensive specialist, not a Giant Death Robot. Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
+            <Text>Strategy[NEWLINE]The strongest AGI attacking humanoid is an expensive specialist, not a Giant Death Robot. Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Requires Robotics and a Cyberdyne Research Lab in the producing city. AGI and an operational Compute Center are needed to establish that lab; an existing lab retains recruitment through a temporary program outage. Requires Aluminum for construction and upkeep.</Text>
@@ -286,140 +301,170 @@
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Requires Robotics and a Cyberdyne Research Lab in the producing city. Uses Aluminum for construction and continuing upkeep. The local laboratory requirement is separate from the lead laboratory.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_SUBTITLE" Language="en_US">
+            <Text>AGI: Stealth naval raider</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>AGI: Stealth naval raider[NEWLINE][NEWLINE]An AGI controller can interpret a changing underwater picture while coordinating navigation and targeting. The steel submarine carries that capability in a faceted pressure hull. Its sealed amber sensor visor protects the bow array, while sharper armor panels distinguish it from the earlier white-and-black vehicle.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding and naval-raider promotions. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory after AGI and Robotics, with a legal naval deployment tile at the city or its Harbor. Costs 800 Production, 9 Gold per turn and 20 Aluminum initially, plus 1 Aluminum per turn. Strength is 80 defensive and 90 ranged, with 6 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
+        </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_SUBTITLE" Language="en_US">
-            <Text>ASI: Military engineering</Text>
+            <Text>SI: Military engineering</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its engineers can prepare. The Coordination Frame turns advanced planning toward the unglamorous work of routes, fortifications and infrastructure. Its unsettling appearance conceals a practical assignment: make the ground useful to everyone who follows.</Text>
+            <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its engineers can prepare. The Coordination Frame turns advanced planning toward the unglamorous work of routes, fortifications and infrastructure. Its unsettling appearance conceals a practical assignment: make the ground useful to everyone who follows.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Strategy[NEWLINE]Use its mobility and four construction charges for Military Engineer improvements and eligible district or Flood Barrier acceleration. It follows Military Engineer construction rules and is neither a Builder nor a Medic. It cannot attack, so escort it while building near a front.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires ASI at the lead laboratory and an intact Armory in that city. Requires Aluminum to construct, but consumes none per turn.</Text>
+            <Text>Recruitment[NEWLINE]Requires SI at the lead laboratory and an intact Armory in that city. Requires Aluminum to construct, but consumes none per turn.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_SUBTITLE" Language="en_US">
-            <Text>ASI: Laser siege bombardment</Text>
+            <Text>SI: Laser siege bombardment</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Laser siege bombardment[NEWLINE][NEWLINE]The Adaptive Siege Battery wears the outline of an ancient predator around a thoroughly artificial purpose. A long armored tail counters the mass of a vast dorsal laser cannon, while head-mounted emitters sit within a black-metal skull. The machine's planted stance makes its role unmistakable: bring a siege weapon to the firing line and hold it there.</Text>
+            <Text>SI: Laser siege bombardment[NEWLINE][NEWLINE]The R3X Siege Walker wears the outline of an ancient predator around a thoroughly artificial purpose. A long armored tail counters the mass of a vast dorsal laser cannon, while head-mounted emitters sit within a black-metal skull. The machine's planted stance makes its role unmistakable: bring a siege weapon to the firing line and hold it there.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Bombard city defenses from behind a protective screen. Its dorsal cannon and head lasers fire together in a single bombardment attack. Its melee defense is limited, and it cannot capture cities. A Sentinel Drone can improve the battery through normal Siege-class support.</Text>
+            <Text>Strategy[NEWLINE]Crush conventional armor and city defenses with 160 Bombard Strength and 120 melee defense. Its dorsal cannon and head lasers fire together in one bombardment. A healthy battery can destroy a standard Tank in one hit even after the normal siege penalty against units. It cannot capture cities; use a screen against rival SI assault units. A Sentinel Drone provides normal Siege-class support.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory after ASI. Requires substantial Aluminum for construction and continuing upkeep. It is a ground siege unit and requires no aircraft slot.</Text>
+            <Text>Recruitment[NEWLINE]Train at the lead laboratory after SI. Requires substantial Aluminum for construction and continuing upkeep. It is a ground siege unit and requires no aircraft slot.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_SUBTITLE" Language="en_US">
-            <Text>ASI: Heavy air strike</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_SUBTITLE" Language="en_US">
+            <Text>SI: Heavy air strike</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Heavy air strike[NEWLINE][NEWLINE]Wraith makes no attempt to look reassuring. A horned metal skull, enormous articulated wings and a long armored tail turn an advanced strike platform into the silhouette of a dragon. Beneath that theatrical shape are the familiar needs of an aircraft: a base, maintenance, targeting and a route home.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Heavy air strike[NEWLINE][NEWLINE]Wraith abandons the outline of a conventional aircraft. An armored disc encloses its propulsion, sensors and power systems, while recessed ventral emitters concentrate its striking power beneath the hull. The unmanned craft holds a steady hover between missions, making small continuous corrections. Its unfamiliar shape does not remove the need for an airbase, maintenance or a route home.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]A premium heavy bomber for striking units and city defenses at long range. Its missiles and lasers deliver a single air strike. It cannot intercept aircraft and remains vulnerable to anti-air defenses. Escort it with fighters and use ground units to capture objectives. High resource and Gold upkeep limits how many an empire can sustain.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]A heavy bomber with 165 Bombard Strength and 120 defensive strength, built to overwhelm conventional troops and city defenses at long range. Its ventral emitters deliver one resolved air strike. It cannot intercept aircraft; interception and anti-air defenses still apply. Use fighter cover against rival SI aircraft and ground units to capture objectives. High resource and Gold upkeep limits how many an empire can sustain.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_DRAGON_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires ASI, Stealth Technology and an Aerodrome at the lead laboratory. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Requires SI, Stealth Technology and an Aerodrome at the lead laboratory. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_SUBTITLE" Language="en_US">
-            <Text>ASI: Front-line melee</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_VANGUARD_SUBTITLE" Language="en_US">
+            <Text>SI: Front-line melee</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_VANGUARD_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Front-line melee[NEWLINE][NEWLINE]An ASI-designed control system improves how the familiar Vanguard coordinates movement, armor and targeting. Its faceted black shell protects the same human-scale chassis; the advance is precision and reliability, not the ability to replace a whole army.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_VANGUARD_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Front-line melee[NEWLINE][NEWLINE]An SI-designed control system coordinates movement, armor and targeting faster than conventional armies can react. Its faceted black shell protects a human-scale chassis, concentrating a decisive technological advantage into a front-line soldier.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]A modestly stronger front-line melee android: 95 Combat Strength instead of 92. It still moves three tiles and has no ranged attack. Use terrain and supporting fire to take cities; the T-800 remains the stronger humanoid.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_VANGUARD_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]A front-line melee android with 135 Combat Strength instead of 92, built to overwhelm conventional infantry and tanks. It moves three tiles and can capture cities. Use siege support against fortified cities and supporting fire against rival SI units. It has no ranged attack.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_VANGUARD_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 750 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_VANGUARD_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after SI. Requires Advanced AI. Costs 750 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_SUBTITLE" Language="en_US">
-            <Text>ASI: Ranged fire support</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_SUBTITLE" Language="en_US">
+            <Text>SI: Ranged fire support</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Ranged fire support[NEWLINE][NEWLINE]ASI fire-control models refine the Suppressor's timing and coordination without increasing the number of weapons it carries. Its black interlocking armor and violet focusing ring identify a more carefully integrated version of the existing fire-support chassis.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Ranged fire support[NEWLINE][NEWLINE]SI fire-control models refine the Suppressor's timing and coordination without increasing the number of weapons it carries. Its black interlocking armor and violet focusing ring identify a more carefully integrated version of the existing fire-support chassis.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Provides 89 ranged strength and 75 melee defense, three above the AGI version in each case. Range stays two and movement stays three. Protect it with melee troops; it cannot capture cities and remains less effective against walls than siege weapons.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Provides 135 Ranged Strength and 115 melee defense, overwhelming conventional troops from two tiles away. Movement remains three. Protect it against rival SI assault units; it cannot capture cities and remains less effective against walls than siege weapons.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_SUPPRESSOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 795 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after SI. Requires Advanced AI. Costs 795 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_SUBTITLE" Language="en_US">
-            <Text>ASI: Mobile heavy cavalry</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_SUBTITLE" Language="en_US">
+            <Text>SI: Mobile heavy cavalry</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Mobile heavy cavalry[NEWLINE][NEWLINE]The ASI revision coordinates four legs, weapon stabilization and sensor interpretation more precisely. Its familiar low quadruped profile remains useful on a crowded battlefield, while recessed violet optics distinguish the upgraded machine from its amber-lit predecessor.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Mobile heavy cavalry[NEWLINE][NEWLINE]The SI revision coordinates four legs, weapon stabilization and sensor interpretation more precisely. Its familiar low quadruped profile remains useful on a crowded battlefield, while recessed violet optics distinguish the upgraded machine from its amber-lit predecessor.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Heavy cavalry with 100 Combat Strength instead of 97. Five movement and two sight remain unchanged. Flank exposed positions and capture weakened cities, but preserve an infantry screen against anti-cavalry units. It receives no extra attack or terrain immunity.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Heavy cavalry with 140 Combat Strength instead of 97, built to break conventional armored lines and capture cities. Five movement and two sight remain unchanged. Anti-cavalry bonuses still apply, especially in battles against advanced opponents. It receives no extra attack or terrain immunity.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Advanced AI. Costs 840 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after SI. Requires Advanced AI. Costs 840 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_SUBTITLE" Language="en_US">
-            <Text>ASI: Air superiority</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_SUBTITLE" Language="en_US">
+            <Text>SI: Air superiority</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Air superiority[NEWLINE][NEWLINE]ASI planning improves the Hunter's interception decisions and the coordination of its existing weapons. Cleaner black wing surfaces conceal refinements to sensors and control systems, while its airfield crews and supply chain remain as necessary as before.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Air superiority[NEWLINE][NEWLINE]SI planning improves the Hunter's interception decisions and the coordination of its existing weapons. Cleaner black wing surfaces conceal refinements to sensors and control systems, while its airfield crews and supply chain remain as necessary as before.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Fighter combat and ranged strength rise from 115 to 118. Air range remains seven, with the same aircraft slots, basing and missions. It cannot capture cities or replace a bomber, and enemy interception and anti-air defenses still apply.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Fighter combat and ranged strength rise from 115 to 150, establishing a decisive advantage over conventional aircraft and ground troops. Air range remains seven, with the same aircraft slots, basing and missions. It cannot capture cities or replace a bomber; interception and anti-air defenses still apply.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after ASI. Requires Lasers and an Aerodrome. Costs 790 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory after SI. Requires Lasers and an Aerodrome. Costs 790 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
-            <Text>ASI: Cyberdyne hovering raider</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
+            <Text>SI: Cyberdyne hovering raider</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Cyberdyne hovering raider[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter Killer's established twin-turbine chassis to an ASI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Cyberdyne hovering raider[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter Killer's established twin-turbine chassis to an SI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Hovering light cavalry with 99 Combat Strength instead of 96. Five movement and four sight remain unchanged. It moves tile by tile, can capture cities and keeps Helicopter hovering; it does not fly fighter missions and remains vulnerable to anti-cavalry counters.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Hovering light cavalry with 135 Combat Strength instead of 96, able to overrun conventional troops and capture cities. Five movement and four sight remain unchanged. It moves tile by tile and keeps Helicopter hovering. Anti-cavalry bonuses still apply; it does not fly fighter missions.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes ASI and researches Advanced AI. Costs 860 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes SI and researches Advanced AI. Costs 860 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_SUBTITLE" Language="en_US">
-            <Text>ASI: Cyberdyne assault armor</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_SUBTITLE" Language="en_US">
+            <Text>SI: Cyberdyne assault armor</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>ASI: Cyberdyne assault armor[NEWLINE][NEWLINE]The ASI Hunter Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Cyberdyne assault armor[NEWLINE][NEWLINE]The SI Hunter Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Heavy cavalry with 103 Combat Strength instead of 100. It retains five movement and three sight, its paired visual weapons resolving as one normal attack. Anti-cavalry troops and concentrated fire remain effective, and its higher upkeep makes mass production costly.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Heavy cavalry with 145 Combat Strength instead of 100, built to crush conventional armor and lead assaults on cities. It retains five movement and three sight, its paired visual weapons resolving as one normal attack. Anti-cavalry bonuses still apply; rival SI forces and concentrated attacks pose the greatest threat.</Text>
         </Row>
-        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ASI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes ASI and researches Advanced AI. Costs 990 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Recruit in any city with an intact Cyberdyne Research Lab after your civilization completes SI and researches Advanced AI. Costs 990 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_SUBTITLE" Language="en_US">
+            <Text>SI: Stealth naval raider</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: Stealth naval raider[NEWLINE][NEWLINE]The SI Shark Submarine abandons the conventional unmanned hull for a fully mechanical predator. Articulated armor follows a shark silhouette, and paired head-mounted lasers give it an unmistakable profile. The anatomy serves the naval role: a mobile platform for sensing, concealment and concentrated ranged attacks.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Use 140 Ranged Strength and concealment to destroy conventional warships and threaten coastal targets. Its 120 defensive strength, stealth, submarine detection, coastal raiding and naval-raider promotions support sustained operations. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory after SI and Advanced Ai, with a legal naval deployment tile at the city or its Harbor. Costs 1000 Production, 11 Gold per turn and 30 Aluminum initially, plus 2 Aluminum per turn. Strength is 120 defensive and 140 ranged, with 6 Movement and 4 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
         </Row>
     </LocalizedText>
 </GameData>
