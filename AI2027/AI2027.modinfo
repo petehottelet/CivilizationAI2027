@@ -995,7 +995,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_3_BaseColor_a27_si_hunter_killer_tank_material_3_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_4_BaseColor_a27_si_hunter_killer_tank_material_4_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_suppressor_material_0_BaseColor_a27_si_suppressor_material_0_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_suppressor_material_1_BaseColor_a27_si_suppressor_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_vanguard_material_0_BaseColor_a27_si_vanguard_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_vanguard_material_1_BaseColor_a27_si_vanguard_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_armor_material_0_BaseColor_a27_autonomous_armor_material_0_TintMask</File>
@@ -1155,12 +1154,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Gloss</File>
