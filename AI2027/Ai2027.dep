@@ -13,6 +13,18 @@
 			<name text="Expansion2"/>
 			<id text="b1b63999-6b16-4dd2-a5b6-eb19794aa8ca"/>
 		</Element>
+		<Element>
+			<name text="AI 2027 Armored Drone Art"/>
+			<id text="694cb34f-e4dc-40c9-87be-cbfdf54694fd"/>
+		</Element>
+		<Element>
+			<name text="AI 2027 Submarine Art"/>
+			<id text="c6ee8725-c8cf-49dd-8be3-b96f446cda79"/>
+		</Element>
+		<Element>
+			<name text="AI 2027 Harbinger Art"/>
+			<id text="ec31f896-a8c4-4bb6-a373-4fcd31ff041a"/>
+		</Element>
 	</RequiredGameArtIDs>
 	<SystemDependencies>
 		<Element>
@@ -44,11 +56,9 @@
 				<Element text="a27_advanced_armor.blp"/>
 				<Element text="a27_hunter_killer_tank.blp"/>
 				<Element text="a27_sentinel_drone.blp"/>
-				<Element text="a27_precision_drone.blp"/>
 				<Element text="a27_hunter_interceptor.blp"/>
 				<Element text="a27_wraith.blp"/>
 				<Element text="a27_si_autonomous_armor.blp"/>
-				<Element text="a27_si_hunter_interceptor.blp"/>
 				<Element text="a27_si_hunter_killer_tank.blp"/>
 				<Element text="a27_aerial_hunter_killer.blp"/>
 				<Element text="a27_si_aerial_hunter_killer.blp"/>
@@ -60,7 +70,6 @@
 				<Element text="a27_suppressor.blp"/>
 				<Element text="a27_endoskeleton.blp"/>
 				<Element text="a27_coordination_frame.blp"/>
-				<Element text="a27_replicant.blp"/>
 				<Element text="a27_hypebot.blp"/>
 				<Element text="a27_si_vanguard.blp"/>
 				<Element text="a27_si_suppressor.blp"/>

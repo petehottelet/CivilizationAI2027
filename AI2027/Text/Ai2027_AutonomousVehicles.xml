@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_BUILDING_A27_AUTONOMOUS_VEHICLES_NAME" Language="en_US">
+            <Text>Autonomous Vehicles</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_AUTONOMOUS_VEHICLES_DESCRIPTION" Language="en_US">
+            <Text>Provides +2 Amenities, +6 [ICON_Gold] Gold and +2 [ICON_Production] Production in this city while this building and its Datacenter Core are intact and the city is powered. One per city. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 2 Gold per turn and requires 1 Power. Service status is refreshed each turn.</Text>
+        </Row>
+        <Row Tag="LOC_A27_AUTONOMOUS_VEHICLES_SERVICE_DESCRIPTION" Language="en_US">
+            <Text>+2 Amenities, +6 Gold and +2 Production supplied by this city's powered Autonomous Vehicles service.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_AUTONOMOUS_VEHICLES_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>A quiet electric shuttle arrives at the curb with no driver at the wheel. Roof sensors watch the intersection while a citywide dispatch system matches passengers and deliveries with available vehicles. The fleet connects homes, workplaces and shops, giving residents easier access to the city and businesses a dependable way to move people and goods.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_AUTONOMOUS_VEHICLES_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Build once per city in a Datacenter after Computers and a Datacenter Core. Costs 420 Production at Standard speed, 6 Compute to construct, 2 Gold per turn and 1 additional Power. While the service and its Datacenter Core are intact and the city is powered, gain +2 Amenities, +6 Gold and +2 Production. This is a net gain of 4 Gold before other modifiers and the Core's own upkeep. Power is rechecked each turn; pillaging or removing either building suspends the service.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_AUTONOMOUS_VEHICLES_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Amenities help support a growing population, while Gold and Production represent improved access to work, commerce and deliveries. The service does not add population or Housing directly. It complements FDVR Simulacrum: the fleet's Amenities count toward FDVR's normal capped bonus. It is a city service, not a movable unit, and does not count as public deployment or grant autonomous administration.</Text>
+        </Row>
+    </LocalizedText>
+</GameData>

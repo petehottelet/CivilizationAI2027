@@ -90,8 +90,8 @@ INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
 
 INSERT INTO AiListTypes (ListType) VALUES ('A27City01Buildings'), ('A27City01Units');
 INSERT INTO AiLists (ListType, LeaderType, System) VALUES
-('A27City01Buildings', 'LEADER_A27_CITY01', 'Buildings'),
-('A27City01Units', 'LEADER_A27_CITY01', 'Units');
+('A27City01Buildings', 'TRAIT_A27_CITY01', 'Buildings'),
+('A27City01Units', 'TRAIT_A27_CITY01', 'Units');
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27City01Buildings', 'BUILDING_WALLS', 1, 100),
 ('A27City01Units', 'UNIT_A27_VANGUARD', 1, 100),

@@ -13,6 +13,9 @@ local YIELD_KEYS = {
 }
 local buildingYields = nil
 local baseDistricts = nil
+local baseBuildings = nil
+-- The Datacenter district a Datacenter Core requires, by base type.
+local COMPUTE_CHAIN = {DISTRICT_A27_DATACENTER = true}
 
 local function BuildingYields()
     if buildingYields then return buildingYields end
@@ -43,6 +46,52 @@ local function BaseDistrict(districtType)
     return baseDistricts[districtType] or districtType
 end
 
+local function BaseBuilding(buildingType)
+    if not baseBuildings then
+        baseBuildings = {}
+        if GameInfo.BuildingReplaces then
+            for row in GameInfo.BuildingReplaces() do
+                baseBuildings[row.CivUniqueBuildingType] = row.ReplacesBuildingType
+            end
+        end
+    end
+    return baseBuildings[buildingType] or buildingType
+end
+
+local function HasBuilding(city, buildingType)
+    local row = GameInfo.Buildings[buildingType]
+    return row ~= nil and city:GetBuildings():HasBuilding(row.Index)
+end
+
+-- CityPower is available in this UI context. Without it, assume power is not a need.
+local function Powered(city)
+    local power = city.GetPower and city:GetPower()
+    if not power or not power.IsFullyPowered then return true end
+    return power:IsFullyPowered()
+end
+
+-- A power plant only helps when the player holds the fuel it converts.
+local function GeneratesPower(player, buildingType)
+    local row = GameInfo.Buildings_XP2 and GameInfo.Buildings_XP2[buildingType]
+    local fuel = row and row.ResourceTypeConvertedToPower
+    local resource = fuel and GameInfo.Resources and GameInfo.Resources[fuel]
+    if not resource or not player.GetResources then return false end
+    return (tonumber(player:GetResources():GetResourceAmount(resource.Index)) or 0) > 0
+end
+
+-- Network sources, as gameplay counts them: a transmitter in an autonomous city with a
+-- powered Compute Center.
+local function Transmitters(player)
+    local result = {}
+    for _, city in player:GetCities():Members() do
+        if (tonumber(city:GetProperty("A27_AUTONOMOUS")) or 0) == 1 and HasBuilding(city, P.TRANSMITTER)
+            and HasBuilding(city, P.COMPUTE_CENTER) and Powered(city) then
+            result[#result + 1] = city
+        end
+    end
+    return result
+end
+
 local function Threatened(player, city)
     local diplomacy = player:GetDiplomacy()
     for _, otherID in ipairs(PlayerManager.GetAliveIDs and PlayerManager.GetAliveIDs()
@@ -59,15 +108,21 @@ local function Threatened(player, city)
     return false
 end
 
-local function Needs(player, city)
+local function Needs(player, city, transmitters)
     local growth = city:GetGrowth()
-    local hasTransmitter = false
-    local transmitter = GameInfo.Buildings[P.TRANSMITTER]
-    if transmitter then hasTransmitter = city:GetBuildings():HasBuilding(transmitter.Index) end
+    local distance = nil
+    for _, other in ipairs(transmitters or {}) do
+        if other:GetID() ~= city:GetID() then
+            local value = Map.GetPlotDistance(city:GetX(), city:GetY(), other:GetX(), other:GetY())
+            if distance == nil or value < distance then distance = value end
+        end
+    end
     return {
         housingRoom = growth:GetHousing() - city:GetPopulation(),
         amenityBalance = growth:GetAmenities() - growth:GetAmenitiesNeeded(),
-        threatened = Threatened(player, city), hasTransmitter = hasTransmitter,
+        threatened = Threatened(player, city),
+        hasComputeCenter = HasBuilding(city, P.COMPUTE_CENTER), powered = Powered(city),
+        networkTransmitters = #(transmitters or {}), transmitterDistance = distance,
     }
 end
 
@@ -98,6 +153,8 @@ local function Candidates(player, city, needs)
             items[#items + 1] = {kind = "BUILDING", name = row.BuildingType, hash = row.Hash,
                 yields = yields[row.BuildingType] or {}, housing = row.Housing or 0,
                 amenities = row.Entertainment or 0, defense = (row.OuterDefenseHitPoints or 0) > 0,
+                computeChain = COMPUTE_CHAIN[BaseBuilding(row.BuildingType)] == true,
+                generatesPower = GeneratesPower(player, row.BuildingType),
                 turns = queue:GetTurnsLeft(row.Hash)}
         end
     end
@@ -110,7 +167,8 @@ local function Candidates(player, city, needs)
             if plot then
                 local item = {kind = "DISTRICT", name = row.DistrictType, hash = row.Hash, plot = plot,
                     yields = {}, housing = family.housing or 0, amenities = family.amenities or 0,
-                    turns = queue:GetTurnsLeft(row.DistrictType)}
+                    computeChain = COMPUTE_CHAIN[BaseDistrict(row.DistrictType)] == true,
+                    turns = queue:GetTurnsLeft(row.Hash)}
                 if family.yield then item.yields[family.yield] = 2 + adjacency * 1.5 end
                 items[#items + 1] = item
             end
@@ -186,8 +244,10 @@ local function Purchase(player, city, item)
 end
 
 local function BuyTile(player, city)
-    local parameters = {[CityCommandTypes.PARAM_PLOT_PURCHASE] =
-        UI.GetInterfaceModeParameter(CityCommandTypes.PARAM_PLOT_PURCHASE)}
+    local plotParam = UI.GetInterfaceModeParameter
+        and UI.GetInterfaceModeParameter(CityCommandTypes.PARAM_PLOT_PURCHASE)
+    if plotParam == nil then plotParam = 1 end
+    local parameters = {[CityCommandTypes.PARAM_PLOT_PURCHASE] = plotParam}
     local results = CityManager.GetCommandTargets(city, CityCommandTypes.PURCHASE, parameters)
     local plots = results and results[CityCommandResults.PLOTS]
     if not plots then return end
@@ -215,12 +275,12 @@ local function BuyTile(player, city)
     end
 end
 
-local function RunCity(player, city)
+local function RunCity(player, city, transmitters)
     local queue = city:GetBuildQueue()
     local current = CurrentName(queue)
     local key = city:GetID()
     if P.KeepCurrent(current, Autopilot.planned[key]) then return end
-    local needs = Needs(player, city)
+    local needs = Needs(player, city, transmitters)
     local choice = P.Choose(Candidates(player, city, needs), needs, Autopilot.directive)
     if not choice then return end
     Autopilot.planned[key] = choice.name
@@ -243,10 +303,12 @@ function Autopilot.Run()
     local state = A27Core.Read(player:GetProperty(A27Core.PROPERTY), player:GetProperty(A27Core.LEGACY_PROPERTY))
     if not state or player:GetProperty("A27_SAVE_BLOCKED") == 1 then return end
     Autopilot.directive = player:GetProperty("A27_AUT_DIRECTIVE") or "BALANCED"
+    local found, transmitters = pcall(Transmitters, player)
+    if not found then transmitters = {} end
     for _, city in player:GetCities():Members() do
         local autonomous = city:GetProperty("A27_AUTONOMOUS")
         if (tonumber(autonomous) or 0) == 1 then
-            local ok, failure = pcall(RunCity, player, city)
+            local ok, failure = pcall(RunCity, player, city, transmitters)
             if not ok and Autopilot.failures < 5 then
                 Autopilot.failures = Autopilot.failures + 1
                 print("AI 2027 autopilot: " .. tostring(failure))

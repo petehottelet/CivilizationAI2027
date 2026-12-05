@@ -21,7 +21,7 @@ function E.NewState()
         secretariat = false, provider = -1, contractTurn = -1, sponsor = -1,
         inspected = -1, accordTurn = -1, paidTurn = -1, research = 0, holds = {AWARENESS = 0, CURSE = 0, ACCORD = 0},
         footprints = {}, statuses = {}, metrics = {}, lastTurn = -1, seenTurn = -1,
-        seenProjects = {}, winners = {}, result = "READY", aiChosen = false}
+        seenProjects = {}, winners = {}, boycotts = {}, result = "READY", aiChosen = false}
 end
 
 function E.Normalize(saved)
@@ -30,7 +30,8 @@ function E.Normalize(saved)
     local state = E.NewState()
     for key, value in pairs(saved) do state[key] = Core.Copy(value) end
     if not E.VICTORIES[state.route] then state.route = "GRACE" end
-    for _, key in ipairs({"secured", "holds", "footprints", "statuses", "metrics", "seenProjects", "winners"}) do
+    if state.boycotts == nil then state.boycotts = {} end
+    for _, key in ipairs({"secured", "holds", "footprints", "statuses", "metrics", "seenProjects", "winners", "boycotts"}) do
         if type(state[key]) ~= "table" then return nil, "ENDINGS_SAVE_INVALID" end
     end
     for _, key in ipairs({"provider", "contractTurn", "sponsor", "inspected", "lastTurn", "seenTurn", "accordTurn", "paidTurn"}) do
@@ -133,6 +134,9 @@ function E.Action(saved, action, targetID, world, playerID)
     local self, target = world.players[playerID], world.players[targetID]
     if not self then return state, false, "UNAVAILABLE" end
     if action == "LEAVE_CONTRACT" then
+        if targetID == "BOYCOTT" and state.provider >= 0 then
+            state.boycotts[tostring(state.provider)] = world.turn + E.Scale(18, world.speed)
+        end
         state.provider, state.contractTurn, state.paidTurn = -1, -1, -1
     elseif action == "SIGN_CONTRACT" then
         local _, _, sites = E.Compute(self)

@@ -20,7 +20,7 @@ SELECT 'UNIT_A27_HYPEBOT', Tag FROM TypeTags WHERE Type = 'UNIT_ROCK_BAND';
 INSERT INTO UnitAiInfos (UnitType, AiType)
 SELECT 'UNIT_A27_HYPEBOT', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_ROCK_BAND';
 INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding, NumSupported)
-VALUES ('UNIT_A27_HYPEBOT', 'BUILDING_A27_STAGE_AGI', -1);
+VALUES ('UNIT_A27_HYPEBOT', 'BUILDING_A27_RECRUIT_AGI', -1);
 
 -- Preserve the native capture/retreat contract if an additional rule supplies a capture row.
 INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType)

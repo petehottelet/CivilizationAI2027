@@ -26,13 +26,18 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
   existing game is unsupported.
 
 Gameplay systems are experimental. Full campaign balance and native gameplay
-validation remain in progress. The roster includes 31 new units, including 28
-military units and three submarine generations, with original artwork and custom
+validation remain in progress. The roster includes 30 new units and three
+submarine generations, with original artwork and custom
 animated models. Visual checks and campaign balance remain experimental.
 
-Known visual issue: R3X Siege Walker can show stray side and rear particles.
-The new hover, movement, running gear, compact models, carried rifle and aircraft
-landing behavior still need fresh-game visual verification.
+This playtest adds Datacenter and Protein Farm districts, an orbital Datacenter
+addition, Domestic Robots, Autonomous Vehicles, Solar Roofs, Encryption Broken,
+and expanded Recursive Self-Improvement bonuses. Powered Datacenter cities can
+recruit unlocked AI units; a Cyberdyne license enables Cyberdyne designs across
+the civilization. The Domestic Robots building replaces the Replicant unit.
+
+City 01, the infrastructure models, the SI panther, Wraith and R3X include updated
+geometry or animation. Their appearance still needs fresh-game visual verification.
 
 ## Install
 
@@ -64,10 +69,12 @@ signature of authenticity. Record the GitHub commit to identify your version.
 
 ## Begin the AI race
 
-Research **Computers**, build a **Campus Research Lab** and a powered
-**Compute Center**, then complete **Train Applied AI**. Open the **Intelligence**
+Research **Electricity** to build a **Datacenter**, then research **Computers**.
+Build a **Campus Research Lab** and a powered **Compute Center**, then complete
+**Train Applied AI**. Open the **Intelligence**
 report near the upper-right game controls to inspect your program and available
-choices. Ordinary victory paths remain available alongside the five new ones.
+choices. The AI race replaces the space race by default. You can re-enable the
+Science Victory in Advanced Setup; other victory paths remain available.
 
 ## Troubleshooting and removal
 

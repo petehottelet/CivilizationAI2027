@@ -1,3 +1,6 @@
+-- The AI race is the default science-era victory path; players can re-enable Science Victory in setup.
+UPDATE Victories SET EnabledByDefault = 0 WHERE VictoryType = 'VICTORY_TECHNOLOGY';
+
 INSERT INTO Victories (Domain, VictoryType, Name, Description, Icon)
 VALUES ('Expansion2_Victories', 'VICTORY_A27_INTELLIGENCE',
         'LOC_VICTORY_A27_INTELLIGENCE_NAME', 'LOC_VICTORY_A27_INTELLIGENCE_DESCRIPTION',

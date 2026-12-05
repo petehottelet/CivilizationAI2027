@@ -16,6 +16,7 @@ end
 
 function R.Refresh()
     local unit = Selected()
+    ContextPtr:SetHide(not unit)
     Controls.GlowPanel:SetHide(not unit)
     if not unit then return end
     local state, player = G.Read(unit), Players[unit:GetOwner()]
@@ -26,6 +27,7 @@ function R.Refresh()
         R.pending, R.failed, R.failedColor = nil, nil, nil
     end
     local available = V.Available(unit)
+    Controls.GlowPanel:SetHide(not available)
     local rendered = available and V.Matches(unit, state.color)
     if R.failed == "render" and V.Matches(unit, R.failedColor) then
         R.failed, R.failedColor = nil, nil

@@ -2,17 +2,17 @@
 -- Native models are temporary presentation; no installed meshes are distributed.
 CREATE TEMP TABLE A27_ExpandedTemplates (UnitType TEXT, BaseType TEXT, StageBuilding TEXT);
 INSERT INTO A27_ExpandedTemplates VALUES
-('UNIT_A27_AUTONOMOUS_INFANTRY', 'UNIT_INFANTRY', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_REMOTE_ARMOR', 'UNIT_CAVALRY', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_ADVANCED_FRAME', 'UNIT_MODERN_AT', 'BUILDING_A27_STAGE_AGENTIC'),
-('UNIT_A27_ADVANCED_ARMOR', 'UNIT_MODERN_ARMOR', 'BUILDING_A27_STAGE_AGENTIC'),
-('UNIT_A27_PRECISION_DRONE', 'UNIT_BOMBER', 'BUILDING_A27_STAGE_AGENTIC'),
-('UNIT_A27_HUNTER_INTERCEPTOR', 'UNIT_JET_FIGHTER', 'BUILDING_A27_STAGE_AGI'),
+('UNIT_A27_AUTONOMOUS_INFANTRY', 'UNIT_INFANTRY', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_REMOTE_ARMOR', 'UNIT_CAVALRY', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_ADVANCED_FRAME', 'UNIT_MODERN_AT', 'BUILDING_A27_RECRUIT_AGENTIC'),
+('UNIT_A27_ADVANCED_ARMOR', 'UNIT_MODERN_ARMOR', 'BUILDING_A27_RECRUIT_AGENTIC'),
+('UNIT_A27_PRECISION_DRONE', 'UNIT_BOMBER', 'BUILDING_A27_RECRUIT_AGENTIC'),
+('UNIT_A27_HUNTER_INTERCEPTOR', 'UNIT_JET_FIGHTER', 'BUILDING_A27_RECRUIT_AGI'),
 ('UNIT_A27_COORDINATION_FRAME', 'UNIT_MILITARY_ENGINEER', 'BUILDING_A27_CAN_TRAIN_COORDINATION'),
-('UNIT_A27_SI_DRAGON', 'UNIT_JET_BOMBER', 'BUILDING_A27_STAGE_SI'),
-('UNIT_A27_AERIAL_HUNTER_KILLER', 'UNIT_HELICOPTER', 'BUILDING_A27_CYBERDYNE_LAB'),
-('UNIT_A27_HUNTER_KILLER_TANK', 'UNIT_TANK', 'BUILDING_A27_CYBERDYNE_LAB'),
-('UNIT_A27_PATHFINDER_SCOUT', 'UNIT_SCOUT', 'BUILDING_A27_STAGE_AGENTIC');
+('UNIT_A27_SI_DRAGON', 'UNIT_JET_BOMBER', 'BUILDING_A27_RECRUIT_SI'),
+('UNIT_A27_AERIAL_HUNTER_KILLER', 'UNIT_HELICOPTER', 'BUILDING_A27_RECRUIT_CYBERDYNE_AGI'),
+('UNIT_A27_HUNTER_KILLER_TANK', 'UNIT_TANK', 'BUILDING_A27_RECRUIT_CYBERDYNE_AGI'),
+('UNIT_A27_PATHFINDER_SCOUT', 'UNIT_SCOUT', 'BUILDING_A27_RECRUIT_AGENTIC');
 
 INSERT INTO Types (Type, Kind) SELECT UnitType, 'KIND_UNIT' FROM A27_ExpandedTemplates;
 
@@ -22,17 +22,19 @@ SELECT t.UnitType, 'LOC_' || t.UnitType || '_NAME', u.BaseSightRange, u.BaseMove
 FROM A27_ExpandedTemplates t JOIN Units u ON u.UnitType=t.BaseType;
 
 -- Light industrial infantry trades Guardian armor for mobility and lower upkeep.
+UPDATE Units SET ObsoleteTech=NULL, ObsoleteCivic=NULL, MandatoryObsoleteTech=NULL, MandatoryObsoleteCivic=NULL
+WHERE UnitType IN (SELECT UnitType FROM A27_ExpandedTemplates);
 UPDATE Units SET Cost=340, Maintenance=4, Combat=74, BaseMoves=4, BaseSightRange=3,
     PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM'
 WHERE UnitType='UNIT_A27_AUTONOMOUS_INFANTRY';
 UPDATE Units SET Cost=450, Maintenance=5, Combat=80, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_REMOTE_ARMOR';
-UPDATE Units SET Cost=560, Maintenance=7, Combat=84, BaseMoves=3, PrereqTech='TECH_SATELLITES', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_FRAME';
-UPDATE Units SET Cost=640, Maintenance=8, Combat=92, BaseMoves=4, PrereqTech='TECH_SATELLITES', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_ARMOR';
+UPDATE Units SET Cost=560, Maintenance=7, Combat=84, BaseMoves=3, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_FRAME';
+UPDATE Units SET Cost=640, Maintenance=8, Combat=92, BaseMoves=4, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_ARMOR';
 UPDATE Units SET Cost=620, Maintenance=7, Range=15, CanCapture=0, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_PRECISION_DRONE';
 UPDATE Units SET Cost=715, Maintenance=10, Combat=115, RangedCombat=115, Range=7, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_INTERCEPTOR';
-UPDATE Units SET Cost=400, Maintenance=4, BaseMoves=4, BuildCharges=4, PrereqTech='TECH_ADVANCED_AI', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_COORDINATION_FRAME';
-UPDATE Units SET Cost=875, Maintenance=14, Combat=120, Bombard=165, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_SI_DRAGON';
--- Cyberdyne vehicles become available with Robotics and the local laboratory.
+UPDATE Units SET Cost=400, Maintenance=4, BaseMoves=6, BaseSightRange=4, BuildCharges=8, PrereqTech='TECH_ADVANCED_AI', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_COORDINATION_FRAME';
+UPDATE Units SET Cost=875, Maintenance=14, Combat=110, Bombard=140, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_SI_DRAGON';
+-- Cyberdyne vehicles become available with Robotics (AGI) once the civilization holds a Cyberdyne license.
 -- The gunship retains Helicopter hover/light-cavalry rules, not airbase missions.
 UPDATE Units SET Cost=780, Maintenance=9, Combat=96, BaseMoves=5, BaseSightRange=4, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_AERIAL_HUNTER_KILLER';
 UPDATE Units SET Cost=900, Maintenance=10, Combat=100, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_KILLER_TANK';
@@ -72,7 +74,7 @@ DROP TABLE A27_ExpandedTemplates;
 -- A fast sensor platform with light defensive strength, not a second assault unit.
 -- Native Scout class/AI tags retain recon promotions and the Auto Explore action.
 UPDATE Units SET Cost=360, Maintenance=3, Combat=45, RangedCombat=0, Bombard=0,
-    Range=0, BaseMoves=8, BaseSightRange=4, PrereqTech='TECH_SATELLITES',
+    Range=0, BaseMoves=8, BaseSightRange=4, PrereqTech='TECH_TELECOMMUNICATIONS',
     StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_PATHFINDER_SCOUT';
 UPDATE Units_XP2 SET ResourceCost=5, ResourceMaintenanceType=NULL,
     ResourceMaintenanceAmount=0 WHERE UnitType='UNIT_A27_PATHFINDER_SCOUT';

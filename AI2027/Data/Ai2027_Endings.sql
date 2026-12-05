@@ -22,17 +22,20 @@ INSERT INTO Projects (ProjectType, Name, ShortName, Description, Cost, PrereqTec
     PrereqDistrict, RequiredBuilding, MaxPlayerInstances, AdvisorType)
 SELECT 'PROJECT_A27_' || Suffix, 'LOC_' || 'PROJECT_A27_' || Suffix || '_NAME',
     'LOC_' || 'PROJECT_A27_' || Suffix || '_NAME', 'LOC_' || 'PROJECT_A27_' || Suffix || '_DESCRIPTION',
-    Cost, 'TECH_ROBOTICS', 'DISTRICT_CAMPUS', 'BUILDING_A27_CAN_' || Suffix, OnceOnly, 'ADVISOR_TECHNOLOGY'
+    Cost, 'TECH_ROBOTICS', 'DISTRICT_A27_DATACENTER', 'BUILDING_A27_CAN_' || Suffix, OnceOnly, 'ADVISOR_TECHNOLOGY'
 FROM A27_EndingProjects;
 INSERT INTO ProjectPrereqs (ProjectType, PrereqProjectType, MinimumPlayerInstances)
 SELECT 'PROJECT_A27_' || Suffix, 'PROJECT_A27_TRAIN_AGI', 1 FROM A27_EndingProjects;
-INSERT INTO AiFavoredItems (ListType, Item, Favored)
-SELECT 'A27_MajorProjects', 'PROJECT_A27_' || Suffix, 1 FROM A27_EndingProjects;
-INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
-('A27_MajorProjects', 'PROJECT_A27_GRANT_AUTONOMY', 1),
-('A27_MajorProjects', 'PROJECT_A27_SHUTDOWN', 1),
-('A27_MajorProjects', 'PROJECT_A27_RELOCATE_LAB', 1),
-('A27_MajorBuildings', 'BUILDING_A27_TRANSMISSION_CENTER', 1);
+INSERT INTO Project_ResourceCosts (ProjectType, ResourceType, StartProductionCost) VALUES
+('PROJECT_A27_NATIONAL_MANDATE', 'RESOURCE_A27_COMPUTE', 15),
+('PROJECT_A27_COMPUTE_EXCHANGE', 'RESOURCE_A27_COMPUTE', 15);
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
+SELECT 'A27_MajorProjects', 'PROJECT_A27_' || Suffix, 1, 80 FROM A27_EndingProjects;
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
+('A27_MajorProjects', 'PROJECT_A27_GRANT_AUTONOMY', 1, 80),
+('A27_MajorProjects', 'PROJECT_A27_SHUTDOWN', 1, 80),
+('A27_MajorProjects', 'PROJECT_A27_RELOCATE_LAB', 1, 80),
+('A27_MajorBuildings', 'BUILDING_A27_TRANSMISSION_CENTER', 1, 70);
 UPDATE Projects SET RequiredBuilding = 'BUILDING_A27_CAN_CHARTER' WHERE ProjectType = 'PROJECT_A27_CHARTER';
 
 -- Benefits exist only while the gameplay-owned marker remains present.

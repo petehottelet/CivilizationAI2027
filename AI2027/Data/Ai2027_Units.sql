@@ -2,15 +2,15 @@
 -- Existing unit balance and upgrade lines are unchanged.
 CREATE TEMP TABLE A27_UnitTemplates (UnitType TEXT, BaseType TEXT, StageBuilding TEXT);
 INSERT INTO A27_UnitTemplates VALUES
-('UNIT_A27_SENTINEL_DRONE', 'UNIT_DRONE', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_AUTONOMOUS_ARMOR', 'UNIT_MODERN_ARMOR', 'BUILDING_A27_STAGE_AGI'),
-('UNIT_A27_ADAPTIVE_SIEGE', 'UNIT_ROCKET_ARTILLERY', 'BUILDING_A27_STAGE_SI'),
-('UNIT_A27_HUMANOID_WORKER', 'UNIT_BUILDER', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_SERVICE_HUMANOID', 'UNIT_MEDIC', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_GUARDIAN', 'UNIT_INFANTRY', 'BUILDING_A27_STAGE_AI'),
-('UNIT_A27_VANGUARD', 'UNIT_MECHANIZED_INFANTRY', 'BUILDING_A27_STAGE_AGI'),
-('UNIT_A27_SUPPRESSOR', 'UNIT_MACHINE_GUN', 'BUILDING_A27_STAGE_AGI'),
-('UNIT_A27_T800', 'UNIT_MECHANIZED_INFANTRY', 'BUILDING_A27_CYBERDYNE_LAB');
+('UNIT_A27_SENTINEL_DRONE', 'UNIT_DRONE', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_AUTONOMOUS_ARMOR', 'UNIT_MODERN_ARMOR', 'BUILDING_A27_RECRUIT_AGI'),
+('UNIT_A27_ADAPTIVE_SIEGE', 'UNIT_ROCKET_ARTILLERY', 'BUILDING_A27_RECRUIT_SI'),
+('UNIT_A27_HUMANOID_WORKER', 'UNIT_BUILDER', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_SERVICE_HUMANOID', 'UNIT_MEDIC', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_GUARDIAN', 'UNIT_INFANTRY', 'BUILDING_A27_RECRUIT_AI'),
+('UNIT_A27_VANGUARD', 'UNIT_MECHANIZED_INFANTRY', 'BUILDING_A27_RECRUIT_AGI'),
+('UNIT_A27_SUPPRESSOR', 'UNIT_MACHINE_GUN', 'BUILDING_A27_RECRUIT_AGI'),
+('UNIT_A27_T800', 'UNIT_MECHANIZED_INFANTRY', 'BUILDING_A27_RECRUIT_CYBERDYNE_AGI');
 
 INSERT INTO Types (Type, Kind)
 SELECT UnitType, 'KIND_UNIT' FROM A27_UnitTemplates;
@@ -35,9 +35,8 @@ WHERE UnitType = 'UNIT_A27_SENTINEL_DRONE';
 UPDATE Units SET Cost = 760, Maintenance = 9, Combat = 97, BaseMoves = 5,
                  PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_AUTONOMOUS_ARMOR';
--- 160 bombard retains 143 strength against units after the native -17 penalty.
--- A healthy T-rex can destroy conventional armor in one attack without network buffs.
-UPDATE Units SET Cost = 1000, Maintenance = 11, Combat = 120, Bombard = 160,
+-- 140 bombard sits +40 above Rocket Artillery and contests cities and GDRs without one-hit kills.
+UPDATE Units SET Cost = 1000, Maintenance = 11, Combat = 100, Bombard = 140,
                  CanCapture = 0, PrereqTech = 'TECH_ADVANCED_AI',
                  StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_ADAPTIVE_SIEGE';
@@ -46,7 +45,7 @@ UPDATE Units SET Cost = 260, Maintenance = 2, BaseMoves = 3, BuildCharges = 8,
                  PrereqTech = 'TECH_COMPUTERS', StrategicResource = 'RESOURCE_ALUMINUM',
                  CostProgressionModel = 'COST_PROGRESSION_PREVIOUS_COPIES', CostProgressionParam1 = 10
 WHERE UnitType = 'UNIT_A27_HUMANOID_WORKER';
-UPDATE Units SET Cost = 400, Maintenance = 2, BaseMoves = 3,
+UPDATE Units SET Cost = 280, Maintenance = 2, BaseMoves = 3,
                  PrereqTech = 'TECH_COMPUTERS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_SERVICE_HUMANOID';
 UPDATE Units SET Cost = 480, Maintenance = 6, Combat = 82, BaseMoves = 3,

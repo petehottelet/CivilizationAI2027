@@ -372,7 +372,14 @@ local function Refresh()
     elseif crisis == "BREACH" then trend = "TREND_BREACH"
     elseif mode == "DELEGATED" and Core.DELEGATED_EXPOSURE[stage] and Property(player, "LAB_ACTIVE", 0) == 1
         and Property(player, "LAB_POWERED", 0) == 1 then trend = "TREND_DELEGATED" end
-    Controls.Trend:SetText(Text(trend, Core.DELEGATED_EXPOSURE[stage] or 0, speed))
+    local trendText = Text(trend, Core.DELEGATED_EXPOSURE[stage] or 0, speed)
+    local trustDrift = Property(player, "TRUST_DRIFT", 0)
+    if trustDrift > 0 and stage >= Stage.AGENTIC and crisis ~= "BREACH"
+        and Property(player, "AUT_PHASE", "NONE") ~= "CEDED" then
+        trendText = trendText .. "[NEWLINE]" .. Text("TREND_DISPLACEMENT",
+            Property(player, "UNSERVED_CITIES", 0), trustDrift)
+    end
+    Controls.Trend:SetText(trendText)
     Controls.Proof:SetText(Text("PROOF", Property(player, "COVERAGE", 0),
         Property(player, "DEPLOYED_CITIES", 0), Property(player, "REQUIRED_CITIES", 3),
         Property(player, "HOLD", 0), Property(player, "HOLD_REQUIRED", 10),

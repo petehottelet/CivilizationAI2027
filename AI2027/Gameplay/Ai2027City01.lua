@@ -20,7 +20,7 @@ function M.NewState()
     return {version = M.VERSION, lastTurn = -1, trigger = -1, actor = -1, phase = "DORMANT",
         origin = nil, born = -1, isolation = 0, graceUntil = -1, stage = 3, industry = 0,
         research = 0, capacities = {}, contacts = {}, capitals = {}, nextCity = 1,
-        hold = 0, footprint = "", won = false, target = -1, warTurn = -1,
+        hold = 0, footprint = "UNSET", won = false, target = -1, warTurn = -1,
         truceUntil = -1, accord = -1, status = "DORMANT", actions = {}, lastActionTurn = -1,
         colonyRetry = -1}
 end
@@ -30,6 +30,13 @@ function M.Normalize(saved)
         return nil, "INCOMPATIBLE"
     end
     local state = Core.Copy(saved)
+    -- Native persistence can turn an empty string into numeric zero. Recover
+    -- only the unused footprint of an unstarted event, never an actor's proof.
+    if state.footprint == 0 and state.actor == -1 and state.born == -1
+        and state.origin == nil and state.hold == 0 and state.won == false
+        and (state.phase == "DORMANT" or state.phase == "SIGNAL") then
+        state.footprint = "UNSET"
+    end
     state.colonyRetry = state.colonyRetry or -1
     for _, key in ipairs({"lastTurn", "trigger", "actor", "born", "isolation", "graceUntil",
         "stage", "industry", "research", "nextCity", "hold", "target", "warTurn",
@@ -90,20 +97,29 @@ end
 
 -- Prefer remote, resource-poor legal tiles. The adapter also asks the engine to
 -- validate each selected site immediately before founding. A full map waits.
-function M.SiteScore(site, expanding)
+function M.SiteScore(site, expanding, minDistance)
+    local minimum = minDistance or (expanding and 4 or 7)
     if not site.legal or site.owned or site.occupied or site.water or site.impassable
-        or site.wonder or site.distance < (expanding and 4 or 7) then return nil end
+        or site.wonder or site.distance < minimum then return nil end
     if expanding and (not site.connected or site.originDistance > 18) then return nil end
     return math.min(24, site.distance) * (expanding and 1 or 12)
         - (site.resources or 0) * (expanding and -8 or 25)
         - (expanding and site.originDistance * 4 or (site.fertility or 0) * 2)
 end
-function M.ChooseSite(sites, expanding)
+function M.ChooseSite(sites, expanding, allowFallback)
     local best, score
     for _, site in ipairs(sites) do
         local value = M.SiteScore(site, expanding)
         if value and (not best or value > score or value == score and site.index < best.index) then
             best, score = site, value
+        end
+    end
+    if not best and not expanding and allowFallback then
+        for _, site in ipairs(sites) do
+            local value = M.SiteScore(site, false, 4)
+            if value and (not best or value > score or value == score and site.index < best.index) then
+                best, score = site, value
+            end
         end
     end
     return best

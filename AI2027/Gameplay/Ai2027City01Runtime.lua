@@ -42,7 +42,12 @@ local function Building(city, name, desired)
 end
 local function Yield(city, name)
     local row = GameInfo.Yields[name]
-    return row and city.GetYield and math.max(0, city:GetYield(row.Index)) or 0
+    if row and city.GetYield then
+        local ok, value = pcall(city.GetYield, city, row.Index)
+        if ok and tonumber(value) ~= nil then return math.max(0, tonumber(value)) end
+    end
+    if name == "YIELD_SCIENCE" and R.Powered(city) then return 20 end
+    return 0
 end
 local function Gold(player) return player:GetTreasury():GetGoldBalance() end
 local function Aluminum(player)
@@ -66,9 +71,17 @@ function R.RefreshUnitEligibility(id)
     if busy or not R.IsActor(id) then return end
     local state = Saved()
     if not state then return end
+    local active = state.phase ~= "ENDED"
     for _, city in ipairs(Cities(Players[id])) do
+        local powered = active and R.Powered(city)
+        Building(city, "BUILDING_A27_RECRUIT_AI", powered)
+        Building(city, "BUILDING_A27_RECRUIT_AGENTIC", powered)
+        Building(city, "BUILDING_A27_RECRUIT_AGI", powered)
+        Building(city, "BUILDING_A27_RECRUIT_SI", powered and state.stage == 4 or false)
+        Building(city, "BUILDING_A27_RECRUIT_CYBERDYNE_AGI",
+            active and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
         Building(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE",
-            state.stage == 4 and state.phase ~= "ENDED"
+            state.stage == 4 and active
                 and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
     end
 end
@@ -204,7 +217,7 @@ local function Site(state, player, expanding)
                 originDistance = originPlot and Map.GetPlotDistance(x, y, state.origin.x, state.origin.y) or 0}
         end
     end
-    return M.ChooseSite(candidates, expanding)
+    return M.ChooseSite(candidates, expanding, true)
 end
 
 local function PrepareActor(state)
@@ -218,7 +231,8 @@ local function PrepareActor(state)
     local maxPlayers = GameDefines and GameDefines.MAX_PLAYERS
         or manager.GetMaxPlayers and manager:GetMaxPlayers()
     local computerStatus = SlotStatus.SS_COMPUTER or SlotStatus.AI
-    if not maxPlayers or not computerStatus then return nil, "UNAVAILABLE" end
+    local closedStatus = SlotStatus.SS_CLOSED or SlotStatus.CLOSED
+    if not maxPlayers or computerStatus == nil or closedStatus == nil then return nil, "UNAVAILABLE" end
     local ever = {}
     for _, id in ipairs(PlayerManager.GetWasEverAliveIDs()) do ever[id] = true end
     if state.actor >= 0 then
@@ -233,7 +247,7 @@ local function PrepareActor(state)
         local config = manager:GetPlayerConfig(id)
         local slotStatus = manager.GetSlotStatus and manager:GetSlotStatus(id) or config and config.SlotStatus
         if not ever[id] and not manager:IsPlayerInitialized(id) and config
-            and slotStatus == SlotStatus.SS_CLOSED and not config.IsHuman
+            and slotStatus == closedStatus and not config.IsHuman
             and not config.IsBarbarian and not config.IsFreeCities then
             -- Record the chosen slot before mutation; a failed initialization retries
             -- only this identity and never consumes another slot after reload.
@@ -263,10 +277,14 @@ end
 local function SetupCity(city, number)
     city:SetName(string.format("City %02d", number))
     if city:GetPopulation() < 2 then city:ChangePopulation(2 - city:GetPopulation()) end
+    -- The node also selects the machine-city landmark immediately at founding.
     Building(city, NODE, true)
     Building(city, REACTOR, true)
     if number == 1 then Building(city, DIPLOMACY, true) end
     Building(city, "BUILDING_A27_STAGE_AGI", true)
+    Building(city, "BUILDING_A27_RECRUIT_AI", true)
+    Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
+    Building(city, "BUILDING_A27_RECRUIT_AGI", true)
     Building(city, "BUILDING_A27_ROBOTICS_LICENSE", true)
 end
 local function Recruit(state, unitType, funded)
@@ -308,6 +326,7 @@ local function Spawn(state, world)
     actor:SetProperty("A27_STAGE", 3)
     Recruit(state, "UNIT_A27_VANGUARD")
     Recruit(state, "UNIT_A27_HUMANOID_WORKER")
+    local actorVisibility = PlayersVisibility and PlayersVisibility[actor:GetID()]
     for _, id in ipairs(world.ids) do
         actor:GetDiplomacy():SetHasMet(id)
         local visibility = PlayersVisibility and PlayersVisibility[id]
@@ -315,6 +334,17 @@ local function Spawn(state, world)
             local index = Map.GetPlot(city:GetX(), city:GetY()):GetIndex()
             visibility:ChangeVisibilityCount(index, 1)
             visibility:ChangeVisibilityCount(index, -1)
+        end
+        if actorVisibility and actorVisibility.ChangeVisibilityCount and Players[id] then
+            for _, otherCity in ipairs(Cities(Players[id])) do
+                if Map.GetPlotDistance(city:GetX(), city:GetY(), otherCity:GetX(), otherCity:GetY()) <= 24 then
+                    local plot = Map.GetPlot(otherCity:GetX(), otherCity:GetY())
+                    if plot then
+                        actorVisibility:ChangeVisibilityCount(plot:GetIndex(), 1)
+                        actorVisibility:ChangeVisibilityCount(plot:GetIndex(), -1)
+                    end
+                end
+            end
         end
     end
     Broadcast("EMERGED", state)
@@ -359,14 +389,22 @@ local function Benefits(state)
                 local delta = capacity.value - city:GetPopulation()
                 if delta ~= 0 then city:ChangePopulation(delta) end
             end
-            Building(city, "BUILDING_A27_STAGE_AGI", state.phase ~= "ENDED")
-            Building(city, "BUILDING_A27_ROBOTICS_LICENSE", state.phase ~= "ENDED")
-            Building(city, DIPLOMACY, state.phase ~= "ENDED" and state.origin
+            local active = state.phase ~= "ENDED"
+            local powered = active and R.Powered(city)
+            Building(city, "BUILDING_A27_STAGE_AGI", active)
+            Building(city, "BUILDING_A27_ROBOTICS_LICENSE", active)
+            Building(city, DIPLOMACY, active and state.origin
                 and city:GetID() == state.origin.id and M.Key(Info(city)) == M.Key(state.origin) or false)
-            if state.phase == "ENDED" then Building(city, NODE, false); Building(city, REACTOR, false) end
-            Building(city, "BUILDING_A27_STAGE_SI", state.stage == 4 and state.phase ~= "ENDED")
+            if not active then Building(city, NODE, false); Building(city, REACTOR, false) end
+            Building(city, "BUILDING_A27_STAGE_SI", state.stage == 4 and active)
+            Building(city, "BUILDING_A27_RECRUIT_AI", powered)
+            Building(city, "BUILDING_A27_RECRUIT_AGENTIC", powered)
+            Building(city, "BUILDING_A27_RECRUIT_AGI", powered)
+            Building(city, "BUILDING_A27_RECRUIT_SI", powered and state.stage == 4 or false)
+            Building(city, "BUILDING_A27_RECRUIT_CYBERDYNE_AGI",
+                active and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
             Building(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE",
-                state.stage == 4 and state.phase ~= "ENDED"
+                state.stage == 4 and active
                     and Intact(city, "BUILDING_A27_CYBERDYNE_LAB") or false)
         end
     end

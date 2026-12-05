@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AssetObjects..GameDependencyData>
+  <ID>
+    <name text="AI2027 City01 Building" />
+    <id text="28d401b7-c905-48cc-a424-72f5e84a43bd" />
+  </ID>
+  <RequiredGameArtIDs>
+    <Element>
+      <name text="Civ6" />
+      <id text="cb2f71b7-843e-4af3-9ca7-992acda9c195" />
+    </Element>
+    <Element>
+      <name text="Expansion2" />
+      <id text="b1b63999-6b16-4dd2-a5b6-eb19794aa8ca" />
+    </Element>
+  </RequiredGameArtIDs>
+  <SystemDependencies>
+    <Element>
+      <ConsumerName text="Landmarks" />
+      <ArtDefDependencyPaths>
+        <Element text="City01Buildings.artdef" />
+        <Element text="City01Landmarks.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies>
+        <Element text="TileBase" />
+      </LibraryDependencies>
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+  </SystemDependencies>
+  <ArtDefDependencies>
+    <Element>
+      <ArtDefPath text="City01Buildings.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="City01Buildings.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="City01Landmarks.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="City01Landmarks.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+  </ArtDefDependencies>
+  <LibraryDependencies>
+    <Element>
+      <LibraryName text="TileBase" />
+      <PackageDependencies>
+        <Element text="a27_city01.blp" />
+      </PackageDependencies>
+    </Element>
+  </LibraryDependencies>
+</AssetObjects..GameDependencyData>

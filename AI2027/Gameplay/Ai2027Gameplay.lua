@@ -20,6 +20,10 @@ local STAGE_BUILDINGS = {
     [Stage.AI] = "BUILDING_A27_STAGE_AI", [Stage.AGENTIC] = "BUILDING_A27_STAGE_AGENTIC",
     [Stage.AGI] = "BUILDING_A27_STAGE_AGI", [Stage.SI] = "BUILDING_A27_STAGE_SI",
 }
+local RECRUIT_BUILDINGS = {
+    [Stage.AI] = "BUILDING_A27_RECRUIT_AI", [Stage.AGENTIC] = "BUILDING_A27_RECRUIT_AGENTIC",
+    [Stage.AGI] = "BUILDING_A27_RECRUIT_AGI", [Stage.SI] = "BUILDING_A27_RECRUIT_SI",
+}
 local AUTOMATION_BUILDINGS = {
     [Stage.AI] = "BUILDING_A27_AUTOMATION_AI", [Stage.AGENTIC] = "BUILDING_A27_AUTOMATION_AGENTIC",
     [Stage.AGI] = "BUILDING_A27_AUTOMATION_AGI", [Stage.SI] = "BUILDING_A27_AUTOMATION_SI",
@@ -27,6 +31,13 @@ local AUTOMATION_BUILDINGS = {
 local PUBLIC_SERVICE = "BUILDING_A27_PUBLIC_SERVICE"
 local DELEGATED = "BUILDING_A27_DELEGATED"
 local ROBOTICS_LICENSE = "BUILDING_A27_ROBOTICS_LICENSE"
+local CYBERDYNE_LAB = "BUILDING_A27_CYBERDYNE_LAB"
+local CYBERDYNE_PRODUCTION = "BUILDING_A27_CYBERDYNE_PRODUCTION"
+local RECRUIT_CYBERDYNE_AGI = "BUILDING_A27_RECRUIT_CYBERDYNE_AGI"
+local ORBITAL_STATION = "BUILDING_A27_ORBITAL_STATION"
+local ORBITAL_ADDON = "BUILDING_A27_ORBITAL_ADDON"
+local ORBITAL_NETWORK = "BUILDING_A27_ORBITAL_NETWORK"
+local SPACE_RACE_ENABLED = "BUILDING_A27_SPACE_RACE_ENABLED"
 local AUTONOMOUS = "BUILDING_A27_AUTONOMOUS"
 local TIER_BUILDINGS = {"BUILDING_A27_AUTONOMY_T1", "BUILDING_A27_AUTONOMY_T2", "BUILDING_A27_AUTONOMY_T3"}
 local NETWORK_BUILDINGS = {[2] = "BUILDING_A27_NETWORK_T2", [3] = "BUILDING_A27_NETWORK_T3"}
@@ -44,11 +55,13 @@ local AVAILABILITY = {
     {"BUILDING_A27_CAN_RELOCATE", "PROJECT_A27_RELOCATE_LAB"},
     {"BUILDING_A27_CAN_RESOLVE_NAVIER", "PROJECT_A27_RESOLVE_NAVIER"},
     {"BUILDING_A27_CAN_SOLVE_RIEMANN", "PROJECT_A27_SOLVE_RIEMANN"},
+    {"BUILDING_A27_CAN_BREAK_RSA2048", "PROJECT_A27_BREAK_RSA2048"},
     {"BUILDING_A27_CAN_DEVELOP_LLM", "PROJECT_A27_DEVELOP_LLM"},
     {"BUILDING_A27_CAN_REASONING_MODELS", "PROJECT_A27_REASONING_MODELS"},
     {"BUILDING_A27_CAN_LONG_AGENTS", "PROJECT_A27_LONG_AGENTS"},
     {"BUILDING_A27_CAN_SOFTWARE_FACTORY", "PROJECT_A27_SOFTWARE_FACTORY"},
     {"BUILDING_A27_CAN_RECURSIVE_IMPROVEMENT", "PROJECT_A27_RECURSIVE_IMPROVEMENT"},
+    {"BUILDING_A27_CAN_LAUNCH_ORBITAL", "PROJECT_A27_LAUNCH_ORBITAL_DATACENTER"},
 }
 local AUTONOMY_AVAILABILITY = {
     {"BUILDING_A27_CAN_GRANT_AUTONOMY", Auto.GRANT},
@@ -62,6 +75,8 @@ local SNAPSHOT_PROPERTIES = {
     {"labActive", "LAB_ACTIVE"}, {"labPowered", "LAB_POWERED"}, {"victoryReady", "VICTORY_READY"},
     {"warningTurns", "WARNING_TURNS"}, {"status", "STATUS"}, {"message", "MESSAGE"},
     {"messageTurn", "MESSAGE_TURN"}, {"breachCount", "BREACH_COUNT"},
+    {"orbitals", "ORBITALS"}, {"cyberdyneLicensed", "CYBERDYNE_LICENSED"},
+    {"unservedCities", "UNSERVED_CITIES"}, {"trustDrift", "TRUST_DRIFT"},
 }
 local AUTONOMY_PROPERTIES = {
     {"phase", "PHASE"}, {"tier", "TIER"}, {"influence", "INFLUENCE"}, {"signal", "SIGNAL"},
@@ -80,17 +95,56 @@ local function SpeedMultiplier()
     return row and row.CostMultiplier or 100
 end
 
-local function Yield(city, yieldType)
-    local row = GameInfo.Yields and GameInfo.Yields[yieldType]
-    if not row or not city.GetYield then return 0 end
-    local ok, value = pcall(city.GetYield, city, row.Index)
-    return ok and math.max(0, math.floor(tonumber(value) or 0)) or 0
-end
-
 local function HasIntact(city, buildingType)
     local row = GameInfo.Buildings[buildingType]
     return row ~= nil and city:GetBuildings():HasBuilding(row.Index)
         and not city:GetBuildings():IsPillaged(row.Index)
+end
+
+local function HasIntactDistrict(city, districtType)
+    local row = GameInfo.Districts and GameInfo.Districts[districtType]
+    if not row or not city.GetDistricts then return false end
+    local districts = city:GetDistricts()
+    if not districts then return false end
+    if districts.HasDistrict then
+        local ok, has = pcall(districts.HasDistrict, districts, row.Index, true, true)
+        if ok and has ~= nil then return has == true end
+    end
+    if districts.Members then
+        for _, d in districts:Members() do
+            if d and d:GetType() == row.Index and (not d.IsComplete or d:IsComplete())
+                and (not d.IsPillaged or not d:IsPillaged()) then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function Yield(city, yieldType)
+    local row = GameInfo.Yields and GameInfo.Yields[yieldType]
+    if row and city.GetYield then
+        local ok, value = pcall(city.GetYield, city, row.Index)
+        if ok and tonumber(value) ~= nil then
+            return math.max(0, math.floor(tonumber(value)))
+        end
+    end
+    -- Fallback when City:GetYield is unavailable in the gameplay sandbox.
+    local pop = city.GetPopulation and city:GetPopulation() or 0
+    if yieldType == "YIELD_SCIENCE" then
+        local base = math.floor(pop * 0.5)
+        if HasIntact(city, CENTER) then base = base + 8 end
+        if HasIntact(city, "BUILDING_RESEARCH_LAB") then base = base + 8
+        elseif HasIntact(city, "BUILDING_UNIVERSITY") then base = base + 4
+        elseif HasIntact(city, "BUILDING_LIBRARY") then base = base + 2 end
+        return base
+    elseif yieldType == "YIELD_CULTURE" then
+        local base = math.floor(pop * 0.3)
+        if HasIntact(city, "BUILDING_BROADCAST_CENTER") then base = base + 6
+        elseif HasIntact(city, "BUILDING_AMPHITHEATER") then base = base + 2 end
+        return base
+    end
+    return 0
 end
 
 local function ReadCity(city)
@@ -105,6 +159,8 @@ local function ReadCity(city)
         id = city:GetID(), x = city:GetX(), y = city:GetY(),
         population = city:GetPopulation(), center = machine or HasIntact(city, CENTER), powered = powered,
         transmitter = HasIntact(city, TRANSMITTER),
+        cyberdyne = HasIntact(city, CYBERDYNE_LAB),
+        spaceport = HasIntactDistrict(city, "DISTRICT_SPACEPORT"),
         science = Yield(city, "YIELD_SCIENCE"), culture = Yield(city, "YIELD_CULTURE"),
     }
 end
@@ -170,6 +226,7 @@ local function Capture(player, state, autonomy)
     local context = {
         turn = Game.GetCurrentGameTurn(), speed = SpeedMultiplier(),
         cityCount = 0, totalPopulation = 0, deployedPopulation = 0, deployedCities = 0,
+        unservedAutomatedCities = 0,
         labOwned = false, labActive = false, labPowered = false,
         victoryEnabled = Game.IsVictoryEnabled(Core.VICTORY), cities = {},
         autonomyActive = autonomy ~= nil and Auto.IsActive(autonomy),
@@ -185,10 +242,13 @@ local function Capture(player, state, autonomy)
         if Core.SameCity(item, state.lab) then
             context.labOwned, context.labActive, context.labPowered = true, item.center, item.powered
         end
-        if state.stage > Stage.NONE and state.crisis ~= "BREACH" and item.center and item.powered
-            and state.deployments[Core.CityKey(item)] == item.id then
-            context.deployedCities = context.deployedCities + 1
-            context.deployedPopulation = context.deployedPopulation + item.population
+        if state.stage > Stage.NONE and state.crisis ~= "BREACH" and item.center and item.powered then
+            if state.deployments[Core.CityKey(item)] == item.id then
+                context.deployedCities = context.deployedCities + 1
+                context.deployedPopulation = context.deployedPopulation + item.population
+            elseif state.stage >= Stage.AGENTIC then
+                context.unservedAutomatedCities = context.unservedAutomatedCities + 1
+            end
         end
     end
     context.footprint = table.concat(footprint, ";")
@@ -303,31 +363,81 @@ local function SyncBenefits(player, state, context, autonomy)
     local allApplied = true
     local ending = ReadEnding(player)
     if not ending then context.runtimeReady = false; return false end
+    Core.ReconcileOrbitals(state, context.cities)
     local boosts = autonomy ~= nil and Auto.BoostsActive(autonomy, context.turn)
+    local networkHostKey = nil
+    for _, entry in ipairs(context.cities) do
+        local info = entry.info
+        local key = Core.CityKey(info)
+        if state.orbitals[key] == info.id and info.center and info.powered and state.crisis ~= "BREACH" then
+            networkHostKey = key
+            break
+        end
+    end
+    local spaceRaceEnabled = Game.IsVictoryEnabled and Game.IsVictoryEnabled("VICTORY_TECHNOLOGY") == true
     for _, entry in ipairs(context.cities) do
         local city, info = entry.object, entry.info
+        local key = Core.CityKey(info)
         local lead = Core.SameCity(info, state.lab)
-        local projectContext = {city = info, turn = context.turn, speed = context.speed}
+        local projectContext = {
+            city = info, turn = context.turn, speed = context.speed,
+            unservedAutomatedCities = context.unservedAutomatedCities,
+        }
         local desired = not player:IsHuman() and Strategy.Project(state, ending, autonomy, projectContext) or nil
-        local active = state.stage > Stage.NONE and info.center and info.powered and state.crisis ~= "BREACH"
+        if GameInfo.Buildings[SPACE_RACE_ENABLED] then
+            if not SetBuilding(city, SPACE_RACE_ENABLED, spaceRaceEnabled and info.spaceport) then
+                allApplied = false
+            end
+        end
+        local poweredCenter = info.center and info.powered
+        local active = state.stage > Stage.NONE and poweredCenter and state.crisis ~= "BREACH"
         for stage = Stage.AI, Stage.SI do
             if not SetBuilding(city, STAGE_BUILDINGS[stage], lead and state.stage >= stage) then
+                allApplied = false
+            end
+            if not SetBuilding(city, RECRUIT_BUILDINGS[stage], poweredCenter and state.stage >= stage) then
                 allApplied = false
             end
             if not SetBuilding(city, AUTOMATION_BUILDINGS[stage], active and state.stage == stage) then
                 allApplied = false
             end
         end
-        local deployed = active and state.deployments[Core.CityKey(info)] == info.id
+        local recursiveOnline = poweredCenter and state.stage >= Stage.AGI
+            and state.breakthroughs.RSI == true and state.crisis ~= "BREACH"
+            and context.labActive and context.labPowered and ending.sponsor < 0
+        -- A pillaged internal marker must be rebuilt before it can supply yields.
+        local recursiveRow = GameInfo.Buildings["BUILDING_A27_RECURSIVE_ACCELERATION"]
+        if recursiveRow and city:GetBuildings():HasBuilding(recursiveRow.Index)
+            and city:GetBuildings():IsPillaged(recursiveRow.Index) then
+            city:GetBuildings():RemoveBuilding(recursiveRow.Index)
+        end
+        if not SetBuilding(city, "BUILDING_A27_RECURSIVE_ACCELERATION", recursiveOnline) then
+            allApplied = false
+        end
+        city:SetProperty("A27_RECURSIVE_ACCELERATION_ACTIVE", recursiveOnline
+            and HasIntact(city, "BUILDING_A27_RECURSIVE_ACCELERATION") and 1 or 0)
+        local deployed = active and state.deployments[key] == info.id
         if not SetBuilding(city, PUBLIC_SERVICE, deployed) then allApplied = false end
         local delegationOnline = active and state.stage >= Stage.AGI and state.mode == "DELEGATED"
             and context.labActive and context.labPowered
         if not SetBuilding(city, DELEGATED, delegationOnline) then allApplied = false end
         if not SetBuilding(city, ROBOTICS_LICENSE, active and state.stage >= Stage.AGI) then allApplied = false end
-        local engineer = lead and state.stage >= Stage.SI and HasIntact(city, "BUILDING_ARMORY")
+        local engineer = poweredCenter and state.stage >= Stage.SI and HasIntact(city, "BUILDING_ARMORY")
         if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_COORDINATION", engineer) then allApplied = false end
-        local siCyberdyne = state.stage >= Stage.SI and HasIntact(city, "BUILDING_A27_CYBERDYNE_LAB")
-        if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE", siCyberdyne) then
+        local cyberdyneAgi = poweredCenter and state.stage >= Stage.AGI and state.cyberdyneLicensed == true
+        if not SetBuilding(city, RECRUIT_CYBERDYNE_AGI, cyberdyneAgi) then allApplied = false end
+        local cyberdyneSi = poweredCenter and state.stage >= Stage.SI and state.cyberdyneLicensed == true
+        if not SetBuilding(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE", cyberdyneSi) then
+            allApplied = false
+        end
+        local cyberdyneBoost = active and info.cyberdyne
+        if not SetBuilding(city, CYBERDYNE_PRODUCTION, cyberdyneBoost) then allApplied = false end
+        -- Completed additions remain visible during temporary service outages.
+        local orbitalBuilt = state.orbitals[key] == info.id
+        if not SetBuilding(city, ORBITAL_ADDON, orbitalBuilt) then allApplied = false end
+        local orbitalOnline = orbitalBuilt and poweredCenter and state.crisis ~= "BREACH"
+        if not SetBuilding(city, ORBITAL_STATION, orbitalOnline) then allApplied = false end
+        if not SetBuilding(city, ORBITAL_NETWORK, networkHostKey ~= nil and key == networkHostKey) then
             allApplied = false
         end
         for _, marker in ipairs(AVAILABILITY) do
@@ -553,6 +663,29 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex)
     end
 end
 
+local function OnBuildingConstructed(playerID, cityID, buildingIndex)
+    local row = GameInfo.Buildings[buildingIndex]
+    if not row then return end
+    if row.BuildingType == CYBERDYNE_LAB and not A27City01Runtime.IsActor(playerID) then
+        local player = Players[playerID]
+        if player and player:IsAlive() and player:IsMajor() then
+            local state, autonomy = ReadProgram(player)
+            if state and autonomy then
+                local nextState, granted = Core.GrantCyberdyneLicense(state, Game.GetCurrentGameTurn())
+                if granted and nextState then
+                    local context = Capture(player, nextState, autonomy)
+                    SyncBenefits(player, nextState, context, autonomy)
+                    Core.RefreshProof(nextState, context)
+                    Store(player, nextState, context, autonomy)
+                    Notify(player, nextState)
+                    return
+                end
+            end
+        end
+    end
+    OnPrerequisiteChanged(playerID, cityID, buildingIndex)
+end
+
 local function OnBuildingChanged(_, _, buildingIndex, playerID, cityID)
     OnPrerequisiteChanged(playerID, cityID, buildingIndex)
 end
@@ -564,6 +697,10 @@ local function OnCityChanged(playerID)
     refreshingCities = false
 end
 
+local function OnDistrictChanged(playerID)
+    OnCityChanged(playerID)
+end
+
 local function OnCityConquered()
     -- This event can precede the final transfer of the city and its districts.
     conquestPending = true
@@ -573,6 +710,22 @@ local function OnCombatOccurred()
     if not conquestPending then return end
     conquestPending = false
     RefreshAll()
+end
+
+local function GrantMilestoneBoost(player, state, stage)
+    local techType = Core.STAGE_TECH_BOOSTS[stage]
+    if not techType or state.boostedTechs[techType] then return end
+    state.boostedTechs[techType] = true
+    local techRow = GameInfo.Technologies and GameInfo.Technologies[techType]
+    local techs = player and player.GetTechs and player:GetTechs()
+    if not techRow or not techs or not techs.TriggerBoost then return end
+    if techs.HasTech and techs:HasTech(techRow.Index) then return end
+    if techs.HasBoostBeenTriggered and techs:HasBoostBeenTriggered(techRow.Index) then return end
+    if techs.CanTriggerBoost then
+        local ok, canBoost = pcall(techs.CanTriggerBoost, techs, techRow.Index)
+        if not ok or not canBoost then return end
+    end
+    pcall(techs.TriggerBoost, techs, techRow.Index, 1)
 end
 
 local function Finish(player, state, autonomy)
@@ -627,6 +780,10 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         return
     end
     player:SetProperty("A27_LAST_PROJECT_RESULT", "APPLIED")
+    local action = Core.PROJECTS[row.ProjectType]
+    if action and Stage[action] and Core.STAGE_TECH_BOOSTS[Stage[action]] then
+        GrantMilestoneBoost(player, nextState, Stage[action])
+    end
     -- A frontier project already queued when a treaty was signed is not erased.
     -- Its completion breaks the agreement and clears its inspection proof.
     if row.ProjectType == "PROJECT_A27_TRAIN_SI" or row.ProjectType == "PROJECT_A27_RECURSIVE_IMPROVEMENT" then
@@ -790,11 +947,16 @@ local function Initialize()
     Events.CityAddedToMap.Add(Compatible(OnCityChanged))
     Events.CityRemovedFromMap.Add(Compatible(OnCityChanged))
     Events.CityTransfered.Add(Compatible(RefreshAll))
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(Compatible(OnCityChanged)) end
+    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(Compatible(OnDistrictChanged)) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(Compatible(OnDistrictChanged)) end
+    if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(Compatible(OnDistrictChanged)) end
+    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(Compatible(OnDistrictChanged)) end
     Events.BuildingChanged.Add(Compatible(OnBuildingChanged))
     Events.BuildingAddedToMap.Add(Compatible(OnBuildingChanged))
     Events.BuildingRemovedFromMap.Add(Compatible(OnBuildingChanged))
     -- Gameplay pillage/repair uses GameEvents, as in the native Black Death scenario.
-    GameEvents.BuildingConstructed.Add(Compatible(OnPrerequisiteChanged))
+    GameEvents.BuildingConstructed.Add(Compatible(OnBuildingConstructed))
     GameEvents.BuildingPillageStateChanged.Add(Compatible(OnPrerequisiteChanged))
     GameEvents.CityConquered.Add(Compatible(OnCityConquered))
     GameEvents.OnCombatOccurred.Add(Compatible(OnCombatOccurred))

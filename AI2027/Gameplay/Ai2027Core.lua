@@ -27,13 +27,20 @@ Core.BREAKTHROUGHS = {
     SOFTWARE_FACTORY = {stage = Stage.AGENTIC, prerequisite = "LONG_AGENTS"},
     RSI = {stage = Stage.AGI, prerequisite = "SOFTWARE_FACTORY"},
     RIEMANN = {stage = Stage.AGI},
+    RSA2048 = {stage = Stage.AGI},
 }
 Core.DELEGATED_EXPOSURE = {[Stage.AGI] = 4, [Stage.SI] = 6}
+Core.STAGE_TECH_BOOSTS = {
+    [Stage.AI] = "TECH_TELECOMMUNICATIONS",
+    [Stage.AGENTIC] = "TECH_ROBOTICS",
+    [Stage.AGI] = "TECH_ADVANCED_AI",
+}
 Core.VICTORY = "VICTORY_A27_INTELLIGENCE"
 Core.LIMITS = {
     control = 75, trust = 70, exposure = 25, coverage = 60,
     cities = 3, hold = 10, warning = 3,
     warningExposure = 70, warningControl = 30,
+    maxOrbitals = 3,
 }
 Core.PROJECTS = {
     PROJECT_A27_TRAIN_AI = "AI",
@@ -49,11 +56,13 @@ Core.PROJECTS = {
     PROJECT_A27_OVERSIGHT = "OVERSIGHT",
     PROJECT_A27_RESOLVE_NAVIER = "NAVIER",
     PROJECT_A27_SOLVE_RIEMANN = "RIEMANN",
+    PROJECT_A27_BREAK_RSA2048 = "RSA2048",
     PROJECT_A27_DEVELOP_LLM = "LLM",
     PROJECT_A27_REASONING_MODELS = "REASONING",
     PROJECT_A27_LONG_AGENTS = "LONG_AGENTS",
     PROJECT_A27_SOFTWARE_FACTORY = "SOFTWARE_FACTORY",
     PROJECT_A27_RECURSIVE_IMPROVEMENT = "RSI",
+    PROJECT_A27_LAUNCH_ORBITAL_DATACENTER = "ORBITAL",
 }
 
 local function Clamp(value, low, high)
@@ -76,6 +85,7 @@ function Core.NewState()
         version = Core.VERSION, stage = Stage.NONE, control = 65, trust = 40,
         exposure = 0, mode = "SUPERVISED", crisis = "NONE",
         charter = false, navier = false, breakthroughs = {},
+        cyberdyneLicensed = false, orbitals = {}, boostedTechs = {},
         lab = nil, deployments = {}, deploymentCredits = {}, hold = 0,
         lastTurn = -1, standardBudget = 0, seenTurn = -1, seenProjects = {},
         warningTurn = -1, breachCount = 0, victory = false,
@@ -113,6 +123,13 @@ function Core.Normalize(saved)
     state.deployments = type(state.deployments) == "table" and state.deployments or {}
     state.deploymentCredits = type(state.deploymentCredits) == "table" and state.deploymentCredits or {}
     state.seenProjects = type(state.seenProjects) == "table" and state.seenProjects or {}
+    state.cyberdyneLicensed = state.cyberdyneLicensed == true
+    state.orbitals = type(state.orbitals) == "table" and state.orbitals or {}
+    local boosted = type(state.boostedTechs) == "table" and state.boostedTechs or {}
+    state.boostedTechs = {}
+    for _, techType in pairs(Core.STAGE_TECH_BOOSTS) do
+        if boosted[techType] == true then state.boostedTechs[techType] = true end
+    end
     state.charter = state.charter == true
     state.navier = state.navier == true
     local breakthroughs = type(state.breakthroughs) == "table" and state.breakthroughs or {}
@@ -148,6 +165,39 @@ function Core.SameCity(left, right)
         and left.x == right.x and left.y == right.y
 end
 
+function Core.OrbitalCount(state)
+    local count = 0
+    if state and type(state.orbitals) == "table" then
+        for _ in pairs(state.orbitals) do count = count + 1 end
+    end
+    return count
+end
+
+function Core.ReconcileOrbitals(state, cities)
+    if not state or type(state.orbitals) ~= "table" then return end
+    local owned = {}
+    for _, city in ipairs(cities or {}) do
+        local info = city.info or city
+        local key = Core.CityKey(info)
+        if key then owned[key] = info.id end
+    end
+    for key, id in pairs(state.orbitals) do
+        if owned[key] ~= id then state.orbitals[key] = nil end
+    end
+end
+
+function Core.GrantCyberdyneLicense(saved, turn)
+    local state, failure = Core.Normalize(saved)
+    if not state then return nil, false, failure end
+    if state.cyberdyneLicensed then return state, false, "ALREADY_LICENSED" end
+    state.cyberdyneLicensed = true
+    if turn ~= nil then
+        state.message = "CYBERDYNE_LICENSED"
+        state.messageTurn = turn
+    end
+    return state, true, "APPLIED"
+end
+
 local function Message(state, message, turn)
     state.message = message
     state.messageTurn = turn
@@ -161,7 +211,8 @@ function Core.CanProject(state, projectType, context)
     if state.victory then return false, "VICTORY_ALREADY_EARNED" end
     local city = context.city
     local fundedMilestone = context.completed == true and
-        (training ~= nil or breakthrough ~= nil or action == "CHARTER" or action == "DEPLOY" or action == "NAVIER")
+        (training ~= nil or breakthrough ~= nil or action == "CHARTER" or action == "DEPLOY"
+         or action == "NAVIER" or action == "ORBITAL")
     if not city or (not city.center and context.completed ~= true) then
         return false, "NEEDS_COMPUTE_CENTER"
     end
@@ -171,6 +222,20 @@ function Core.CanProject(state, projectType, context)
     if context.completed ~= true and context.turn ~= nil and state.seenTurn == context.turn
         and state.seenProjects[Core.CityKey(city) .. ":" .. projectType] then
         return false, "PROJECT_ALREADY_COMPLETED_THIS_TURN"
+    end
+    if action == "ORBITAL" then
+        if state.orbitals[Core.CityKey(city)] == city.id then
+            return false, "ORBITAL_ALREADY_LAUNCHED"
+        end
+        if Core.OrbitalCount(state) >= Core.LIMITS.maxOrbitals then
+            return false, "ORBITAL_LIMIT_REACHED"
+        end
+        if not context.completed then
+            if not city.spaceport then return false, "NEEDS_SPACEPORT" end
+            if not city.powered then return false, "NEEDS_POWER" end
+            if state.crisis == "BREACH" then return false, "NEEDS_CONTAINMENT" end
+        end
+        return true, "READY"
     end
     if action ~= "AI" and action ~= "LLM" and state.stage == Stage.NONE then
         return false, "NEEDS_AI"
@@ -324,6 +389,10 @@ function Core.ApplyProject(saved, projectType, context)
         end
         state.mode = "SUPERVISED"
         Message(state, "SUPERVISED", turn)
+    elseif action == "ORBITAL" then
+        local site = Core.CityKey(context.city)
+        state.orbitals[site] = context.city.id
+        Message(state, "ORBITAL_LAUNCHED", turn)
     end
     return state, true, "APPLIED"
 end
@@ -381,6 +450,14 @@ function Core.RefreshProof(state, context)
     state.proofFootprint = footprint
 end
 
+-- Automation without public services erodes Trust from Agentic AI onward:
+-- -1 Trust per 2 unserved automated cities per Standard turn, capped at -3.
+function Core.TrustDrift(stage, crisis, ceded, unservedCities)
+    if (stage or Stage.NONE) < Stage.AGENTIC or crisis == "BREACH" or ceded then return 0 end
+    local count = math.max(0, math.floor(tonumber(unservedCities) or 0))
+    return math.min(3, math.floor(count / 2))
+end
+
 function Core.Tick(saved, context)
     local state, failure = Core.Normalize(saved)
     if not state then return nil, false, failure end
@@ -401,6 +478,11 @@ function Core.Tick(saved, context)
                 else
                     state.control = math.min(100, state.control + 1)
                     state.exposure = math.max(0, state.exposure - 2)
+                end
+                local drift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
+                    context.unservedAutomatedCities)
+                if drift > 0 then
+                    state.trust = math.max(0, state.trust - drift)
                 end
             end
         end
@@ -462,6 +544,11 @@ function Core.Snapshot(state, context)
         victoryReady = state.victory and 1 or 0, warningTurns = warningRemaining,
         status = state.victory and "VICTORY_EARNED" or reason,
         message = state.message, messageTurn = state.messageTurn, breachCount = state.breachCount,
+        orbitals = Core.OrbitalCount(state),
+        cyberdyneLicensed = state.cyberdyneLicensed and 1 or 0,
+        unservedCities = math.max(0, math.floor(tonumber(context.unservedAutomatedCities) or 0)),
+        trustDrift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
+            context.unservedAutomatedCities),
     }
 end
 

@@ -1,4 +1,4 @@
--- SI combat decisively outclasses conventional forces while preserving roles.
+-- SI combat sits +10 to +20 above the strongest native counterparts while preserving roles.
 -- These are additional recruitment choices; existing units are not converted.
 -- One token combines SI capability and an intact local Cyberdyne laboratory.
 INSERT INTO Types (Type, Kind)
@@ -14,12 +14,12 @@ CREATE TEMP TABLE A27_SITemplates
     (UnitType TEXT, BaseType TEXT, StageBuilding TEXT, Cost INTEGER,
      Combat INTEGER, RangedCombat INTEGER);
 INSERT INTO A27_SITemplates VALUES
-('UNIT_A27_SI_VANGUARD', 'UNIT_A27_VANGUARD', 'BUILDING_A27_STAGE_SI', 750, 135, 0),
-('UNIT_A27_SI_SUPPRESSOR', 'UNIT_A27_SUPPRESSOR', 'BUILDING_A27_STAGE_SI', 795, 115, 135),
-('UNIT_A27_SI_AUTONOMOUS_ARMOR', 'UNIT_A27_AUTONOMOUS_ARMOR', 'BUILDING_A27_STAGE_SI', 840, 140, 0),
-('UNIT_A27_SI_HUNTER_INTERCEPTOR', 'UNIT_A27_HUNTER_INTERCEPTOR', 'BUILDING_A27_STAGE_SI', 790, 150, 150),
-('UNIT_A27_SI_AERIAL_HUNTER_KILLER', 'UNIT_A27_AERIAL_HUNTER_KILLER', 'BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE', 860, 135, 0),
-('UNIT_A27_SI_HUNTER_KILLER_TANK', 'UNIT_A27_HUNTER_KILLER_TANK', 'BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE', 990, 145, 0);
+('UNIT_A27_SI_VANGUARD', 'UNIT_A27_VANGUARD', 'BUILDING_A27_RECRUIT_SI', 750, 140, 0),
+('UNIT_A27_SI_SUPPRESSOR', 'UNIT_A27_SUPPRESSOR', 'BUILDING_A27_RECRUIT_SI', 795, 120, 140),
+('UNIT_A27_SI_AUTONOMOUS_ARMOR', 'UNIT_A27_AUTONOMOUS_ARMOR', 'BUILDING_A27_RECRUIT_SI', 840, 148, 0),
+('UNIT_A27_SI_HUNTER_INTERCEPTOR', 'UNIT_A27_HUNTER_INTERCEPTOR', 'BUILDING_A27_RECRUIT_SI', 790, 130, 130),
+('UNIT_A27_SI_AERIAL_HUNTER_KILLER', 'UNIT_A27_AERIAL_HUNTER_KILLER', 'BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE', 860, 136, 0),
+('UNIT_A27_SI_HUNTER_KILLER_TANK', 'UNIT_A27_HUNTER_KILLER_TANK', 'BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE', 990, 150, 0);
 
 INSERT INTO Types (Type, Kind) SELECT UnitType, 'KIND_UNIT' FROM A27_SITemplates;
 INSERT INTO Units
@@ -31,7 +31,7 @@ SELECT
     u.BaseMoves,
     t.Combat,
     t.RangedCombat,
-    u.Range,
+    CASE WHEN t.UnitType='UNIT_A27_SI_HUNTER_INTERCEPTOR' THEN 8 ELSE u.Range END,
     u.Bombard,
     u.Domain,
     u.FormationClass,
@@ -81,10 +81,10 @@ SELECT
     u.ParkCharges,
     u.IgnoreMoves,
     u.TeamVisibility,
-    u.ObsoleteTech,
-    u.ObsoleteCivic,
-    u.MandatoryObsoleteTech,
-    u.MandatoryObsoleteCivic,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
     u.AdvisorType,
     u.EnabledByReligion,
     u.TrackReligion,

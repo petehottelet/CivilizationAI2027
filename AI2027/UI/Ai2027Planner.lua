@@ -19,6 +19,7 @@ P.WEIGHTS = {
 
 -- The district families the planner understands, keyed by the base district type.
 P.DISTRICTS = {
+    DISTRICT_A27_DATACENTER = {yield = "SCIENCE"},
     DISTRICT_CAMPUS = {yield = "SCIENCE"}, DISTRICT_THEATER = {yield = "CULTURE"},
     DISTRICT_COMMERCIAL_HUB = {yield = "GOLD"}, DISTRICT_HARBOR = {yield = "GOLD"},
     DISTRICT_INDUSTRIAL_ZONE = {yield = "PRODUCTION"}, DISTRICT_HOLY_SITE = {yield = "FAITH"},
@@ -35,14 +36,43 @@ P.PROJECTS = {
 -- A human-queued shutdown is the one order the autopilot always leaves in place.
 P.PROTECTED = {PROJECT_A27_SHUTDOWN = true}
 P.TRANSMITTER = "BUILDING_A27_TRANSMISSION_CENTER"
+P.COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 P.RESERVE_FLOOR = 150
+-- The network counts only autonomous cities with an intact, powered Compute Center
+-- (Influence, tiers, leverage and The Velvet Cage share). Its cities therefore favor
+-- the Campus chain, the center itself and fuelled power, and build a transmitter where
+-- it adds a source or extends reach rather than in every city.
+P.NETWORK = {computeCenter = 45, computeChain = 15, power = 35, firstTransmitter = 60,
+    reachTransmitter = 15}
+P.TRANSMIT_RANGE = 8
 
 function P.Weights(directive)
     return P.WEIGHTS[directive] or P.WEIGHTS.BALANCED
 end
 
--- item: kind, name, yields (FOOD=..), housing, amenities, combat, robot, defense, bonus, turns
--- needs: housingRoom, amenityBalance, threatened, hasTransmitter
+-- Network value of an item, independent of the directive.
+function P.NetworkBonus(item, needs)
+    local bonus, network = 0, P.NETWORK
+    if not needs.hasComputeCenter then
+        if item.name == P.COMPUTE_CENTER then bonus = bonus + network.computeCenter end
+        if item.computeChain then bonus = bonus + network.computeChain end
+    end
+    if item.generatesPower and needs.powered == false then bonus = bonus + network.power end
+    -- A transmitter is a source only in a powered Compute Center city.
+    if item.name == P.TRANSMITTER and needs.hasComputeCenter then
+        if (needs.networkTransmitters or 0) == 0 then
+            bonus = bonus + network.firstTransmitter
+        elseif (needs.transmitterDistance or 0) > P.TRANSMIT_RANGE then
+            bonus = bonus + network.reachTransmitter
+        end
+    end
+    return bonus
+end
+
+-- item: kind, name, yields (FOOD=..), housing, amenities, combat, robot, defense, bonus, turns,
+--   computeChain, generatesPower
+-- needs: housingRoom, amenityBalance, threatened, hasComputeCenter, powered,
+--   networkTransmitters, transmitterDistance
 function P.Score(item, needs, directive)
     local weights = P.Weights(directive)
     needs = needs or {}
@@ -67,7 +97,7 @@ function P.Score(item, needs, directive)
         value = value + item.amenities * weights.AMENITY * pressure
     end
     if item.defense and needs.threatened then value = value + 30 end
-    if item.name == P.TRANSMITTER and not needs.hasTransmitter then value = value + 60 end
+    value = value + P.NetworkBonus(item, needs)
     return value / math.sqrt(math.max(1, item.turns or 1))
 end
 

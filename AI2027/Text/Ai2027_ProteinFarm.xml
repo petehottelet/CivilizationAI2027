@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_DISTRICT_A27_PROTEIN_FARM_NAME" Language="en_US"><Text>Protein Farm</Text></Row>
+    <Row Tag="LOC_DISTRICT_A27_PROTEIN_FARM_DESCRIPTION" Language="en_US"><Text>Industrial food district unlocked by Chemistry. Provides +4 [ICON_Food] Food, plus +4 more when its included cultivation core is fully powered. Requires 2 [ICON_Power] Power and costs 3 [ICON_Gold] Gold per turn. One per city; does not count toward the population district limit. Pillaging suspends all Food from the facility until repaired. No Datacenter or AI research required.</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_PROTEIN_FARM_CORE_NAME" Language="en_US"><Text>Protein Cultivation Core</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_PROTEIN_FARM_CORE_DESCRIPTION" Language="en_US"><Text>Included with the Protein Farm. Provides +4 [ICON_Food] Food and an additional +4 [ICON_Food] Food when fully powered. Requires 2 [ICON_Power] Power. Cannot be constructed or purchased separately.</Text></Row>
+    <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_PROTEIN_FARM_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Sealed cultivation halls turn carefully managed feedstocks into insect and microbial protein. Ventilation, sanitation and processing equipment make the farm an industrial source of food, with output increased by reliable electrical power. The yellow service airlocks separate the clean cultivation spaces from the dusty utility yard.</Text></Row>
+  </LocalizedText>
+</GameData>

@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AssetObjects..GameDependencyData>
+  <ID>
+    <name text="AI2027 Protein Farm District" />
+    <id text="6c2f91a4-7b18-4d3e-a202-0923c0902028" />
+  </ID>
+  <RequiredGameArtIDs>
+    <Element>
+      <name text="Civ6" />
+      <id text="cb2f71b7-843e-4af3-9ca7-992acda9c195" />
+    </Element>
+    <Element>
+      <name text="Expansion2" />
+      <id text="b1b63999-6b16-4dd2-a5b6-eb19794aa8ca" />
+    </Element>
+  </RequiredGameArtIDs>
+  <SystemDependencies>
+    <Element>
+      <ConsumerName text="Landmarks" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+        <Element text="Buildings.artdef" />
+        <Element text="Landmarks.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies>
+        <Element text="TileBase" />
+      </LibraryDependencies>
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="StrategicView_Sprite" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+  </SystemDependencies>
+  <ArtDefDependencies>
+    <Element>
+      <ArtDefPath text="Districts.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="Buildings.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="Buildings.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="Landmarks.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="Landmarks.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+  </ArtDefDependencies>
+  <LibraryDependencies>
+    <Element>
+      <LibraryName text="TileBase" />
+      <PackageDependencies>
+        <Element text="a27_protein_farm.blp" />
+      </PackageDependencies>
+    </Element>
+  </LibraryDependencies>
+</AssetObjects..GameDependencyData>

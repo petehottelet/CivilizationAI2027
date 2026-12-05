@@ -456,9 +456,16 @@ function A.Tick(saved, main, context)
     end
     if state.phase == "CEDED" then
         table.sort(footprint)
-        local signature = table.concat(footprint, ";")
-        if signature ~= state.proofFootprint then state.hold = 0 end
-        state.proofFootprint = signature
+        local currentMembers = {}
+        for _, member in ipairs(footprint) do currentMembers[member] = true end
+        -- Losing a counted city or subverted rival interrupts the proof, while
+        -- organic network expansion during Ceded administration does not reset it.
+        if state.proofFootprint ~= "" then
+            for previous in string.gmatch(state.proofFootprint, "[^;]+") do
+                if not currentMembers[previous] then state.hold = 0; break end
+            end
+        end
+        state.proofFootprint = table.concat(footprint, ";")
         local qualifies = (main.stage or 0) >= A.SI_STAGE and state.tier >= 3
             and state.share >= A.RULES.autopiaShare and context.victoryEnabled ~= false
         state.hold = qualifies and state.hold + 1 or 0
