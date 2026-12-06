@@ -41,6 +41,10 @@
             <name text="AI 2027 Light Infantry Art" />
             <id text="0ec54b65-6230-49c2-a7d6-d64b9ede6d74" />
         </Element>
+        <Element>
+            <name text="AI 2027 2P4C Art" />
+            <id text="10ded4e5-887e-4eec-8e27-12636239b89f" />
+        </Element>
     </RequiredGameArtIDs>
     <SystemDependencies>
         <Element>
@@ -86,7 +90,6 @@
                 <Element text="a27_suppressor.blp" />
                 <Element text="a27_endoskeleton.blp" />
                 <Element text="a27_coordination_frame.blp" />
-                <Element text="a27_hypebot.blp" />
                 <Element text="a27_si_suppressor.blp" />
                 <Element text="a27_remote_armor.blp" />
                 <Element text="a27_humanoid.blp" />

@@ -740,7 +740,7 @@
                                         <m_ParamName text="Count" />
                                     </Element>
                                     <Element class="AssetObjects..ArtDefReferenceValue">
-                                        <m_ElementName text="A27_a27_precision_drone" />
+                                        <m_ElementName text="A27_a27_precision_drone_vtol" />
                                         <m_RootCollectionName text="UnitMemberTypes" />
                                         <m_ArtDefPath text="PrecisionDrone.artdef" />
                                         <m_CollectionIsLocked>true</m_CollectionIsLocked>
@@ -996,9 +996,9 @@
                                         <m_ParamName text="Count" />
                                     </Element>
                                     <Element class="AssetObjects..ArtDefReferenceValue">
-                                        <m_ElementName text="A27_a27_nanobot_swarm" />
+                                        <m_ElementName text="A27_a27_adi_swarm" />
                                         <m_RootCollectionName text="UnitMemberTypes" />
-                                        <m_ArtDefPath text="NanobotSwarm.artdef" />
+                                        <m_ArtDefPath text="ADISwarm.artdef" />
                                         <m_CollectionIsLocked>true</m_CollectionIsLocked>
                                         <m_TemplateName text="Units" />
                                         <m_ParamName text="Type" />
@@ -2788,11 +2788,11 @@
                                         <m_ParamName text="Count" />
                                     </Element>
                                     <Element class="AssetObjects..ArtDefReferenceValue">
-                                        <m_ElementName text="A27_a27_hypebot" />
+                                        <m_ElementName text="A27_a27_2p4c" />
                                         <m_RootCollectionName text="UnitMemberTypes" />
-                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_ArtDefPath text="2P4C.artdef" />
                                         <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                                        <m_TemplateName text="" />
+                                        <m_TemplateName text="Units" />
                                         <m_ParamName text="Type" />
                                     </Element>
                                 </m_Values>
@@ -6358,125 +6358,6 @@
                 <m_Fields>
                     <m_Values>
                         <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="A27_Move_hypebot" />
-                            <m_RootCollectionName text="UnitMovementTypes" />
-                            <m_ArtDefPath text="Units.artdef" />
-                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                            <m_TemplateName text="" />
-                            <m_ParamName text="Movement" />
-                        </Element>
-                        <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="NoCombat" />
-                            <m_RootCollectionName text="MemberCombat" />
-                            <m_ArtDefPath text="Units.artdef" />
-                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                            <m_TemplateName text="" />
-                            <m_ParamName text="Combat" />
-                        </Element>
-                        <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="METAL" />
-                            <m_RootCollectionName text="MaterialTypes" />
-                            <m_ArtDefPath text="VFX.artdef" />
-                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                            <m_TemplateName text="" />
-                            <m_ParamName text="VFXMaterialType" />
-                        </Element>
-                        <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="METAL" />
-                            <m_RootCollectionName text="MaterialTypes" />
-                            <m_ArtDefPath text="VFX.artdef" />
-                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                            <m_TemplateName text="" />
-                            <m_ParamName text="VFXWeaponImpact" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="ImpactHeightOverride" />
-                        </Element>
-                    </m_Values>
-                </m_Fields>
-                <m_ChildCollections>
-                    <Element>
-                        <m_CollectionName text="Cultures" />
-                        <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                        <Element>
-                            <m_Fields>
-                                <m_Values />
-                            </m_Fields>
-                            <m_ChildCollections>
-                                <Element>
-                                    <m_CollectionName text="Variations" />
-                                    <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                                    <Element>
-                                        <m_Fields>
-                                            <m_Values>
-                                                <Element class="AssetObjects..FloatValue">
-                                                    <m_fValue>1.000000</m_fValue>
-                                                    <m_ParamName text="Scale" />
-                                                </Element>
-                                                <Element class="AssetObjects..BoolValue">
-                                                    <m_bValue>false</m_bValue>
-                                                    <m_ParamName text="IsAttachment" />
-                                                </Element>
-                                            </m_Values>
-                                        </m_Fields>
-                                        <m_ChildCollections>
-                                            <Element>
-                                                <m_CollectionName text="Attachments" />
-                                                <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                                                <Element>
-                                                    <m_Fields>
-                                                        <m_Values>
-                                                            <Element class="AssetObjects..StringValue">
-                                                                <m_Value text="Root" />
-                                                                <m_ParamName text="Point" />
-                                                            </Element>
-                                                            <Element class="AssetObjects..ArtDefReferenceValue">
-                                                                <m_ElementName text="USE_CIV_COLOR" />
-                                                                <m_RootCollectionName text="UnitTintTypes" />
-                                                                <m_ArtDefPath text="Units.artdef" />
-                                                                <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                                                                <m_TemplateName text="" />
-                                                                <m_ParamName text="Tint" />
-                                                            </Element>
-                                                        </m_Values>
-                                                    </m_Fields>
-                                                    <m_ChildCollections>
-                                                        <Element>
-                                                            <m_CollectionName text="Bins" />
-                                                            <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                                                            <Element>
-                                                                <m_Fields>
-                                                                    <m_Values />
-                                                                </m_Fields>
-                                                                <m_ChildCollections />
-                                                                <m_Name text="A27Units/a27_hypebot" />
-                                                                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                                                            </Element>
-                                                        </Element>
-                                                    </m_ChildCollections>
-                                                    <m_Name text="Root" />
-                                                    <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                                                </Element>
-                                            </Element>
-                                        </m_ChildCollections>
-                                        <m_Name text="A" />
-                                        <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                                    </Element>
-                                </Element>
-                            </m_ChildCollections>
-                            <m_Name text="Any" />
-                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                        </Element>
-                    </Element>
-                </m_ChildCollections>
-                <m_Name text="A27_a27_hypebot" />
-                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-            </Element>
-            <Element>
-                <m_Fields>
-                    <m_Values>
-                        <Element class="AssetObjects..ArtDefReferenceValue">
                             <m_ElementName text="A27_Move_remote_armor" />
                             <m_RootCollectionName text="UnitMovementTypes" />
                             <m_ArtDefPath text="Units.artdef" />
@@ -8166,62 +8047,6 @@
                                                     <m_Fields>
                                                         <m_Values>
                                                             <Element class="AssetObjects..BLPEntryValue">
-                                                                <m_EntryName text="a27_hypebot" />
-                                                                <m_XLPClass text="Unit" />
-                                                                <m_XLPPath text="a27_hypebot.xlp" />
-                                                                <m_BLPPackage text="a27_hypebot" />
-                                                                <m_LibraryName text="Unit" />
-                                                                <m_ParamName text="Asset" />
-                                                            </Element>
-                                                            <Element class="AssetObjects..FloatValue">
-                                                                <m_fValue>1.000000</m_fValue>
-                                                                <m_ParamName text="Scale" />
-                                                            </Element>
-                                                        </m_Values>
-                                                    </m_Fields>
-                                                    <m_ChildCollections />
-                                                    <m_Name text="a27_hypebot" />
-                                                    <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                                                </Element>
-                                            </Element>
-                                        </m_ChildCollections>
-                                        <m_Name text="Any" />
-                                        <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                                    </Element>
-                                </Element>
-                            </m_ChildCollections>
-                            <m_Name text="a27_hypebot" />
-                            <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-                        </Element>
-                        <Element>
-                            <m_Fields>
-                                <m_Values />
-                            </m_Fields>
-                            <m_ChildCollections>
-                                <Element>
-                                    <m_CollectionName text="Cultures" />
-                                    <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                                    <Element>
-                                        <m_Fields>
-                                            <m_Values>
-                                                <Element class="AssetObjects..ArtDefReferenceValue">
-                                                    <m_ElementName text="USE_CIV_COLOR" />
-                                                    <m_RootCollectionName text="UnitTintTypes" />
-                                                    <m_ArtDefPath text="Units.artdef" />
-                                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                                                    <m_TemplateName text="" />
-                                                    <m_ParamName text="Tint" />
-                                                </Element>
-                                            </m_Values>
-                                        </m_Fields>
-                                        <m_ChildCollections>
-                                            <Element>
-                                                <m_CollectionName text="Assets" />
-                                                <m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-                                                <Element>
-                                                    <m_Fields>
-                                                        <m_Values>
-                                                            <Element class="AssetObjects..BLPEntryValue">
                                                                 <m_EntryName text="a27_si_suppressor" />
                                                                 <m_XLPClass text="Unit" />
                                                                 <m_XLPPath text="a27_si_suppressor.xlp" />
@@ -9502,83 +9327,6 @@
                 </m_Fields>
                 <m_ChildCollections />
                 <m_Name text="A27_Move_coordination_frame" />
-                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-            </Element>
-            <Element>
-                <m_Fields>
-                    <m_Values>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.040000</m_fValue>
-                            <m_ParamName text="EaseIn" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.040000</m_fValue>
-                            <m_ParamName text="EaseOut" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>3.083846</m_fValue>
-                            <m_ParamName text="TotalTime" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="MemberDelay" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.150000</m_fValue>
-                            <m_ParamName text="RowDelay" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="Roll" />
-                        </Element>
-                        <Element class="AssetObjects..IntValue">
-                            <m_nValue>1</m_nValue>
-                            <m_ParamName text="Subdivisions" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="FlyingHeight" />
-                        </Element>
-                        <Element class="AssetObjects..BoolValue">
-                            <m_bValue>false</m_bValue>
-                            <m_ParamName text="CanHover" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.200000</m_fValue>
-                            <m_ParamName text="RunStopTime" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.100000</m_fValue>
-                            <m_ParamName text="RunStartTime" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="MaxWaterDepth" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="JumpHeight" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="JumpStopTime" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="JumpTotalTime" />
-                        </Element>
-                        <Element class="AssetObjects..IntValue">
-                            <m_nValue>1</m_nValue>
-                            <m_ParamName text="JumpSubdivisions" />
-                        </Element>
-                        <Element class="AssetObjects..FloatValue">
-                            <m_fValue>0.000000</m_fValue>
-                            <m_ParamName text="JumpLeadTime" />
-                        </Element>
-                    </m_Values>
-                </m_Fields>
-                <m_ChildCollections />
-                <m_Name text="A27_Move_hypebot" />
                 <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
             </Element>
             <Element>

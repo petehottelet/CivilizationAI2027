@@ -16,23 +16,32 @@ end
 
 local function ScoreRoutes(record, world)
     local ownCompute = E.Compute(record)
+    local ownStage = record.main and record.main.stage or 0
     local totalCompute, maxRivalCompute = 0, 0
-    local anyWar, metPeaceful = false, 0
+    local anyWar, rivals, metPeaceful, metPeacefulLower = false, 0, 0, 0
     for _, otherID in ipairs(world.ids) do
         local other = world.players[otherID]
         if other and not other.city01 then
             local comp = E.Compute(other)
             totalCompute = totalCompute + comp
             if other.team ~= record.team then
+                rivals = rivals + 1
                 if comp > maxRivalCompute then maxRivalCompute = comp end
                 if record.wars and record.wars[otherID] then
                     anyWar = true
                 elseif record.met and record.met[otherID] then
                     metPeaceful = metPeaceful + 1
+                    local otherStage = other.main and other.main.stage or 0
+                    if otherStage < ownStage then
+                        metPeacefulLower = metPeacefulLower + 1
+                    end
                 end
             end
         end
     end
+    local rivalBase = math.max(1, rivals)
+    local peaceShare = metPeaceful / rivalBase
+    local clientShare = metPeacefulLower / rivalBase
     local computeShare = totalCompute > 0 and (ownCompute * 100 / totalCompute) or 0
     local leadRatio = maxRivalCompute > 0 and (ownCompute * 100 / maxRivalCompute)
         or (ownCompute > 0 and 150 or 100)
@@ -46,14 +55,14 @@ local function ScoreRoutes(record, world)
     local deficitBonus = (behindLeader and maxRivalCompute > 0)
         and math.min(35, math.floor((maxRivalCompute - ownCompute) * 50 / maxRivalCompute)) or 0
     local scores = {
-        GRACE = trust * 0.65 + control * 0.45 + math.min(6, cities) * 5 + (anyWar and -25 or 10),
-        AWARENESS = (leadRatio >= 100 and (leadRatio - 80) * 0.9 or 0)
-            + computeShare * 0.8 + (anyWar and 40 or 0),
-        CURSE = metPeaceful * 22 + math.min(45, math.floor(gold / 25)) + (anyWar and -25 or 5),
+        GRACE = trust * 0.55 + control * 0.35 + math.min(6, cities) * 3.5 + (anyWar and -14 or 7),
+        AWARENESS = (leadRatio >= 90 and (leadRatio - 65) * 0.85 or 0)
+            + computeShare * 1.1 + (anyWar and 26 or 12),
+        CURSE = clientShare * 66 + math.min(45, math.floor(gold / 25)) + (anyWar and -10 or 12),
         ACCORD = (not anyWar and behindLeader)
-            and (45 + metPeaceful * 14 + deficitBonus)
-            or (not anyWar and 20 or -30),
-        CAGE = 62 + (control < 55 and (55 - control) * 0.8 or 0)
+            and (28 + peaceShare * 30 + deficitBonus)
+            or (not anyWar and 20 or -15),
+        CAGE = 56 + (control < 55 and (55 - control) * 0.8 or 0)
             + (exposure >= 25 and (exposure - 20) * 0.6 or 0)
             + (trust < 40 and (40 - trust) * 0.5 or 0),
     }
@@ -162,6 +171,9 @@ function S.Project(main, state, autonomy, context)
     local city, lead, route = context.city, Core.SameCity(context.city, main.lab), state.route
     local function Available(project)
         if E.PROJECTS[project] then return E.CanProject(state, main, project, context) end
+        if A27Terafab and A27Terafab.PROJECTS[project] then
+            return A27Terafab.CanProject(context.terafab, main, state, project, context)
+        end
         if project == Auto.GRANT or project == Auto.SHUTDOWN then return Auto.CanProject(autonomy, main, project, context) end
         return Core.CanProject(main, project, context)
     end
@@ -182,7 +194,8 @@ function S.Project(main, state, autonomy, context)
     elseif lead and main.stage == 2 then Want("TRAIN_AGI") end
     if main.stage >= 3 then
         if state.sponsor >= 0 then
-            if state.inspected < 0 or context.turn - state.inspected >= E.Scale(E.RULES.inspection / 2, context.speed) then
+            local inspectTurns = context.verifiedSilicon and E.RULES.verifiedInspection or E.RULES.inspection
+            if state.inspected < 0 or context.turn - state.inspected >= E.Scale(inspectTurns / 2, context.speed) then
                 Want("OPEN_INSPECTION")
             end
             Want("VERIFIABLE_ALIGNMENT")
@@ -192,6 +205,17 @@ function S.Project(main, state, autonomy, context)
         if route == "AWARENESS" then Want("SECURE_COMPUTE"); Want("NATIONAL_MANDATE")
         elseif route == "CURSE" then Want("COMPUTE_EXCHANGE")
         elseif route == "GRACE" then Want("CHARTER"); Want("PUBLIC_DEPLOYMENT") end
+        if route == "GRACE" or route == "ACCORD" then Want("FAB_VERIFIED")
+        else Want("FAB_FRONTIER") end
+        local activeHold = (route == "GRACE" and (main.hold or 0) > 0)
+            or (route == "CAGE" and (autonomy.hold or 0) > 0)
+            or ((state.holds and state.holds[route] or 0) > 0)
+        local exposureRoom = (route == "GRACE"
+                and main.exposure <= Core.LIMITS.exposure - E.RULES.relayExposure)
+            or (route == "AWARENESS" and main.exposure <= 20 - E.RULES.relayExposure)
+            or ((route == "CURSE" or route == "ACCORD" or route == "CAGE")
+                and main.exposure < Core.LIMITS.warningExposure - E.RULES.relayExposure)
+        if activeHold and exposureRoom then Want("ORBITAL_PROOF_RELAY") end
         if lead and route ~= "CAGE" and main.trust < (route == "ACCORD" and 65 or 75) then Want("AUDIT") end
     end
     for _, project in ipairs(candidates) do if Available(project) then return project end end

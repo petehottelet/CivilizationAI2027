@@ -309,6 +309,28 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
 ('BUILDING_RESEARCH_LAB', 'A27_RESEARCH_LAB_COMPUTE');
 
+-- Nanotechnology: each powered Datacenter Core gains +1 Compute per turn.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('A27_PLAYER_HAS_NANOTECHNOLOGY', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('A27_PLAYER_HAS_NANOTECHNOLOGY', 'TechnologyType', 'TECH_NANOTECHNOLOGY');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('A27_CITY_HAS_POWERED_DATACENTER_NANOTECH', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('A27_CITY_HAS_POWERED_DATACENTER_NANOTECH', 'A27_CITY_HAS_COMPUTE_CENTER'),
+('A27_CITY_HAS_POWERED_DATACENTER_NANOTECH', 'A27_CITY_POWERED'),
+('A27_CITY_HAS_POWERED_DATACENTER_NANOTECH', 'A27_PLAYER_HAS_NANOTECHNOLOGY');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('A27_NANOTECH_COMPUTE', 'MODIFIER_SINGLE_CITY_ADJUST_FREE_RESOURCE_EXTRACTION',
+ 'A27_CITY_HAS_POWERED_DATACENTER_NANOTECH');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('A27_NANOTECH_COMPUTE', 'ResourceType', 'RESOURCE_A27_COMPUTE'),
+('A27_NANOTECH_COMPUTE', 'Amount', 1);
+INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
+('BUILDING_A27_COMPUTE_CENTER', 'A27_NANOTECH_COMPUTE');
+UPDATE Technologies SET Description = 'LOC_TECH_A27_NANOTECHNOLOGY_DESCRIPTION'
+WHERE TechnologyType = 'TECH_NANOTECHNOLOGY';
+
 -- Hide victory-only space projects while the native Science Victory is disabled.
 -- Gameplay grants BUILDING_A27_SPACE_RACE_ENABLED to Spaceport cities only when VICTORY_TECHNOLOGY is enabled.
 UPDATE Projects SET RequiredBuilding = 'BUILDING_A27_SPACE_RACE_ENABLED'

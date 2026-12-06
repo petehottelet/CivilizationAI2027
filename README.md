@@ -6,7 +6,7 @@
     <a href="#requirements"><img src="assets/badges/gathering-storm.svg" alt="Requires Gathering Storm" width="108" height="20"></a>
     <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT" width="82" height="20"></a>
   </p>
-  <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="https://civ2027.com/install-agent.txt">Install with your agent</a></p>
+  <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="INSTALL.md">Install with your agent</a></p>
 </div>
 
 A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
@@ -43,6 +43,8 @@ updated Light Infantry. Replicant and SI Vanguard are absent from recruitment.
 City 01, infrastructure and unit models include updated geometry and animations.
 Their appearance still needs fresh-game visual verification.
 
+Chip Terafab unlocks the Frontier Wafers and Verified Silicon projects. First Silicon has new Historic Moment artwork. CAT-9 has an articulated armored head with pupil-free violet lenses. 2P4C tours as a holographic performer, and ADI Swarm fills the heavy-bomber slot.
+
 ## Install
 
 1. Close Civilization VI. Download this repository using **Code → Download ZIP**,
@@ -60,9 +62,7 @@ For an update, back up the existing AI2027 folder outside Mods before replacing
 it. Do not merge different versions or change other mods, settings or saves.
 No compiler, package manager or executable installer is needed.
 
-You can also give [the website](https://civ2027.com/) to an agent with access to
-your computer. Its installation guide explains downloading, verifying, installing
-and enabling the mod. The agent must report activation separately from file copying.
+Use the [installation guide](INSTALL.md) for step-by-step installation and verification.
 
 ## Verify the download
 

@@ -34,18 +34,20 @@ P.PROJECTS = {
     PROJECT_A27_TRAIN_AGI = 45, PROJECT_A27_TRAIN_SI = 70,
     PROJECT_A27_RECURSIVE_IMPROVEMENT = 55, PROJECT_A27_LAUNCH_ORBITAL_DATACENTER = 40,
     PROJECT_A27_PUBLIC_DEPLOYMENT = 22, PROJECT_A27_DELEGATE = 18,
+    PROJECT_A27_FAB_FRONTIER = 14,
 }
 -- A human-queued shutdown is the one order the autopilot always leaves in place.
 P.PROTECTED = {PROJECT_A27_SHUTDOWN = true}
 P.TRANSMITTER = "BUILDING_A27_TRANSMISSION_CENTER"
 P.COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
+P.TERAFAB = "BUILDING_A27_TERAFAB"
 P.RESERVE_FLOOR = 150
 -- The network counts only autonomous cities with an intact, powered Compute Center
 -- (Influence, tiers, leverage and The Velvet Cage share). Its cities therefore favor
 -- the Datacenter district, the Core itself and power, and build a transmitter where
 -- it adds a source or extends reach rather than in every city.
 P.NETWORK = {computeCenter = 45, computeChain = 15, power = 35, firstTransmitter = 60,
-    reachTransmitter = 15}
+    reachTransmitter = 15, terafab = 6}
 P.TRANSMIT_RANGE = 8
 
 function P.Weights(directive)
@@ -67,6 +69,9 @@ function P.NetworkBonus(item, needs)
         elseif (needs.transmitterDistance or 0) > P.TRANSMIT_RANGE then
             bonus = bonus + network.reachTransmitter
         end
+    end
+    if item.name == P.TERAFAB and needs.hasFactory and (needs.terafabCoresInRange or 0) > 0 then
+        bonus = bonus + network.terafab
     end
     return bonus
 end

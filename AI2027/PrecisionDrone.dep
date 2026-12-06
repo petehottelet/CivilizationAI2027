@@ -38,7 +38,7 @@
 		<Element>
 			<LibraryName text="Unit"/>
 			<PackageDependencies>
-				<Element text="a27_precision_drone.blp"/>
+				<Element text="a27_precision_drone_vtol.blp"/>
 			</PackageDependencies>
 		</Element>
 	</LibraryDependencies>

@@ -8,6 +8,8 @@ INSERT INTO Types (Type, Kind)
 SELECT 'PROJECT_A27_' || Suffix, 'KIND_PROJECT' FROM A27_EndingProjects
 UNION ALL SELECT 'BUILDING_A27_CAN_' || Suffix, 'KIND_BUILDING' FROM A27_EndingProjects;
 INSERT INTO Types (Type, Kind) VALUES
+('PROJECT_A27_ORBITAL_PROOF_RELAY', 'KIND_PROJECT'),
+('BUILDING_A27_CAN_ORBITAL_PROOF_RELAY', 'KIND_BUILDING'),
 ('BUILDING_A27_CAN_CHARTER', 'KIND_BUILDING'),
 ('BUILDING_A27_SECURED_COMPUTE', 'KIND_BUILDING'),
 ('BUILDING_A27_LICENSED_COMPUTE', 'KIND_BUILDING'),
@@ -17,13 +19,21 @@ INSERT INTO Types (Type, Kind) VALUES
 INSERT INTO Buildings (BuildingType, Name, Description, Cost, PrereqDistrict, InternalOnly)
 SELECT Type, 'LOC_' || Type || '_NAME', 'LOC_A27_MARKER_DESCRIPTION', 1, 'DISTRICT_CITY_CENTER', 1
 FROM Types WHERE Type IN (SELECT 'BUILDING_A27_CAN_' || Suffix FROM A27_EndingProjects)
-OR Type IN ('BUILDING_A27_CAN_CHARTER', 'BUILDING_A27_SECURED_COMPUTE', 'BUILDING_A27_LICENSED_COMPUTE');
+OR Type IN ('BUILDING_A27_CAN_CHARTER', 'BUILDING_A27_CAN_ORBITAL_PROOF_RELAY', 'BUILDING_A27_SECURED_COMPUTE', 'BUILDING_A27_LICENSED_COMPUTE');
 INSERT INTO Projects (ProjectType, Name, ShortName, Description, Cost, PrereqTech,
     PrereqDistrict, RequiredBuilding, MaxPlayerInstances, AdvisorType)
 SELECT 'PROJECT_A27_' || Suffix, 'LOC_' || 'PROJECT_A27_' || Suffix || '_NAME',
     'LOC_' || 'PROJECT_A27_' || Suffix || '_NAME', 'LOC_' || 'PROJECT_A27_' || Suffix || '_DESCRIPTION',
     Cost, 'TECH_ROBOTICS', 'DISTRICT_A27_DATACENTER', 'BUILDING_A27_CAN_' || Suffix, OnceOnly, 'ADVISOR_TECHNOLOGY'
 FROM A27_EndingProjects;
+-- Offworld Mission Spaceport relay: shortens the civ's AI ending hold by 1 Standard turn (min 6)
+-- at the cost of +5 Exposure; buildable up to three times while any AI ending is enabled.
+INSERT INTO Projects (ProjectType, Name, ShortName, Description, Cost, PrereqTech,
+    PrereqDistrict, RequiredBuilding, MaxPlayerInstances, AdvisorType)
+VALUES ('PROJECT_A27_ORBITAL_PROOF_RELAY', 'LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME',
+    'LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME', 'LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION',
+    600, 'TECH_OFFWORLD_MISSION', 'DISTRICT_SPACEPORT', 'BUILDING_A27_CAN_ORBITAL_PROOF_RELAY',
+    3, 'ADVISOR_TECHNOLOGY');
 INSERT INTO ProjectPrereqs (ProjectType, PrereqProjectType, MinimumPlayerInstances)
 SELECT 'PROJECT_A27_' || Suffix, 'PROJECT_A27_TRAIN_AGI', 1 FROM A27_EndingProjects;
 INSERT INTO Project_ResourceCosts (ProjectType, ResourceType, StartProductionCost) VALUES
@@ -32,6 +42,7 @@ INSERT INTO Project_ResourceCosts (ProjectType, ResourceType, StartProductionCos
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
 SELECT 'A27_MajorProjects', 'PROJECT_A27_' || Suffix, 1, 80 FROM A27_EndingProjects;
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
+('A27_MajorProjects', 'PROJECT_A27_ORBITAL_PROOF_RELAY', 1, 70),
 ('A27_MajorProjects', 'PROJECT_A27_GRANT_AUTONOMY', 1, 80),
 ('A27_MajorProjects', 'PROJECT_A27_SHUTDOWN', 1, 80),
 ('A27_MajorProjects', 'PROJECT_A27_RELOCATE_LAB', 1, 80),
@@ -58,3 +69,68 @@ SELECT Type, 'LOC_' || Type || '_NAME', 'LOC_' || Type || '_BLURB', 'LOC_' || Ty
     'ICON_' || Type, 'A27_VICTORY_MANUAL_ONLY', 1, 90, 0
 FROM Types WHERE Type IN ('VICTORY_A27_AWARENESS', 'VICTORY_A27_CURSE', 'VICTORY_A27_ACCORD');
 DROP TABLE A27_EndingProjects;
+
+-- Native victory strategies for all five AI race endings, sharing one set of
+-- ordinary research and production priority lists so science-minded opponents
+-- still have an active late-game victory strategy while Science Victory is off.
+INSERT INTO Strategies (StrategyType, VictoryType, NumConditionsNeeded) VALUES
+('VICTORY_STRATEGY_A27_INTELLIGENCE', 'VICTORY_A27_INTELLIGENCE', 3),
+('VICTORY_STRATEGY_A27_AWARENESS', 'VICTORY_A27_AWARENESS', 3),
+('VICTORY_STRATEGY_A27_CURSE', 'VICTORY_A27_CURSE', 3),
+('VICTORY_STRATEGY_A27_AUTOPIA', 'VICTORY_A27_AUTOPIA', 3),
+('VICTORY_STRATEGY_A27_ACCORD', 'VICTORY_A27_ACCORD', 3);
+
+CREATE TEMP TABLE A27_StrategyConditionTemplates (
+    ConditionFunction TEXT,
+    ThresholdValue INTEGER,
+    Disqualifier INTEGER
+);
+INSERT INTO A27_StrategyConditionTemplates VALUES
+('Is Industrial', 0, 0),
+('Good Tech City', 2, 0),
+('Has Tech Lead', 33, 0),
+('Lags Military', 25, 0),
+('Has Science Wonders', 1, 0),
+('Is Not Major', 0, 1);
+
+INSERT INTO StrategyConditions (StrategyType, ConditionFunction, ThresholdValue, Disqualifier)
+SELECT s.StrategyType, c.ConditionFunction, c.ThresholdValue, c.Disqualifier
+FROM Strategies s
+CROSS JOIN A27_StrategyConditionTemplates c
+WHERE s.StrategyType LIKE 'VICTORY_STRATEGY_A27_%';
+DROP TABLE A27_StrategyConditionTemplates;
+
+INSERT INTO AiListTypes (ListType) VALUES
+('A27_AiRaceYields'),
+('A27_AiRaceDistricts'),
+('A27_AiRaceBuildings'),
+('A27_AiRaceTechnologies'),
+('A27_AiRaceProjects');
+
+INSERT INTO AiLists (ListType, LeaderType, System) VALUES
+('A27_AiRaceYields', NULL, 'Yields'),
+('A27_AiRaceDistricts', NULL, 'Districts'),
+('A27_AiRaceBuildings', NULL, 'Buildings'),
+('A27_AiRaceTechnologies', NULL, 'Technologies'),
+('A27_AiRaceProjects', NULL, 'Projects');
+
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
+('A27_AiRaceYields', 'YIELD_SCIENCE', 1, 35),
+('A27_AiRaceDistricts', 'DISTRICT_A27_DATACENTER', 1, 90),
+('A27_AiRaceBuildings', 'BUILDING_A27_COMPUTE_CENTER', 1, 95),
+('A27_AiRaceBuildings', 'BUILDING_RESEARCH_LAB', 1, 60),
+('A27_AiRaceTechnologies', 'TECH_COMPUTERS', 1, 70),
+('A27_AiRaceTechnologies', 'TECH_TELECOMMUNICATIONS', 1, 70),
+('A27_AiRaceTechnologies', 'TECH_ROBOTICS', 1, 80),
+('A27_AiRaceTechnologies', 'TECH_ADVANCED_AI', 1, 85),
+('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_AI', 1, 100),
+('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_AGENTIC', 1, 100),
+('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_AGI', 1, 100),
+('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_SI', 1, 100);
+
+INSERT INTO Strategy_Priorities (StrategyType, ListType)
+SELECT s.StrategyType, l.ListType
+FROM Strategies s
+CROSS JOIN AiListTypes l
+WHERE s.StrategyType LIKE 'VICTORY_STRATEGY_A27_%'
+  AND l.ListType LIKE 'A27_AiRace%';

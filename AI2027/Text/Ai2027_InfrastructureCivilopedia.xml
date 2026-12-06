@@ -41,7 +41,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_RESOURCES_PAGE_RESOURCE_A27_COMPUTE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Compute is a stockpiled strategic resource synthesized by powered Datacenter Cores. It does not appear on map tiles and needs no mine or other resource improvement. A powered Core supplies 2 Compute per turn; Agentic AI, AGI and SI automation raise the total to 3, 4 and 6 respectively while their benefits are active. An operational Orbital Datacenter adds another 3 per turn. A Campus Research Lab in a city with a powered Datacenter Core adds 1 Compute per turn.</Text>
+            <Text>Compute is a stockpiled strategic resource synthesized by powered Datacenter Cores. It does not appear on map tiles and needs no mine or other resource improvement. A powered Core supplies 2 Compute per turn; Agentic AI, AGI and SI automation raise the total to 3, 4 and 6 respectively while their benefits are active. An operational Orbital Datacenter adds another 3 per turn. A Campus Research Lab in a city with a powered Datacenter Core adds 1 Compute per turn, Nanotechnology adds 1 per powered Core, and an operational Chip Terafab supplies 1 Compute per turn (or 2 with Frontier Wafers) to up to 4 powered Datacenter Core cities within 6 tiles of its Industrial Zone.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_RESOURCES_PAGE_RESOURCE_A27_COMPUTE_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Accumulate Compute to fund frontier training, advanced AI buildings and selected research projects. Some buildings also consume it each turn. Protect your power supply and compare ongoing consumption with income before expanding. Compute is not a fuel and does not generate Power.</Text>
@@ -166,11 +166,20 @@
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Research Satellites, launch an Earth Satellite and provide both a Spaceport and a powered Datacenter before launch. The completed orbital addition floats above the Datacenter district on the same tile. Each city can support one installation, with three per civilization. Keep the ground station online to receive local Science and Compute and the empire's non-stacking training bonus. Additional stations increase local output but do not multiply that training bonus.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>An Orbital Proof Relay places high-bandwidth telemetry and cryptographic verification satellites in orbit to accelerate confirmation of a civilization's AI victory proof. Unlocked by Offworld Mission and launched from an intact Spaceport, up to three relays may be completed while any AI ending is enabled.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Each completed relay shortens the consecutive proof period required for your civilization's AI ending by 1 Standard turn (speed-scaled, never below 6 Standard turns; for the Long Accord, the host civilization's relays count), at the cost of +5 Exposure. Weigh the speed-up carefully against your Exposure budget, since Machines of Loving Grace requires Exposure 25 or less, Situational Awareness requires 20 or less, and containment warnings begin at 70.</Text>
+        </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>An independent safety audit examines the AI program's behavior and the institutions supervising it. It strengthens Control and Trust while reducing Exposure, making repeated audits a practical way to manage a rapidly advancing program.</Text>
+            <Text>An independent safety audit examines the AI program's behavior and the institutions supervising it. It strengthens Control and Trust while reducing Exposure, though rapid back-to-back audits remove less Exposure until the program has time to recover between reviews.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Begin at the lead laboratory. During a containment warning, restore the required Control and Exposure before the deadline shown in Intelligence. An audit can improve the meters but cannot resolve an active breach; that requires Emergency Containment. Schedule audits before a warning becomes an emergency.</Text>

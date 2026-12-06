@@ -24,6 +24,7 @@ Moments.CATALOG = {
     {id = "ABUNDANCE", score = 2, first = 4},
     {id = "AUTONOMOUS", score = 2, first = 3},
     {id = "NETWORK", score = 2, first = 4},
+    {id = "TERAFAB", score = 1, first = 2},
 }
 
 function Moments.Achievements(state, autonomy, context)
@@ -50,6 +51,7 @@ function Moments.Achievements(state, autonomy, context)
         ABUNDANCE = abundance == true,
         AUTONOMOUS = network == true,
         NETWORK = network == true and autonomy.tier >= 3,
+        TERAFAB = context.terafabBuilt == true,
     }
 end
 
@@ -70,7 +72,7 @@ end
 
 -- On the first load of this feature, existing achievements become a baseline with
 -- zero reward. Loading an established campaign must not manufacture world firsts.
-function Moments.Prepare(saved, savedWorld, achieved, playerID, turn)
+function Moments.Prepare(saved, savedWorld, achieved, playerID, turn, era)
     local ledger = Moments.Read(saved)
     if not ledger or (savedWorld ~= nil and type(savedWorld) ~= "table") then return nil end
     local world = Core.Copy(savedWorld or {})
@@ -80,7 +82,8 @@ function Moments.Prepare(saved, savedWorld, achieved, playerID, turn)
             local baseline = saved == nil
             local first = world[id] == nil and not baseline
             ledger.entries[id] = {
-                turn = turn, score = baseline and 0 or (first and definition.first or definition.score),
+                turn = turn, era = era,
+                score = baseline and 0 or (first and definition.first or definition.score),
                 first = first, awarded = baseline, baseline = baseline,
             }
             if world[id] == nil then world[id] = baseline and -1 or playerID end

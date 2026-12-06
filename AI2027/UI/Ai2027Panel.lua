@@ -208,7 +208,9 @@ local function City01Text(player, localID, speed)
         war = diplomacy.IsAtWarWith and diplomacy:IsAtWarWith(state.actor) or false,
         accordHost = ending and ending.secretariat and ending.sponsor == localID
             and Property(player, "STAGE", 0) == 3 and ending.inspected >= 0
-            and turn - ending.inspected <= E.Scale(E.RULES.inspection, speed),
+            and turn - ending.inspected <= E.Scale(
+                Property(player, "TERAFAB_VERIFIED", 0) == 1 and E.RULES.verifiedInspection
+                or E.RULES.inspection, speed),
     }}}
     for control, action in pairs({City01Envoy = "ENVOY", City01Compact = "COMPACT",
         City01Inspect = "INSPECT", City01Supply = "SUPPLY", City01Accord = "ACCORD",
@@ -270,7 +272,9 @@ local function EndingText(player, localID, speed)
             values = Text("ENDING_ACCORD", m.coalitionTeams or 0, m.membersRequired or 3,
                 m.accordShare or 0, m.research or 0)
         end
-        local required = route == "ACCORD" and m.accordHold or E.Scale(E.RULES.hold, speed)
+        local required = route == "ACCORD"
+            and (m.accordHold or E.RequiredHold(E.RULES.hold, state.relays, speed))
+            or (m.holdRequired or E.RequiredHold(E.RULES.hold, state.relays, speed))
         progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", state.holds[route] or 0,
             required, Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
     end
@@ -292,7 +296,9 @@ local function EndingText(player, localID, speed)
     local target = Players[selectedPartner]
     local partner = target and E.Normalize(target:GetProperty(E.PROPERTY)) or E.NewState()
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
-    local inspection = state.inspected < 0 and 0 or math.max(0, E.Scale(E.RULES.inspection, speed) - (turn - state.inspected))
+    local inspectionWindow = Property(player, "TERAFAB_VERIFIED", 0) == 1
+        and E.RULES.verifiedInspection or E.RULES.inspection
+    local inspection = state.inspected < 0 and 0 or math.max(0, E.Scale(inspectionWindow, speed) - (turn - state.inspected))
     local maturity = state.provider < 0 and 0 or math.max(0, E.Scale(E.RULES.dependency, speed) - (turn - state.contractTurn))
     Controls.Agreements:SetText(Text("AGREEMENTS", CivName(state.provider), CivName(state.sponsor),
         partner.exchange and Text("YES") or Text("NO"),
@@ -377,7 +383,8 @@ local function Refresh()
     EndingText(player, localID, speed)
     local mode = Property(player, "MODE", "SUPERVISED")
     local crisis = Property(player, "CRISIS", "NONE")
-    local trend = "TREND_SUPERVISED"
+    local trend = Property(player, "TERAFAB_VERIFIED", 0) == 1
+        and "TREND_SUPERVISED_VERIFIED" or "TREND_SUPERVISED"
     if stage == Stage.NONE then trend = "TREND_DORMANT"
     elseif crisis == "BREACH" then trend = "TREND_BREACH"
     elseif mode == "DELEGATED" and Core.DELEGATED_EXPOSURE[stage] and Property(player, "LAB_ACTIVE", 0) == 1

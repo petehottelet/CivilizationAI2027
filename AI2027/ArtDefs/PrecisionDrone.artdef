@@ -100,7 +100,7 @@
 										<m_ParamName text="Count"/>
 									</Element>
 									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_a27_precision_drone"/>
+										<m_ElementName text="A27_a27_precision_drone_vtol"/>
 										<m_RootCollectionName text="UnitMemberTypes"/>
 										<m_ArtDefPath text="PrecisionDrone.artdef"/>
 										<m_CollectionIsLocked>true</m_CollectionIsLocked>
@@ -239,7 +239,7 @@
 																	<m_Values/>
 																</m_Fields>
 																<m_ChildCollections/>
-																<m_Name text="A27ArmoredDrone/a27_precision_drone"/>
+																<m_Name text="A27ArmoredDrone/a27_precision_drone_vtol"/>
 																<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 															</Element>
 														</Element>
@@ -259,7 +259,7 @@
 						</Element>
 					</Element>
 				</m_ChildCollections>
-				<m_Name text="A27_a27_precision_drone"/>
+				<m_Name text="A27_a27_precision_drone_vtol"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 		</Element>
@@ -303,10 +303,10 @@
 													<m_Fields>
 														<m_Values>
 															<Element class="AssetObjects..BLPEntryValue">
-																<m_EntryName text="a27_precision_drone"/>
+																<m_EntryName text="a27_precision_drone_vtol"/>
 																<m_XLPClass text="Unit"/>
-																<m_XLPPath text="a27_precision_drone.xlp"/>
-																<m_BLPPackage text="a27_precision_drone"/>
+																<m_XLPPath text="a27_precision_drone_vtol.xlp"/>
+																<m_BLPPackage text="a27_precision_drone_vtol"/>
 																<m_LibraryName text="Unit"/>
 																<m_ParamName text="Asset"/>
 															</Element>
@@ -317,7 +317,7 @@
 														</m_Values>
 													</m_Fields>
 													<m_ChildCollections/>
-													<m_Name text="a27_precision_drone"/>
+													<m_Name text="a27_precision_drone_vtol"/>
 													<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 												</Element>
 											</Element>
@@ -327,7 +327,7 @@
 									</Element>
 								</Element>
 							</m_ChildCollections>
-							<m_Name text="a27_precision_drone"/>
+							<m_Name text="a27_precision_drone_vtol"/>
 							<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 						</Element>
 					</Element>

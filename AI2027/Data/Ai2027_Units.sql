@@ -37,7 +37,7 @@ UPDATE Units SET Cost = 760, Maintenance = 9, Combat = 97, BaseMoves = 5,
                  PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_AUTONOMOUS_ARMOR';
 -- 140 bombard sits +40 above Rocket Artillery and contests cities and GDRs without one-hit kills.
-UPDATE Units SET Cost = 1000, Maintenance = 11, Combat = 100, Bombard = 140,
+UPDATE Units SET Cost = 1200, Maintenance = 11, Combat = 100, Bombard = 140,
                  CanCapture = 0, PrereqTech = 'TECH_ADVANCED_AI',
                  StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_ADAPTIVE_SIEGE';

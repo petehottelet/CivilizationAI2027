@@ -8,10 +8,13 @@ E.VICTORIES = {GRACE = "VICTORY_A27_INTELLIGENCE", AWARENESS = "VICTORY_A27_AWAR
     CURSE = "VICTORY_A27_CURSE", CAGE = "VICTORY_A27_AUTOPIA", ACCORD = "VICTORY_A27_ACCORD"}
 E.PROJECTS = {PROJECT_A27_SECURE_COMPUTE = "SECURE", PROJECT_A27_NATIONAL_MANDATE = "MANDATE",
     PROJECT_A27_COMPUTE_EXCHANGE = "EXCHANGE", PROJECT_A27_ACCORD_SECRETARIAT = "SECRETARIAT",
-    PROJECT_A27_OPEN_INSPECTION = "INSPECTION", PROJECT_A27_VERIFIABLE_ALIGNMENT = "ALIGNMENT"}
-E.RULES = {hold = 12, secureCities = 3, computeShare = 40, leadPercent = 125,
+    PROJECT_A27_OPEN_INSPECTION = "INSPECTION", PROJECT_A27_VERIFIABLE_ALIGNMENT = "ALIGNMENT",
+    PROJECT_A27_ORBITAL_PROOF_RELAY = "RELAY"}
+E.RULES = {hold = 12, minHold = 6, maxRelays = 3, relayExposure = 5,
+    secureCities = 3, computeShare = 40, leadPercent = 125,
     clientShare = 40, clients = 2, dependency = 6, fee = 12,
-    members = 3, accordShare = 60, research = 6, inspection = 12, researchPerMember = 3,
+    members = 3, accordShare = 60, research = 6, inspection = 12, verifiedInspection = 18,
+    researchPerMember = 3,
     -- A verified City 01 member shortens the Accord's proof period.
     machineHold = 8}
 E.WEIGHTS = {[0] = 0, 1, 2, 4, 8}
@@ -19,7 +22,8 @@ E.WEIGHTS = {[0] = 0, 1, 2, 4, 8}
 function E.NewState()
     return {version = 1, route = "GRACE", secured = {}, mandate = false, exchange = false,
         secretariat = false, provider = -1, contractTurn = -1, sponsor = -1,
-        inspected = -1, accordTurn = -1, paidTurn = -1, research = 0, holds = {AWARENESS = 0, CURSE = 0, ACCORD = 0},
+        inspected = -1, accordTurn = -1, paidTurn = -1, research = 0, relays = 0,
+        holds = {AWARENESS = 0, CURSE = 0, ACCORD = 0},
         footprints = {}, statuses = {}, metrics = {}, lastTurn = -1, seenTurn = -1,
         seenProjects = {}, winners = {}, boycotts = {}, result = "READY", aiChosen = false}
 end
@@ -46,10 +50,21 @@ function E.Normalize(saved)
         end
     end
     state.research = math.max(0, math.min(E.RULES.researchPerMember, tonumber(state.research) or 0))
+    if saved.relays ~= nil then
+        if type(saved.relays) ~= "number" or saved.relays ~= saved.relays
+            or math.abs(saved.relays) == math.huge or saved.relays < 0 then
+            return nil, "ENDINGS_SAVE_INVALID"
+        end
+    end
+    state.relays = math.max(0, math.min(E.RULES.maxRelays, math.floor(tonumber(state.relays) or 0)))
     return state
 end
 
 function E.Scale(value, speed) return math.max(1, math.ceil(value * (speed or 100) / 100)) end
+function E.RequiredHold(baseHold, relays, speed)
+    local reduction = math.max(0, math.min(E.RULES.maxRelays, math.floor(tonumber(relays) or 0)))
+    return E.Scale(math.max(E.RULES.minHold, (baseHold or E.RULES.hold) - reduction), speed)
+end
 function E.Member(record) return record and record.ending.sponsor >= 0 end
 function E.Online(record)
     return record and record.labActive and record.labPowered and record.main.crisis == "NONE"
@@ -77,6 +92,19 @@ end
 function E.CanProject(state, main, project, context)
     local kind, city = E.PROJECTS[project], context.city
     if not kind then return false, "UNKNOWN_PROJECT" end
+    if kind == "RELAY" then
+        if not city then return false, "NEEDS_CITY" end
+        if context.anyEndingEnabled == false then return false, "VICTORY_DISABLED" end
+        if (state.relays or 0) >= E.RULES.maxRelays then return false, "ALREADY_COMPLETED" end
+        if not context.completed then
+            if not city.spaceport then return false, "NEEDS_SPACEPORT" end
+            if context.turn ~= nil and state.seenTurn == context.turn
+                and state.seenProjects[Core.CityKey(city) .. ":" .. tostring(city.id) .. ":" .. project] then
+                return false, "DUPLICATE_PROJECT"
+            end
+        end
+        return true, "READY"
+    end
     if main.stage < 3 then return false, "NEEDS_AGI" end
     if not city then return false, "NEEDS_CITY" end
     if not context.completed then
@@ -115,15 +143,20 @@ function E.ApplyProject(saved, main, project, context)
     local key = Core.CityKey(context.city) .. ":" .. tostring(context.city.id) .. ":" .. project
     if state.seenProjects[key] then return state, false, "DUPLICATE_PROJECT" end
     state.seenProjects[key] = true
+    local effects = nil
     if kind == "SECURE" then state.secured[Core.CityKey(context.city)] = context.city.id
     elseif kind == "MANDATE" then state.mandate = true
     elseif kind == "EXCHANGE" then state.exchange = true
     elseif kind == "SECRETARIAT" then
         state.secretariat, state.sponsor, state.inspected, state.accordTurn = true, context.playerID, turn, turn
     elseif kind == "INSPECTION" then state.inspected = turn
-    elseif kind == "ALIGNMENT" then state.research, state.inspected = state.research + 1, turn end
+    elseif kind == "ALIGNMENT" then state.research, state.inspected = state.research + 1, turn
+    elseif kind == "RELAY" then
+        state.relays = math.min(E.RULES.maxRelays, (state.relays or 0) + 1)
+        effects = {exposure = E.RULES.relayExposure}
+    end
     state.result = "COMPLETED_" .. kind
-    return state, true, state.result
+    return state, true, state.result, effects
 end
 
 -- Contracts are a standing public offer. Only the buyer can sign or cancel its
@@ -181,6 +214,10 @@ function E.ContractValid(client, provider)
         and E.Online(provider) and sites > 0 and client.main.stage >= 1 and client.gold >= E.RULES.fee
 end
 
+function E.InspectionTurns(record)
+    return (record and record.verifiedSilicon) and E.RULES.verifiedInspection or E.RULES.inspection
+end
+
 function E.Verified(record, sponsor, world)
     if record.city01 then
         return record.machineAccord == sponsor and record.machineVerified and record.main.stage == 3
@@ -188,7 +225,7 @@ function E.Verified(record, sponsor, world)
     end
     return record.ending.sponsor == sponsor and record.main.stage == 3 and E.HumanLed(record)
         and E.Online(record) and record.ending.inspected >= 0
-        and world.turn - record.ending.inspected <= E.Scale(E.RULES.inspection, world.speed)
+        and world.turn - record.ending.inspected <= E.Scale(E.InspectionTurns(record), world.speed)
 end
 
 local function Percent(part, whole) return whole > 0 and math.floor(100 * part / whole) or 0 end
@@ -249,7 +286,10 @@ function E.Evaluate(record, world)
         -- With no civilization partner left, a verified City 01 can still complete the pair.
         membersRequired = math.min(E.RULES.members, math.max(1, civTeamCount) + 1), research = research,
         accordShare = Percent(memberCompute, total), machineMember = machineMember,
-        accordHold = E.Scale(machineMember and E.RULES.machineHold or E.RULES.hold, world.speed)}
+        relays = state.relays or 0,
+        holdRequired = E.RequiredHold(E.RULES.hold, state.relays, world.speed),
+        accordHold = E.RequiredHold(machineMember and E.RULES.machineHold or E.RULES.hold,
+            state.relays, world.speed)}
     local common = E.Online(record) and E.HumanLed(record)
     local statuses = {}
     if not state.mandate then statuses.AWARENESS = "NEEDS_MANDATE"
@@ -304,7 +344,7 @@ function E.Tick(saved, world, playerID)
     for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
         local holds = state.footprints[route] == footprints[route] and (state.holds[route] or 0) or 0
         state.holds[route] = statuses[route] == "HOLD" and holds + 1 or 0
-        local required = route == "ACCORD" and metrics.accordHold or E.Scale(E.RULES.hold, world.speed)
+        local required = route == "ACCORD" and metrics.accordHold or metrics.holdRequired
         state.winners[route] = statuses[route] == "HOLD" and state.holds[route] >= required
     end
     state.statuses, state.metrics, state.footprints = statuses, metrics, footprints

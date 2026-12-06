@@ -110,6 +110,45 @@ local function Threatened(player, city)
     return false
 end
 
+local function HasFactory(city)
+    local buildings = city:GetBuildings()
+    for row in GameInfo.Buildings() do
+        if BaseBuilding(row.BuildingType) == "BUILDING_FACTORY"
+            and buildings:HasBuilding(row.Index)
+            and (not buildings.IsPillaged or not buildings:IsPillaged(row.Index)) then
+            return true
+        end
+    end
+    return false
+end
+
+local function IndustrialZoneCoords(city)
+    local districts = city.GetDistricts and city:GetDistricts()
+    if districts and districts.Members then
+        for _, d in districts:Members() do
+            local row = d and GameInfo.Districts and GameInfo.Districts[d:GetType()]
+            if row and BaseDistrict(row.DistrictType) == "DISTRICT_INDUSTRIAL_ZONE"
+                and (not d.IsComplete or d:IsComplete())
+                and (not d.IsPillaged or not d:IsPillaged()) then
+                return d.GetX and d:GetX() or city:GetX(), d.GetY and d:GetY() or city:GetY()
+            end
+        end
+    end
+    return city:GetX(), city:GetY()
+end
+
+local function PoweredCoresInRange(player, city)
+    local izX, izY = IndustrialZoneCoords(city)
+    local count = 0
+    for _, other in player:GetCities():Members() do
+        if HasBuilding(other, P.COMPUTE_CENTER) and Powered(other)
+            and Map.GetPlotDistance(izX, izY, other:GetX(), other:GetY()) <= 6 then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 local function Needs(player, city, transmitters)
     local growth = city:GetGrowth()
     local distance = nil
@@ -119,12 +158,15 @@ local function Needs(player, city, transmitters)
             if distance == nil or value < distance then distance = value end
         end
     end
+    local hasFactory = HasFactory(city)
     return {
         housingRoom = growth:GetHousing() - city:GetPopulation(),
         amenityBalance = growth:GetAmenities() - growth:GetAmenitiesNeeded(),
         threatened = Threatened(player, city),
         hasComputeCenter = HasBuilding(city, P.COMPUTE_CENTER), powered = Powered(city),
         networkTransmitters = #(transmitters or {}), transmitterDistance = distance,
+        hasFactory = hasFactory,
+        terafabCoresInRange = hasFactory and PoweredCoresInRange(player, city) or 0,
     }
 end
 
@@ -150,8 +192,10 @@ local function Candidates(player, city, needs)
     local queue, items = city:GetBuildQueue(), {}
     local yields = BuildingYields()
     for row in GameInfo.Buildings() do
-        if not row.InternalOnly and not row.IsWonder and not row.MustPurchase and not row.RequiresPlacement
-            and queue:CanProduce(row.Hash, true) then
+        local skipTerafab = row.BuildingType == P.TERAFAB
+            and (not needs.hasFactory or (needs.terafabCoresInRange or 0) < 1)
+        if not skipTerafab and not row.InternalOnly and not row.IsWonder and not row.MustPurchase
+            and not row.RequiresPlacement and queue:CanProduce(row.Hash, true) then
             items[#items + 1] = {kind = "BUILDING", name = row.BuildingType, hash = row.Hash,
                 yields = yields[row.BuildingType] or {}, housing = row.Housing or 0,
                 amenities = row.Entertainment or 0, defense = (row.OuterDefenseHitPoints or 0) > 0,

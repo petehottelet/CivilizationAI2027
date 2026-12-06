@@ -182,7 +182,7 @@
             <Text>Datacenter Core</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_COMPUTE_CENTER_DESCRIPTION" Language="en_US">
-            <Text>Requires a Datacenter district. Provides +2 [ICON_Science] Science and +2 [ICON_Production] Production. When powered, provides an additional +4 [ICON_Science] Science, +2 [ICON_Production] Production, and +2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn (scaling up to +6 per turn with AI automation). Consumes 6 [ICON_Power] Power and costs 6 [ICON_Gold] Gold per turn. Enables AI research, Public Intelligence Services, and training unlocked robotic units in this city while powered. The first city to complete Train Applied AI becomes your lead laboratory. Automation and public services require power and are suspended during a breach.</Text>
+            <Text>Requires a Datacenter district. Provides +2 [ICON_Science] Science and +2 [ICON_Production] Production. When powered, provides an additional +4 [ICON_Science] Science, +2 [ICON_Production] Production, and +2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn (scaling up to +6 per turn with AI automation). Researching Nanotechnology grants +1 additional [ICON_RESOURCE_A27_COMPUTE] Compute per turn while powered. Consumes 6 [ICON_Power] Power and costs 6 [ICON_Gold] Gold per turn. Enables AI research, Public Intelligence Services, and training unlocked robotic units in this city while powered. The first city to complete Train Applied AI becomes your lead laboratory. Automation and public services require power and are suspended during a breach.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_STAGE_AI_NAME" Language="en_US">
             <Text>AI Research Program</Text>
@@ -251,7 +251,7 @@
             <Text>Independent Safety Audit</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_AUDIT_DESCRIPTION" Language="en_US">
-            <Text>Grants +18 Control, +4 Trust and -15 Exposure, within their limits of 0 to 100. Can only be started at the lead laboratory. Can be repeated on later turns. To resolve a warning, raise Control to at least 30 and reduce Exposure below 70 before time expires. An active breach requires Emergency Containment.</Text>
+            <Text>Grants +18 Control, +4 Trust and -15 Exposure on a fresh audit, within their limits of 0 to 100. Rapid repeated audits reduce Exposure by 10, 6 and 5 instead, recovering one step every 4 turns on Standard speed. Can only be started at the lead laboratory and repeated on later turns. To resolve a warning, raise Control to at least 30 and reduce Exposure below 70 before time expires. An active breach requires Emergency Containment.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_PUBLIC_DEPLOYMENT_NAME" Language="en_US">
             <Text>Deploy Public Intelligence</Text>
@@ -287,7 +287,7 @@
             <Text>Restore Supervised Administration</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_OVERSIGHT_DESCRIPTION" Language="en_US">
-            <Text>End Delegated Administration and its additional yields. Supervised Administration restores 1 Control and removes 2 Exposure per turn on Standard speed. An existing breach still requires Emergency Containment. If supervision has already been restored when this project finishes, gain +5 Control and -5 Exposure.</Text>
+            <Text>End Delegated Administration and its additional yields. Supervised Administration restores 1 Control (up to 60; higher Control requires Audits) and removes 2 Exposure per turn on Standard speed. An existing breach still requires Emergency Containment. If supervision has already been restored when this project finishes, gain +5 Control and -5 Exposure.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SENTINEL_DRONE_NAME" Language="en_US">
             <Text>Sentinel Drone</Text>
@@ -467,7 +467,7 @@
             <Text>Superintelligence achieved. Maintain public services and human control to earn a Machines of Loving Grace victory.</Text>
         </Row>
         <Row Tag="LOC_A27_EVENT_AUDIT_COMPLETE" Language="en_US">
-            <Text>Independent audit completed: +18 Control, +4 Trust, -15 Exposure.</Text>
+            <Text>Independent audit completed: +18 Control, +4 Trust and reduced Exposure (diminishing on rapid repeats).</Text>
         </Row>
         <Row Tag="LOC_A27_EVENT_PUBLIC_DEPLOYMENT" Language="en_US">
             <Text>Public Intelligence Services established. Benefits require an operational, powered Datacenter and are suspended during a breach.</Text>
@@ -572,7 +572,7 @@
             <Text>Cyberdyne Research Lab</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_CYBERDYNE_LAB_DESCRIPTION" Language="en_US">
-            <Text>Constructing your first Cyberdyne Research Lab grants a persistent civilization-wide license to build T-800, Aerial Hunter Killer and Hunter Killer Tank units (and their SI variants after Superintelligence) in any city with a powered Datacenter. Requires Robotics, General Intelligence, 12 [ICON_RESOURCE_A27_COMPUTE] Compute and an operational, powered Datacenter. Provides +3 Science and +15% local Production toward AI units while this building and its Datacenter remain intact and powered; consumes 4 additional Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn.</Text>
+            <Text>Constructing your first Cyberdyne Research Lab grants a persistent civilization-wide license to build T-800, Aerial Hunter/Killer and Hunter/Killer Tank units (and their SI variants after Superintelligence) in any city with a powered Datacenter. Requires Robotics, General Intelligence, 12 [ICON_RESOURCE_A27_COMPUTE] Compute and an operational, powered Datacenter. Provides +3 Science and +15% local Production toward AI units while this building and its Datacenter remain intact and powered; consumes 4 additional Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_HUMANOID_WORKER_NAME" Language="en_US">
             <Text>Construction Humanoid</Text>
@@ -611,13 +611,13 @@
             <Text>The strongest AGI humanoid melee unit. Train in any city with a powered Datacenter after Robotics, General Intelligence and establishing a Cyberdyne manufacturing license.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AERIAL_HUNTER_KILLER_NAME" Language="en_US">
-            <Text>Aerial Hunter Killer</Text>
+            <Text>Aerial Hunter/Killer</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AERIAL_HUNTER_KILLER_DESCRIPTION" Language="en_US">
             <Text>Autonomous hovering gunship with 96 Combat Strength, 5 Movement and 4 Sight. Uses light cavalry promotions, moves across the map like a Helicopter and can capture cities. Does not require an Aerodrome. Requires Robotics, General Intelligence, a Cyberdyne manufacturing license and a powered Datacenter in this city. Costs 20 Aluminum to build and 2 Aluminum per turn.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_HUNTER_KILLER_TANK_NAME" Language="en_US">
-            <Text>Hunter Killer Tank</Text>
+            <Text>Hunter/Killer Tank</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_HUNTER_KILLER_TANK_DESCRIPTION" Language="en_US">
             <Text>Autonomous heavy cavalry with 100 Combat Strength, 5 Movement and 3 Sight: stronger, faster and more observant than a Tank. Can capture cities and uses heavy cavalry promotions. Requires Robotics, General Intelligence, a Cyberdyne manufacturing license and a powered Datacenter in this city. Costs 20 Aluminum to build and 2 Aluminum per turn.</Text>
@@ -635,7 +635,7 @@
             <Text>Control and Trust are already at 100, and Exposure is at 0.</Text>
         </Row>
         <Row Tag="LOC_A27_TREND_SUPERVISED" Language="en_US">
-            <Text>Supervised Administration: +1 Control and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
+            <Text>Supervised Administration: +1 Control (up to 60; higher Control requires Audits) and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
         </Row>
         <Row Tag="LOC_A27_TREND_DELEGATED" Language="en_US">
             <Text>Delegated Administration: -1 Control and +{1_Exposure} Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. A warning begins below 30 Control or at 70 Exposure. An unresolved warning causes a breach after 3 turns on Standard speed; other speeds adjust this duration.</Text>
@@ -974,10 +974,10 @@
             <Text>Military engineering unit unlocked by Superintelligence. Has 8 build charges, 6 Movement and 4 Sight. Builds Military Engineer improvements and routes, and can spend charges to hasten construction of eligible districts and Flood Barriers. Cannot attack. Train at the lead laboratory or any city with a powered Datacenter and an intact Armory.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SI_DRAGON_NAME" Language="en_US">
-            <Text>SI Nanobot swarm</Text>
+            <Text>ADI Swarm</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SI_DRAGON_DESCRIPTION" Language="en_US">
-            <Text>Autonomous nanobot swarm unlocked by Superintelligence and Stealth Technology. Its coordinated machines deliver 140 Bombard Strength against enemy units and city defenses, with 110 defensive strength, outperforming Jet Bombers without one-hit kills against endgame forces. Individual nanobots do not grant extra attacks. Cannot capture cities or intercept aircraft. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
+            <Text>The ADI Swarm is a heavy bomber unlocked by Superintelligence and Stealth Technology. Its coordinated machines deliver 140 Bombard Strength against enemy units and city defenses, with 110 defensive strength, outperforming Jet Bombers without one-hit kills against endgame forces. Individual nanobots do not grant extra attacks. Cannot capture cities or intercept aircraft. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_0" Language="en_US">
             <Text>Build Datacenters after Electricity to accumulate Compute. Research Applied AI with Computers, Agentic AI with Telecommunications, General Intelligence with Robotics, and Superintelligence with Advanced AI. Satellites and Launch Earth Satellite unlock Launch Orbital Datacenter at Spaceports. Frontier research projects consume Compute and begin at the powered lead laboratory. Unlocked robotic units can be trained at the lead laboratory or any city with a powered Datacenter. Earlier unit generations remain available.</Text>
@@ -989,10 +989,10 @@
             <Text>Agentic AI unlocks Advanced Humanoids, Advanced Armor, Advanced Drones, Advanced Scouts, Advanced Submarines and Advanced Logistics Drones. Advanced Drones also require Advanced Flight and an Aerodrome; submarines require a coastal city or Harbor. Earlier generations remain available; existing units retain their type.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_3" Language="en_US">
-            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and Hypebot. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and Hypebot is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build T-800, Aerial Hunter Killer and Hunter Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
+            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and 2P4C. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and 2P4C is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build T-800, Aerial Hunter/Killer and Hunter/Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_4" Language="en_US">
-            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the SI Nanobot swarm, J4W5 submarines and five SI combat variants (DR3DD Android, SI Autonomous Armor, SI Hunter Interceptor, plus SI Aerial Hunter Killer and SI Hunter Killer Tank with a Cyberdyne license). Overseers require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
+            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the SI Nanobot swarm, J4W5 submarines and five SI combat variants (DR3DD Android, CAT-9, SI Raider, plus SI Aerial Hunter/Killer and SI Hunter/Killer Tank with a Cyberdyne license). Overseers require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_INCOMPATIBLE_SAVE_VERSION" Language="en_US">
             <Text>This campaign uses an earlier research system; begin a new campaign or restore the matching mod version.</Text>
@@ -1677,6 +1677,78 @@
         </Row>
         <Row Tag="LOC_ABILITY_A27_MEDICAL_SERVICE_DESCRIPTION" Language="en_US">
             <Text>+20 healing for your human ground troops on the same tile or an adjacent tile when they heal normally. Includes human-crewed land forces; excludes robotic units, aircraft and ships.</Text>
+        </Row>
+        <Row Tag="LOC_A27_MOMENT_TERAFAB" Language="en_US">
+            <Text>First Silicon</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_TITLE" Language="en_US">
+            <Text>{1_Name} · {2_Status}</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_LLM" Language="en_US">
+            <Text>A language model learns patterns of speech from a library of human writing.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_REASONING" Language="en_US">
+            <Text>Given time to reason, a model finds a path through a problem that once defeated it.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_LONG_AGENTS" Language="en_US">
+            <Text>The night shift ends. The agent keeps working until its task is complete.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_SOFTWARE_FACTORY" Language="en_US">
+            <Text>Software agents write, test and deliver programs on an automated production line.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_AI" Language="en_US">
+            <Text>A trained processor takes on its first practical tasks.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_AGENTIC" Language="en_US">
+            <Text>A robotic microscope finds a crystal in one slide and selects the next sample to examine.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_AGI" Language="en_US">
+            <Text>One system puts what it learned in one discipline to work in another.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_RSI" Language="en_US">
+            <Text>A machine helps engineer a more capable successor, which can repeat the work.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_SI" Language="en_US">
+            <Text>A research team witnesses a system reason beyond human capability.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_NAVIER" Language="en_US">
+            <Text>The motion of a turbulent fluid yields to a verified mathematical proof.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_RIEMANN" Language="en_US">
+            <Text>A verified proof settles a conjecture about the distribution of prime numbers.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_RSA2048" Language="en_US">
+            <Text>A laboratory factors an RSA-2048 challenge number and demonstrates the limits of its encryption.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_CHARTER" Language="en_US">
+            <Text>The public adopts a charter governing how artificial intelligence may be used.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_ABUNDANCE" Language="en_US">
+            <Text>The benefits of a trusted AI program reach households across the civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_AUTONOMOUS" Language="en_US">
+            <Text>A city entrusts its public services to autonomous administration.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_NETWORK" Language="en_US">
+            <Text>Once separate cities now form an advanced autonomous network.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_TERAFAB" Language="en_US">
+            <Text>Extreme ultraviolet light patterns the first frontier wafers inside a dedicated semiconductor terafab.</Text>
+        </Row>
+        <Row Tag="LOC_TECH_A27_NANOTECHNOLOGY_DESCRIPTION" Language="en_US">
+            <Text>Each powered Datacenter Core gains +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn.</Text>
+        </Row>
+        <Row Tag="LOC_A27_TREND_SUPERVISED_VERIFIED" Language="en_US">
+            <Text>Supervised Administration (Verified Silicon): +1 Control (up to 70; higher Control requires Audits) and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
+        </Row>
+        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME" Language="en_US">
+            <Text>Orbital Proof Relay</Text>
+        </Row>
+        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION" Language="en_US">
+            <Text>Launch an orbital verification relay from this city's Spaceport. Requires Offworld Mission and at least one enabled AI ending. Costs 600 Production at Standard speed and may be completed up to three times per civilization. Each completion shortens the consecutive proof period required for your civilization's AI ending by 1 turn on Standard speed (never below 6 Standard turns) and adds +5 Exposure. For the Long Accord, the host civilization's relays apply.</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_ORBITAL_PROOF_RELAY_NAME" Language="en_US">
+            <Text>Orbital Proof Relay Authorization</Text>
         </Row>
     </LocalizedText>
 </GameData>

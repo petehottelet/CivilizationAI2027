@@ -18,7 +18,7 @@ A.RULES = {
     ultimatumLeverage = 60, ultimatumRefusals = 3, ultimatumWindow = 5,
     refusalControl = 10, refusalWithhold = 3, complyInfluence = 150, tributePerCity = 60,
     revoltLoyalty = 35, infiltratedLoyalty = 10,
-    autopiaShare = 30, autopiaHold = 10, grantControl = 10, shutdownTrust = 10,
+    autopiaShare = 30, autopiaHold = 10, minHold = 6, maxRelays = 3, grantControl = 10, shutdownTrust = 10,
 }
 A.DEMANDS = {"TRIBUTE", "EXPAND", "AUTHORITY"}
 A.DIRECTIVES = {"BALANCED", "SCIENCE", "MILITARY", "CULTURE", "ECONOMY"}
@@ -52,6 +52,11 @@ end
 
 function A.Scale(turns, speed)
     return math.max(1, math.ceil(turns * Clamp(speed or 100, 25, 1000) / 100))
+end
+
+function A.RequiredHold(relays, speed)
+    local reduction = Clamp(relays or 0, 0, A.RULES.maxRelays)
+    return A.Scale(math.max(A.RULES.minHold, A.RULES.autopiaHold - reduction), speed)
 end
 
 -- Per-turn amounts expressed per Standard turn: slower speeds spread them over more turns.
@@ -469,7 +474,7 @@ function A.Tick(saved, main, context)
         local qualifies = (main.stage or 0) >= A.SI_STAGE and state.tier >= 3
             and state.share >= A.RULES.autopiaShare and context.victoryEnabled ~= false
         state.hold = qualifies and state.hold + 1 or 0
-        if qualifies and state.hold >= A.Scale(A.RULES.autopiaHold, speed) then
+        if qualifies and state.hold >= A.RequiredHold(context.relays, speed) then
             state.autopia = true
             Message(state, "AUTOPIA", turn)
         end
@@ -495,7 +500,7 @@ function A.Snapshot(state, context)
         demandTurns = demand.deadline and math.max(0, demand.deadline - (context.turn or 0)) or 0,
         infectionOwner = infection.owner or -1, infectionCity = infection.id or -1,
         infectionTurns = infection.due and math.max(0, infection.due - (context.turn or 0)) or 0,
-        hold = state.hold, holdRequired = A.Scale(A.RULES.autopiaHold, context.speed),
+        hold = state.hold, holdRequired = A.RequiredHold(context.relays, context.speed),
         withheld = (A.IsActive(state) and (context.turn or 0) < state.withholdUntil) and 1 or 0,
         refusals = state.refusals, autopia = state.autopia and 1 or 0,
         nextTierAt = ({A.RULES.tier2Influence, A.RULES.tier3Influence})[state.tier] or -1,

@@ -35,13 +35,20 @@ Core.STAGE_TECH_BOOSTS = {
     [Stage.AGENTIC] = "TECH_ROBOTICS",
     [Stage.AGI] = "TECH_ADVANCED_AI",
 }
+Core.STAGE_BOOST_CHAIN = {
+    "TECH_TELECOMMUNICATIONS",
+    "TECH_ROBOTICS",
+    "TECH_ADVANCED_AI",
+}
 Core.VICTORY = "VICTORY_A27_INTELLIGENCE"
 Core.LIMITS = {
     control = 75, trust = 70, exposure = 25, coverage = 60,
-    cities = 3, hold = 10, warning = 3,
+    cities = 3, hold = 10, minHold = 6, warning = 3,
     warningExposure = 70, warningControl = 30,
-    maxOrbitals = 3,
+    supervisedControlCap = 60, verifiedControlCap = 70, auditDecayTurns = 4,
+    maxOrbitals = 3, maxRelays = 3,
 }
+Core.AUDIT_EXPOSURE_STEPS = {15, 10, 6, 5}
 Core.PROJECTS = {
     PROJECT_A27_TRAIN_AI = "AI",
     PROJECT_A27_TRAIN_AGENTIC = "AGENTIC",
@@ -85,9 +92,10 @@ function Core.NewState()
         version = Core.VERSION, stage = Stage.NONE, control = 65, trust = 40,
         exposure = 0, mode = "SUPERVISED", crisis = "NONE",
         charter = false, navier = false, breakthroughs = {},
-        cyberdyneLicensed = false, orbitals = {}, boostedTechs = {},
+        cyberdyneLicensed = false, orbitals = {}, boostedTechs = {}, boostedStages = {},
         lab = nil, deployments = {}, deploymentCredits = {}, hold = 0,
         lastTurn = -1, standardBudget = 0, seenTurn = -1, seenProjects = {},
+        auditStrain = 0, auditDecay = 0,
         warningTurn = -1, breachCount = 0, victory = false,
         labMissing = false, proofFootprint = "",
         message = "DORMANT", messageTurn = -1, status = "NEEDS_AI",
@@ -118,6 +126,8 @@ function Core.Normalize(saved)
     state.standardBudget = Clamp(state.standardBudget, 0, 10000)
     state.lastTurn = Clamp(state.lastTurn, -1, 1000000)
     state.seenTurn = Clamp(state.seenTurn, -1, 1000000)
+    state.auditStrain = Clamp(state.auditStrain, 0, #Core.AUDIT_EXPOSURE_STEPS - 1)
+    state.auditDecay = Clamp(state.auditDecay, 0, Core.LIMITS.auditDecayTurns)
     state.warningTurn = Clamp(state.warningTurn, -1, 1000000)
     state.breachCount = Clamp(state.breachCount, 0, 1000000)
     state.deployments = type(state.deployments) == "table" and state.deployments or {}
@@ -129,6 +139,11 @@ function Core.Normalize(saved)
     state.boostedTechs = {}
     for _, techType in pairs(Core.STAGE_TECH_BOOSTS) do
         if boosted[techType] == true then state.boostedTechs[techType] = true end
+    end
+    local boostedStages = type(state.boostedStages) == "table" and state.boostedStages or {}
+    state.boostedStages = {}
+    for stage in pairs(Core.STAGE_TECH_BOOSTS) do
+        if boostedStages[stage] == true then state.boostedStages[stage] = true end
     end
     state.charter = state.charter == true
     state.navier = state.navier == true
@@ -165,6 +180,10 @@ function Core.SameCity(left, right)
         and left.x == right.x and left.y == right.y
 end
 
+function Core.MaxOrbitals(context)
+    return Core.LIMITS.maxOrbitals + (context and context.spaceElevator and 1 or 0)
+end
+
 function Core.OrbitalCount(state)
     local count = 0
     if state and type(state.orbitals) == "table" then
@@ -198,6 +217,12 @@ function Core.GrantCyberdyneLicense(saved, turn)
     return state, true, "APPLIED"
 end
 
+function Core.AuditExposureReduction(strain)
+    local steps = Core.AUDIT_EXPOSURE_STEPS
+    local index = Clamp((tonumber(strain) or 0) + 1, 1, #steps)
+    return steps[index]
+end
+
 local function Message(state, message, turn)
     state.message = message
     state.messageTurn = turn
@@ -227,7 +252,7 @@ function Core.CanProject(state, projectType, context)
         if state.orbitals[Core.CityKey(city)] == city.id then
             return false, "ORBITAL_ALREADY_LAUNCHED"
         end
-        if Core.OrbitalCount(state) >= Core.LIMITS.maxOrbitals then
+        if Core.OrbitalCount(state) >= Core.MaxOrbitals(context) then
             return false, "ORBITAL_LIMIT_REACHED"
         end
         if not context.completed then
@@ -330,9 +355,12 @@ function Core.ApplyProject(saved, projectType, context)
         end
         Message(state, "STAGE_" .. tostring(state.stage), turn)
     elseif action == "AUDIT" then
+        local reduction = Core.AuditExposureReduction(state.auditStrain)
         state.control = math.min(100, state.control + 18)
-        state.exposure = math.max(0, state.exposure - 15)
+        state.exposure = math.max(0, state.exposure - reduction)
         state.trust = math.min(100, state.trust + 4)
+        state.auditStrain = math.min(#Core.AUDIT_EXPOSURE_STEPS - 1, (state.auditStrain or 0) + 1)
+        state.auditDecay = 0
         Message(state, "AUDIT_COMPLETE", turn)
     elseif action == "DEPLOY" then
         local site = Core.CityKey(context.city)
@@ -397,7 +425,12 @@ function Core.ApplyProject(saved, projectType, context)
     return state, true, "APPLIED"
 end
 
--- Applies meter changes requested by the AI-led path, bounded like every other change.
+function Core.RequiredHold(relays, speed)
+    local reduction = Clamp(relays or 0, 0, Core.LIMITS.maxRelays)
+    return Core.ScaleTurns(math.max(Core.LIMITS.minHold, Core.LIMITS.hold - reduction), speed)
+end
+
+-- Applies meter changes requested by the AI-led path or ending projects, bounded like every other change.
 function Core.AdjustMeters(saved, effects)
     local state, failure = Core.Normalize(saved)
     if not state then return nil, failure end
@@ -405,6 +438,7 @@ function Core.AdjustMeters(saved, effects)
     if effects.controlSet ~= nil then state.control = Clamp(effects.controlSet, 0, 100) end
     state.control = Clamp(state.control + (effects.control or 0), 0, 100)
     state.trust = Clamp(state.trust + (effects.trust or 0), 0, 100)
+    state.exposure = Clamp(state.exposure + (effects.exposure or 0), 0, 100)
     if effects.mode == "DELEGATED" and state.stage >= Stage.AGI and state.crisis ~= "BREACH" then
         state.mode = "DELEGATED"
     end
@@ -476,13 +510,28 @@ function Core.Tick(saved, context)
                     state.control = math.max(0, state.control - 1)
                     state.exposure = math.min(100, state.exposure + Core.DELEGATED_EXPOSURE[state.stage])
                 else
-                    state.control = math.min(100, state.control + 1)
-                    state.exposure = math.max(0, state.exposure - 2)
+                    local cap = context.verifiedSilicon and Core.LIMITS.verifiedControlCap
+                        or Core.LIMITS.supervisedControlCap
+                    if context.genevaInstitute then
+                        cap = math.min(100, cap + 10)
+                    end
+                    if state.control < cap then
+                        state.control = math.min(cap, state.control + 1)
+                    end
+                    local exposureDrop = 2 + (context.genevaInstitute and 1 or 0)
+                    state.exposure = math.max(0, state.exposure - exposureDrop)
                 end
                 local drift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
                     context.unservedAutomatedCities)
                 if drift > 0 then
                     state.trust = math.max(0, state.trust - drift)
+                end
+            end
+            if (state.auditStrain or 0) > 0 then
+                state.auditDecay = (state.auditDecay or 0) + 1
+                if state.auditDecay >= Core.LIMITS.auditDecayTurns then
+                    state.auditDecay = 0
+                    state.auditStrain = math.max(0, state.auditStrain - 1)
                 end
             end
         end
@@ -518,7 +567,7 @@ function Core.Tick(saved, context)
     local qualifies, reason = Core.Evaluate(state, context)
     state.status = reason
     if qualifies then state.hold = state.hold + 1 else state.hold = 0 end
-    if qualifies and state.hold >= Core.ScaleTurns(Core.LIMITS.hold, context.speed) then
+    if qualifies and state.hold >= Core.RequiredHold(context.relays, context.speed) then
         state.victory = true
         state.status = "VICTORY_EARNED"
         Message(state, "VICTORY_EARNED", turn)
@@ -536,7 +585,7 @@ function Core.Snapshot(state, context)
     return {
         stage = state.stage, control = state.control, trust = state.trust, exposure = state.exposure,
         mode = state.mode, crisis = state.crisis, charter = state.charter and 1 or 0,
-        hold = state.hold, holdRequired = Core.ScaleTurns(Core.LIMITS.hold, context.speed),
+        hold = state.hold, holdRequired = Core.RequiredHold(context.relays, context.speed),
         coverage = coverage, deployedCities = context.deployedCities or 0,
         requiredCities = requiredCities, labID = state.lab and state.lab.id or -1,
         labX = state.lab and state.lab.x or -1, labY = state.lab and state.lab.y or -1,
@@ -549,6 +598,7 @@ function Core.Snapshot(state, context)
         unservedCities = math.max(0, math.floor(tonumber(context.unservedAutomatedCities) or 0)),
         trustDrift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
             context.unservedAutomatedCities),
+        nextAuditExposure = Core.AuditExposureReduction(state.auditStrain),
     }
 end
 
