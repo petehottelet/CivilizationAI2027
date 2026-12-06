@@ -2196,41 +2196,13 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_precision_drone_vtol_TurnRight</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_precision_drone_vtol_Victory</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_precision_drone_vtol_Work</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_vent_blades_BaseColor_a27_precision_drone_vtol_vent_blades_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_vent_cyan_BaseColor_a27_precision_drone_vtol_vent_cyan_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_vent_graphite_BaseColor_a27_precision_drone_vtol_vent_graphite_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_vtol_material_0_BaseColor_a27_precision_drone_vtol_vtol_material_0_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_blades_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_cyan_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vent_graphite_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_sensor_ceramic_BaseColor_a27_precision_drone_vtol_sensor_ceramic_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_sensor_ceramic_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_collector_glass_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_collector_glass_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_transmission_center_burned_color_null</File>
