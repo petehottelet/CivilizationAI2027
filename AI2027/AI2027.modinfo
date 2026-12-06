@@ -396,20 +396,13 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Submarines.dep</File>
         </UpdateArt>
-        <UpdateArt id="A27_HARBINGER_ART">
-            <Properties>
-                <LoadOrder>1002</LoadOrder>
-            </Properties>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_LOGISTICS">
             <Criteria>A27_GATHERING_STORM</Criteria>
-            <File>Harbinger.dep</File>
-        </UpdateArt>
-        <UpdateArt id="A27_ARMORED_DRONE_ART">
             <Properties>
-                <LoadOrder>1002</LoadOrder>
+                <LoadOrder>106</LoadOrder>
             </Properties>
-            <Criteria>A27_GATHERING_STORM</Criteria>
-            <File>PrecisionDrone.dep</File>
-        </UpdateArt>
+            <File>Data/Ai2027_Logistics.sql</File>
+        </UpdateDatabase>
         <UpdateDatabase id="A27_GAMEPLAY_DATA_AUTONOMOUS_VEHICLES">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
@@ -481,9 +474,55 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>ProteinFarm.dep</File>
         </UpdateArt>
+        <UpdateArt id="A27_HARBINGER_ART">
+            <Properties>
+                <LoadOrder>1002</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Harbinger.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_ARMORED_DRONE_ART">
+            <Properties>
+                <LoadOrder>1002</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>PrecisionDrone.dep</File>
+        </UpdateArt>
         <UpdateArt id="A27_CITY01_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>City01.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_PANTHER_ART">
+            <Properties>
+                <LoadOrder>1002</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Panther.dep</File>
+        </UpdateArt>
+        <UpdateText id="A27_LOGISTICS_TEXT">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Text/Ai2027_Logistics.xml</File>
+        </UpdateText>
+        <UpdateArt id="A27_LOGISTICS_DRONE_ART">
+            <Properties>
+                <LoadOrder>1004</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>LogisticsDrone.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_NANOBOT_SWARM_ART">
+            <Properties>
+                <LoadOrder>1006</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>NanobotSwarm.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_LIGHT_INFANTRY_ART">
+            <Properties>
+                <LoadOrder>1006</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>LightInfantry.dep</File>
         </UpdateArt>
     </InGameActions>
     <Files>
@@ -731,6 +770,19 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_autonomous_armor_TurnRight</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_autonomous_armor_Victory</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_autonomous_armor_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Attack</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Fortify</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Hit</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Victory</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_interceptor_Work</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_killer_tank_Attack</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_killer_tank_Death</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_hunter_killer_tank_Fortify</File>
@@ -757,19 +809,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_suppressor_TurnRight</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_suppressor_Victory</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_suppressor_Work</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Attack</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Death</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Fortify</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Hit</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Idle</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Move</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_MoveBackward</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_MoveStart</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_MoveStop</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_TurnLeft</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_TurnRight</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Victory</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_si_vanguard_Work</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_autonomous_armor_Attack</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_autonomous_armor_Death</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_autonomous_armor_Fortify</File>
@@ -985,6 +1024,10 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_aerial_hunter_killer_material_1_BaseColor_a27_si_aerial_hunter_killer_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_aerial_hunter_killer_material_2_BaseColor_a27_si_aerial_hunter_killer_material_2_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_aerial_hunter_killer_material_3_BaseColor_a27_si_aerial_hunter_killer_material_3_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_0_BaseColor_a27_si_autonomous_armor_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_1_BaseColor_a27_si_autonomous_armor_material_1_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_2_BaseColor_a27_si_autonomous_armor_material_2_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_3_BaseColor_a27_si_autonomous_armor_material_3_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_interceptor_material_0_BaseColor_a27_si_hunter_interceptor_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_interceptor_material_1_BaseColor_a27_si_hunter_interceptor_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_interceptor_material_2_BaseColor_a27_si_hunter_interceptor_material_2_TintMask</File>
@@ -995,8 +1038,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_3_BaseColor_a27_si_hunter_killer_tank_material_3_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_4_BaseColor_a27_si_hunter_killer_tank_material_4_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_suppressor_material_0_BaseColor_a27_si_suppressor_material_0_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_vanguard_material_0_BaseColor_a27_si_vanguard_material_0_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_vanguard_material_1_BaseColor_a27_si_vanguard_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_armor_material_0_BaseColor_a27_autonomous_armor_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_armor_material_1_BaseColor_a27_autonomous_armor_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_infantry_material_0_BaseColor_a27_autonomous_infantry_material_0_TintMask</File>
@@ -1118,6 +1159,54 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_aerial_hunter_killer_material_3_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_aerial_hunter_killer_material_3_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_aerial_hunter_killer_material_3_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_1_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_2_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_interceptor_material_3_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Gloss</File>
@@ -1154,18 +1243,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_0_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_vanguard_material_1_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_autonomous_armor_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_autonomous_armor_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_autonomous_armor_material_0_Gloss</File>
@@ -1304,6 +1381,24 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pathfinder_scout_material_1_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pathfinder_scout_material_1_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pathfinder_scout_material_1_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_1_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_2_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_remote_armor_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_remote_armor_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_remote_armor_material_0_Gloss</File>
@@ -1376,9 +1471,9 @@
         <File>Platforms/Windows/BLPs/a27_aerial_hunter_killer.blp</File>
         <File>Platforms/Windows/BLPs/a27_si_aerial_hunter_killer.blp</File>
         <File>Platforms/Windows/BLPs/a27_si_autonomous_armor.blp</File>
+        <File>Platforms/Windows/BLPs/a27_si_hunter_interceptor.blp</File>
         <File>Platforms/Windows/BLPs/a27_si_hunter_killer_tank.blp</File>
         <File>Platforms/Windows/BLPs/a27_si_suppressor.blp</File>
-        <File>Platforms/Windows/BLPs/a27_si_vanguard.blp</File>
         <File>Platforms/Windows/BLPs/a27_autonomous_armor.blp</File>
         <File>Platforms/Windows/BLPs/a27_autonomous_infantry.blp</File>
         <File>Platforms/Windows/BLPs/a27_coordination_frame.blp</File>
@@ -1513,6 +1608,12 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_submarine_material_0_BaseColor_a27_si_submarine_material_0_TintMask</File>
         <File>Submarines.dep</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_material_3_BaseColor_a27_precision_drone_material_3_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_material_3_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_remote_armor_material_3_BaseColor_a27_remote_armor_material_3_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_remote_armor_material_3_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_remote_armor_material_3_Emissive</File>
@@ -1534,6 +1635,62 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_wraith_reactor_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_wraith_reactor_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_wraith_reactor_Normal1</File>
+        <File>Data/Ai2027_AutonomousVehicles.sql</File>
+        <File>Data/Ai2027_DomesticRobots.sql</File>
+        <File>Data/Ai2027_RecursiveImprovement.sql</File>
+        <File>Data/Ai2027_SolarRoofs.sql</File>
+        <File>Text/Ai2027_SolarRoofs.xml</File>
+        <File>Data/Ai2027_ProteinFarm.sql</File>
+        <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
+        <File>Text/Ai2027_ProteinFarm.xml</File>
+        <File>Gameplay/Ai2027ProteinFarm.lua</File>
+        <File>Gameplay/Ai2027ProteinFarmRuntime.lua</File>
+        <File>Icons/protein-farm-portrait-16.dds</File>
+        <File>Icons/protein-farm-portrait-22.dds</File>
+        <File>Icons/protein-farm-portrait-24.dds</File>
+        <File>Icons/protein-farm-portrait-30.dds</File>
+        <File>Icons/protein-farm-portrait-32.dds</File>
+        <File>Icons/protein-farm-portrait-36.dds</File>
+        <File>Icons/protein-farm-portrait-38.dds</File>
+        <File>Icons/protein-farm-portrait-40.dds</File>
+        <File>Icons/protein-farm-portrait-44.dds</File>
+        <File>Icons/protein-farm-portrait-48.dds</File>
+        <File>Icons/protein-farm-portrait-50.dds</File>
+        <File>Icons/protein-farm-portrait-64.dds</File>
+        <File>Icons/protein-farm-portrait-70.dds</File>
+        <File>Icons/protein-farm-portrait-80.dds</File>
+        <File>Icons/protein-farm-portrait-95.dds</File>
+        <File>Icons/protein-farm-portrait-128.dds</File>
+        <File>Icons/protein-farm-portrait-200.dds</File>
+        <File>Icons/protein-farm-portrait-256.dds</File>
+        <File>Icons/protein-farm-symbol-16.dds</File>
+        <File>Icons/protein-farm-symbol-22.dds</File>
+        <File>Icons/protein-farm-symbol-24.dds</File>
+        <File>Icons/protein-farm-symbol-30.dds</File>
+        <File>Icons/protein-farm-symbol-32.dds</File>
+        <File>Icons/protein-farm-symbol-36.dds</File>
+        <File>Icons/protein-farm-symbol-38.dds</File>
+        <File>Icons/protein-farm-symbol-40.dds</File>
+        <File>Icons/protein-farm-symbol-44.dds</File>
+        <File>Icons/protein-farm-symbol-48.dds</File>
+        <File>Icons/protein-farm-symbol-50.dds</File>
+        <File>Icons/protein-farm-symbol-64.dds</File>
+        <File>Icons/protein-farm-symbol-70.dds</File>
+        <File>Icons/protein-farm-symbol-80.dds</File>
+        <File>Icons/protein-farm-symbol-95.dds</File>
+        <File>Icons/protein-farm-symbol-128.dds</File>
+        <File>Icons/protein-farm-symbol-200.dds</File>
+        <File>Icons/protein-farm-symbol-256.dds</File>
+        <File>Text/Ai2027_RecursiveImprovement.xml</File>
+        <File>Gameplay/Ai2027DomesticRobots.lua</File>
+        <File>Gameplay/Ai2027DomesticRobotsRuntime.lua</File>
+        <File>Text/Ai2027_DomesticRobots.xml</File>
+        <File>Gameplay/Ai2027AutonomousVehicles.lua</File>
+        <File>Gameplay/Ai2027AutonomousVehiclesRuntime.lua</File>
+        <File>Text/Ai2027_AutonomousVehicles.xml</File>
+        <File>Text/Ai2027_InfrastructureCivilopedia.xml</File>
+        <File>Datacenter.dep</File>
+        <File>ArtDefs/Districts.artdef</File>
         <File>ArtDefs/Harbinger.artdef</File>
         <File>Harbinger.dep</File>
         <File>Platforms/Windows/BLPs/a27_harbinger.blp</File>
@@ -1593,9 +1750,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_3_BaseColor_a27_precision_drone_vtol_material_3_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_4_BaseColor_a27_precision_drone_vtol_material_4_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_5_BaseColor_a27_precision_drone_vtol_material_5_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_6_BaseColor_a27_precision_drone_vtol_material_6_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_7_BaseColor_a27_precision_drone_vtol_material_7_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_vtol_material_8_BaseColor_a27_precision_drone_vtol_material_8_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_0_Gloss</File>
@@ -1632,80 +1786,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_5_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_5_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_5_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_6_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_7_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_material_8_Normal1</File>
-        <File>Data/Ai2027_AutonomousVehicles.sql</File>
-        <File>Data/Ai2027_DomesticRobots.sql</File>
-        <File>Data/Ai2027_RecursiveImprovement.sql</File>
-        <File>Data/Ai2027_SolarRoofs.sql</File>
-        <File>Text/Ai2027_SolarRoofs.xml</File>
-        <File>Data/Ai2027_ProteinFarm.sql</File>
-        <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
-        <File>Text/Ai2027_ProteinFarm.xml</File>
-        <File>Gameplay/Ai2027ProteinFarm.lua</File>
-        <File>Gameplay/Ai2027ProteinFarmRuntime.lua</File>
-        <File>Icons/protein-farm-portrait-16.dds</File>
-        <File>Icons/protein-farm-portrait-22.dds</File>
-        <File>Icons/protein-farm-portrait-24.dds</File>
-        <File>Icons/protein-farm-portrait-30.dds</File>
-        <File>Icons/protein-farm-portrait-32.dds</File>
-        <File>Icons/protein-farm-portrait-36.dds</File>
-        <File>Icons/protein-farm-portrait-38.dds</File>
-        <File>Icons/protein-farm-portrait-40.dds</File>
-        <File>Icons/protein-farm-portrait-44.dds</File>
-        <File>Icons/protein-farm-portrait-48.dds</File>
-        <File>Icons/protein-farm-portrait-50.dds</File>
-        <File>Icons/protein-farm-portrait-64.dds</File>
-        <File>Icons/protein-farm-portrait-70.dds</File>
-        <File>Icons/protein-farm-portrait-80.dds</File>
-        <File>Icons/protein-farm-portrait-95.dds</File>
-        <File>Icons/protein-farm-portrait-128.dds</File>
-        <File>Icons/protein-farm-portrait-200.dds</File>
-        <File>Icons/protein-farm-portrait-256.dds</File>
-        <File>Icons/protein-farm-symbol-16.dds</File>
-        <File>Icons/protein-farm-symbol-22.dds</File>
-        <File>Icons/protein-farm-symbol-24.dds</File>
-        <File>Icons/protein-farm-symbol-30.dds</File>
-        <File>Icons/protein-farm-symbol-32.dds</File>
-        <File>Icons/protein-farm-symbol-36.dds</File>
-        <File>Icons/protein-farm-symbol-38.dds</File>
-        <File>Icons/protein-farm-symbol-40.dds</File>
-        <File>Icons/protein-farm-symbol-44.dds</File>
-        <File>Icons/protein-farm-symbol-48.dds</File>
-        <File>Icons/protein-farm-symbol-50.dds</File>
-        <File>Icons/protein-farm-symbol-64.dds</File>
-        <File>Icons/protein-farm-symbol-70.dds</File>
-        <File>Icons/protein-farm-symbol-80.dds</File>
-        <File>Icons/protein-farm-symbol-95.dds</File>
-        <File>Icons/protein-farm-symbol-128.dds</File>
-        <File>Icons/protein-farm-symbol-200.dds</File>
-        <File>Icons/protein-farm-symbol-256.dds</File>
-        <File>Text/Ai2027_RecursiveImprovement.xml</File>
-        <File>Gameplay/Ai2027DomesticRobots.lua</File>
-        <File>Gameplay/Ai2027DomesticRobotsRuntime.lua</File>
-        <File>Text/Ai2027_DomesticRobots.xml</File>
-        <File>Gameplay/Ai2027AutonomousVehicles.lua</File>
-        <File>Gameplay/Ai2027AutonomousVehiclesRuntime.lua</File>
-        <File>Text/Ai2027_AutonomousVehicles.xml</File>
-        <File>Text/Ai2027_InfrastructureCivilopedia.xml</File>
-        <File>Datacenter.dep</File>
-        <File>ArtDefs/Districts.artdef</File>
         <File>Platforms/Windows/BLPs/a27_datacenter.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ceramic_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ceramic_color_null</File>
@@ -1791,6 +1871,8 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_glass_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_graphite_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_graphite_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_olive_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_olive_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_olive_wall_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_olive_wall_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_paving_burned_color_null</File>
@@ -1803,6 +1885,8 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_rust_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_silver_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_silver_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_soil_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_soil_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_warm_lamp_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_warm_lamp_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_pf_warm_lamp_unworked_color_null</File>
@@ -1842,6 +1926,10 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_no_emission</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_wall_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_wall_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_olive_wall_gloss</File>
@@ -1867,6 +1955,10 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_silver_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_silver_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_silver_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_soil_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_soil_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_soil_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_soil_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_warm_lamp_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_warm_lamp_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_warm_lamp_gloss</File>
@@ -1946,6 +2038,8 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_steel_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_steel_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_steel_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_ceramic_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_ceramic_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_cyan_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_cyan_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_cyan_unworked_color_null</File>
@@ -1961,6 +2055,10 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_silver_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_solar_cells_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_solar_cells_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_ceramic_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_ceramic_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_ceramic_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_ceramic_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_cyan_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_cyan_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_cyan_gloss</File>
@@ -1991,33 +2089,107 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_cells_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_cells_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_cells_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_armor_BaseColor_a27_si_autonomous_armor_armor_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_armor_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_1_BaseColor_a27_si_autonomous_armor_material_1_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_2_BaseColor_a27_si_autonomous_armor_material_2_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_autonomous_armor_material_3_BaseColor_a27_si_autonomous_armor_material_3_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_1_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_2_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_autonomous_armor_material_3_Normal1</File>
+        <File>Panther.dep</File>
+        <File>ArtDefs/Panther.artdef</File>
+        <File>Data/Ai2027_Logistics.sql</File>
+        <File>Text/Ai2027_Logistics.xml</File>
+        <File>LogisticsDrone.dep</File>
+        <File>ArtDefs/LogisticsDrone.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_logistics.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_logistics_material_0_BaseColor_a27_logistics_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_logistics_tracks_BaseColor_a27_logistics_tracks_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_logistics_wheel_rims_BaseColor_a27_logistics_wheel_rims_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_tracks_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_logistics_wheel_rims_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_matched_solar_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_matched_solar_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_solar_grid_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_solar_grid_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_tripo_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_orbital_tripo_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_matched_solar_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_matched_solar_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_matched_solar_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_matched_solar_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_grid_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_grid_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_grid_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_solar_grid_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_tripo_ao</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_tripo_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_tripo_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_tripo_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_orbital_tripo_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_harbinger_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_harbinger_material_0_BaseColor_a27_harbinger_material_0_TintMask</File>
+        <File>ArtDefs/NanobotSwarm.artdef</File>
+        <File>NanobotSwarm.dep</File>
+        <File>Platforms/Windows/BLPs/a27_nanobot_swarm.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Attack</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Fortify</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Hit</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Victory</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_nanobot_swarm_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_dust_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_nanobot_swarm_metal_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_nanobot_swarm_dust_BaseColor_a27_nanobot_swarm_dust_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_nanobot_swarm_metal_0_BaseColor_a27_nanobot_swarm_metal_0_TintMask</File>
+        <File>LightInfantry.dep</File>
+        <File>ArtDefs/LightInfantry.artdef</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_vanguard_material_2_BaseColor_a27_vanguard_material_2_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_2_Normal1</File>
     </Files>
 </Mod>

@@ -21,7 +21,7 @@ INSERT INTO Units
 SELECT t.UnitType, 'LOC_' || t.UnitType || '_NAME', u.BaseSightRange, u.BaseMoves, u.Combat, u.RangedCombat, u.Range, u.Bombard, u.Domain, u.FormationClass, u.Cost, u.PopulationCost, u.FoundCity, u.FoundReligion, u.MakeTradeRoute, u.EvangelizeBelief, u.LaunchInquisition, u.RequiresInquisition, u.BuildCharges, u.ReligiousStrength, u.ReligionEvictPercent, u.SpreadCharges, u.ReligiousHealCharges, u.ExtractsArtifacts, 'LOC_' || t.UnitType || '_DESCRIPTION', u.Flavor, u.CanCapture, u.CanRetreatWhenCaptured, u.TraitType, u.AllowBarbarians, u.CostProgressionModel, u.CostProgressionParam1, u.PromotionClass, u.InitialLevel, u.NumRandomChoices, u.PrereqTech, u.PrereqCivic, u.PrereqDistrict, u.PrereqPopulation, u.LeaderType, u.CanTrain, u.StrategicResource, u.PurchaseYield, u.MustPurchase, u.Maintenance, u.Stackable, u.AirSlots, u.CanTargetAir, u.PseudoYieldType, u.ZoneOfControl, u.AntiAirCombat, u.Spy, u.WMDCapable, u.ParkCharges, u.IgnoreMoves, u.TeamVisibility, u.ObsoleteTech, u.ObsoleteCivic, u.MandatoryObsoleteTech, u.MandatoryObsoleteCivic, u.AdvisorType, u.EnabledByReligion, u.TrackReligion, u.DisasterCharges, u.UseMaxMeleeTrainedStrength, u.ImmediatelyName, u.CanEarnExperience
 FROM A27_ExpandedTemplates t JOIN Units u ON u.UnitType=t.BaseType;
 
--- Light industrial infantry trades Guardian armor for mobility and lower upkeep.
+-- Light industrial infantry trades Guardian Humanoid armor for mobility and lower upkeep.
 UPDATE Units SET ObsoleteTech=NULL, ObsoleteCivic=NULL, MandatoryObsoleteTech=NULL, MandatoryObsoleteCivic=NULL
 WHERE UnitType IN (SELECT UnitType FROM A27_ExpandedTemplates);
 UPDATE Units SET Cost=340, Maintenance=4, Combat=74, BaseMoves=4, BaseSightRange=3,

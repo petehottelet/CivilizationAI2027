@@ -26,3 +26,6 @@ VALUES ('BUILDING_A27_DOMESTIC_ROBOTS_SERVICE',
         1, 'DISTRICT_CITY_CENTER', 1, 0, 1);
 INSERT INTO Building_YieldChanges (BuildingType, YieldType, YieldChange)
 VALUES ('BUILDING_A27_DOMESTIC_ROBOTS_SERVICE', 'YIELD_PRODUCTION', 4);
+
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
+VALUES ('A27_MajorBuildings', 'BUILDING_A27_DOMESTIC_ROBOTS', 1, 40);

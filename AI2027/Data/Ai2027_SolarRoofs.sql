@@ -18,3 +18,6 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('A27_SOLAR_ROOFS_POWER', 'SourceType', 'FREE_POWER_SOURCE_SOLAR');
 INSERT INTO BuildingModifiers (BuildingType, ModifierId)
 VALUES ('BUILDING_A27_SOLAR_ROOFS', 'A27_SOLAR_ROOFS_POWER');
+
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
+VALUES ('A27_MajorBuildings', 'BUILDING_A27_SOLAR_ROOFS', 1, 45);

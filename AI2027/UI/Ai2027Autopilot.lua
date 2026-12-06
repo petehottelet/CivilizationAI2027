@@ -70,8 +70,10 @@ local function Powered(city)
     return power:IsFullyPowered()
 end
 
--- A power plant only helps when the player holds the fuel it converts.
+-- Solar Roofs supplies local power without fuel; conventional power plants need
+-- the fuel they convert.
 local function GeneratesPower(player, buildingType)
+    if buildingType == "BUILDING_A27_SOLAR_ROOFS" then return true end
     local row = GameInfo.Buildings_XP2 and GameInfo.Buildings_XP2[buildingType]
     local fuel = row and row.ResourceTypeConvertedToPower
     local resource = fuel and GameInfo.Resources and GameInfo.Resources[fuel]
@@ -163,13 +165,16 @@ local function Candidates(player, city, needs)
         local family = P.DISTRICTS[BaseDistrict(row.DistrictType)]
         if family and not row.InternalOnly and not districts:HasDistrict(row.Index)
             and queue:CanProduce(row.Hash, true) then
-            local plot, adjacency = BestDistrictPlot(player, city, row, family.yield)
+            local plot, adjacency = BestDistrictPlot(player, city, row,
+                family.fixed and nil or family.yield)
             if plot then
                 local item = {kind = "DISTRICT", name = row.DistrictType, hash = row.Hash, plot = plot,
                     yields = {}, housing = family.housing or 0, amenities = family.amenities or 0,
                     computeChain = COMPUTE_CHAIN[BaseDistrict(row.DistrictType)] == true,
                     turns = queue:GetTurnsLeft(row.Hash)}
-                if family.yield then item.yields[family.yield] = 2 + adjacency * 1.5 end
+                if family.yield then
+                    item.yields[family.yield] = family.fixed or (2 + adjacency * 1.5)
+                end
                 items[#items + 1] = item
             end
         end

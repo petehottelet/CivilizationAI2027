@@ -80,7 +80,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_SI_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Superintelligence is the final capability stage of the AI program. It supports the strongest automation and robotic forces, including the Adaptive Siege Battery, Coordination Frame, Wraith and SI variants. The stage provides an opportunity to pursue four of the five AI victories, but research completion alone does not win the game.</Text>
+            <Text>Superintelligence is the final capability stage of the AI program. It supports the strongest automation and robotic forces, including the R3X Siege Battery, Overseer, SI Nanobot swarm and SI variants. The stage provides an opportunity to pursue four of the five AI victories, but research completion alone does not win the game.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_SI_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Research Advanced AI and complete General Intelligence before training at the powered lead laboratory. Prepare for the additional Control cost and Exposure. Unit-specific technology and infrastructure requirements still apply. Long Accord members suspend SI training; remaining at AGI is part of that victory's commitment.</Text>
@@ -125,7 +125,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RECURSIVE_IMPROVEMENT_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Recursive Self-Improvement closes a research loop in which an AI system contributes to the design and verification of its successors. The open book linked to a processor by gold circuits represents knowledge feeding into improved computation, rewarded by The Intelligence Explosion Historic Moment and stronger Science and Production in operational Datacenter cities.</Text>
+            <Text>Recursive Self-Improvement closes a research loop in which an AI system contributes to the design and verification of its successors. The mirror reflecting increasingly sophisticated intelligence cores represents a verified cycle of self-improvement, rewarded by The Intelligence Explosion Historic Moment and stronger Science and Production in operational Datacenter cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RECURSIVE_IMPROVEMENT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Reach General Intelligence and complete Establish a Software Factory before making this investment. Its city bonuses depend on an operational lead laboratory, intact powered Datacenter Cores and no active breach, and are suspended during Long Accord membership. Develop Superintelligence remains a separate project; victory proof periods and ending requirements remain unchanged.</Text>
@@ -161,7 +161,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>An Orbital Datacenter places computing infrastructure in orbit while keeping its ground connection in a Spaceport city. The orbital platform and cyan-ringed ground uplink form a single service: useful output depends on the host city's powered Datacenter and an operating program.</Text>
+            <Text>An Orbital Datacenter places computing infrastructure in orbit while keeping its ground connection in a Spaceport city. The orbital platform and cyan-ringed ground uplink form a single service: useful output requires the host city's intact, powered Datacenter and no active breach. The completed platform remains visible during a temporary outage, but its benefits pause.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Research Satellites, launch an Earth Satellite and provide both a Spaceport and a powered Datacenter before launch. The completed orbital addition floats above the Datacenter district on the same tile. Each city can support one installation, with three per civilization. Keep the ground station online to receive local Science and Compute and the empire's non-stacking training bonus. Additional stations increase local output but do not multiply that training bonus.</Text>

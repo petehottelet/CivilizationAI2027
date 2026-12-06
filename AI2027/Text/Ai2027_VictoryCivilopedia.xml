@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_A27_PEDIA_VICTORIES_NAME" Language="en_US">
@@ -35,7 +35,7 @@
             <Text>AI 2027 Victories</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_VICTORIES_CHAPTER_CONTENT_PARA_1" Language="en_US">
-            <Text>Intelligence can secure your civilization's future in five different ways. In AI 2027, the AI race replaces the space race as the default science-era victory path: the Science Victory is off by default (and its victory-only Mars, Exoplanet and laser projects are hidden), though it can be re-enabled in Advanced Setup. Each AI victory can also be enabled separately when creating a Gathering Storm game. Research alone does not win: your civilization must sustain the institutions, infrastructure or relationships required by its chosen future.</Text>
+            <Text>Intelligence can secure your civilization's future in five different ways. In AI 2027, the AI race replaces the space race as the default science-era victory path: Science Victory is off by default (and its victory-only Mars, Exoplanet and laser projects are hidden), though it can be re-enabled in Advanced Setup. Each AI victory can also be enabled separately when creating a Gathering Storm game. Research alone does not win: your civilization must sustain the institutions, infrastructure or relationships required by its chosen future.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_VICTORIES_CHAPTER_PATHS_TITLE" Language="en_US">
             <Text>Five Possible Futures</Text>

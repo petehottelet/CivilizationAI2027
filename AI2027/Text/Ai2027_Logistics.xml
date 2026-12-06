@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_UNIT_A27_ADVANCED_LOGISTICS_DRONE_NAME" Language="en_US"><Text>Advanced Logistics Drone</Text></Row>
+        <Row Tag="LOC_UNIT_A27_ADVANCED_LOGISTICS_DRONE_DESCRIPTION" Language="en_US"><Text>Agentic AI support unit. Adds +20 normal healing to your robotic land combat units on the same or an adjacent tile. Normal recovery rules still apply. Cannot attack or capture cities. Requires Agentic AI, Telecommunications, and a lead laboratory or powered Datacenter. Costs 10 Aluminum to construct; no Aluminum upkeep.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_LOGISTICS_REPAIR_NAME" Language="en_US"><Text>Robotic Field Repair</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_LOGISTICS_REPAIR_DESCRIPTION" Language="en_US"><Text>+20 normal healing for your robotic land combat units on the same or an adjacent tile. Normal recovery rules still apply; human troops, aircraft, naval units and civilian units do not benefit.</Text></Row>
+    </LocalizedText>
+</GameData>

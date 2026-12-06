@@ -16,6 +16,7 @@ INSERT INTO AiLists (ListType, LeaderType, System) VALUES
 
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorDistricts', 'DISTRICT_A27_DATACENTER', 1, 80),
+('A27_MajorDistricts', 'DISTRICT_SPACEPORT', 1, 35),
 ('A27_MajorBuildings', 'BUILDING_A27_COMPUTE_CENTER', 1, 90),
 ('A27_MajorBuildings', 'BUILDING_A27_VR_SIMULACRUM', 1, 40),
 ('A27_MajorBuildings', 'BUILDING_A27_CYBERDYNE_LAB', 1, 50),
@@ -35,12 +36,14 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorProjects', 'PROJECT_A27_LONG_AGENTS', 1, 30),
 ('A27_MajorProjects', 'PROJECT_A27_SOFTWARE_FACTORY', 1, 30),
 ('A27_MajorProjects', 'PROJECT_A27_RECURSIVE_IMPROVEMENT', 1, 30),
+('A27_MajorProjects', 'PROJECT_LAUNCH_EARTH_SATELLITE', 1, 60),
 ('A27_MajorProjects', 'PROJECT_A27_LAUNCH_ORBITAL_DATACENTER', 1, 75),
 ('A27_MajorUnits', 'UNIT_A27_SENTINEL_DRONE', 1, 20),
 ('A27_MajorUnits', 'UNIT_A27_AUTONOMOUS_ARMOR', 1, 30),
 ('A27_MajorUnits', 'UNIT_A27_ADAPTIVE_SIEGE', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_HUMANOID_WORKER', 1, 25),
 ('A27_MajorUnits', 'UNIT_A27_SERVICE_HUMANOID', 1, 15),
+('A27_MajorUnits', 'UNIT_A27_ADVANCED_LOGISTICS_DRONE', 1, 15),
 ('A27_MajorUnits', 'UNIT_A27_GUARDIAN', 1, 25),
 ('A27_MajorUnits', 'UNIT_A27_AUTONOMOUS_INFANTRY', 1, 25),
 ('A27_MajorUnits', 'UNIT_A27_VANGUARD', 1, 30),
@@ -55,7 +58,6 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorUnits', 'UNIT_A27_SI_DRAGON', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_AERIAL_HUNTER_KILLER', 1, 30),
 ('A27_MajorUnits', 'UNIT_A27_HUNTER_KILLER_TANK', 1, 35),
-('A27_MajorUnits', 'UNIT_A27_SI_VANGUARD', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_SI_SUPPRESSOR', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_SI_AUTONOMOUS_ARMOR', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_SI_HUNTER_INTERCEPTOR', 1, 40),
@@ -94,3 +96,9 @@ FROM Units WHERE UnitType LIKE 'UNIT_A27_%';
 -- laboratory between cities.
 -- Supervised administration remains the default; ordinary eligibility and
 -- project costs apply equally to human and computer-controlled civilizations.
+
+-- Autonomous submarine recruitment.
+INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
+('A27_MajorUnits', 'UNIT_A27_AGENTIC_SUBMARINE', 1),
+('A27_MajorUnits', 'UNIT_A27_AGI_SUBMARINE', 1),
+('A27_MajorUnits', 'UNIT_A27_SI_SUBMARINE', 1);

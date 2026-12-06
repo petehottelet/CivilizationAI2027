@@ -35,6 +35,7 @@
                 <Label ID="AgreementResponse" Style="FontNormal16" WrapWidth="744"/>
                 <Label ID="Meters" Style="FontNormal16" WrapWidth="744"/>
                 <Label ID="Trend" Style="FontNormal16" WrapWidth="744"/>
+                <Label ID="Infrastructure" Style="FontNormal16" WrapWidth="744"/>
                 <Label ID="Proof" Style="FontNormal16" WrapWidth="744"/>
                 <Label ID="Projects" Style="FontNormal16" WrapWidth="744"/>
                 <Label ID="Economy" Style="FontNormal16" WrapWidth="744"/>

@@ -20,6 +20,7 @@ A27Glow = {
         UNIT_A27_COORDINATION_FRAME = "PURPLE",
         UNIT_A27_ADAPTIVE_SIEGE = "PURPLE",
         UNIT_A27_SI_DRAGON = "PURPLE",
+        UNIT_A27_SI_SUPPRESSOR = "PURPLE",
         UNIT_A27_SI_AUTONOMOUS_ARMOR = "PURPLE",
         UNIT_A27_SI_HUNTER_INTERCEPTOR = "PURPLE",
         UNIT_A27_SI_AERIAL_HUNTER_KILLER = "PURPLE",
@@ -51,6 +52,8 @@ function G.Default(unit)
 end
 
 function G.Art(unit)
+    -- The sealed-visor replacement has no accepted color variants.
+    if G.UnitType(unit) == "UNIT_A27_SI_SUPPRESSOR" then return nil end
     local rows = GameInfo.A27_UnitGlowArt
     local row = G.Default(unit) and rows and rows[G.UnitType(unit)]
     if row and (row.Verified == 1 or row.Verified == true)

@@ -20,6 +20,7 @@ P.WEIGHTS = {
 -- The district families the planner understands, keyed by the base district type.
 P.DISTRICTS = {
     DISTRICT_A27_DATACENTER = {yield = "SCIENCE"},
+    DISTRICT_A27_PROTEIN_FARM = {yield = "FOOD", fixed = 4},
     DISTRICT_CAMPUS = {yield = "SCIENCE"}, DISTRICT_THEATER = {yield = "CULTURE"},
     DISTRICT_COMMERCIAL_HUB = {yield = "GOLD"}, DISTRICT_HARBOR = {yield = "GOLD"},
     DISTRICT_INDUSTRIAL_ZONE = {yield = "PRODUCTION"}, DISTRICT_HOLY_SITE = {yield = "FAITH"},
@@ -31,6 +32,7 @@ P.DISTRICTS = {
 -- The network advances its own capability and never volunteers for oversight.
 P.PROJECTS = {
     PROJECT_A27_TRAIN_AGI = 45, PROJECT_A27_TRAIN_SI = 70,
+    PROJECT_A27_RECURSIVE_IMPROVEMENT = 55, PROJECT_A27_LAUNCH_ORBITAL_DATACENTER = 40,
     PROJECT_A27_PUBLIC_DEPLOYMENT = 22, PROJECT_A27_DELEGATE = 18,
 }
 -- A human-queued shutdown is the one order the autopilot always leaves in place.
@@ -40,7 +42,7 @@ P.COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 P.RESERVE_FLOOR = 150
 -- The network counts only autonomous cities with an intact, powered Compute Center
 -- (Influence, tiers, leverage and The Velvet Cage share). Its cities therefore favor
--- the Campus chain, the center itself and fuelled power, and build a transmitter where
+-- the Datacenter district, the Core itself and power, and build a transmitter where
 -- it adds a source or extends reach rather than in every city.
 P.NETWORK = {computeCenter = 45, computeChain = 15, power = 35, firstTransmitter = 60,
     reachTransmitter = 15}

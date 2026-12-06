@@ -26,8 +26,8 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
   existing game is unsupported.
 
 Gameplay systems are experimental. Full campaign balance and native gameplay
-validation remain in progress. The roster includes 30 new units and three
-submarine generations, with original artwork and custom
+validation remain in progress. The final roster contains **30 units**: 6 Applied AI, 6 Agentic AI, 9 AGI and
+9 SI, including three submarine generations, with original artwork and custom
 animated models. Visual checks and campaign balance remain experimental.
 
 This playtest adds Datacenter and Protein Farm districts, an orbital Datacenter
@@ -36,8 +36,12 @@ and expanded Recursive Self-Improvement bonuses. Powered Datacenter cities can
 recruit unlocked AI units; a Cyberdyne license enables Cyberdyne designs across
 the civilization. The Domestic Robots building replaces the Replicant unit.
 
-City 01, the infrastructure models, the SI panther, Wraith and R3X include updated
-geometry or animation. Their appearance still needs fresh-game visual verification.
+Advanced Logistics Drone provides robotic field repair at Agentic AI. SI Nanobot
+swarm replaces Wraith, DR3DD Android has sealed-visor armor, and the T-800 uses a
+three-figure infantry squad. The final portraits include the crested Vanguard and
+updated Light Infantry. Replicant and SI Vanguard are absent from recruitment.
+City 01, infrastructure and unit models include updated geometry and animations.
+Their appearance still needs fresh-game visual verification.
 
 ## Install
 

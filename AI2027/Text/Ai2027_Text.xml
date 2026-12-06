@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_PROJECT_A27_RECURSIVE_IMPROVEMENT_NAME" Language="en_US">
@@ -245,7 +245,7 @@
             <Text>Develop Superintelligence</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_TRAIN_SI_DESCRIPTION" Language="en_US">
-            <Text>Develop Superintelligence. Unlocks SI Automation, Adaptive Siege Batteries, Coordination Frames, the Wraith and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The Wraith also requires Stealth Technology. Research already in production can finish during an outage.</Text>
+            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the SI Nanobot swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The SI Nanobot swarm also requires Stealth Technology. Research already in production can finish during an outage.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_AUDIT_NAME" Language="en_US">
             <Text>Independent Safety Audit</Text>
@@ -296,13 +296,13 @@
             <Text>Support unit unlocked by Applied AI. Grants +1 [ICON_Range] Range and +5 [ICON_Bombard] Bombard Strength to Siege class units within 1 tile. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AUTONOMOUS_ARMOR_NAME" Language="en_US">
-            <Text>Autonomous Armor</Text>
+            <Text>AGI Armor</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AUTONOMOUS_ARMOR_DESCRIPTION" Language="en_US">
             <Text>Heavy cavalry unit unlocked by General Intelligence. A fast, powerful armored unit. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_ADAPTIVE_SIEGE_NAME" Language="en_US">
-            <Text>Adaptive Siege Battery</Text>
+            <Text>R3X Siege Battery</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_ADAPTIVE_SIEGE_DESCRIPTION" Language="en_US">
             <Text>Robotic siege unit unlocked by Superintelligence. Its T-rex chassis delivers 140 Bombard Strength and 100 melee defense, decisively stronger than Rocket Artillery without one-hit kills against endgame units. Cannot capture cities. Train at the lead laboratory or any city with a powered Datacenter.</Text>
@@ -587,7 +587,7 @@
             <Text>Civilian unit unlocked by Applied AI. Builds improvements, repairs tiles, removes features and harvests resources. Has 8 build charges and receives Builder bonuses from policies, the Pyramids and Liang's Guildmaster promotion. Production cost increases with each additional copy. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_GUARDIAN_NAME" Language="en_US">
-            <Text>Guardian Security Frame</Text>
+            <Text>Guardian Humanoid</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_GUARDIAN_DESCRIPTION" Language="en_US">
             <Text>Melee unit unlocked by Applied AI. An economical combat unit for defending your cities and supporting an advance. Train at the lead laboratory or any city with a powered Datacenter.</Text>
@@ -917,13 +917,13 @@
             <Text>Train Agentic AI</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_TRAIN_AGENTIC_DESCRIPTION" Language="en_US">
-            <Text>Develop Agentic AI. Unlocks Agentic Automation, Advanced Security Frames, Advanced Armor, Precision Drones and Pathfinder Scouts, and triggers a Eureka for Robotics if not already researched. Costs 10 Control and adds 5 Exposure. Requires Applied AI, Telecommunications and the powered lead laboratory, with no active breach. Precision Drones also require Advanced Flight. Research already in production can finish during an outage.</Text>
+            <Text>Develop Agentic AI. Unlocks Agentic Automation, Advanced Humanoids, Advanced Armor, Advanced Drones, Advanced Scouts and Advanced Logistics Drones, and triggers a Eureka for Robotics if not already researched. Costs 10 Control and adds 5 Exposure. Requires Applied AI, Telecommunications and the powered lead laboratory, with no active breach. Advanced Drones also require Advanced Flight. Research already in production can finish during an outage.</Text>
         </Row>
         <Row Tag="LOC_A27_STAGE_2" Language="en_US">
             <Text>Agentic AI</Text>
         </Row>
         <Row Tag="LOC_A27_EVENT_STAGE_2" Language="en_US">
-            <Text>Agentic AI achieved. Advanced Security Frames, Advanced Armor and Pathfinder Scouts are available. Precision Drones also require Advanced Flight. Research Robotics to develop General Intelligence.</Text>
+            <Text>Agentic AI achieved. Advanced Humanoids, Advanced Armor, Advanced Scouts and Advanced Logistics Drones are available. Advanced Drones also require Advanced Flight. Research Robotics to develop General Intelligence.</Text>
         </Row>
         <Row Tag="LOC_A27_ECONOMY_2" Language="en_US">
             <Text>Agentic Automation: +6 Production, +3 Science, +4 Gold and +3 Compute per turn in each powered Datacenter city, for 1 additional Gold per turn. Each Datacenter Core costs 6 Gold per turn and 6 Power. Public Intelligence Services cost another 3 Gold per turn. General Intelligence unlocks Delegated Administration and Cyberdyne Research Labs.</Text>
@@ -944,7 +944,7 @@
             <Text>Light cavalry unit unlocked by Applied AI. A fast armored raider for reconnaissance and flanking attacks. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_ADVANCED_FRAME_NAME" Language="en_US">
-            <Text>Advanced Security Frame</Text>
+            <Text>Advanced Humanoid</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_ADVANCED_FRAME_DESCRIPTION" Language="en_US">
             <Text>Anti-cavalry unit unlocked by Agentic AI. Effective against cavalry and armored units. Train at the lead laboratory or any city with a powered Datacenter.</Text>
@@ -956,7 +956,7 @@
             <Text>Heavy cavalry unit unlocked by Agentic AI. A powerful tank for breaking through enemy lines. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_PRECISION_DRONE_NAME" Language="en_US">
-            <Text>Precision Drone</Text>
+            <Text>Advanced Drone</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_PRECISION_DRONE_DESCRIPTION" Language="en_US">
             <Text>Bomber unit unlocked by Agentic AI and Advanced Flight. Attacks enemy units and city defenses. Cannot capture cities. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
@@ -968,31 +968,31 @@
             <Text>Fighter unit unlocked by General Intelligence and Lasers. Can intercept enemy aircraft and establish air superiority. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_COORDINATION_FRAME_NAME" Language="en_US">
-            <Text>Coordination Frame</Text>
+            <Text>Overseer</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_COORDINATION_FRAME_DESCRIPTION" Language="en_US">
             <Text>Military engineering unit unlocked by Superintelligence. Has 8 build charges, 6 Movement and 4 Sight. Builds Military Engineer improvements and routes, and can spend charges to hasten construction of eligible districts and Flood Barriers. Cannot attack. Train at the lead laboratory or any city with a powered Datacenter and an intact Armory.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SI_DRAGON_NAME" Language="en_US">
-            <Text>Wraith</Text>
+            <Text>SI Nanobot swarm</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SI_DRAGON_DESCRIPTION" Language="en_US">
-            <Text>Autonomous flying-saucer bomber unlocked by Superintelligence and Stealth Technology. Its ventral beam emitters deliver 140 Bombard Strength against enemy units and city defenses, with 110 defensive strength, outperforming Jet Bombers without one-hit kills against endgame forces. Cannot capture cities or intercept aircraft. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
+            <Text>Autonomous nanobot swarm unlocked by Superintelligence and Stealth Technology. Its coordinated machines deliver 140 Bombard Strength against enemy units and city defenses, with 110 defensive strength, outperforming Jet Bombers without one-hit kills against endgame forces. Individual nanobots do not grant extra attacks. Cannot capture cities or intercept aircraft. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_0" Language="en_US">
-            <Text>Build Datacenters after Electricity to accumulate Compute. Research Applied AI with Computers, Agentic AI with Telecommunications, General Intelligence with Robotics, and Superintelligence with Advanced AI. Satellites unlocks Launch Orbital Datacenter at Spaceports. Frontier research projects consume Compute and begin at the powered lead laboratory. Unlocked robotic units can be trained at the lead laboratory or any city with a powered Datacenter. Earlier unit generations remain available.</Text>
+            <Text>Build Datacenters after Electricity to accumulate Compute. Research Applied AI with Computers, Agentic AI with Telecommunications, General Intelligence with Robotics, and Superintelligence with Advanced AI. Satellites and Launch Earth Satellite unlock Launch Orbital Datacenter at Spaceports. Frontier research projects consume Compute and begin at the powered lead laboratory. Unlocked robotic units can be trained at the lead laboratory or any city with a powered Datacenter. Earlier unit generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_1" Language="en_US">
-            <Text>Applied AI unlocks the Construction Humanoid, Service Humanoid, Guardian Security Frame, Sentinel Drone and Remote Armor. Train them at the lead laboratory or any city with a powered Datacenter. The Sentinel Drone supports Siege class units.</Text>
+            <Text>Applied AI unlocks the Construction Humanoid, Service Humanoid, Guardian Humanoid, Light Infantry, Sentinel Drone and Remote Armor. Train them at the lead laboratory or any city with a powered Datacenter. The Sentinel Drone supports Siege class units.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_2" Language="en_US">
-            <Text>Agentic AI unlocks Advanced Security Frames, Advanced Armor, Precision Drones and Pathfinder Scouts. Precision Drones also require Advanced Flight and an Aerodrome. Earlier generations remain available; existing units retain their type.</Text>
+            <Text>Agentic AI unlocks Advanced Humanoids, Advanced Armor, Advanced Drones, Advanced Scouts, Advanced Submarines and Advanced Logistics Drones. Advanced Drones also require Advanced Flight and an Aerodrome; submarines require a coastal city or Harbor. Earlier generations remain available; existing units retain their type.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_3" Language="en_US">
-            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, Autonomous Armor and Hunter Interceptors. Hunter Interceptors also require Lasers and an Aerodrome. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build T-800, Aerial Hunter Killer and Hunter Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
+            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and Hypebot. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and Hypebot is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build T-800, Aerial Hunter Killer and Hunter Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_4" Language="en_US">
-            <Text>Superintelligence unlocks Coordination Frames, Adaptive Siege Batteries and the Wraith. Coordination Frames require an intact Armory in the training city. The Wraith also requires Stealth Technology and an Aerodrome. Earlier generations remain available.</Text>
+            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the SI Nanobot swarm, J4W5 submarines and five SI combat variants (DR3DD Android, SI Autonomous Armor, SI Hunter Interceptor, plus SI Aerial Hunter Killer and SI Hunter Killer Tank with a Cyberdyne license). Overseers require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_INCOMPATIBLE_SAVE_VERSION" Language="en_US">
             <Text>This campaign uses an earlier research system; begin a new campaign or restore the matching mod version.</Text>
@@ -1271,7 +1271,7 @@
             <Text>Cede control</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_NAME" Language="en_US">
-            <Text>Pathfinder Scout</Text>
+            <Text>Advanced Scout</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_DESCRIPTION" Language="en_US">
             <Text>Reconnaissance unit unlocked by Agentic AI. A fast robotic quadruped with extended sight. Choose Automate Exploration in secondary unit actions (+) to explore autonomously; Stop Automation returns it to manual control. Uses normal movement, borders and visibility rules. Train at the lead laboratory or any city with a powered Datacenter.</Text>
@@ -1535,7 +1535,7 @@
             <Text>+10% Science and Production in this powered Datacenter while your six-envoy inspected compact and City 01’s founding core remain active.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_NAME" Language="en_US">
-            <Text>Autonomous Light Infantry</Text>
+            <Text>Light Infantry</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_DESCRIPTION" Language="en_US">
             <Text>Mobile industrial infantry. Start Patrol enables automatic local patrol and combat; selecting the unit pauses it. Requires 5 Aluminum to construct and no continuing Aluminum upkeep.</Text>
@@ -1590,6 +1590,15 @@
         </Row>
         <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_RSA2048" Language="en_US">
             <Text>Encryption Broken. Your researchers have demonstrated a practical break of RSA-2048. Independent verification against a securely generated challenge key confirms the cryptanalytic breakthrough, forcing a new reckoning for public-key security.</Text>
+        </Row>
+        <Row Tag="LOC_A27_LICENSED" Language="en_US">
+            <Text>Licensed</Text>
+        </Row>
+        <Row Tag="LOC_A27_NOT_LICENSED" Language="en_US">
+            <Text>Not licensed</Text>
+        </Row>
+        <Row Tag="LOC_A27_INFRASTRUCTURE" Language="en_US">
+            <Text>Compute stockpile: {1_Compute}     Orbital Datacenters: {2_Orbitals}/{3_MaxOrbitals}[NEWLINE]Cyberdyne manufacturing license: {4_License}</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_NEEDS_AGENTIC" Language="en_US">
             <Text>Agentic AI must be completed first.</Text>

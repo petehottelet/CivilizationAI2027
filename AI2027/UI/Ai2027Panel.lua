@@ -48,6 +48,14 @@ local function Property(player, name, fallback)
     return value
 end
 
+local function ComputeStockpile(player)
+    local resource = GameInfo and GameInfo.Resources and GameInfo.Resources.RESOURCE_A27_COMPUTE
+    if not resource or not player.GetResources then return 0 end
+    local resources = player:GetResources()
+    if not resources or not resources.GetResourceAmount then return 0 end
+    return math.max(0, math.floor(tonumber(resources:GetResourceAmount(resource.Index)) or 0))
+end
+
 local function LabName(player, viewerID)
     local cityID = Property(player, "LAB_ID", -1)
     local x, y = Property(player, "LAB_X", -1), Property(player, "LAB_Y", -1)
@@ -323,8 +331,10 @@ local function Refresh()
     if not compatible or Property(player, "SAVE_BLOCKED", 0) == 1 then
         Controls.Program:SetText(Text("SAVE_INCOMPATIBLE"))
         Controls.Status:SetText(Text("SAVE_NEW_CAMPAIGN"))
-        for _, name in ipairs({"Meters", "Trend", "Proof", "Projects", "Economy", "Roster", "Rivals",
-            "Autonomy", "Demand", "Result", "Moments"}) do Controls[name]:SetText("") end
+        for _, name in ipairs({"Meters", "Trend", "Infrastructure", "Proof", "Projects", "Economy",
+            "Roster", "Rivals", "Autonomy", "Demand", "Result", "Moments"}) do
+            Controls[name]:SetText("")
+        end
         for _, name in ipairs({"City01Title", "City01Status", "City01Diplomacy", "City01Cooperation",
             "City01Sovereignty", "City01Response"}) do Controls[name]:SetHide(true) end
         for _, name in ipairs({"AutonomyTitle", "RivalsTitle", "ComplyButton", "RefuseButton",
@@ -380,6 +390,9 @@ local function Refresh()
             Property(player, "UNSERVED_CITIES", 0), trustDrift)
     end
     Controls.Trend:SetText(trendText)
+    Controls.Infrastructure:SetText(Text("INFRASTRUCTURE", ComputeStockpile(player),
+        Property(player, "ORBITALS", 0), Core.LIMITS.maxOrbitals,
+        Property(player, "CYBERDYNE_LICENSED", 0) == 1 and Text("LICENSED") or Text("NOT_LICENSED")))
     Controls.Proof:SetText(Text("PROOF", Property(player, "COVERAGE", 0),
         Property(player, "DEPLOYED_CITIES", 0), Property(player, "REQUIRED_CITIES", 3),
         Property(player, "HOLD", 0), Property(player, "HOLD_REQUIRED", 10),
