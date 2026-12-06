@@ -2302,5 +2302,14 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_adi_swarm_metal_0_Normal1</File>
         <File>Platforms/Windows/BLPs/a27_2p4c.blp</File>
         <File>Platforms/Windows/BLPs/a27_adi_swarm.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_uplink_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_uplink_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_ao</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal1</File>
     </Files>
 </Mod>

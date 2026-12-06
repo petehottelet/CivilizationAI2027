@@ -164,7 +164,7 @@
             <Text>Growing the Autonomous Network</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_AUTOPIA_CHAPTER_PROGRESS_PARA_1" Language="en_US">
-            <Text>At AGI, complete Grant Autonomy at the lead laboratory. Autonomous cities require intact, powered Datacenters to contribute output and Influence. Tier 2 requires 600 Influence and 2 such cities; Tier 3 requires 2,000 Influence, 3 cities and SI. Powered Space Transmission Centers spread the network within 8 tiles. A foreign transmission costs 450 Transmission Charge and gives its target 3 turns at Standard speed to respond.</Text>
+            <Text>At AGI, complete Grant Autonomy at the lead laboratory. Autonomous cities require intact, powered Datacenters to contribute output and Influence. Tier 2 requires 600 Influence and 2 such cities; Tier 3 requires 2,000 Influence, 3 cities and SI. Powered Autonomy Broadcast Arrays spread the network within 8 tiles. A foreign transmission costs 450 Transmission Charge and gives its target 3 turns at Standard speed to respond.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_AUTOPIA_CHAPTER_PROGRESS_PARA_2" Language="en_US">
             <Text>The network issues demands as its power grows. Accepting the final demand cedes control and makes Pull the Plug unavailable. Newly acquired cities also become autonomous. Before surrender, Pull the Plug remains a way to dismantle the network; refusing the final demand causes revolt. Losing a previously counted member of the powered network restarts the proof.</Text>
@@ -173,7 +173,7 @@
             <Text>Stopping a Rival</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_AUTOPIA_CHAPTER_COUNTERPLAY_PARA_1" Language="en_US">
-            <Text>Capture the origin city to end its network, or interrupt its power to halt expansion and victory progress. Disable Transmission Centers to limit its reach. If your civilization is infiltrated, restore a powered Datacenter and Control of at least 50 to expel the foreign network. Until expelled, an infiltrated city loses 10 Loyalty per turn at Standard speed.</Text>
+            <Text>Capture the origin city to end its network, or interrupt its power to halt expansion and victory progress. Disable Autonomy Broadcast Arrays to limit its reach. If your civilization is infiltrated, restore a powered Datacenter and Control of at least 50 to expel the foreign network. Until expelled, an infiltrated city loses 10 Loyalty per turn at Standard speed.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_ACCORD_CHAPTER_CONTENT_TITLE" Language="en_US">
             <Text>The Long Accord</Text>

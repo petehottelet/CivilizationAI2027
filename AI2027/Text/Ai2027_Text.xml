@@ -659,10 +659,10 @@
             <Text>You handed the machines the keys, and they ended scarcity. Production plans itself, science never sleeps, and every citizen of the network lives in abundance. Whether this is the end of human history or the beginning of something better is no longer a question your civilization decides.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_TRANSMISSION_CENTER_NAME" Language="en_US">
-            <Text>Space Transmission Center</Text>
+            <Text>Autonomy Broadcast Array</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_TRANSMISSION_CENTER_DESCRIPTION" Language="en_US">
-            <Text>Requires Satellites, 12 [ICON_RESOURCE_A27_COMPUTE] Compute, a Datacenter Core and an autonomous city. Provides +4 Science, consumes 6 Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn. An operational transmitter allows the network to spend 450 Transmission Charge to target an eligible city within 8 tiles. After 3 turns on Standard speed, one of your cities joins the network or a rival city is subverted. Subverted cities lose 10 Loyalty per turn on Standard speed. A powered Datacenter and at least 50 Control repel a transmission when it arrives. Capturing or pillaging all transmitters prevents further transmissions.</Text>
+            <Text>The autonomous network can bring your cities into its control or subvert rival cities within 8 tiles. Requires Satellites, 12 [ICON_RESOURCE_A27_COMPUTE] Compute, a Datacenter Core and an autonomous city. Provides +4 Science, consumes 6 Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn. An operational array lets the network spend 450 Transmission Charge per transmission. After 3 turns on Standard speed, one of your cities joins the network or a rival city is subverted. Subverted cities lose 10 Loyalty per turn on Standard speed. A powered Datacenter and at least 50 Control repel a transmission when it arrives. Capturing or pillaging all transmitters prevents further transmissions.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_AUTONOMOUS_NAME" Language="en_US">
             <Text>Autonomous Administration</Text>
@@ -1079,7 +1079,7 @@
             <Text>Build a Compute Exchange and reach SI with Control 60. Foreign buyers opt in through this report: 12 Gold per turn buys +15% Production and Science in their powered centers. After 6 Standard turns, two clients (one in a duel) covering 40% of foreign population must remain dependent for 12 more. Buyers can cancel; war or inability to pay ends the contract.</Text>
         </Row>
         <Row Tag="LOC_A27_ENDING_GUIDE_CAGE" Language="en_US">
-            <Text>Grant Autonomy at your AGI laboratory. Grow Influence, build Transmission Centers and answer the network's demands. Explicitly cede control, then sustain SI, a Tier 3 network with 3 powered Datacenter cities and 30% of major-civilization population for 10 Standard turns. Only autonomous cities with a powered Datacenter and subverted rival cities count toward that population. Losing the origin ends the network; audits and powered Datacenters let rivals expel infiltration.</Text>
+            <Text>Grant Autonomy at your AGI laboratory. Grow Influence, build Autonomy Broadcast Arrays and answer the network's demands. Explicitly cede control, then sustain SI, a Tier 3 network with 3 powered Datacenter cities and 30% of major-civilization population for 10 Standard turns. Only autonomous cities with a powered Datacenter and subverted rival cities count toward that population. Losing the origin ends the network; audits and powered Datacenters let rivals expel infiltration.</Text>
         </Row>
         <Row Tag="LOC_A27_ENDING_GUIDE_ACCORD" Language="en_US">
             <Text>At AGI, build an Accord Secretariat or join a willing host. Open inspections every 12 Standard turns and contribute up to 3 alignment proofs each. The host needs 6 proofs from at least 2 members, 3 independent teams (2 in a duel), 60% of world compute, Control 70 and Trust 60 for 12 consecutive Standard turns, or 8 with City 01 as a verified member. Members suspend SI and recursive self-improvement; withdrawal restores those projects.</Text>
@@ -1637,7 +1637,7 @@
             <Text>Orbital Datacenter Uplink</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_ORBITAL_STATION_DESCRIPTION" Language="en_US">
-            <Text>Ground uplink for an operating Orbital Datacenter. Provides +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn in this city for 6 [ICON_Gold] Gold per turn while its Datacenter remains powered and no breach is active.</Text>
+            <Text>Connects this city to its Orbital Datacenter. Provides +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn in this city for 6 [ICON_Gold] Gold per turn while its Datacenter remains powered and no breach is active. While at least one owned uplink is online, powered Datacenter cities gain +10% [ICON_Production] Production toward the four main AI training projects. This bonus applies once.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_ORBITAL_NETWORK_NAME" Language="en_US">
             <Text>Orbital Compute Network</Text>

@@ -32,7 +32,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>A Space Transmission Center extends an autonomous network beyond direct administration. Its antennas and computing systems turn accumulated Transmission Charge into attempts to bring another city under the network's influence. The transmitter requires an autonomous host city and a Datacenter Core.</Text>
+            <Text>Three broadcast towers carry the autonomous network into nearby cities. The network can use Transmission Charge to bring one of your cities into its control or subvert a rival city. The transmitter requires an autonomous host city and a Datacenter Core.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Use an operational transmitter to reach eligible cities within eight tiles. A transmission takes time to arrive, allowing defenders to prepare a powered Datacenter and sufficient Control. Friendly cities join the autonomous network; foreign cities suffer subversion and Loyalty pressure rather than changing ownership immediately. Pillaging or capturing every transmitter stops new transmissions.</Text>
