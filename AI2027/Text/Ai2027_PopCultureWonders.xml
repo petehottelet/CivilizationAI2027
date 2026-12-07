@@ -46,24 +46,24 @@
             <Text>Unlocked by Robotics and built on flat land adjacent to a Datacenter for 1,680 Production at Standard speed. Supplies +8 Housing, +2 Amenities, +6 Production and +3 Great Engineer points per turn, and grants a free FDVR Simulacrum (or Domestic Robots if FDVR is already built) in its host city when a Datacenter Core is present.</Text>
         </Row>
 
-        <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_NAME" Language="en_US"><Text>The Eden Biosphere</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_NAME" Language="en_US"><Text>Replicant Theme Park</Text></Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_DESCRIPTION" Language="en_US">
-            <Text>Closed-loop ecological conservatory dome uniting robotics with restoration ecology. Provides +4 [ICON_Food] Food, +4 [ICON_Culture] Culture, +3 [ICON_Amenities] Amenities, +2 Appeal to tiles in this city, and +10% empire [ICON_Tourism] Tourism (plus an additional +10% empire [ICON_Tourism] Tourism when paired with De-Extinction).[NEWLINE][NEWLINE]While owned under Supervised Administration or Long Accord membership without a breach, adds +1 Trust per Standard turn (combined passive Trust bonuses cap at +2 per Standard turn). Must be built on flat Grassland or Plains.</Text>
+            <Text>Replicant hosts run a frontier town where guests step into the story. Provides +6 [ICON_Gold] Gold, +4 [ICON_Culture] Culture and +3 [ICON_Amenities] Amenities in this city, and +10% empire [ICON_Tourism] Tourism.[NEWLINE][NEWLINE]Returning Serial grants an additional +10% empire [ICON_Tourism] Tourism while Synthetic Cinema operates in this city. With the Three Laws Protocol active, the park adds +1 Trust per Standard turn outside a breach (combined passive Trust bonuses cap at +2). Must be built on flat Desert or Plains adjacent to an Entertainment Complex.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_QUOTE" Language="en_US">
-            <Text>"In Wildness is the preservation of the World."[NEWLINE]— Henry David Thoreau</Text>
+            <Text>"You left your coat on the noon coach last summer. Shall I tell you what happened after you left?"[NEWLINE]— Mae Bell, replicant station agent</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY_NAME" Language="en_US">
-            <Text>Eden Living Sanctuary</Text>
+            <Text>Returning Serial</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY_DESCRIPTION" Language="en_US">
-            <Text>+10% empire [ICON_Tourism] Tourism from pairing The Eden Biosphere with Restored Biospheres (De-Extinction).</Text>
+            <Text>An operating Synthetic Cinema in the park city turns its hosts' continuing stories into a serial, granting +10% empire [ICON_Tourism] Tourism.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_EDEN_BIOSPHERE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Beneath wide geodesic glass arches, autonomous pollinators, precision irrigation and soil sensors nurse endangered ecosystems back to vitality. Visitors walk suspended timber walkways above misted canopy gardens that demonstrate how high technology can steward living earth.</Text>
+            <Text>The noon coach arrives with a broken axle and a mailbag one letter short. At the depot, Mae Bell asks a guest to help sort the mail. Across the square the saloon pianist knows who took the letter, but he owes the blacksmith a favor. By supper, one visitor has solved a mystery and another has married into it. Behind the depot, technicians service the hosts under a strip of blue light.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_EDEN_BIOSPHERE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Unlocked by Synthetic Materials and built on flat Grassland or Plains for 1,620 Production at Standard speed. Provides +4 Food, +4 Culture, +3 Amenities, +2 city Appeal and +10% empire Tourism, plus +1 passive Trust per Standard turn while pursuing Supervised Administration or The Long Accord.</Text>
+            <Text>The park first drew crowds by promising a fresh start every morning. Its first season-ticket holder came back to find Mae had kept their unfinished cribbage game. Soon visitors were asking for the same hosts by name. When the local Synthetic Cinema began screening their adventures as weekly serials, the performers asked who owned a story they could remember living.</Text>
         </Row>
     </LocalizedText>
 </GameData>

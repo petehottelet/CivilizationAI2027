@@ -580,6 +580,11 @@ function Core.TrustDrift(stage, crisis, ceded, unservedCities)
     return math.min(3, math.floor(count / 2))
 end
 
+local function ParkSafeguardsActive(state, context)
+    return context.replicantPark == true and state.crisis ~= "BREACH"
+        and state.protocols and state.protocols.threeLaws == true
+end
+
 function Core.Tick(saved, context)
     local state, failure = Core.Normalize(saved)
     if not state then return nil, false, failure end
@@ -620,10 +625,9 @@ function Core.Tick(saved, context)
                 end
                 local ubcActive = state.breakthroughs and state.breakthroughs.UBC == true
                     and context.labActive and context.labPowered
-                local edenActive = context.edenBiosphere == true
-                    and (state.mode == "SUPERVISED" or context.accordActive)
+                local parkSafeguards = ParkSafeguardsActive(state, context)
                 local passiveTrust = math.min(Core.LIMITS.maxPassiveTrust,
-                    (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (edenActive and 1 or 0))
+                    (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (parkSafeguards and 1 or 0))
                 if passiveTrust > 0 then
                     state.trust = math.min(100, state.trust + passiveTrust)
                 end
@@ -720,15 +724,13 @@ function Core.Snapshot(state, context)
         paperclip = (state.breakthroughs and state.breakthroughs.PAPERCLIP) and 1 or 0,
         ubcActive = (state.breakthroughs and state.breakthroughs.UBC and context.labActive
             and context.labPowered and state.crisis ~= "BREACH") and 1 or 0,
-        edenActive = (context.edenBiosphere and (state.mode == "SUPERVISED" or context.accordActive)
-            and state.crisis ~= "BREACH") and 1 or 0,
+        parkSafeguards = ParkSafeguardsActive(state, context) and 1 or 0,
         svalbardVault = context.svalbardVault and 1 or 0,
         passiveTrust = math.min(Core.LIMITS.maxPassiveTrust,
             ((state.protocols and state.protocols.threeLaws) and 1 or 0)
             + ((state.breakthroughs and state.breakthroughs.UBC and context.labActive
                 and context.labPowered and state.crisis ~= "BREACH") and 1 or 0)
-            + ((context.edenBiosphere and (state.mode == "SUPERVISED" or context.accordActive)
-                and state.crisis ~= "BREACH") and 1 or 0)),
+            + (ParkSafeguardsActive(state, context) and 1 or 0)),
     }
 end
 

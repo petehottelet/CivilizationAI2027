@@ -724,7 +724,7 @@
 							<m_Fields>
 								<m_Values>
 									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_Wonder_eden_biosphere"/>
+										<m_ElementName text="A27_Wonder_replicant_theme_park"/>
 										<m_RootCollectionName text="Buildings"/>
 										<m_ArtDefPath text="WonderStrategicView.artdef"/>
 										<m_CollectionIsLocked>true</m_CollectionIsLocked>
@@ -749,7 +749,7 @@
 							<m_Fields>
 								<m_Values>
 									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_Wonder_eden_biosphere_UnderConstruction"/>
+										<m_ElementName text="A27_Wonder_replicant_theme_park_UnderConstruction"/>
 										<m_RootCollectionName text="Buildings"/>
 										<m_ArtDefPath text="WonderStrategicView.artdef"/>
 										<m_CollectionIsLocked>true</m_CollectionIsLocked>

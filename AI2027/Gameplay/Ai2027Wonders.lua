@@ -1,7 +1,7 @@
 -- Deterministic rules for the eight AI 2027 World Wonders:
 -- Colossus Supercluster, Helios Fusion Reactor, The Space Elevator, The Geneva AI Institute,
 -- The Luminous Sphere, The Svalbard Digital Vault, The Neo-Pyramidal Arcology,
--- and The Eden Biosphere. No engine reads or writes belong in this module.
+-- and Replicant Theme Park. No engine reads or writes belong in this module.
 A27Wonders = {}
 local W = A27Wonders
 local Core = A27Core
@@ -15,12 +15,12 @@ W.GENEVA = "BUILDING_A27_GENEVA_INSTITUTE"
 W.LUMINOUS_SPHERE = "BUILDING_A27_LUMINOUS_SPHERE"
 W.SVALBARD_VAULT = "BUILDING_A27_SVALBARD_VAULT"
 W.NEO_ARCOLOGY = "BUILDING_A27_NEO_ARCOLOGY"
-W.EDEN_BIOSPHERE = "BUILDING_A27_EDEN_BIOSPHERE"
+W.REPLICANT_THEME_PARK = "BUILDING_A27_EDEN_BIOSPHERE"
 W.COLOSSUS_BOOST = "BUILDING_A27_COLOSSUS_BOOST"
 W.COLOSSUS_TERAFAB_SYNERGY = "BUILDING_A27_COLOSSUS_TERAFAB_SYNERGY"
 W.HELIOS_POWER = "BUILDING_A27_HELIOS_POWER"
 W.HELIOS_CORE_BONUS = "BUILDING_A27_HELIOS_CORE_BONUS"
-W.EDEN_DE_EXTINCTION_SYNERGY = "BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY"
+W.RETURNING_SERIAL = "BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY"
 W.RULES = {
     heliosRange = 6,
     colossusTerafabRange = 6,
@@ -29,7 +29,6 @@ W.RULES = {
     genevaExposureBonus = 1,
     spaceElevatorExtraOrbitals = 1,
     svalbardRelocateControlPenalty = 2,
-    edenTrustBonus = 1,
 }
 
 function W.NewState()
@@ -78,8 +77,8 @@ function W.Evaluate(cities, distanceFn, isCity01)
         hasSvalbardVault = false,
         hasNeoArcology = false,
         neoArcologyCityKey = nil,
-        hasEdenBiosphere = false,
-        edenBiosphereCityKey = nil,
+        hasReplicantPark = false,
+        replicantParkCityKey = nil,
     }
     if isCity01 then return result end
     local heliosSites = {}
@@ -111,9 +110,9 @@ function W.Evaluate(cities, distanceFn, isCity01)
                 result.hasNeoArcology = true
                 result.neoArcologyCityKey = key
             end
-            if city.edenBiosphere then
-                result.hasEdenBiosphere = true
-                if result.edenBiosphereCityKey == nil then result.edenBiosphereCityKey = key end
+            if city.replicantPark then
+                result.hasReplicantPark = true
+                if result.replicantParkCityKey == nil then result.replicantParkCityKey = key end
             end
         end
     end

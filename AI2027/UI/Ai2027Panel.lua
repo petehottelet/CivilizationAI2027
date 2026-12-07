@@ -694,7 +694,7 @@ local function Refresh(force)
         local neuralExposure = Property(player, "NEURAL_LINK_EXPOSURE", 0)
         local paperclip = Property(player, "PAPERCLIP", 0) == 1
         local ubcActive = Property(player, "UBC_ACTIVE", 0) == 1
-        local edenActive = Property(player, "EDEN_ACTIVE", 0) == 1
+        local parkSafeguards = Property(player, "PARK_SAFEGUARDS", 0) == 1
         if threeLaws then trendText = trendText .. "[NEWLINE]" .. Text("TREND_THREE_LAWS") end
         if deadInternet then trendText = trendText .. "[NEWLINE]" .. Text("TREND_DEAD_INTERNET") end
         if neuralExposure > 0 then
@@ -702,8 +702,8 @@ local function Refresh(force)
         end
         if paperclip then trendText = trendText .. "[NEWLINE]" .. Text("TREND_PAPERCLIP") end
         if ubcActive then trendText = trendText .. "[NEWLINE]" .. Text("TREND_UBC") end
-        if edenActive then trendText = trendText .. "[NEWLINE]" .. Text("TREND_EDEN") end
-        local trustSources = (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (edenActive and 1 or 0)
+        if parkSafeguards then trendText = trendText .. "[NEWLINE]" .. Text("TREND_REPLICANT_PARK") end
+        local trustSources = (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (parkSafeguards and 1 or 0)
         if trustSources > Core.LIMITS.maxPassiveTrust then
             trendText = trendText .. "[NEWLINE]" .. Text("TREND_PASSIVE_TRUST_CAP",
                 Core.LIMITS.maxPassiveTrust)

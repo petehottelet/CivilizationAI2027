@@ -2435,13 +2435,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Opacity</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Opacity</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Gloss</File>
@@ -2485,7 +2478,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Opacity</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_colossus_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_eden_biosphere_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_geneva_institute_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_helios_fusion_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_luminous_sphere_BaseColor_null</File>
@@ -2543,5 +2535,13 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_zero_one_archon_material_0_BaseColor_a27_zero_one_archon_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_replicant_theme_park_BaseColor_null</File>
     </Files>
 </Mod>

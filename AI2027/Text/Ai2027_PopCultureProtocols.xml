@@ -5,7 +5,7 @@
         <Row Tag="LOC_PROJECT_A27_THREE_LAWS_NAME" Language="en_US"><Text>Asimov's Three Laws Protocol</Text></Row>
         <Row Tag="LOC_PROJECT_A27_THREE_LAWS_SHORT_NAME" Language="en_US"><Text>Three Laws Protocol</Text></Row>
         <Row Tag="LOC_PROJECT_A27_THREE_LAWS_DESCRIPTION" Language="en_US">
-            <Text>Toggle strict human-safety governors across your autonomous fleet. Requires Applied AI and a powered lead laboratory. While active, grants +1 Trust and trims 1 Exposure per Standard turn (combined passive Trust bonuses from Three Laws, Universal Basic Compute and The Eden Biosphere cap at +2 per Standard turn), while robotic combat units suffer -3 Combat Strength from mandatory collateral-restraint locks. Complete this project again to repeal the protocol.</Text>
+            <Text>Toggle strict human-safety governors across your autonomous fleet. Requires Applied AI and a powered lead laboratory. While active, grants +1 Trust and trims 1 Exposure per Standard turn (combined passive Trust bonuses from Three Laws, Universal Basic Compute and Replicant Theme Park cap at +2 per Standard turn), while robotic combat units suffer -3 Combat Strength from mandatory collateral-restraint locks. Complete this project again to repeal the protocol.</Text>
         </Row>
         <Row Tag="LOC_A27_THREE_LAWS_ACTIVE_DESCRIPTION" Language="en_US">
             <Text>Asimov's Three Laws Protocol active: +1 Trust and -1 Exposure per Standard turn; robotic combat units receive -3 Combat Strength.</Text>
@@ -52,7 +52,7 @@
         <Row Tag="LOC_A27_TREND_NEURAL_LINK" Language="en_US"><Text>Neural Link Clinics: +{1_Exposure} Exposure per Standard turn.</Text></Row>
         <Row Tag="LOC_A27_TREND_PAPERCLIP" Language="en_US"><Text>Paperclip Stress Test verified: -1 Exposure pressure per Standard turn; Audit strain recovers every 3 turns.</Text></Row>
         <Row Tag="LOC_A27_TREND_UBC" Language="en_US"><Text>Universal Basic Compute active: +1 Trust per Standard turn and +2 Amenities per city.</Text></Row>
-        <Row Tag="LOC_A27_TREND_EDEN" Language="en_US"><Text>The Eden Biosphere active: +1 Trust per Standard turn under Supervised Administration or The Long Accord.</Text></Row>
+        <Row Tag="LOC_A27_TREND_REPLICANT_PARK" Language="en_US"><Text>Replicant Theme Park host safeguards grant +1 Trust per Standard turn while the Three Laws Protocol is active.</Text></Row>
         <Row Tag="LOC_A27_TREND_PASSIVE_TRUST_CAP" Language="en_US"><Text>Combined passive Trust bonuses are capped at +{1_Cap} per Standard turn.</Text></Row>
         <Row Tag="LOC_A27_TREND_SVALBARD" Language="en_US"><Text>The Svalbard Digital Vault protects your lead laboratory: relocation costs -2 Control and preserves half of validation hold.</Text></Row>
     </LocalizedText>

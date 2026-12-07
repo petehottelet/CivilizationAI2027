@@ -645,7 +645,7 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..BLPEntryValue">
-							<m_EntryName text="A27_Wonder_eden_biosphere_Visible"/>
+							<m_EntryName text="A27_Wonder_replicant_theme_park_Visible"/>
 							<m_XLPClass text="StrategicView_Sprite"/>
 							<m_XLPPath text="a27_wonder_sprites.xlp"/>
 							<m_BLPPackage text="a27_wonder_sprites"/>
@@ -663,7 +663,7 @@
 							<m_ParamName text="Visible_BottomRight"/>
 						</Element>
 						<Element class="AssetObjects..BLPEntryValue">
-							<m_EntryName text="A27_Wonder_eden_biosphere_Revealed"/>
+							<m_EntryName text="A27_Wonder_replicant_theme_park_Revealed"/>
 							<m_XLPClass text="StrategicView_Sprite"/>
 							<m_XLPPath text="a27_wonder_sprites.xlp"/>
 							<m_BLPPackage text="a27_wonder_sprites"/>
@@ -683,14 +683,14 @@
 					</m_Values>
 				</m_Fields>
 				<m_ChildCollections/>
-				<m_Name text="A27_Wonder_eden_biosphere"/>
+				<m_Name text="A27_Wonder_replicant_theme_park"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 			<Element>
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..BLPEntryValue">
-							<m_EntryName text="A27_Wonder_eden_biosphere_UnderConstruction_Visible"/>
+							<m_EntryName text="A27_Wonder_replicant_theme_park_UnderConstruction_Visible"/>
 							<m_XLPClass text="StrategicView_Sprite"/>
 							<m_XLPPath text="a27_wonder_sprites.xlp"/>
 							<m_BLPPackage text="a27_wonder_sprites"/>
@@ -708,7 +708,7 @@
 							<m_ParamName text="Visible_BottomRight"/>
 						</Element>
 						<Element class="AssetObjects..BLPEntryValue">
-							<m_EntryName text="A27_Wonder_eden_biosphere_UnderConstruction_Revealed"/>
+							<m_EntryName text="A27_Wonder_replicant_theme_park_UnderConstruction_Revealed"/>
 							<m_XLPClass text="StrategicView_Sprite"/>
 							<m_XLPPath text="a27_wonder_sprites.xlp"/>
 							<m_BLPPackage text="a27_wonder_sprites"/>
@@ -728,7 +728,7 @@
 					</m_Values>
 				</m_Fields>
 				<m_ChildCollections/>
-				<m_Name text="A27_Wonder_eden_biosphere_UnderConstruction"/>
+				<m_Name text="A27_Wonder_replicant_theme_park_UnderConstruction"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 		</Element>
@@ -1662,7 +1662,7 @@
 							<m_Fields>
 								<m_Values>
 									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_Wonder_eden_biosphere"/>
+										<m_ElementName text="A27_Wonder_replicant_theme_park"/>
 										<m_RootCollectionName text="BuildingEntries"/>
 										<m_ArtDefPath text="WonderStrategicView.artdef"/>
 										<m_CollectionIsLocked>false</m_CollectionIsLocked>
@@ -1677,7 +1677,7 @@
 						</Element>
 					</Element>
 				</m_ChildCollections>
-				<m_Name text="A27_Wonder_eden_biosphere"/>
+				<m_Name text="A27_Wonder_replicant_theme_park"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 			<Element>
@@ -1725,7 +1725,7 @@
 							<m_Fields>
 								<m_Values>
 									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_Wonder_eden_biosphere_UnderConstruction"/>
+										<m_ElementName text="A27_Wonder_replicant_theme_park_UnderConstruction"/>
 										<m_RootCollectionName text="BuildingEntries"/>
 										<m_ArtDefPath text="WonderStrategicView.artdef"/>
 										<m_CollectionIsLocked>false</m_CollectionIsLocked>
@@ -1740,7 +1740,7 @@
 						</Element>
 					</Element>
 				</m_ChildCollections>
-				<m_Name text="A27_Wonder_eden_biosphere_UnderConstruction"/>
+				<m_Name text="A27_Wonder_replicant_theme_park_UnderConstruction"/>
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
 		</Element>

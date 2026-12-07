@@ -9,6 +9,7 @@ include("Ai2027City01")
 include("Ai2027City01Runtime")
 include("Ai2027Terafab")
 include("Ai2027Wonders")
+include("Ai2027PopCultureUpgrades")
 
 local Core = A27Core
 local Stage = Core.STAGES
@@ -97,7 +98,7 @@ local SNAPSHOT_PROPERTIES = {
     {"unservedCities", "UNSERVED_CITIES"}, {"trustDrift", "TRUST_DRIFT"},
     {"threeLaws", "THREE_LAWS"}, {"deadInternet", "DEAD_INTERNET"},
     {"neuralLinkExposure", "NEURAL_LINK_EXPOSURE"}, {"paperclip", "PAPERCLIP"},
-    {"ubcActive", "UBC_ACTIVE"}, {"edenActive", "EDEN_ACTIVE"},
+    {"ubcActive", "UBC_ACTIVE"}, {"parkSafeguards", "PARK_SAFEGUARDS"},
     {"svalbardVault", "SVALBARD_VAULT"}, {"passiveTrust", "PASSIVE_TRUST"},
 }
 local AUTONOMY_PROPERTIES = {
@@ -322,7 +323,7 @@ local function ReadCity(city)
         luminousSphere = HasIntact(city, Wonders.LUMINOUS_SPHERE),
         svalbardVault = HasIntact(city, Wonders.SVALBARD_VAULT),
         neoArcology = HasIntact(city, Wonders.NEO_ARCOLOGY),
-        edenBiosphere = HasIntact(city, Wonders.EDEN_BIOSPHERE),
+        replicantPark = HasIntact(city, Wonders.REPLICANT_THEME_PARK),
         hasSimulacrum = HasIntact(city, "BUILDING_A27_VR_SIMULACRUM"),
         hasDomesticRobots = HasIntact(city, "BUILDING_A27_DOMESTIC_ROBOTS"),
         hasProteinFarm = HasIntactDistrict(city, "DISTRICT_A27_PROTEIN_FARM"),
@@ -458,7 +459,7 @@ local function Capture(player, state, autonomy)
         genevaInstitute = false,
         luminousSphere = false,
         svalbardVault = false,
-        edenBiosphere = false,
+        replicantPark = false,
         accordActive = ending ~= nil and ending.sponsor >= 0,
         hostsAccord = ending ~= nil and ending.secretariat and ending.sponsor == player:GetID(),
         habitatCities = 0, fusionGridCities = 0,
@@ -521,7 +522,7 @@ local function Capture(player, state, autonomy)
     context.genevaInstitute = wonderEval.hasGeneva == true
     context.luminousSphere = wonderEval.hasLuminousSphere == true
     context.svalbardVault = wonderEval.hasSvalbardVault == true
-    context.edenBiosphere = wonderEval.hasEdenBiosphere == true
+    context.replicantPark = wonderEval.hasReplicantPark == true
     return context
 end
 
@@ -947,10 +948,10 @@ local function SyncBenefits(player, state, context, autonomy)
             if GameInfo.Buildings[Wonders.HELIOS_CORE_BONUS] then
                 ApplyMarker(city, Wonders.HELIOS_CORE_BONUS, wonderEval.heliosCoreBonus[key] == true)
             end
-            if GameInfo.Buildings[Wonders.EDEN_DE_EXTINCTION_SYNERGY] then
-                local edenSynergy = wonderEval.edenBiosphereCityKey == key
-                    and state.breakthroughs.DE_EXTINCTION == true
-                ApplyMarker(city, Wonders.EDEN_DE_EXTINCTION_SYNERGY, edenSynergy)
+            if GameInfo.Buildings[Wonders.RETURNING_SERIAL] then
+                local returningSerial = wonderEval.replicantParkCityKey == key
+                    and A27PopCultureUpgrades.CinemaOnline(city)
+                ApplyMarker(city, Wonders.RETURNING_SERIAL, returningSerial)
             end
         end
         city:SetProperty("A27_DEPLOYED", deployed and 1 or 0)
@@ -1251,7 +1252,7 @@ local function Refresh(playerID, preserveHold)
                     Terafab.CORE_DISCOUNT, Terafab.CAN_FRONTIER, Terafab.CAN_VERIFIED,
                     Wonders.COLOSSUS_BOOST, Wonders.COLOSSUS_TERAFAB_SYNERGY,
                     Wonders.HELIOS_POWER, Wonders.HELIOS_CORE_BONUS,
-                    Wonders.EDEN_DE_EXTINCTION_SYNERGY}) do
+                    Wonders.RETURNING_SERIAL}) do
                     if GameInfo.Buildings[marker] then SetBuilding(city, marker, false) end
                 end
             end
@@ -1318,7 +1319,8 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
         or row.BuildingType == Wonders.LUMINOUS_SPHERE
         or row.BuildingType == Wonders.SVALBARD_VAULT
         or row.BuildingType == Wonders.NEO_ARCOLOGY
-        or row.BuildingType == Wonders.EDEN_BIOSPHERE
+        or row.BuildingType == A27PopCultureUpgrades.SYNTHETIC_CINEMA
+        or row.BuildingType == Wonders.REPLICANT_THEME_PARK
         or row.BuildingType == "BUILDING_A27_VR_SIMULACRUM"
         or row.BuildingType == "BUILDING_A27_NEURAL_LINK_CLINIC"
         or row.BuildingType == "BUILDING_A27_HOLO_COMPANION"
@@ -1479,7 +1481,7 @@ local function OnBuildingPillageStateChanged(playerID, cityID, buildingIndex, pi
         or row.BuildingType == Wonders.COLOSSUS_TERAFAB_SYNERGY
         or row.BuildingType == Wonders.HELIOS_POWER
         or row.BuildingType == Wonders.HELIOS_CORE_BONUS
-        or row.BuildingType == Wonders.EDEN_DE_EXTINCTION_SYNERGY
+        or row.BuildingType == Wonders.RETURNING_SERIAL
         or row.BuildingType == QUANTUM_OPERATING) then
         Refresh(playerID)
         return

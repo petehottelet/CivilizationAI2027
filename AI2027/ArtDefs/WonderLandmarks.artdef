@@ -489,7 +489,7 @@
 										<m_ParamName text="Tag_Appeal"/>
 									</Element>
 									<Element class="AssetObjects..BLPEntryValue">
-										<m_EntryName text="A27_Wonder_eden_biosphere"/>
+										<m_EntryName text="A27_Wonder_replicant_theme_park"/>
 										<m_XLPClass text="TileBase"/>
 										<m_XLPPath text="a27_wonders.xlp"/>
 										<m_BLPPackage text="a27_wonders"/>
