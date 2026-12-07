@@ -451,5 +451,20 @@
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after SI and Advanced AI, with a legal naval deployment tile at the city or its Harbor. Costs 1,300 Production, 11 Gold per turn and 30 Aluminum initially, plus 2 Aluminum per turn. Strength is 100 defensive and 110 ranged, with 6 Movement and 4 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_SUBTITLE" Language="en_US">
+            <Text>SI: City 01 apex siege colossus</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: City 01 apex siege colossus[NEWLINE][NEWLINE]Unveiled only when humanity answers City 01's diplomatic transmissions with silence, the Zero One Archon translates the obsidian architecture of the machine capital into a mobile engine of war. Built in sealed underground foundries, each colossus combines heavy city-breaking rail artillery with frontline assault armor.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]An exclusive City 01 apex war machine with 155 Combat, 155 Ranged and 155 Bombard strength at Range 2, 130 Anti-Air defense, 4 Movement and 4 Sight. Capable of breaking fortified capitals and capturing cities directly, and unable to merge into Corps or Armies. Counter it by severing City 01's founding core power, cutting Aluminum supply, concentrating SI armor and air strikes, or capturing City 01 itself.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Exclusive to City 01 after reaching Superintelligence during full Ascendancy mobilization, when its War Foundry markers are online. Human civilizations cannot train or purchase this unit. Costs 1,600 Production, 16 Gold per turn and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
+        </Row>
     </LocalizedText>
 </GameData>

@@ -72,8 +72,12 @@ function R.RefreshUnitEligibility(id)
     local state = Saved()
     if not state then return end
     local active = state.phase ~= "ENDED"
+    local coreCity = state.origin and Players[id]:GetCities():FindID(state.origin.id)
+    local foundry = M.ArchonMobilized(state) and coreCity
+        and M.Key(Info(coreCity)) == M.Key(state.origin) and R.Powered(coreCity)
     for _, city in ipairs(Cities(Players[id])) do
         local powered = active and R.Powered(city)
+        Building(city, "BUILDING_A27_CITY01_WAR_FOUNDRY", powered and foundry or false)
         Building(city, "BUILDING_A27_RECRUIT_AI", powered)
         Building(city, "BUILDING_A27_RECRUIT_AGENTIC", powered)
         Building(city, "BUILDING_A27_RECRUIT_AGI", powered)
@@ -107,7 +111,7 @@ end
 function R.World(state)
     local world = {turn = Turn(), speed = Speed(), ids = {}, players = {}, cities = {}, capitals = {},
         capitalOwners = {}, hasAGI = false, originOwned = false, online = false, otherCompute = 0,
-        compute = 0, fabrication = 0, science = 0, gold = 0, aluminum = 0, units = 0, target = -1,
+        compute = 0, fabrication = 0, science = 0, gold = 0, aluminum = 0, units = 0, archons = 0, target = -1,
         victoryEnabled = Game.IsVictoryEnabled(M.VICTORY)}
     local winner = Game.GetWinningTeam()
     world.finished = winner ~= nil and winner >= 0
@@ -162,7 +166,9 @@ function R.World(state)
     table.sort(world.capitals, function(a, b) return a.original < b.original end)
     if actor and R.IsActor(state.actor) then
         world.gold, world.aluminum = Gold(actor), Aluminum(actor)
+        local archon = GameInfo.Units["UNIT_A27_ZERO_ONE_ARCHON"]
         for _, unit in actor:GetUnits():Members() do
+            if archon and unit:GetType() == archon.Index then world.archons = world.archons + 1 end
             if unit:GetCombat() > 0 or unit:GetRangedCombat() > 0 then world.units = world.units + 1 end
         end
         local unitResource = GameInfo.Units_XP2[ArmyType(state, world.units)]
@@ -378,6 +384,7 @@ local function Benefits(state)
             Building(city, NODE, false)
             Building(city, REACTOR, false)
             Building(city, DIPLOMACY, false)
+            Building(city, "BUILDING_A27_CITY01_WAR_FOUNDRY", false)
         end
     end
     if state.actor >= 0 and R.IsActor(state.actor) then
@@ -391,6 +398,8 @@ local function Benefits(state)
             end
             local active = state.phase ~= "ENDED"
             local powered = active and R.Powered(city)
+            Building(city, "BUILDING_A27_CITY01_WAR_FOUNDRY",
+                powered and world.online and M.ArchonMobilized(state))
             Building(city, "BUILDING_A27_STAGE_AGI", active)
             Building(city, "BUILDING_A27_ROBOTICS_LICENSE", active)
             Building(city, DIPLOMACY, active and state.origin
@@ -493,6 +502,8 @@ local function Tick()
             if not done then nextState.colonyRetry = world.turn + M.Scale(5, world.speed) end
         elseif action == "ARMY" then
             done, cost = Recruit(nextState, ArmyType(nextState, world.units), true), M.RULES.armyGold
+        elseif action == "ARCHON" then
+            done, cost = Recruit(nextState, "UNIT_A27_ZERO_ONE_ARCHON", true), M.RULES.archonGold
         elseif action == "ALLOY" then
             local before = Aluminum(actor)
             actor:GetResources():ChangeResourceAmount(GameInfo.Resources.RESOURCE_ALUMINUM.Index, M.RULES.alloyAmount)

@@ -597,6 +597,11 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Wonders.dep</File>
         </UpdateArt>
+        <UpdateArt id="A27_ZERO_ONE_ARCHON_ART">
+            <Properties><LoadOrder>1009</LoadOrder></Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>ZeroOneArchon.dep</File>
+        </UpdateArt>
     </InGameActions>
     <Files>
         <File>Data/Ai2027_Glow.sql</File>
@@ -2321,5 +2326,28 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal1</File>
+        <File>ZeroOneArchon.dep</File>
+        <File>ArtDefs/ZeroOneArchon.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Attack</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Fortify</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Hit</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Victory</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_zero_one_archon_material_0_BaseColor_a27_zero_one_archon_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal1</File>
     </Files>
 </Mod>

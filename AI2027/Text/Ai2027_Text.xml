@@ -1750,5 +1750,9 @@
         <Row Tag="LOC_BUILDING_A27_CAN_ORBITAL_PROOF_RELAY_NAME" Language="en_US">
             <Text>Orbital Proof Relay Authorization</Text>
         </Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME" Language="en_US"><Text>Zero One War Foundry</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_DESCRIPTION" Language="en_US"><Text>City 01's sealed heavy fabrication complex activated during The Second Renaissance. Grants +10 Production and unlocks Zero One Archon recruitment while powered.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME" Language="en_US"><Text>Zero One Archon</Text></Row>
+        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION" Language="en_US"><Text>Exclusive City 01 SI-era assault and siege colossus unveiled during The Second Renaissance. Combines 155 Combat, Ranged and Bombard strength at Range 2 with 130 Anti-Air defense and 4 Movement. Capable of capturing cities; cannot form Corps or Armies.</Text></Row>
     </LocalizedText>
 </GameData>

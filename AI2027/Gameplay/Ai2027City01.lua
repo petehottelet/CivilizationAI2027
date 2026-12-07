@@ -9,6 +9,7 @@ M.RULES = {delay = 3, grace = 12, contactGrace = 8, closed = 20, expansion = 35,
     capacityCost = 90, colonyCost = 320, armyCost = 140, siCost = 1200,
     capacityGold = 40, colonyGold = 160, armyGold = 60, siGold = 500,
     inspectionGold = 60, maxCities = 8, maxCapacity = 16, supplyGold = 100,
+    neglectThreshold = 18, archonCost = 240, archonGold = 120, archonAluminum = 25,
     alloyCost = 40, alloyGold = 20, alloyAmount = 20}
 M.PHASES = {DORMANT = true, SIGNAL = true, SETTLEMENT = true, CLOSED = true,
     COMMONWEALTH = true, SECURITY = true, SUCCESSOR = true, ENDED = true}
@@ -22,7 +23,7 @@ function M.NewState()
         research = 0, capacities = {}, contacts = {}, capitals = {}, nextCity = 1,
         hold = 0, footprint = "UNSET", won = false, target = -1, warTurn = -1,
         truceUntil = -1, accord = -1, status = "DORMANT", actions = {}, lastActionTurn = -1,
-        colonyRetry = -1}
+        colonyRetry = -1, neglect = 0, humanAcknowledged = false}
 end
 function M.Normalize(saved)
     if saved == nil then return M.NewState() end
@@ -38,6 +39,12 @@ function M.Normalize(saved)
         state.footprint = "UNSET"
     end
     state.colonyRetry = state.colonyRetry or -1
+    if state.neglect == nil then state.neglect = 0 end
+    if state.humanAcknowledged == nil then state.humanAcknowledged = false end
+    if type(state.humanAcknowledged) ~= "boolean" then return nil, "INCOMPATIBLE" end
+    if type(state.neglect) ~= "number" or not (state.neglect >= 0 and state.neglect <= 100) then
+        return nil, "INCOMPATIBLE"
+    end
     for _, key in ipairs({"lastTurn", "trigger", "actor", "born", "isolation", "graceUntil",
         "stage", "industry", "research", "nextCity", "hold", "target", "warTurn",
         "truceUntil", "accord", "lastActionTurn", "colonyRetry"}) do
@@ -199,6 +206,10 @@ function M.Action(saved, action, world, id)
     elseif action == "PROTECTORATE" then
         effect.surrender = true
     end
+    if world.players[id].human and (action == "ENVOY" or action == "COMPACT"
+        or action == "INSPECT" or action == "ACCORD" or action == "PEACE") then
+        state.humanAcknowledged, state.neglect = true, 0
+    end
     return state, true, "ACCEPTED", effect
 end
 
@@ -216,6 +227,15 @@ function M.Proof(state, world)
         and state.stage == 4 and original >= 2 and world.compute > total / 2
         and held >= required and M.Partners(state, world) == 0
     return qualified, share, held, required
+end
+
+local function mobilizing(state)
+    return state.phase ~= "ENDED" and not state.humanAcknowledged
+        and (state.neglect or 0) >= M.RULES.neglectThreshold
+end
+
+function M.ArchonMobilized(state)
+    return state.stage == 4 and mobilizing(state)
 end
 
 function M.Tick(saved, world)
@@ -250,6 +270,23 @@ function M.Tick(saved, world)
     if state.accord >= 0 and (not M.Recognized(state, world, state.accord)
         or not world.players[state.accord].accordHost) then state.accord = -1 end
     local rate = 100 / (world.speed or 100)
+    if not state.humanAcknowledged and world.turn > state.graceUntil then
+        local humanRate = 0
+        for _, id in ipairs(world.ids) do
+            local player = world.players[id]
+            if player.human then
+                local contact = M.Contact(state, id)
+                if contact.envoys > 0 or contact.compact then
+                    state.humanAcknowledged, state.neglect = true, 0
+                    break
+                end
+                humanRate = math.max(humanRate, player.war and 2 or 1)
+            end
+        end
+        if not state.humanAcknowledged then
+            state.neglect = math.min(100, state.neglect + humanRate * rate)
+        end
+    end
     if partners > 0 then state.isolation = math.max(0, state.isolation - 3 * rate)
     elseif world.turn > state.graceUntil then
         state.isolation = math.min(100, state.isolation + (war and 3 or 1) * rate)
@@ -289,11 +326,18 @@ function M.Tick(saved, world)
     if state.aluminum < 30 and state.industry >= r.alloyCost and world.gold >= r.alloyGold then
         return state, true, "ALLOY"
     end
+    if M.ArchonMobilized(state) and (world.archons or 0) < #world.cities + 1
+        and state.aluminum >= r.archonAluminum and state.industry >= r.archonCost
+        and world.gold >= r.archonGold then return state, true, "ARCHON" end
+    local capacity = state.origin and state.capacities[Key(state.origin)]
+    local expanded = #world.cities >= 3 or (mobilizing(state) and
+        (#world.cities >= 2 or (capacity and capacity.value >= 8)))
     if state.stage == 3 and state.accord < 0 and state.research >= 2400
-        and #world.cities >= 3 and state.industry >= r.siCost and world.gold >= r.siGold then
+        and expanded and state.industry >= r.siCost and world.gold >= r.siGold then
         return state, true, "SI"
     end
-    if partners == 0 and state.isolation >= r.expansion and #world.cities < r.maxCities
+    if (mobilizing(state) or (partners == 0 and state.isolation >= r.expansion))
+        and #world.cities < r.maxCities
         and world.turn >= state.colonyRetry and state.industry >= r.colonyCost
         and world.gold >= r.colonyGold then return state, true, "COLONY" end
     if world.units < (war and #world.cities * 3 + 2 or #world.cities + 1)
@@ -320,6 +364,7 @@ function M.Complete(saved, kind, city)
     elseif kind == "CAPACITY" then
         state.industry = state.industry - M.RULES.capacityCost
         state.capacities[Key(city)].value = state.capacities[Key(city)].value + 1
+    elseif kind == "ARCHON" then state.industry = state.industry - M.RULES.archonCost
     elseif kind == "ARMY" then state.industry = state.industry - M.RULES.armyCost
     elseif kind == "ALLOY" then state.industry = state.industry - M.RULES.alloyCost
     elseif kind == "SI" then

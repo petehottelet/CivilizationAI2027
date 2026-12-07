@@ -97,3 +97,119 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27City01Units', 'UNIT_A27_VANGUARD', 1, 100),
 ('A27City01Units', 'UNIT_A27_SUPPRESSOR', 1, 90),
 ('A27City01Units', 'UNIT_SETTLER', 0, -100);
+
+-- The War Foundry is installed by City 01's mobilization and power checks.
+INSERT INTO Types (Type, Kind) VALUES
+('BUILDING_A27_CITY01_WAR_FOUNDRY', 'KIND_BUILDING'),
+('UNIT_A27_ZERO_ONE_ARCHON', 'KIND_UNIT');
+INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost, InternalOnly)
+VALUES ('BUILDING_A27_CITY01_WAR_FOUNDRY', 'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME',
+        'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1);
+INSERT INTO Building_YieldChanges (BuildingType, YieldType, YieldChange)
+VALUES ('BUILDING_A27_CITY01_WAR_FOUNDRY', 'YIELD_PRODUCTION', 10);
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
+VALUES ('A27City01Units', 'UNIT_A27_ZERO_ONE_ARCHON', 1, 150);
+
+INSERT INTO Units
+    (UnitType, Name, BaseSightRange, BaseMoves, Combat, RangedCombat, Range, Bombard, Domain,
+     FormationClass, Cost, PopulationCost, FoundCity, FoundReligion, MakeTradeRoute,
+     EvangelizeBelief, LaunchInquisition, RequiresInquisition, BuildCharges, ReligiousStrength,
+     ReligionEvictPercent, SpreadCharges, ReligiousHealCharges, ExtractsArtifacts, Description,
+     Flavor, CanCapture, CanRetreatWhenCaptured, TraitType, AllowBarbarians, CostProgressionModel,
+     CostProgressionParam1, PromotionClass, InitialLevel, NumRandomChoices, PrereqTech, PrereqCivic,
+     PrereqDistrict, PrereqPopulation, LeaderType, CanTrain, StrategicResource, PurchaseYield,
+     MustPurchase, Maintenance, Stackable, AirSlots, CanTargetAir, PseudoYieldType, ZoneOfControl,
+     AntiAirCombat, Spy, WMDCapable, ParkCharges, IgnoreMoves, TeamVisibility, ObsoleteTech,
+     ObsoleteCivic, MandatoryObsoleteTech, MandatoryObsoleteCivic, AdvisorType, EnabledByReligion,
+     TrackReligion, DisasterCharges, UseMaxMeleeTrainedStrength, ImmediatelyName, CanEarnExperience)
+SELECT
+    'UNIT_A27_ZERO_ONE_ARCHON',
+    'LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME',
+    4,
+    4,
+    155,
+    155,
+    2,
+    155,
+    u.Domain,
+    u.FormationClass,
+    1600,
+    u.PopulationCost,
+    u.FoundCity,
+    u.FoundReligion,
+    u.MakeTradeRoute,
+    u.EvangelizeBelief,
+    u.LaunchInquisition,
+    u.RequiresInquisition,
+    u.BuildCharges,
+    u.ReligiousStrength,
+    u.ReligionEvictPercent,
+    u.SpreadCharges,
+    u.ReligiousHealCharges,
+    u.ExtractsArtifacts,
+    'LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION',
+    u.Flavor,
+    1,
+    u.CanRetreatWhenCaptured,
+    'TRAIT_A27_CITY01',
+    0,
+    u.CostProgressionModel,
+    u.CostProgressionParam1,
+    u.PromotionClass,
+    u.InitialLevel,
+    u.NumRandomChoices,
+    'TECH_ADVANCED_AI',
+    NULL,
+    NULL,
+    0,
+    NULL,
+    1,
+    'RESOURCE_ALUMINUM',
+    u.PurchaseYield,
+    u.MustPurchase,
+    16,
+    u.Stackable,
+    u.AirSlots,
+    1,
+    u.PseudoYieldType,
+    1,
+    130,
+    0,
+    0,
+    0,
+    u.IgnoreMoves,
+    u.TeamVisibility,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    'ADVISOR_CONQUEST',
+    u.EnabledByReligion,
+    u.TrackReligion,
+    u.DisasterCharges,
+    u.UseMaxMeleeTrainedStrength,
+    u.ImmediatelyName,
+    1
+FROM Units u WHERE u.UnitType = 'UNIT_MECHANIZED_INFANTRY';
+
+INSERT INTO Units_XP2
+    (UnitType, ResourceCost, ResourceMaintenanceType, ResourceMaintenanceAmount,
+     TourismBomb, CanEarnExperience, TourismBombPossible, CanFormMilitaryFormation,
+     MajorCivOnly, CanCauseDisasters, CanSacrificeUnits)
+VALUES ('UNIT_A27_ZERO_ONE_ARCHON', 25, 'RESOURCE_ALUMINUM', 3, 0, 1, 0, 0, 1, 0, 0);
+
+INSERT INTO UnitAiInfos (UnitType, AiType)
+SELECT 'UNIT_A27_ZERO_ONE_ARCHON', AiType FROM UnitAiInfos WHERE UnitType = 'UNIT_MECHANIZED_INFANTRY';
+INSERT INTO TypeTags (Type, Tag)
+SELECT 'UNIT_A27_ZERO_ONE_ARCHON', Tag FROM TypeTags
+WHERE Type = 'UNIT_MECHANIZED_INFANTRY' AND Tag <> 'CLASS_A27_HUMAN_TROOPS';
+INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding, NumSupported)
+VALUES ('UNIT_A27_ZERO_ONE_ARCHON', 'BUILDING_A27_CITY01_WAR_FOUNDRY', -1);
+
+INSERT INTO Modifiers (ModifierId, ModifierType)
+VALUES ('A27_CYBERDYNE_PROD_UNIT_A27_ZERO_ONE_ARCHON', 'MODIFIER_SINGLE_CITY_ADJUST_UNIT_PRODUCTION');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('A27_CYBERDYNE_PROD_UNIT_A27_ZERO_ONE_ARCHON', 'UnitType', 'UNIT_A27_ZERO_ONE_ARCHON'),
+('A27_CYBERDYNE_PROD_UNIT_A27_ZERO_ONE_ARCHON', 'Amount', 15);
+INSERT INTO BuildingModifiers (BuildingType, ModifierId)
+VALUES ('BUILDING_A27_CYBERDYNE_PRODUCTION', 'A27_CYBERDYNE_PROD_UNIT_A27_ZERO_ONE_ARCHON');
