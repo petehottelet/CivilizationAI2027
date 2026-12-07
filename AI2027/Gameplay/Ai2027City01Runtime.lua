@@ -11,6 +11,19 @@ local busy = false
 local scopedWorldCache = nil
 local scopedWorldActive = false
 
+local function IsCity01ModeActive()
+    if Game and Game.GetProperty and Game:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
+        return true
+    end
+    if GameConfiguration and GameConfiguration.GetValue then
+        local ok, value = pcall(GameConfiguration.GetValue, "GAMEMODE_A27_CITY01")
+        if ok and (value == true or value == 1 or value == "1") then
+            return true
+        end
+    end
+    return false
+end
+
 function R.BeginWorldCache()
     scopedWorldActive = true
     scopedWorldCache = nil
@@ -101,6 +114,7 @@ function R.IsActor(id)
 end
 function R.IsNode(city) return city.GetOwner and R.IsActor(city:GetOwner()) and Intact(city, NODE) end
 function R.RefreshUnitEligibility(id)
+    if IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     if busy or not R.IsActor(id) then return end
     local state = Saved()
@@ -128,13 +142,35 @@ function R.Powered(city)
     local value = city:GetProperty("A27_CITY01_POWERED")
     return Intact(city, NODE) and Intact(city, REACTOR) and (tonumber(value) or 0) > 0
 end
-local function Broadcast(tag, state)
+local CITY01_CRISIS_TAGS = {
+    WARNING = true, ASCENDANT = true, COUNTDOWN = true, ASCENDANT_COUNTDOWN = true,
+}
+local function ResolveNotifHash(channel)
+    local row = GameInfo and GameInfo.Types and GameInfo.Types[channel]
+    return (row and row.Hash) or (NotificationTypes and NotificationTypes.USER_DEFINED_1)
+end
+local function TargetCivName(targetID)
+    local cfg = PlayerConfigurations and targetID and targetID >= 0 and PlayerConfigurations[targetID]
+    local raw = cfg and cfg.GetCivilizationShortDescription and cfg:GetCivilizationShortDescription()
+    return (A27Text.TryLookup and A27Text.TryLookup(raw)) or A27Text.Lookup("LOC_A27_CITY01_FOREIGN")
+end
+local function Broadcast(tag, state, ...)
     if not NotificationManager or not NotificationTypes then return end
+    local channel = CITY01_CRISIS_TAGS[tag] and "NOTIFICATION_A27_CRISIS" or "NOTIFICATION_A27_CITY01"
+    local notifHash = ResolveNotifHash(channel)
+    local titleTag = CITY01_CRISIS_TAGS[tag] and "LOC_A27_NOTIF_TITLE_CITY01_CRISIS" or "LOC_A27_CITY01_TITLE"
+    local x, y = state.origin and state.origin.x or -1, state.origin and state.origin.y or -1
     for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
         if not R.IsActor(id) and Players[id]:IsHuman() then
-            pcall(NotificationManager.SendNotification, id, NotificationTypes.USER_DEFINED_1,
-                A27Text.Lookup("LOC_A27_CITY01_TITLE"), A27Text.Lookup("LOC_A27_CITY01_NOTICE_" .. tag),
-                state.origin and state.origin.x or -1, state.origin and state.origin.y or -1)
+            local body = A27Text.Lookup("LOC_A27_CITY01_NOTICE_" .. tag, ...)
+            local tx, ty = x, y
+            if tag == "WARNING" and state.target == id then
+                body = A27Text.Lookup("LOC_A27_CITY01_NOTICE_WARNING_SELF")
+                local cap = Players[id] and Players[id].GetCities and Players[id]:GetCities():GetCapitalCity()
+                if cap then tx, ty = cap:GetX(), cap:GetY() end
+            end
+            pcall(NotificationManager.SendNotification, id, notifHash,
+                A27Text.Lookup(titleTag), body, tx, ty)
         end
     end
 end
@@ -446,7 +482,17 @@ local function Technology(player, name, seen)
     player:GetTechs():SetTech(row.Index, true)
 end
 local function SetupCity(city, number)
-    city:SetName(string.format("City %02d", number))
+    local label = string.format("%02d", number)
+    local name = "City " .. label
+    if Locale and Locale.HasTextKey and Locale.HasTextKey("LOC_A27_CITY01_CITY_NAME")
+        and Locale.Lookup then
+        local ok, localized = pcall(Locale.Lookup, "LOC_A27_CITY01_CITY_NAME", label)
+        if ok and type(localized) == "string" and localized ~= ""
+            and localized ~= "LOC_A27_CITY01_CITY_NAME" then
+            name = localized
+        end
+    end
+    city:SetName(name)
     if city:GetPopulation() < 2 then city:ChangePopulation(2 - city:GetPopulation()) end
     -- The node also selects the machine-city landmark immediately at founding.
     Building(city, NODE, true)
@@ -540,6 +586,7 @@ function R.Decorate(record)
 end
 
 local function Benefits(state, cachedWorld)
+    if IsCity01ModeActive() then return end
     local world = cachedWorld or R.World(state)
     for _, id in ipairs(world.ids) do
         local embassy = state.phase ~= "ENDED" and world.online and M.Recognized(state, world, id)
@@ -591,6 +638,7 @@ local function Benefits(state, cachedWorld)
 end
 
 function R.Action(id, params)
+    if IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     if busy or type(params) ~= "table" or type(params.Action) ~= "string" then return end
     local player, state = Players[id], Saved()
@@ -633,8 +681,12 @@ function R.Action(id, params)
     end
     if effect.gold then player:GetTreasury():ChangeGoldBalance(effect.gold) end
     if effect.transfer then actor:GetTreasury():ChangeGoldBalance(effect.transfer) end
+    local wasAscendant = state.ascendant == true
     nextState.gold, nextState.aluminum = Gold(actor), Aluminum(actor)
     Save(nextState)
+    if wasAscendant and not nextState.ascendant then
+        Broadcast("DEESCALATED", nextState)
+    end
     if not pcall(Benefits, nextState) then Game:SetProperty("A27_CITY01_ERROR", "NATIVE_API") end
 end
 
@@ -675,7 +727,7 @@ local function Tick()
     if not nextState or not changed then return end
     Save(nextState)
     busy = true
-    local worldMutated = false
+    local worldMutated, actionCompleted = false, false
     if action == "SPAWN" then nextState = Spawn(nextState, world); worldMutated = true
     elseif nextState.actor >= 0 and R.IsActor(nextState.actor) and nextState.phase ~= "ENDED"
         and Players[nextState.actor] and Players[nextState.actor]:IsAlive() then
@@ -733,15 +785,22 @@ local function Tick()
         if done then
             nextState = M.Complete(nextState, action, cityInfo)
             actor:GetTreasury():ChangeGoldBalance(-cost)
-            worldMutated = true
+            worldMutated, actionCompleted = true, true
         end
     end
     if state.phase == "DORMANT" and nextState.phase == "SIGNAL" then
         if CanSpawnActor(nextState) then Broadcast("SIGNAL", nextState) end
     end
-    if action == "WARNING" then Broadcast("WARNING", nextState) end
+    if action == "WARNING" then Broadcast("WARNING", nextState, TargetCivName(nextState.target)) end
     if nextState.phase ~= state.phase and nextState.born >= 0 and nextState.phase ~= "SETTLEMENT" then
         Broadcast(nextState.phase, nextState)
+    end
+    if nextState.ascendant and (state.stage or 3) < 4 and (nextState.stage or 3) >= 4 then
+        Broadcast("SUCCESSOR", nextState)
+    end
+    if action == "ARCHON" and actionCompleted and not nextState.archonAnnounced then
+        nextState.archonAnnounced = true
+        Broadcast("ARCHON_DEPLOYED", nextState)
     end
     if state.hold == 0 and nextState.hold > 0 then Broadcast("COUNTDOWN", nextState) end
     if (state.ascendantHold or 0) == 0 and (nextState.ascendantHold or 0) > 0 then
@@ -759,6 +818,7 @@ local function Tick()
     busy = false
 end
 function R.Tick()
+    if IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     -- An unsupported native API must not disable ordinary AI research or victories.
     -- Error text can contain local paths, so only a stable public diagnostic is saved.
@@ -772,6 +832,7 @@ function R.Tick()
     end
 end
 function R.Observe()
+    if IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     if busy then return end
     local state = Saved()
@@ -788,18 +849,23 @@ function R.Observe()
         local vectors = M.AscendantProof(state, world)
         local active = state.ascendantVector ~= "NONE" and vectors[state.ascendantVector]
         if not world.originOwned or not active or state.footprint ~= world.footprint then
+            local hadHold = (state.ascendantHold or 0) > 0
             state.hold, state.ascendantHold, state.won, state.wonVector = 0, 0, false, "NONE"
             state.ascendantHolds = {FORCE = 0, ECONOMIC = 0, SCIENCE = 0}
             Save(state)
+            if hadHold then Broadcast("DISRUPTED", state) end
         end
         return
     end
     if not world.originOwned or not M.Proof(state, world) or state.footprint ~= world.footprint then
+        local hadHold = (state.hold or 0) > 0
         state.hold, state.won = 0, false
         Save(state)
+        if hadHold then Broadcast("DISRUPTED", state) end
     end
 end
 function R.Award()
+    if IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     local state = Saved()
     if not state or not state.won or not R.IsActor(state.actor) then return end
@@ -822,9 +888,12 @@ function R.Award()
         end
         local victory = PickAscendantVictory(state.wonVector)
         if victory then
+            local team = Players[state.actor]:GetTeam()
             Game:SetProperty("A27_CITY01_ENDING", 2)
+            Game:SetProperty("A27_CITY01_TEAM", team)
+            Game:SetProperty("A27_CITY01_WINNER", {team = team})
             Game:SetProperty("A27_CITY01_VECTOR", state.wonVector)
-            Game.SetWinningTeam(Players[state.actor]:GetTeam(), victory.Index)
+            Game.SetWinningTeam(team, victory.Index)
         end
         return
     end
@@ -836,8 +905,11 @@ function R.Award()
     end
     local victory = GameInfo.Victories[M.VICTORY]
     if victory then
+        local team = Players[state.actor]:GetTeam()
         Game:SetProperty("A27_CITY01_ENDING", 1)
-        Game.SetWinningTeam(Players[state.actor]:GetTeam(), victory.Index)
+        Game:SetProperty("A27_CITY01_TEAM", team)
+        Game:SetProperty("A27_CITY01_WINNER", {team = team})
+        Game.SetWinningTeam(team, victory.Index)
     end
 end
 GameEvents.A27_City01Action.Add(R.Action)

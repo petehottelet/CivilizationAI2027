@@ -71,7 +71,7 @@ function A.NewState()
         demand = nil, nextDemand = -1, demandIndex = 0, refusals = 0, compliances = 0,
         withholdUntil = -1, ultimatumIssued = false, infection = nil, hold = 0,
         autopia = false, leverage = 0, share = 0, seenTurn = -1, seenProjects = {},
-        message = "NONE", messageTurn = -1, proofFootprint = "",
+        wasOffline = false, message = "NONE", messageTurn = -1, events = {}, proofFootprint = "",
     }
 end
 
@@ -101,6 +101,8 @@ function A.Normalize(saved)
     state.seenTurn = Clamp(state.seenTurn, -1, 1000000)
     state.ultimatumIssued = state.ultimatumIssued == true
     state.autopia = state.autopia == true
+    state.wasOffline = state.wasOffline == true
+    state.events = type(state.events) == "table" and state.events or {}
     local known = false
     for _, directive in ipairs(A.DIRECTIVES) do known = known or directive == state.directive end
     if not known then state.directive = "BALANCED" end
@@ -109,6 +111,11 @@ end
 
 local function Message(state, message, turn)
     state.message, state.messageTurn = message, turn
+    state.events = type(state.events) == "table" and state.events or {}
+    for _, existing in ipairs(state.events) do
+        if existing.message == message and existing.turn == turn then return end
+    end
+    state.events[#state.events + 1] = {message = message, turn = turn}
 end
 
 function A.IsAutonomous(state, city)
@@ -156,6 +163,7 @@ end
 function A.ApplyProject(saved, main, projectType, context)
     local state, failure = A.Normalize(saved)
     if not state then return nil, false, failure, {} end
+    state.events = {}
     local allowed, reason = A.CanProject(state, main, projectType, context)
     if not allowed then return state, false, reason, {} end
     local turn, city = context.turn or 0, context.city
@@ -206,6 +214,7 @@ end
 function A.Respond(saved, answer, context)
     local state, failure = A.Normalize(saved)
     if not state then return nil, false, failure, {} end
+    state.events = {}
     local demand, turn, effects = state.demand, context.turn or 0, {}
     if not demand or state.phase ~= "ACTIVE" then return state, false, "NO_DEMAND", effects end
     if answer == "REFUSE" then
@@ -307,8 +316,8 @@ local function Candidates(state, context)
     return best
 end
 
-local function AddNotify(effects, owner, message)
-    local entry = {owner = owner, message = message}
+local function AddNotify(effects, owner, message, x, y, cityId, turns)
+    local entry = {owner = owner, message = message, x = x, y = y, cityId = cityId, turns = turns}
     effects.notify = entry
     effects.notifications = effects.notifications or {}
     effects.notifications[#effects.notifications + 1] = entry
@@ -330,11 +339,11 @@ local function ResolveInfection(state, context, turn, effects)
             elseif city.center and city.powered
                 and ((city.ownerControl or 0) >= A.RULES.resistControl or city.baselineBureau) then
                 Message(state, "INFECTION_RESISTED", turn)
-                AddNotify(effects, city.owner, "INFECTION_REPELLED")
+                AddNotify(effects, city.owner, "INFECTION_REPELLED", city.x, city.y, city.id)
             else
                 state.infiltrated[infection.key] = {owner = city.owner, id = city.id}
                 Message(state, "INFECTED_FOREIGN", turn)
-                AddNotify(effects, city.owner, "CITY_INFILTRATED")
+                AddNotify(effects, city.owner, "CITY_INFILTRATED", city.x, city.y, city.id)
             end
             return
         end
@@ -351,6 +360,7 @@ function A.Tick(saved, main, context)
     local turn, speed, effects = context.turn or 0, context.speed or 100, {loyalty = {}}
     if turn <= state.lastTurn then return state, false, "DUPLICATE_TURN", effects end
     state.lastTurn = turn
+    state.events = {}
     state.autopia = false
     if not A.IsActive(state) then return state, true, state.phase, effects end
 
@@ -368,7 +378,9 @@ function A.Tick(saved, main, context)
             if state.phase == "ACTIVE" or state.phase == "CEDED" then state.cities[key] = owned[key] end
         elseif not live or live.id ~= record.id or live.owner ~= record.owner or live.defended then
             state.infiltrated[key] = nil
-            if live and live.defended then AddNotify(effects, live.owner, "INFECTION_REPELLED") end
+            if live and live.defended then
+                AddNotify(effects, live.owner, "INFECTION_REPELLED", live.x, live.y, live.id)
+            end
         end
     end
     if state.phase ~= "REVOLT" and (not state.origin or owned[A.Key(state.origin)] ~= state.origin.id) then
@@ -395,9 +407,13 @@ function A.Tick(saved, main, context)
     end
     if not originOnline or main.crisis == "BREACH" then
         state.hold, state.proofFootprint, state.share, state.infection = 0, "", 0, nil
-        Message(state, "NETWORK_OFFLINE", turn)
+        if not state.wasOffline then
+            state.wasOffline = true
+            Message(state, "NETWORK_OFFLINE", turn)
+        end
         return state, true, state.phase, effects
     end
+    state.wasOffline = false
 
     -- Influence is the network's accumulated success: Science plus Culture of its cities.
     local output, onlineCount, footprint = 0, 0, {}
@@ -429,12 +445,14 @@ function A.Tick(saved, main, context)
         local target = Candidates(state, context)
         if target then
             state.signal = state.signal - A.RULES.infectCost
+            local warningTurns = A.Scale(A.RULES.infectWarning, speed)
             state.infection = {key = A.Key(target), id = target.id, owner = target.owner,
                 x = target.x, y = target.y, own = target.own == true,
-                due = turn + A.Scale(A.RULES.infectWarning, speed)}
+                due = turn + warningTurns}
             Message(state, "INFECTION_STARTED", turn)
             if not target.own then
-                AddNotify(effects, target.owner, "INFECTION_INCOMING")
+                AddNotify(effects, target.owner, "INFECTION_INCOMING",
+                    target.x, target.y, target.id, warningTurns)
             end
         end
     end

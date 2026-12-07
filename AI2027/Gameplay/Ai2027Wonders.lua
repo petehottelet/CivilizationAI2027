@@ -1,6 +1,6 @@
 -- Deterministic rules for the eight AI 2027 World Wonders:
 -- Colossus Supercluster, Helios Fusion Reactor, The Space Elevator, The Geneva AI Institute,
--- The Luminous Sphere, The Svalbard Digital Vault, The Neo-Pyramidal Arcology,
+-- The Luminous Sphere, The Svalbard Digital Vault, Sector 04 Pyramid,
 -- and Replicant Theme Park. No engine reads or writes belong in this module.
 A27Wonders = {}
 local W = A27Wonders
@@ -186,7 +186,7 @@ function W.TryGrantSpaceElevatorOrbital(saved, mainSaved, cities, spaceElevatorC
     return state, main, true, "APPLIED"
 end
 
--- Chooses the one-time free residential AI upgrade for The Neo-Pyramidal Arcology:
+-- Chooses the one-time free residential AI upgrade for Sector 04 Pyramid:
 -- FDVR Simulacrum first, or Domestic Robots if FDVR is already built in that city.
 function W.TryGrantNeoArcologyUpgrade(saved, cityInfo)
     local state, failure = W.Normalize(saved)

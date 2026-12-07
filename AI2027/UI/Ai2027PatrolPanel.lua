@@ -3,8 +3,21 @@
 include("Ai2027Patrol")
 include("Ai2027PatrolPlanner")
 local P, Planner = A27Patrol, A27PatrolPlanner
-A27PatrolUI = {turn = -1, elapsed = 0, attempts = {}, visited = {}, blocked = {}}
+A27PatrolUI = {turn = -1, elapsed = 0, attempts = {}, visited = {}, blocked = {}, collapsed = false}
 local R = A27PatrolUI
+
+local function PlayClick()
+    if UI and UI.PlaySound then pcall(UI.PlaySound, "Play_UI_Click") end
+end
+
+local function ApplyCollapse()
+    if Controls.PatrolBody and Controls.PatrolBody.SetHide then
+        Controls.PatrolBody:SetHide(R.collapsed)
+    end
+    if Controls.PatrolPanel and Controls.PatrolPanel.SetSizeY then
+        Controls.PatrolPanel:SetSizeY(R.collapsed and 44 or 132)
+    end
+end
 
 local function Selected()
     return UI.GetHeadSelectedUnit and UI.GetHeadSelectedUnit() or nil
@@ -80,14 +93,17 @@ function R.Refresh()
     Controls.PatrolPanel:SetHide(not shown)
     if not shown then return end
     local enabled = P.Read(unit) ~= nil
+    local pending = R.starting ~= nil and R.starting.id == unit:GetID()
     Controls.PatrolToggle:SetText(Locale.Lookup(enabled and "LOC_A27_PATROL_STOP"
                                                 or "LOC_A27_PATROL_START"))
     Controls.PatrolStatus:SetText(Locale.Lookup(R.failed and "LOC_A27_PATROL_FAILED"
+        or pending and "LOC_A27_PATROL_PENDING"
         or enabled and "LOC_A27_PATROL_SELECTED" or "LOC_A27_PATROL_MANUAL"))
     Controls.PatrolToggle:SetToolTipString(Locale.Lookup("LOC_A27_PATROL_TOOLTIP"))
     local player = Players[playerID]
     Controls.PatrolToggle:SetDisabled(not player or not player:IsTurnActive()
-                                      or R.failed and not enabled)
+                                      or pending or R.failed and not enabled)
+    ApplyCollapse()
 end
 
 function R.Toggle()
@@ -96,6 +112,7 @@ function R.Toggle()
     local player = Players[playerID]
     if not unit or unit:GetOwner() ~= playerID or not P.IsUnit(unit)
         or not player or not player:IsTurnActive() then return end
+    PlayClick()
     local enabled = P.Read(unit) ~= nil
     -- Suppress another queued order immediately while the gameplay message travels.
     R.blocked[unit:GetID()] = true
@@ -104,6 +121,7 @@ function R.Toggle()
     })
     R.starting = not enabled and {id = unit:GetID(), playerID = playerID,
                                   started = R.elapsed} or nil
+    R.Refresh()
 end
 
 local function RunUnit(player, unit)
@@ -206,6 +224,13 @@ function R.Update(delta)
 end
 
 Controls.PatrolToggle:RegisterCallback(Mouse.eLClick, R.Toggle)
+if Controls.PatrolCollapse and Controls.PatrolCollapse.RegisterCallback then
+    Controls.PatrolCollapse:RegisterCallback(Mouse.eLClick, function()
+        R.collapsed = not R.collapsed
+        PlayClick()
+        ApplyCollapse()
+    end)
+end
 Events.UnitSelectionChanged.Add(R.Refresh)
 Events.LocalPlayerTurnBegin.Add(R.Refresh)
 Events.LocalPlayerTurnEnd.Add(R.Refresh)

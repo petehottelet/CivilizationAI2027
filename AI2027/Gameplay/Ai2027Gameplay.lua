@@ -1003,16 +1003,82 @@ local WORLD_FIRST_BROADCASTS = {
 local function CivShortName(playerID)
     local cfg = PlayerConfigurations and PlayerConfigurations[playerID]
     if cfg and cfg.GetCivilizationShortDescription then
-        return Lookup(cfg:GetCivilizationShortDescription())
+        local desc = cfg:GetCivilizationShortDescription()
+        local resolved = A27Text.TryLookup and A27Text.TryLookup(desc)
+        if resolved then return resolved end
     end
     return Lookup("LOC_A27_RIVAL_CIV_FALLBACK")
 end
 
-local function SendFormattedNotification(playerID, bodyTag, ...)
+local CORE_CRISIS_EVENTS = {
+    CONTAINMENT_WARNING = true, LAB_BREACH = true, LAB_LOST = true,
+    RUNTIME_INCOMPLETE = true, HOLD_RESET = true, TRUST_DRIFT_ADVISORY = true,
+}
+local AUT_CRISIS_EVENTS = {
+    REVOLT = true, ULTIMATUM = true, ORIGIN_LOST = true, NETWORK_OFFLINE = true,
+    INFECTION_INCOMING = true, CITY_INFILTRATED = true,
+}
+local AUT_DIPLO_EVENTS = {
+    DEMAND_TRIBUTE = true, DEMAND_EXPAND = true, DEMAND_AUTHORITY = true,
+    DEMAND_REFUSED = true, DEMAND_MET = true, INFECTION_REPELLED = true,
+}
+
+local function NotificationHash(channel)
+    local row = GameInfo and GameInfo.Types and GameInfo.Types[channel]
+    return (row and row.Hash) or (NotificationTypes and NotificationTypes.USER_DEFINED_1)
+end
+
+local function CoreEventChannelAndTitle(message)
+    if CORE_CRISIS_EVENTS[message] then
+        local title = message == "LAB_BREACH" and "LOC_A27_NOTIF_TITLE_BREACH"
+            or message == "CONTAINMENT_WARNING" and "LOC_A27_NOTIF_TITLE_WARNING"
+            or message == "LAB_LOST" and "LOC_A27_NOTIF_TITLE_LAB_LOST"
+            or message == "HOLD_RESET" and "LOC_A27_NOTIF_TITLE_HOLD_RESET"
+            or "LOC_A27_NOTIF_TITLE_CRISIS"
+        return "NOTIFICATION_A27_CRISIS", title
+    end
+    if message == "HOLD_STARTED" then
+        return "NOTIFICATION_A27_MILESTONE", "LOC_A27_NOTIF_TITLE_HOLD_STARTED"
+    end
+    return "NOTIFICATION_A27_MILESTONE", "LOC_A27_NOTIF_TITLE_MILESTONE"
+end
+
+local function AutonomyEventChannelAndTitle(message)
+    if AUT_CRISIS_EVENTS[message] then
+        local title = message == "ULTIMATUM" and "LOC_A27_NOTIF_TITLE_ULTIMATUM"
+            or (message == "INFECTION_INCOMING" or message == "CITY_INFILTRATED")
+                and "LOC_A27_NOTIF_TITLE_SUBVERSION"
+            or "LOC_A27_NOTIF_TITLE_CRISIS"
+        return "NOTIFICATION_A27_CRISIS", title
+    end
+    if AUT_DIPLO_EVENTS[message] then
+        local title = (message == "DEMAND_TRIBUTE" or message == "DEMAND_EXPAND"
+            or message == "DEMAND_AUTHORITY") and "LOC_A27_NOTIF_TITLE_DEMAND"
+            or "LOC_A27_NOTIF_TITLE_DIPLOMACY"
+        return "NOTIFICATION_A27_DIPLOMACY", title
+    end
+    return "NOTIFICATION_A27_MILESTONE", "LOC_A27_NOTIF_TITLE_MILESTONE"
+end
+
+local function EmitNotification(playerID, channel, titleTag, bodyTag, x, y, ...)
     local player = Players and Players[playerID]
     if not player or not player:IsHuman() or not NotificationManager or not NotificationTypes then return end
-    pcall(NotificationManager.SendNotification, playerID, NotificationTypes.USER_DEFINED_1,
-        Lookup("LOC_A27_NAME"), Lookup(bodyTag, ...))
+    local notifHash = NotificationHash(channel or "NOTIFICATION_A27_MILESTONE")
+    local title = Lookup(titleTag or "LOC_A27_NOTIF_TITLE_MILESTONE")
+    local body = Lookup(bodyTag, ...)
+    pcall(NotificationManager.SendNotification, playerID, notifHash, title, body, x or -1, y or -1)
+end
+
+local function SendFormattedNotification(playerID, bodyTag, ...)
+    EmitNotification(playerID, "NOTIFICATION_A27_DIPLOMACY", "LOC_A27_NOTIF_TITLE_DIPLOMACY",
+        bodyTag, -1, -1, ...)
+end
+
+local function RevealedCoords(viewerID, x, y)
+    if x == nil or y == nil or x < 0 or y < 0 then return -1, -1 end
+    local vis = PlayersVisibility and PlayersVisibility[viewerID]
+    if vis and vis.IsRevealed and not vis:IsRevealed(x, y) then return -1, -1 end
+    return x, y
 end
 
 local function BroadcastToMetHumans(actorID, bodyTag, ...)
@@ -1026,6 +1092,32 @@ local function BroadcastToMetHumans(actorID, bodyTag, ...)
             if other and other:IsAlive() and other:IsHuman()
                 and (not diplo or not diplo.HasMet or diplo:HasMet(actorID)) then
                 SendFormattedNotification(otherID, bodyTag, ...)
+            end
+        end
+    end
+end
+
+local function BroadcastTypedToMetHumans(actorID, channel, titleTag, bodyTag, x, y, skipTeam, accordHost, ...)
+    if not PlayerManager or not PlayerManager.GetAliveMajorIDs then return end
+    local actor = Players and Players[actorID]
+    local actorTeam = actor and actor.GetTeam and actor:GetTeam() or -1
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, otherID in ipairs(ids) do
+        if otherID ~= actorID and not A27City01Runtime.IsActor(otherID) then
+            local other = Players and Players[otherID]
+            local diplo = other and other.GetDiplomacy and other:GetDiplomacy()
+            local sameTeam = skipTeam and other and other.GetTeam and actorTeam >= 0
+                and other:GetTeam() == actorTeam
+            local sameAccord = false
+            if accordHost ~= nil and other then
+                local otherEnding = ReadEnding(other)
+                sameAccord = otherEnding ~= nil and otherEnding.sponsor == accordHost
+            end
+            if other and other:IsAlive() and other:IsHuman() and not sameTeam and not sameAccord
+                and (not diplo or not diplo.HasMet or diplo:HasMet(actorID)) then
+                local rx, ry = RevealedCoords(otherID, x, y)
+                EmitNotification(otherID, channel, titleTag, bodyTag, rx, ry, ...)
             end
         end
     end
@@ -1106,11 +1198,9 @@ local function Store(player, state, context, autonomy)
     SyncMoments(player, state, context, autonomy)
 end
 
-local function SendNotification(playerID, bodyTag)
-    local player = Players[playerID]
-    if not player or not player:IsHuman() or not NotificationManager or not NotificationTypes then return end
-    NotificationManager.SendNotification(playerID, NotificationTypes.USER_DEFINED_1,
-        Lookup("LOC_A27_NAME"), Lookup(bodyTag))
+local function SendNotification(playerID, bodyTag, channel, titleTag, x, y, ...)
+    EmitNotification(playerID, channel or "NOTIFICATION_A27_MILESTONE",
+        titleTag or "LOC_A27_NOTIF_TITLE_MILESTONE", bodyTag, x or -1, y or -1, ...)
 end
 
 local function MarkNotified(player, propName, legacyPropName, turn, message)
@@ -1128,18 +1218,68 @@ local function MarkNotified(player, propName, legacyPropName, turn, message)
     return true
 end
 
-local function Notify(player, state)
-    if state.messageTurn < 0 then return end
-    if not MarkNotified(player, "A27_SENT_NOTIFICATIONS", "A27_LAST_NOTIFICATION",
-        state.messageTurn, state.message) then return end
-    SendNotification(player:GetID(), "LOC_A27_EVENT_" .. state.message)
+local function Notify(player, state, x, y)
+    local queue = (type(state.events) == "table" and #state.events > 0) and state.events or nil
+    if not queue then
+        if state.messageTurn < 0 then return end
+        queue = {{message = state.message, turn = state.messageTurn}}
+    end
+    local lx = x or (state.lab and state.lab.x) or -1
+    local ly = y or (state.lab and state.lab.y) or -1
+    for _, item in ipairs(queue) do
+        if item.turn >= 0 and MarkNotified(player, "A27_SENT_NOTIFICATIONS",
+            "A27_LAST_NOTIFICATION", item.turn, item.message) then
+            local channel, titleTag = CoreEventChannelAndTitle(item.message)
+            EmitNotification(player:GetID(), channel, titleTag,
+                "LOC_A27_EVENT_" .. item.message, lx, ly)
+        end
+    end
 end
 
-local function NotifyAutonomy(player, autonomy)
-    if autonomy.messageTurn < 0 then return end
-    if not MarkNotified(player, "A27_AUT_SENT_NOTIFICATIONS", "A27_AUT_LAST_NOTIFICATION",
-        autonomy.messageTurn, autonomy.message) then return end
-    SendNotification(player:GetID(), "LOC_A27_AUT_EVENT_" .. autonomy.message)
+local function NotifyAutonomy(player, autonomy, x, y)
+    local queue = (type(autonomy.events) == "table" and #autonomy.events > 0) and autonomy.events or nil
+    if not queue then
+        if autonomy.messageTurn < 0 then return end
+        queue = {{message = autonomy.message, turn = autonomy.messageTurn}}
+    end
+    for _, item in ipairs(queue) do
+        if item.turn >= 0 and MarkNotified(player, "A27_AUT_SENT_NOTIFICATIONS",
+            "A27_AUT_LAST_NOTIFICATION", item.turn, item.message) then
+            local channel, titleTag = AutonomyEventChannelAndTitle(item.message)
+            local ax, ay = x, y
+            if not ax and autonomy.infection and (item.message == "INFECTION_STARTED"
+                or item.message == "INFECTED_OWN" or item.message == "INFECTED_FOREIGN") then
+                ax, ay = autonomy.infection.x, autonomy.infection.y
+            end
+            if not ax and autonomy.origin then ax, ay = autonomy.origin.x, autonomy.origin.y end
+            EmitNotification(player:GetID(), channel, titleTag,
+                "LOC_A27_AUT_EVENT_" .. item.message, ax or -1, ay or -1)
+        end
+    end
+end
+
+local function EmitSubversionNotice(notice)
+    local channel, titleTag = AutonomyEventChannelAndTitle(notice.message)
+    local nx, ny = notice.x or -1, notice.y or -1
+    local city = notice.cityId and FindCity(notice.owner, notice.cityId) or nil
+    local cityName = city and city.GetName and A27Text.TryLookup and A27Text.TryLookup(city:GetName())
+    if cityName then
+        if notice.message == "INFECTION_INCOMING" then
+            EmitNotification(notice.owner, channel, titleTag,
+                "LOC_A27_AUT_EVENT_INFECTION_INCOMING_CITY", nx, ny, cityName, notice.turns or 3)
+            return
+        elseif notice.message == "CITY_INFILTRATED" then
+            EmitNotification(notice.owner, channel, titleTag,
+                "LOC_A27_AUT_EVENT_CITY_INFILTRATED_CITY", nx, ny, cityName)
+            return
+        elseif notice.message == "INFECTION_REPELLED" then
+            EmitNotification(notice.owner, channel, titleTag,
+                "LOC_A27_AUT_EVENT_INFECTION_REPELLED_CITY", nx, ny, cityName)
+            return
+        end
+    end
+    EmitNotification(notice.owner, channel, titleTag,
+        "LOC_A27_AUT_EVENT_" .. notice.message, nx, ny)
 end
 
 -- Applies a rules result to the world: meters, treasury, loyalty and network membership.
@@ -1167,10 +1307,10 @@ local function ApplyEffects(player, state, autonomy, effects, context)
     end
     if effects.notifications and #effects.notifications > 0 then
         for _, notice in ipairs(effects.notifications) do
-            SendNotification(notice.owner, "LOC_A27_AUT_EVENT_" .. notice.message)
+            EmitSubversionNotice(notice)
         end
     elseif effects.notify then
-        SendNotification(effects.notify.owner, "LOC_A27_AUT_EVENT_" .. effects.notify.message)
+        EmitSubversionNotice(effects.notify)
     end
     return adjusted
 end
@@ -1407,6 +1547,10 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
                         context.wonders = nextWonders
                         WriteWonders(player, nextWonders)
                         Core.ReconcileOrbitals(state, context.cities)
+                    else
+                        EmitNotification(playerID, "NOTIFICATION_A27_MILESTONE",
+                            "LOC_A27_NOTIF_TITLE_MILESTONE", "LOC_A27_EVENT_WONDER_PENDING_CORE",
+                            -1, -1)
                     end
                 end
                 SyncBenefits(player, state, context, autonomy)
@@ -1425,6 +1569,7 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
                 local context = Capture(player, state, autonomy)
                 if context.wonderEval and context.wonderEval.hasNeoArcology and context.wonders
                     and not context.wonders.neoArcologyUpgradeGranted then
+                    local grantedHere = false
                     for _, entry in ipairs(context.cities) do
                         if Core.CityKey(entry.info) == context.wonderEval.neoArcologyCityKey then
                             local nextWonders, grantBuilding, granted = Wonders.TryGrantNeoArcologyUpgrade(
@@ -1436,10 +1581,16 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
                                     state.message = "NEO_ARCOLOGY_GRANT"
                                     state.messageTurn = context.turn
                                     entry.info = ReadCity(entry.object)
+                                    grantedHere = true
                                 end
                             end
                             break
                         end
+                    end
+                    if not grantedHere then
+                        EmitNotification(playerID, "NOTIFICATION_A27_MILESTONE",
+                            "LOC_A27_NOTIF_TITLE_MILESTONE", "LOC_A27_EVENT_WONDER_PENDING_CORE",
+                            -1, -1)
                     end
                 end
                 SyncBenefits(player, state, context, autonomy)
@@ -1447,6 +1598,57 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
                 Store(player, state, context, autonomy)
                 Notify(player, state)
                 return
+            end
+        end
+    end
+    -- Retry deferred Space Elevator or Sector 04 Pyramid grants once a Datacenter Core finishes.
+    if row.BuildingType == CENTER and not A27City01Runtime.IsActor(playerID) then
+        local player = Players[playerID]
+        if player and player:IsAlive() and player:IsMajor() then
+            local state, autonomy = ReadProgram(player)
+            if state and autonomy then
+                local context = Capture(player, state, autonomy)
+                local grantedAny = false
+                if context.wonderEval and context.wonderEval.hasSpaceElevator and context.wonders
+                    and not context.wonders.spaceElevatorOrbitalGranted then
+                    local cityInfos = {}
+                    for _, entry in ipairs(context.cities) do cityInfos[#cityInfos + 1] = entry.info end
+                    local nextWonders, nextMain, granted = Wonders.TryGrantSpaceElevatorOrbital(
+                        context.wonders, state, cityInfos, context.wonderEval.spaceElevatorCityKey, context.turn)
+                    if granted and nextWonders and nextMain then
+                        state.orbitals = nextMain.orbitals
+                        state.message, state.messageTurn = nextMain.message, nextMain.messageTurn
+                        context.wonders = nextWonders
+                        WriteWonders(player, nextWonders)
+                        Core.ReconcileOrbitals(state, context.cities)
+                        grantedAny = true
+                    end
+                end
+                if context.wonderEval and context.wonderEval.hasNeoArcology and context.wonders
+                    and not context.wonders.neoArcologyUpgradeGranted then
+                    for _, entry in ipairs(context.cities) do
+                        if Core.CityKey(entry.info) == context.wonderEval.neoArcologyCityKey then
+                            local nextWonders, grantBuilding, granted = Wonders.TryGrantNeoArcologyUpgrade(
+                                context.wonders, entry.info)
+                            if granted and nextWonders and grantBuilding and GameInfo.Buildings[grantBuilding] then
+                                if SetBuilding(entry.object, grantBuilding, true) then
+                                    context.wonders = nextWonders
+                                    WriteWonders(player, nextWonders)
+                                    state.message, state.messageTurn = "NEO_ARCOLOGY_GRANT", context.turn
+                                    grantedAny = true
+                                end
+                            end
+                            break
+                        end
+                    end
+                end
+                if grantedAny then
+                    SyncBenefits(player, state, context, autonomy)
+                    Core.RefreshProof(state, context)
+                    Store(player, state, context, autonomy)
+                    Notify(player, state)
+                    return
+                end
             end
         end
     end
@@ -1619,13 +1821,13 @@ local function GrantMilestoneBoost(player, state, stage)
     print("A27_BOOST: skipped for stage " .. tostring(stage) .. " (no eligible gate tech)")
 end
 
-local function Finish(player, state, autonomy)
+local function Finish(player, state, autonomy, x, y)
     local context = Capture(player, state, autonomy)
     SyncBenefits(player, state, context, autonomy)
     Core.RefreshProof(state, context)
     Store(player, state, context, autonomy)
-    Notify(player, state)
-    NotifyAutonomy(player, autonomy)
+    Notify(player, state, x, y)
+    NotifyAutonomy(player, autonomy, x, y)
 end
 
 local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x, y, cancelled)
@@ -1643,6 +1845,8 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         -- A premiere needs a powered cinema and Datacenter Core, like its Gold and festival.
         local info = ReadCity(city)
         if not (info.center and info.powered and HasIntact(city, "BUILDING_A27_SYNTHETIC_CINEMA")) then
+            EmitNotification(playerID, "NOTIFICATION_A27_CRISIS", "LOC_A27_NOTIF_TITLE_WARNING",
+                "LOC_A27_EVENT_BLOCKBUSTER_OFFLINE", city:GetX(), city:GetY())
             return
         end
         local turn = Game.GetCurrentGameTurn()
@@ -1650,7 +1854,8 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         if tonumber(noticedTurn) ~= turn then
             city:SetProperty("A27_BLOCKBUSTER_NOTICE_TURN", turn)
             local movieIdx = ((turn + (cityID or 0)) % 8) + 1
-            SendFormattedNotification(playerID, "LOC_A27_BLOCKBUSTER_PREMIERE",
+            EmitNotification(playerID, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
+                "LOC_A27_BLOCKBUSTER_PREMIERE", city:GetX(), city:GetY(),
                 Lookup("LOC_A27_BLOCKBUSTER_TITLE_" .. tostring(movieIdx)))
         end
         if not HasIntact(city, PUBLIC_SERVICE) then return end
@@ -1685,7 +1890,7 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         WriteTerafab(player, nextFab, context.terafabOwners)
         if effects then state = ApplyEffects(player, state, autonomy, effects, context) end
         if message then state.message, state.messageTurn = message, context.turn end
-        Finish(player, state, autonomy)
+        Finish(player, state, autonomy, city:GetX(), city:GetY())
         return
     end
     if Endings.PROJECTS[row.ProjectType] then
@@ -1696,8 +1901,10 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         if applied then
             player:SetProperty(Endings.PROPERTY, updated)
             if effects then state = ApplyEffects(player, state, autonomy, effects, context) end
-            Finish(player, state, autonomy)
             local kind = Endings.PROJECTS[row.ProjectType]
+            Finish(player, state, autonomy, city:GetX(), city:GetY())
+            EmitNotification(playerID, "NOTIFICATION_A27_MILESTONE", "LOC_A27_NOTIF_TITLE_MILESTONE",
+                "LOC_A27_EVENT_ENDING_" .. kind, city:GetX(), city:GetY())
             if (kind == "INSPECTION" or kind == "ALIGNMENT") and updated.sponsor ~= playerID
                 and updated.sponsor >= 0 then
                 local host = Players[updated.sponsor]
@@ -1739,11 +1946,14 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
             ending.sponsor, ending.inspected, ending.result = -1, -1, "ACCORD_BROKEN"
             ending.holds, ending.winners = {}, {}
             player:SetProperty(Endings.PROPERTY, ending)
+            EmitNotification(playerID, "NOTIFICATION_A27_DIPLOMACY", "LOC_A27_NOTIF_TITLE_DIPLOMACY",
+                "LOC_A27_EVENT_ACCORD_BROKEN", city:GetX(), city:GetY())
         end
     end
-    Finish(player, nextState, autonomy)
+    Finish(player, nextState, autonomy, city:GetX(), city:GetY())
     if action and Stage[action] then
-        SendNotification(playerID, "LOC_A27_PATCH_NOTE_" .. tostring(Stage[action]))
+        EmitNotification(playerID, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
+            "LOC_A27_PATCH_NOTE_" .. tostring(Stage[action]), city:GetX(), city:GetY())
     end
 end
 
@@ -1752,7 +1962,7 @@ local function OnEndingAction(playerID, params)
     if params.Target ~= nil and type(params.Target) ~= "number" and type(params.Target) ~= "string" then return end
     local world = CaptureWorld()
     local record, player = world.players[playerID], Players[playerID]
-    if not record or not player then return end
+    if not record or not player or (player.IsTurnActive and not player:IsTurnActive()) then return end
     local ending, applied, reason = Endings.Action(record.ending, params.Action, params.Target, world, playerID)
     player:SetProperty("A27_ENDING_RESPONSE", reason)
     if not applied then return end
@@ -1762,7 +1972,8 @@ end
 
 local function OnAutonomyResponse(playerID, params)
     local player = Players[playerID]
-    if not player or not player:IsAlive() or not player:IsMajor() or type(params) ~= "table" then return end
+    if not player or not player:IsAlive() or not player:IsMajor()
+        or (player.IsTurnActive and not player:IsTurnActive()) or type(params) ~= "table" then return end
     local state, autonomy = ReadProgram(player)
     if not state or not autonomy then return end
     local context = Capture(player, state, autonomy)
@@ -1776,7 +1987,8 @@ end
 
 local function OnAutonomyDirective(playerID, params)
     local player = Players[playerID]
-    if not player or not player:IsAlive() or not player:IsMajor() or type(params) ~= "table" then return end
+    if not player or not player:IsAlive() or not player:IsMajor()
+        or (player.IsTurnActive and not player:IsTurnActive()) or type(params) ~= "table" then return end
     local state, autonomy = ReadProgram(player)
     if not state or not autonomy then return end
     local nextAutonomy, applied = Auto.SetDirective(autonomy, params.Directive)
@@ -1826,6 +2038,13 @@ local function CheckRivalHoldBroadcasts(world)
                     if alerts[key] ~= nil then
                         alerts[key] = nil
                         changed = true
+                        local endingName = Lookup("LOC_" .. victoryType .. "_NAME")
+                        local lx = record.main.lab and record.main.lab.x or -1
+                        local ly = record.main.lab and record.main.lab.y or -1
+                        local host = route == "ACCORD" and id or nil
+                        BroadcastTypedToMetHumans(id, "NOTIFICATION_A27_DIPLOMACY",
+                            "LOC_A27_NOTIF_TITLE_RIVAL_HOLD", "LOC_A27_RIVAL_HOLD_DISRUPTED",
+                            lx, ly, true, host, CivShortName(id), endingName)
                     end
                 elseif hold < required then
                     local entry = type(alerts[key]) == "table" and alerts[key] or {}
@@ -1846,7 +2065,14 @@ local function CheckRivalHoldBroadcasts(world)
                         alerts[key] = entry
                         changed = true
                         local endingName = Lookup("LOC_" .. victoryType .. "_NAME")
-                        BroadcastToMetHumans(id, tag, CivShortName(id), endingName, hold, required, remaining)
+                        local channel = remaining <= 3 and "NOTIFICATION_A27_CRISIS" or "NOTIFICATION_A27_DIPLOMACY"
+                        local titleTag = remaining <= 3 and "LOC_A27_NOTIF_TITLE_FINAL_WARNING"
+                            or "LOC_A27_NOTIF_TITLE_RIVAL_HOLD"
+                        local lx = record.main.lab and record.main.lab.x or -1
+                        local ly = record.main.lab and record.main.lab.y or -1
+                        local host = route == "ACCORD" and id or nil
+                        BroadcastTypedToMetHumans(id, channel, titleTag, tag, lx, ly, true, host,
+                            CivShortName(id), endingName, hold, required, remaining)
                     end
                 end
             end
@@ -1898,21 +2124,30 @@ local function OnTurnStarted()
                 Store(player, nextState, context, autonomy)
                 if changed then Notify(player, nextState) end
                 if triggeredExposure100 then
-                    SendNotification(playerID, "LOC_A27_EASTER_EGG_EXPOSURE_100")
+                    EmitNotification(playerID, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
+                        "LOC_A27_EASTER_EGG_EXPOSURE_100",
+                        nextState.lab and nextState.lab.x or -1,
+                        nextState.lab and nextState.lab.y or -1)
                 end
                 NotifyAutonomy(player, autonomy)
             end
         end
     end
     for _, breacherID in ipairs(breachedPlayers) do
-        BroadcastToMetHumans(breacherID, "LOC_A27_RIVAL_BREACH_BULLETIN", CivShortName(breacherID))
+        local bMain = ReadProgram(Players[breacherID])
+        local bx = bMain and bMain.lab and bMain.lab.x or -1
+        local by = bMain and bMain.lab and bMain.lab.y or -1
+        BroadcastTypedToMetHumans(breacherID, "NOTIFICATION_A27_DIPLOMACY",
+            "LOC_A27_NOTIF_TITLE_BREACH", "LOC_A27_RIVAL_BREACH_BULLETIN",
+            bx, by, false, nil, CivShortName(breacherID))
         for _, otherID in ipairs(ids) do
             if otherID ~= breacherID and not A27City01Runtime.IsActor(otherID) then
                 local other = Players[otherID]
                 local diplo = other and other.GetDiplomacy and other:GetDiplomacy()
                 if other and other:IsAlive() and (not diplo or not diplo.HasMet or diplo:HasMet(breacherID)) then
                     local oState, oAuto = ReadProgram(other)
-                    if oState and oAuto and oState.stage >= 1 and oState.crisis ~= "BREACH" and not oState.ceded then
+                    if oState and oAuto and oState.stage >= 1 and oState.crisis ~= "BREACH"
+                        and oAuto.phase ~= "CEDED" then
                         oState = Core.AdjustMeters(oState, {exposure = 3}) or oState
                         Store(other, oState, Capture(other, oState, oAuto), oAuto)
                     end

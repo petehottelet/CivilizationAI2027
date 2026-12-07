@@ -13,7 +13,7 @@ if Styles then
             local style = {}
             for key, value in pairs(base) do style[key] = value end
             style.RibbonIcon = icon
-            style.Movie, style.SndStart, style.SndStop = nil, nil, nil
+            style.Movie = nil
             Styles[victoryType] = style
         end
     end
@@ -24,19 +24,23 @@ if Styles then
         style.RibbonIcon = "ICON_VICTORY_A27_ZERO_ONE"
         style.Background = "A27_EndGame_ZeroOne.dds"
         style.Color = "COLOR_VICTORY_DOMINATION"
-        style.Movie, style.SndStart, style.SndStop = nil, nil, nil
+        style.Movie = nil
         Styles["VICTORY_A27_ZERO_ONE"] = style
     end
 end
 
 -- Preserve the native presentation and substitute the machine-world epilogue or
--- the hidden Zero One Ascendant takeover screen when City 01 claims Earth.
+-- the hidden Zero One Ascendant takeover screen only for City 01's own winning team.
 if TeamVictoryData then
     local previousTeamVictoryData = TeamVictoryData
     function TeamVictoryData(team, victoryType)
         local data = previousTeamVictoryData(team, victoryType)
         if not data or not Game or not Game.GetProperty then return data end
         local ending = Game:GetProperty("A27_CITY01_ENDING")
+        local city01Winner = Game:GetProperty("A27_CITY01_WINNER")
+        if type(city01Winner) == "table" and city01Winner.team ~= nil and city01Winner.team ~= team then
+            return data
+        end
         if ending == 1 and victoryType == "VICTORY_A27_AUTOPIA" then
             data.VictoryBlurb = Locale.Lookup("LOC_A27_CITY01_ENDING")
         elseif ending == 2 then
@@ -57,7 +61,7 @@ if TeamVictoryData then
                 local copy = {}
                 for k, v in pairs(data.RibbonStyle) do copy[k] = v end
                 copy.Background = "A27_EndGame_ZeroOne.dds"
-                copy.Movie, copy.SndStart, copy.SndStop = nil, nil, nil
+                copy.Movie = nil
                 data.RibbonStyle = copy
             end
         end

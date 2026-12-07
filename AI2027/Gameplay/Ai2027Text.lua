@@ -10,6 +10,11 @@ local function Resolve(key, ...)
     return nil
 end
 
+function A27Text.TryLookup(key, ...)
+    if key == nil or key == "" then return nil end
+    return Resolve(key, ...)
+end
+
 function A27Text.Lookup(key, ...)
     -- Missing translations and unknown saved statuses must not expose identifiers.
     -- Keep a readable final fallback even if the entire text catalog failed to load.

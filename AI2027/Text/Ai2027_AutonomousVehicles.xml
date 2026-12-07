@@ -5,10 +5,13 @@
             <Text>Autonomous Vehicles</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_AUTONOMOUS_VEHICLES_DESCRIPTION" Language="en_US">
-            <Text>Provides +2 Amenities, +6 [ICON_Gold] Gold and +2 [ICON_Production] Production in this city while this building and its Datacenter Core are intact and the city is powered. One per city. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 2 Gold per turn and requires 1 Power. Service status is refreshed each turn.</Text>
+            <Text>Provides +2 [ICON_Amenities] Amenities, +6 [ICON_Gold] Gold, and +2 [ICON_Production] Production in this city while intact with its Datacenter Core powered. One per city. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 1 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_AUTONOMOUS_VEHICLES_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+2 Amenities, +6 Gold and +2 Production supplied by this city's powered Autonomous Vehicles service.</Text>
+            <Text>+2 [ICON_Amenities] Amenities, +6 [ICON_Gold] Gold, and +2 [ICON_Production] Production supplied by this city's powered Autonomous Vehicles service.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_AUTONOMOUS_VEHICLES_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_AUTONOMOUS_VEHICLES_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A quiet electric shuttle arrives at the curb with no driver at the wheel. Roof sensors watch the intersection while a citywide dispatch system matches passengers and deliveries with available vehicles. The fleet connects homes, workplaces and shops, giving residents easier access to the city and businesses a dependable way to move people and goods.</Text>

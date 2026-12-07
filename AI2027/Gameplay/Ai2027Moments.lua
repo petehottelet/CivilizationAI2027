@@ -40,7 +40,7 @@ Moments.CATALOG = {
     {id = "FUSION_GRID", score = 3, first = 5, since = 2},
     {id = "ECOSYSTEM_RESTORATION", score = 2, first = 4, since = 2},
     {id = "COMPUTE_TREATY", score = 2, first = 4, since = 2},
-    {id = "SECOND_RENAISSANCE", score = 3, first = 5, since = 3},
+    {id = "SECOND_RENAISSANCE", score = 3, first = 5, since = 3, globalEvent = true},
 }
 
 function Moments.Achievements(state, autonomy, context)
@@ -118,13 +118,13 @@ function Moments.Prepare(saved, savedWorld, achieved, playerID, turn, era)
         local id = definition.id
         if achieved[id] and ledger.entries[id] == nil then
             local baseline = saved == nil or (definition.since or 1) > (ledger.catalogVersion or 1)
-            local first = world[id] == nil and not baseline
+            local first = world[id] == nil and not baseline and not definition.globalEvent
             ledger.entries[id] = {
                 turn = turn, era = era,
                 score = baseline and 0 or (first and definition.first or definition.score),
                 first = first, awarded = baseline, baseline = baseline,
             }
-            if world[id] == nil then world[id] = baseline and -1 or playerID end
+            if world[id] == nil and not definition.globalEvent then world[id] = baseline and -1 or playerID end
         end
     end
     ledger.catalogVersion = CATALOG_VERSION

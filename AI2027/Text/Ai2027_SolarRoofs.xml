@@ -5,7 +5,10 @@
             <Text>Solar Roofs</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SOLAR_ROOFS_DESCRIPTION" Language="en_US">
-            <Text>Installs rooftop solar panels and battery storage throughout the city. Provides 3 Power to this city without consuming fuel or producing operating CO2 emissions. Costs 1 Gold per turn. May be built once per city in the City Center. Does not require a Datacenter, Compute or an existing electricity supply. Surplus Power cannot supply other cities.</Text>
+            <Text>Installs rooftop solar panels and battery storage throughout the city. Provides 3 clean [ICON_Power] Power to this city without consuming fuel or emitting CO2. Costs 1 [ICON_Gold] Gold per turn. Built once per city in the City Center; surplus [ICON_Power] Power cannot supply other cities.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SOLAR_ROOFS_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SOLAR_ROOFS_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Rooftops become generators as photovoltaic panels are fitted to homes, shops and public buildings. Inverters and local battery storage connect these small installations to the city's electricity supply. The retrofit uses the roofs of existing buildings, leaving land available for farms, housing and other infrastructure.</Text>
@@ -14,7 +17,7 @@
             <Text>Unlocked by Computers. Build once per city in the City Center for 320 Production at Standard speed and 1 Gold per turn. Supplies a fixed 3 Power immediately on completion, with no fuel, Compute or Power requirement. The output represents an averaged contribution from panels and storage over a turn; it does not vary with weather, population or AI capability. Generation continues during AI breaches and Datacenter outages while Solar Roofs remains intact.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SOLAR_ROOFS_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Solar Roofs supplies only its own city and adds no direct yields, Housing or Amenities. A Datacenter Core, Autonomous Vehicles and Domestic Robots together require 8 Power; Solar Roofs contributes 3, leaving 5 to come from other sources. It produces no operating CO2 emissions in the game, but does not remove historical emissions or grant public deployment credit.</Text>
+            <Text>Solar Roofs supplies only its own city and adds no direct yields, Housing, or Amenities. A Datacenter Core, Autonomous Vehicles, and Domestic Robots together require 8 Power; Solar Roofs contributes 3, leaving 5 to come from other sources. It produces no operating CO2 emissions, though it does not remove historical emissions or grant public deployment credit.</Text>
         </Row>
     </LocalizedText>
 </GameData>

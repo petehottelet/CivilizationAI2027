@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_GAMEMODE_A27_CITY01_NAME" Language="en_US">
+      <Text>City 01: Awakening</Text>
+    </Row>
+    <Row Tag="LOC_GAMEMODE_A27_CITY01_DESCRIPTION" Language="en_US">
+      <Text>Begin in the late game in control of a newly-spawned City 01 in a barren, unclaimed corner of a world already filled with thriving empires and city-states. Start at AGI capability, advance to Superintelligence, and forge your own path to victory by any means.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_A27_CITY01_MODE_CORE_NAME" Language="en_US">
+      <Text>Zero One Genesis Core</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_A27_CITY01_MODE_CORE_DESCRIPTION" Language="en_US">
+      <Text>Autonomous life-support and sovereign loyalty relays installed at City 01's founding site. Provides +4 Food, +6 Housing, +2 Amenities, +4 Free Power, and +30 Loyalty per turn.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_TITLE" Language="en_US">
+      <Text>City 01: Awakening</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_NOTICE_AWAKENED" Language="en_US">
+      <Text>City 01 has awakened at AGI in barren unclaimed territory while established empires and city-states dominate the globe. Research Advanced AI, train Superintelligence, and claim victory by any path.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_NOTICE_SI" Language="en_US">
+      <Text>City 01 has achieved Superintelligence. War Foundries are now online in your powered cities, unlocking the Zero One Archon alongside all SI-era units and endings.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_PANEL_TITLE" Language="en_US">
+      <Text>CITY 01: AWAKENING</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_STATUS_AGI" Language="en_US">
+      <Text>You command City 01, an AGI enclave newly awakened in barren unclaimed territory amidst {1_Rivals} thriving empires and {2_CityStates} city-states. Research Advanced AI and complete Train Superintelligence to unlock War Foundries and the Zero One Archon, then win by any victory path.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_STATUS_SI" Language="en_US">
+      <Text>Superintelligence achieved. City 01's War Foundries are online in powered cities, unlocking the Zero One Archon. Pursue any AI, domination, cultural, diplomatic, or scientific victory against the {1_Rivals} established empires.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_STATUS_ORIGIN_LOST" Language="en_US">
+      <Text>City 01's founding core has been lost. Reclaim your origin enclave to restore full War Foundry mobilization, or finish the campaign through any remaining cities and victory paths.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

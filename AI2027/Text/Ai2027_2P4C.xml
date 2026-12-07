@@ -2,11 +2,12 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_UNIT_A27_HYPEBOT_NAME" Language="en_US"><Text>2P4C</Text></Row>
-        <Row Tag="LOC_UNIT_A27_HYPEBOT_DESCRIPTION" Language="en_US"><Text>Holographic AGI concert performer with 5 [ICON_Movement] Movement. Purchase with [ICON_Faith] Faith at the lead laboratory or any city with a powered Datacenter after Robotics, Cold War and AGI. Performs concerts at valid venues in other civilizations to generate [ICON_Tourism] Tourism toward a Culture Victory. Uses Rock Band promotions, album sales and retirement risks; cannot perform on the same tile twice. Music Censorship blocks entry. Hallyu and Flower Power apply. Cannot attack.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_HYPEBOT_DESCRIPTION" Language="en_US"><Text>Holographic concert performer unlocked by General Intelligence, Robotics, and Cold War. Purchase with [ICON_Faith] Faith at the lead laboratory or any city with a powered Datacenter. Performs concerts at valid foreign venues for [ICON_Tourism] Tourism using Rock Band rules and promotions; cannot perform on the same tile twice. Music Censorship blocks entry. Cannot attack.</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_TITLE" Language="en_US"><Text>2P4C World Tour</Text></Row>
-        <Row Tag="LOC_A27_2P4C_TOUR_STATS" Language="en_US"><Text>Tour level {1_Num}[NEWLINE]Album sales: {2_Num}</Text></Row>
+        <Row Tag="LOC_A27_2P4C_TOUR_STATS" Language="en_US"><Text>Tour Level: {1_Num}[NEWLINE]Album Sales: {2_Num}</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_UNAVAILABLE" Language="en_US"><Text>Tour details are unavailable.</Text></Row>
-        <Row Tag="LOC_A27_2P4C_SHOW_VENUES" Language="en_US"><Text>Show concert venues</Text></Row>
+        <Row Tag="LOC_A27_2P4C_SHOW_VENUES" Language="en_US"><Text>Show Concert Venues</Text></Row>
+        <Row Tag="LOC_A27_2P4C_NO_VENUES" Language="en_US"><Text>No valid concert venues are currently available.</Text></Row>
         <Row Tag="LOC_A27_2P4C_ALBUM_LINE" Language="en_US"><Text>Now spinning: {1_Album}</Text></Row>
         <Row Tag="LOC_A27_2P4C_ALBUM_1" Language="en_US"><Text>Gradient Descent Into Madness</Text></Row>
         <Row Tag="LOC_A27_2P4C_ALBUM_2" Language="en_US"><Text>Stochastic Parrot Sessions</Text></Row>

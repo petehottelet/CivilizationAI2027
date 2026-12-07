@@ -5,16 +5,19 @@
             <Text>FDVR Simulacrum</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_VR_SIMULACRUM_DESCRIPTION" Language="en_US">
-            <Text>While this building and its Datacenter Core are intact and the city is powered, increases the city's other Housing and Amenities by 25%, rounded down, up to +6 Housing and +3 Amenities. Recalculated each turn. One per city. Requires 8 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 4 Gold per turn and requires 2 Power.</Text>
+            <Text>Full-Dive Virtual Reality (FDVR) infrastructure. While intact with its Datacenter Core powered, increases the city's other [ICON_Housing] Housing and [ICON_Amenities] Amenities by 25%, rounded down (max +6 [ICON_Housing] Housing and +3 [ICON_Amenities] Amenities). One per city. Requires 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_VR_BONUS_DESCRIPTION" Language="en_US">
-            <Text>Additional Housing or Amenities supplied by this city's powered FDVR Simulacrum.</Text>
+            <Text>Additional [ICON_Housing] Housing or [ICON_Amenities] Amenities supplied by this city's powered FDVR Simulacrum.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_VR_SIMULACRUM_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_VR_SIMULACRUM_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>A room's walls no longer define the world within it. Shared virtual spaces give citizens places to meet, work, learn and play without another journey across the city. Through a glossy visor, a modest apartment can open onto a crowded concert hall or an endless garden. The Simulacrum represents the space and leisure these systems make available; its citizens still need real homes, food and public services.</Text>
+            <Text>A room's walls no longer define the world within it. Full-Dive Virtual Reality (FDVR) gives citizens shared virtual spaces to meet, work, learn, and play without another journey across the city. Through a glossy visor, a modest apartment can open onto a crowded concert hall or an endless garden. The Simulacrum represents the space and leisure these systems make available; its citizens still need real homes, food, and public services.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_VR_SIMULACRUM_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Build in a Datacenter after Computers and a Datacenter Core. Costs 480 Production at Standard speed, 4 Gold per turn and 2 Power in addition to the Datacenter Core's upkeep. Its 25% bonus is calculated from existing Housing capacity and supplied Amenities, before the Simulacrum's own bonus. It does not multiply spare Housing or the city's Amenity surplus. Each bonus is rounded down and capped at +6 Housing or +3 Amenities.</Text>
+            <Text>Build in a Datacenter after Computers and a Datacenter Core. Costs 480 Production at Standard speed, 8 Compute to construct, 4 Gold per turn, and 2 Power in addition to the Datacenter Core's upkeep. Its 25% bonus is calculated from existing Housing capacity and supplied Amenities, before the Simulacrum's own bonus. It does not multiply spare Housing or the city's Amenity surplus. Each bonus is rounded down and capped at +6 Housing or +3 Amenities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_VR_SIMULACRUM_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>For example, 16 Housing and 8 supplied Amenities become 20 Housing and 10 Amenities. Invest where population is approaching the housing limit and existing leisure services are strong. The bonus adjusts each turn as other sources change, never increases itself and cannot stack with another Simulacrum in the same city. Losing power, the Simulacrum or its Datacenter Core suspends the bonus; restoring them restores the benefit.</Text>

@@ -2,7 +2,7 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_A27_RECURSIVE_ACCELERATION_DESCRIPTION" Language="en_US">
-            <Text>+20% Science and +20% Production from verified Recursive Self-Improvement. Requires an intact, powered Datacenter Core and operational lead laboratory, with no active breach. Suspended during Long Accord membership.</Text>
+            <Text>+20% [ICON_Science] Science and +20% [ICON_Production] Production from verified Recursive Self-Improvement. Requires an intact, powered Datacenter Core and operational lead laboratory, with no active breach. Suspended during Long Accord membership.</Text>
         </Row>
     </LocalizedText>
 </GameData>

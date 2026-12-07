@@ -2,7 +2,7 @@
 <Mod id="4db7f42d-83e9-4bd1-9e80-abf3d7c92701" version="2">
     <Properties>
         <Name>AI 2027: Intelligence Victory</Name>
-        <Description>Applied AI, Agentic AI, AGI and SI research, shared abundance, laboratory crises and an Intelligence Victory. Gathering Storm required. Experimental playtest build.</Description>
+        <Description>Develop Applied AI, Agentic AI, General Intelligence, and Superintelligence across five distinct AI endings, robotic forces, megaprojects, and an autonomous machine civilization. Requires Gathering Storm.</Description>
         <Teaser>Build intelligence. Share abundance. Retain control.</Teaser>
         <Authors>AI 2027 mod contributors</Authors>
         <AffectsSavedGames>1</AffectsSavedGames>
@@ -15,6 +15,14 @@
         <Criteria id="A27_GATHERING_STORM">
             <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
         </Criteria>
+        <Criteria id="A27_CITY01_MODE">
+            <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+            <ConfigurationValueMatches>
+                <ConfigurationId>GAMEMODE_A27_CITY01</ConfigurationId>
+                <Group>Game</Group>
+                <Value>1</Value>
+            </ConfigurationValueMatches>
+        </Criteria>
     </ActionCriteria>
     <FrontEndActions>
         <UpdateDatabase id="A27_CONFIGURATION">
@@ -23,12 +31,20 @@
                 <LoadOrder>100</LoadOrder>
             </Properties>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_CITY01_MODE_CONFIG">
+            <File>Config/Ai2027_City01Mode_Config.sql</File>
+            <Properties>
+                <LoadOrder>101</LoadOrder>
+            </Properties>
+        </UpdateDatabase>
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
+            <File>Text/Ai2027_City01Mode.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
+            <File>Data/Ai2027_City01Mode_Icons.sql</File>
         </UpdateIcons>
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
             <File>Icons/A27_Symbols_16.dds</File>
@@ -238,10 +254,12 @@
             <File>Text/Ai2027_PopCultureWonders.xml</File>
             <File>Text/Ai2027_PopCultureProtocols.xml</File>
             <File>Text/Ai2027_Quantum.xml</File>
+            <File>Text/Ai2027_City01Mode.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
+            <File>Data/Ai2027_City01Mode_Icons.sql</File>
         </UpdateIcons>
         <UpdateColors id="A27_CITY01_COLORS">
             <File>Data/Ai2027_City01Colors.sql</File>
@@ -257,6 +275,7 @@
             <File>Gameplay/Ai2027Moments.lua</File>
             <File>Gameplay/Ai2027Endings.lua</File>
             <File>Gameplay/Ai2027City01.lua</File>
+            <File>Gameplay/Ai2027City01Mode.lua</File>
             <File>Gameplay/Ai2027Patrol.lua</File>
             <File>Gameplay/Ai2027Glow.lua</File>
             <File>UI/Ai2027GlowPanel.lua</File>
@@ -671,6 +690,27 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>ZeroOneArchon.dep</File>
         </UpdateArt>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_CITY01_MODE">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>129</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_City01Mode.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_CITY01_MODE_RULES">
+            <Criteria>A27_CITY01_MODE</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_City01ModeRules.sql</File>
+        </UpdateDatabase>
+        <AddGameplayScripts id="A27_CITY01_MODE_SCRIPT">
+            <Criteria>A27_CITY01_MODE</Criteria>
+            <Properties>
+                <LoadOrder>-10</LoadOrder>
+            </Properties>
+            <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
+        </AddGameplayScripts>
     </InGameActions>
     <Files>
         <File>Data/Ai2027_Glow.sql</File>
@@ -2543,5 +2583,21 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Opacity</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_replicant_theme_park_BaseColor_null</File>
+        <File>Config/Ai2027_City01Mode_Config.sql</File>
+        <File>Data/Ai2027_City01Mode.sql</File>
+        <File>Data/Ai2027_City01ModeRules.sql</File>
+        <File>Data/Ai2027_City01Mode_Icons.sql</File>
+        <File>Gameplay/Ai2027City01Mode.lua</File>
+        <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
+        <File>Text/Ai2027_City01Mode.xml</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_blue_BaseColor_a27_coordination_frame_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_green_BaseColor_a27_coordination_frame_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_red_BaseColor_a27_coordination_frame_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_yellow_BaseColor_a27_coordination_frame_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_blue_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_green_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_red_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_yellow_Emissive</File>
+        <File>Platforms/Windows/BLPs/a27_glow_coordination_frame.blp</File>
     </Files>
 </Mod>

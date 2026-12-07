@@ -121,8 +121,8 @@ function Core.NewState()
         lastTurn = -1, standardBudget = 0, seenTurn = -1, seenProjects = {},
         auditStrain = 0, auditDecay = 0,
         warningTurn = -1, breachCount = 0, victory = false,
-        labMissing = false, proofFootprint = "",
-        message = "DORMANT", messageTurn = -1, status = "NEEDS_AI",
+        labMissing = false, proofFootprint = "", trustDriftWarned = false,
+        message = "DORMANT", messageTurn = -1, events = {}, status = "NEEDS_AI",
     }
 end
 
@@ -188,6 +188,8 @@ function Core.Normalize(saved)
     }
     state.victory = state.victory == true
     state.labMissing = state.labMissing == true
+    state.trustDriftWarned = state.trustDriftWarned == true
+    state.events = type(state.events) == "table" and state.events or {}
     state.mode = state.mode == "DELEGATED" and "DELEGATED" or "SUPERVISED"
     if state.crisis ~= "WARNING" and state.crisis ~= "BREACH" then state.crisis = "NONE" end
     return state
@@ -268,6 +270,11 @@ end
 local function Message(state, message, turn)
     state.message = message
     state.messageTurn = turn
+    state.events = type(state.events) == "table" and state.events or {}
+    for _, existing in ipairs(state.events) do
+        if existing.message == message and existing.turn == turn then return end
+    end
+    state.events[#state.events + 1] = {message = message, turn = turn}
 end
 
 function Core.CanProject(state, projectType, context)
@@ -397,6 +404,7 @@ function Core.ApplyProject(saved, projectType, context)
     if not allowed then return state, false, reason end
     local turn = context.turn or 0
     if turn < math.max(state.lastTurn, state.seenTurn) then return state, false, "STALE_EVENT" end
+    state.events = {}
     if state.seenTurn ~= turn then
         state.seenTurn, state.seenProjects = turn, {}
     end
@@ -591,6 +599,8 @@ function Core.Tick(saved, context)
     local turn = context.turn or 0
     if turn <= state.lastTurn then return state, false, "DUPLICATE_TURN" end
     state.lastTurn = turn
+    state.events = {}
+    local previousHold = state.hold or 0
     if state.victory then return state, true, "VICTORY_ALREADY_EARNED" end
     if state.stage > Stage.NONE then
         local speed = Clamp(context.speed or 100, 25, 1000)
@@ -641,6 +651,10 @@ function Core.Tick(saved, context)
                     context.unservedAutomatedCities)
                 if drift > 0 then
                     state.trust = math.max(0, state.trust - drift)
+                    if not state.trustDriftWarned then
+                        state.trustDriftWarned = true
+                        Message(state, "TRUST_DRIFT_ADVISORY", turn)
+                    end
                 end
             end
             if (state.auditStrain or 0) > 0 then
@@ -685,6 +699,12 @@ function Core.Tick(saved, context)
     local qualifies, reason = Core.Evaluate(state, context)
     state.status = reason
     if qualifies then state.hold = state.hold + 1 else state.hold = 0 end
+    if previousHold == 0 and state.hold == 1 and not state.victory then
+        Message(state, "HOLD_STARTED", turn)
+    elseif previousHold > 0 and state.hold == 0 and not state.victory
+        and state.crisis ~= "BREACH" and not state.labMissing then
+        Message(state, "HOLD_RESET", turn)
+    end
     if qualifies and state.hold >= Core.RequiredHold(context.relays, context.speed) then
         state.victory = true
         state.status = "VICTORY_EARNED"

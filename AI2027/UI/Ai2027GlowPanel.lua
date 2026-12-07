@@ -1,7 +1,20 @@
 include("Ai2027Glow")
 include("Ai2027GlowVisuals")
-A27GlowUI = {elapsed = 0}
+A27GlowUI = {elapsed = 0, collapsed = false}
 local R, G, V = A27GlowUI, A27Glow, A27GlowVisuals
+
+local function PlayClick()
+    if UI and UI.PlaySound then pcall(UI.PlaySound, "Play_UI_Click") end
+end
+
+local function ApplyCollapse()
+    if Controls.GlowScroll and Controls.GlowScroll.SetHide then
+        Controls.GlowScroll:SetHide(R.collapsed)
+    end
+    if Controls.GlowPanel and Controls.GlowPanel.SetSizeY then
+        Controls.GlowPanel:SetSizeY(R.collapsed and 44 or 330)
+    end
+end
 
 local function Selected()
     local unit = UI.GetHeadSelectedUnit and UI.GetHeadSelectedUnit()
@@ -67,6 +80,7 @@ function R.Refresh()
     Controls.GlowStack:CalculateSize()
     Controls.GlowStack:ReprocessAnchoring()
     Controls.GlowScroll:CalculateInternalSize()
+    ApplyCollapse()
 end
 
 function R.Choose(color)
@@ -74,6 +88,7 @@ function R.Choose(color)
     local player = unit and Players[unit:GetOwner()]
     if not unit or not player or not player:IsTurnActive() or R.pending
         or not G.ColorAllowed(color) or not V.Available(unit) then return end
+    PlayClick()
     local state = G.Read(unit)
     if state.color == G.Canonical(unit, color) then
         R.failed = not V.Apply(unit) and "render" or nil
@@ -125,6 +140,13 @@ end
 
 for _, color in ipairs(G.ORDER) do
     Controls["Glow" .. color]:RegisterCallback(Mouse.eLClick, function() R.Choose(color) end)
+end
+if Controls.GlowCollapse and Controls.GlowCollapse.RegisterCallback then
+    Controls.GlowCollapse:RegisterCallback(Mouse.eLClick, function()
+        R.collapsed = not R.collapsed
+        PlayClick()
+        ApplyCollapse()
+    end)
 end
 Events.UnitSelectionChanged.Add(R.Changed)
 Events.LocalPlayerChanged.Add(R.Changed)

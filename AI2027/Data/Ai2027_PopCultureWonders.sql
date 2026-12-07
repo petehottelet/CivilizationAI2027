@@ -1,5 +1,5 @@
 -- Four pop-culture late-game World Wonders: The Luminous Sphere, The Svalbard Digital Vault,
--- The Neo-Pyramidal Arcology, and Replicant Theme Park.
+-- Sector 04 Pyramid, and Replicant Theme Park.
 -- Retain the park and its hidden marker's original building keys for saved cities.
 INSERT INTO Types (Type, Kind) VALUES
 ('BUILDING_A27_LUMINOUS_SPHERE', 'KIND_BUILDING'),

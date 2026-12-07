@@ -2,10 +2,10 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_UNIT_A27_AGENTIC_SUBMARINE_NAME" Language="en_US"><Text>Advanced Submarine</Text></Row>
-        <Row Tag="LOC_UNIT_A27_AGENTIC_SUBMARINE_DESCRIPTION" Language="en_US"><Text>Agentic AI naval raider. Stealth, submarine detection and coastal raiding. 80 Ranged Strength, range 2 and 5 Movement. Requires the lead laboratory or a powered Datacenter and naval access. Cannot launch nuclear weapons.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_AGENTIC_SUBMARINE_DESCRIPTION" Language="en_US"><Text>Naval raider unlocked by Agentic AI. Capable of stealth, submarine detection, and coastal raiding; cannot launch nuclear weapons. Train at the lead laboratory or any coastal/Harbor city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_UNIT_A27_AGI_SUBMARINE_NAME" Language="en_US"><Text>AGI Submarine</Text></Row>
-        <Row Tag="LOC_UNIT_A27_AGI_SUBMARINE_DESCRIPTION" Language="en_US"><Text>AGI naval raider. Stealth, submarine detection and coastal raiding. 90 Ranged Strength, range 2 and 6 Movement. Requires the lead laboratory or a powered Datacenter and naval access. Cannot launch nuclear weapons.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_AGI_SUBMARINE_DESCRIPTION" Language="en_US"><Text>Naval raider unlocked by General Intelligence. High-speed stealth hunter capable of submarine detection and coastal raiding; cannot launch nuclear weapons. Train at the lead laboratory or any coastal/Harbor city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_UNIT_A27_SI_SUBMARINE_NAME" Language="en_US"><Text>J4W5</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_SUBMARINE_DESCRIPTION" Language="en_US"><Text>SI naval raider with 110 Ranged Strength and 100 defensive strength, outgunning Nuclear Submarines in late-game sea control. Stealth, submarine detection and coastal raiding. Range 2 and 6 Movement. Cannot form Fleets or Armadas. Requires the lead laboratory or a powered Datacenter and naval access. Cannot launch nuclear weapons.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_SUBMARINE_DESCRIPTION" Language="en_US"><Text>Apex naval raider unlocked by Superintelligence. Capable of stealth, submarine detection, and coastal raiding; cannot form Fleets or Armadas or launch nuclear weapons. Train at the lead laboratory or any coastal/Harbor city with a powered Datacenter.</Text></Row>
     </LocalizedText>
 </GameData>

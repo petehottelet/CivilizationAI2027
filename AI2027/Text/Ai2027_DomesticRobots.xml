@@ -5,10 +5,13 @@
             <Text>Domestic Robots</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_DOMESTIC_ROBOTS_DESCRIPTION" Language="en_US">
-            <Text>Provides +4 [ICON_Production] Production and +1 Amenity in this city while this building and its Datacenter Core are intact and the city is powered. One per city. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 2 Gold per turn and requires 1 Power. Service status is refreshed each turn.</Text>
+            <Text>Provides +4 [ICON_Production] Production and +1 [ICON_Amenities] Amenity in this city while intact with its Datacenter Core powered. One per city. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 1 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_DOMESTIC_ROBOTS_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+4 Production and +1 Amenity supplied by this city's powered Domestic Robots service.</Text>
+            <Text>+4 [ICON_Production] Production and +1 [ICON_Amenities] Amenity supplied by this city's powered Domestic Robots service.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DOMESTIC_ROBOTS_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DOMESTIC_ROBOTS_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A household robot folds the laundry, washes the dishes and puts away the shopping. Dexterous hands and reliable perception turn an ordinary home into a workplace a machine can navigate. A citywide support service keeps the robots maintained and their software current, giving residents more time for paid work, family and leisure.</Text>

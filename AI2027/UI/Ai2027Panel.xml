@@ -1,83 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027Panel">
-    <GridButton ID="OpenButton" Anchor="R,T" Offset="20,172" Size="160,34"
-                Style="TabButton" FontSize="16" String="LOC_A27_REPORT_BUTTON"/>
-    <Grid ID="ReportPanel" Anchor="C,C" Size="840,600" Style="EventPopupFrame"
+    <!-- Anchored beside the top-left LaunchBar to stay clear of the Leader Ribbon at 1280x720+. -->
+    <GridButton ID="OpenButton" Anchor="L,T" Offset="390,38" Size="168,32"
+                Style="TabButton" FontSize="15" String="LOC_A27_REPORT_BUTTON"/>
+    <Grid ID="ReportPanel" Anchor="C,C" Size="840,564" Style="EventPopupFrame"
           ConsumeMouse="1" Hidden="1">
-        <Label ID="Title" Anchor="C,T" Offset="0,20" Style="FontFlair20"
+        <Label ID="Title" Anchor="C,T" Offset="0,16" Style="FontFlair20"
                String="LOC_A27_REPORT_TITLE"/>
-        <GridButton ID="CloseButton" Anchor="R,T" Offset="20,14" Size="80,34"
+        <GridButton ID="CloseButton" Anchor="R,T" Offset="18,12" Size="84,32"
                     Style="TabButton" String="LOC_A27_CLOSE"/>
-        <ScrollPanel ID="ReportScroll" Anchor="L,T" Offset="28,68" Size="784,488"
+
+        <!-- Pinned operational header: stage, lead lab camera jump, and crisis banner always visible. -->
+        <Stack ID="PinnedHeader" Anchor="L,T" Offset="28,54" Size="784,0" StackGrowth="Bottom" Padding="6">
+            <Stack ID="ProgramRow" StackGrowth="Right" Padding="12">
+                <Label ID="Program" Anchor="L,C" Style="FontFlair18" WrapWidth="612"/>
+                <GridButton ID="FocusLabButton" Anchor="L,C" Size="148,28" Style="TabButton"
+                            String="LOC_A27_FOCUS_LAB" Hidden="1"/>
+            </Stack>
+            <Label ID="Status" Style="FontNormal15" WrapWidth="772"/>
+        </Stack>
+
+        <!-- 5-tab navigation bar (Firaxis partial-screen chrome). -->
+        <Stack ID="TabBar" Anchor="L,T" Offset="28,126" StackGrowth="Right" Padding="6">
+            <GridButton ID="TabOverviewButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_OVERVIEW"/>
+            <GridButton ID="TabEndingsButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_ENDINGS"/>
+            <GridButton ID="TabNetworkButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_NETWORK"/>
+            <GridButton ID="TabCity01Button" Size="148,30" Style="TabButton" String="LOC_A27_TAB_CITY01"/>
+            <GridButton ID="TabRaceButton" Size="168,30" Style="TabButton" String="LOC_A27_TAB_RACE"/>
+        </Stack>
+
+        <ScrollPanel ID="ReportScroll" Anchor="L,T" Offset="28,164" Size="784,360"
                      Vertical="1" AutoScrollBar="1">
             <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="I,I"/>
-            <Stack ID="ReportStack" Anchor="L,T" Size="752,0" StackGrowth="Bottom" Padding="16">
-                <Label ID="Program" Style="FontFlair20" WrapWidth="744"/>
-                <Label ID="Status" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="RaceTickerTitle" Style="FontFlair18" String="LOC_A27_RACE_TICKER_TITLE"/>
-                <Label ID="RaceTicker" Style="FontNormal14" WrapWidth="744"/>
-                <Stack ID="EndingNavigation" StackGrowth="Right" Padding="12">
-                    <GridButton ID="PreviousEnding" Size="170,34" Style="TabButton" String="LOC_A27_ENDING_PREVIOUS"/>
-                    <GridButton ID="NextEnding" Size="170,34" Style="TabButton" String="LOC_A27_ENDING_NEXT"/>
+            <Stack ID="ReportStack" Anchor="L,T" Size="752,0" StackGrowth="Bottom" Padding="14">
+
+                <!-- TAB 1: OVERVIEW (Live Telemetry + Tufte Threshold Gauges + Collapsible Reference) -->
+                <Stack ID="TabOverview" Size="752,0" StackGrowth="Bottom" Padding="12">
+                    <Stack ID="GaugeRow" StackGrowth="Right" Padding="16">
+                        <Stack Size="234,0" StackGrowth="Bottom" Padding="4">
+                            <Label ID="ControlGaugeLabel" Style="FontNormal14" WrapWidth="234"/>
+                            <Box ID="ControlBarTrack" Size="234,10" Color="25,35,48,220">
+                                <Box ID="ControlBarFill" Anchor="L,C" Size="152,10" Color="95,190,120,255"/>
+                            </Box>
+                        </Stack>
+                        <Stack Size="234,0" StackGrowth="Bottom" Padding="4">
+                            <Label ID="TrustGaugeLabel" Style="FontNormal14" WrapWidth="234"/>
+                            <Box ID="TrustBarTrack" Size="234,10" Color="25,35,48,220">
+                                <Box ID="TrustBarFill" Anchor="L,C" Size="94,10" Color="90,165,220,255"/>
+                            </Box>
+                        </Stack>
+                        <Stack Size="234,0" StackGrowth="Bottom" Padding="4">
+                            <Label ID="ExposureGaugeLabel" Style="FontNormal14" WrapWidth="234"/>
+                            <Box ID="ExposureBarTrack" Size="234,10" Color="25,35,48,220">
+                                <Box ID="ExposureBarFill" Anchor="L,C" Size="0,10" Color="220,175,65,255"/>
+                            </Box>
+                        </Stack>
+                    </Stack>
+                    <Label ID="Meters" Style="FontNormal16" WrapWidth="744"/>
+                    <Label ID="Trend" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="Infrastructure" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="Result" Style="FontNormal15" WrapWidth="744"/>
+                    <GridButton ID="ReferenceToggle" Size="240,30" Style="TabButton"
+                                String="LOC_A27_REFERENCE_SHOW"/>
+                    <Stack ID="ReferenceSection" Size="752,0" StackGrowth="Bottom" Padding="10" Hidden="1">
+                        <Label ID="Projects" Style="FontNormal14" WrapWidth="744"/>
+                        <Label ID="Economy" Style="FontNormal14" WrapWidth="744"/>
+                        <Label ID="Roster" Style="FontNormal14" WrapWidth="744"/>
+                    </Stack>
                 </Stack>
-                <Label ID="EndingTitle" Style="FontFlair20" WrapWidth="744"/>
-                <Label ID="EndingProgress" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="EndingGuide" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="AgreementsTitle" Style="FontFlair18" String="LOC_A27_AGREEMENTS_TITLE"/>
-                <GridButton ID="PartnerButton" Size="700,34" Style="TabButton"/>
-                <Label ID="Agreements" Style="FontNormal16" WrapWidth="744"/>
-                <Stack ID="AgreementButtons" StackGrowth="Right" Padding="12">
-                    <GridButton ID="ContractButton" Size="330,34" Style="TabButton" String="LOC_A27_CONTRACT_SIGN"/>
-                    <GridButton ID="AccordButton" Size="330,34" Style="TabButton" String="LOC_A27_ACCORD_JOIN"/>
+
+                <!-- TAB 2: ENDINGS & AGREEMENTS -->
+                <Stack ID="TabEndings" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
+                    <Stack ID="EndingNavigation" StackGrowth="Right" Padding="12">
+                        <GridButton ID="PreviousEnding" Size="170,32" Style="TabButton" String="LOC_A27_ENDING_PREVIOUS"/>
+                        <GridButton ID="NextEnding" Size="170,32" Style="TabButton" String="LOC_A27_ENDING_NEXT"/>
+                    </Stack>
+                    <Label ID="EndingTitle" Style="FontFlair20" WrapWidth="744"/>
+                    <Label ID="EndingProgress" Style="FontNormal16" WrapWidth="744"/>
+                    <Label ID="Proof" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="EndingGuide" Style="FontNormal14" WrapWidth="744"/>
+                    <Label ID="AgreementsTitle" Style="FontFlair18" String="LOC_A27_AGREEMENTS_TITLE"/>
+                    <Stack ID="PartnerRow" StackGrowth="Right" Padding="8">
+                        <GridButton ID="PreviousPartnerButton" Size="42,32" Style="TabButton" String="LOC_A27_PARTNER_PREV"/>
+                        <GridButton ID="PartnerButton" Size="460,32" Style="TabButton"/>
+                    </Stack>
+                    <Label ID="Agreements" Style="FontNormal15" WrapWidth="744"/>
+                    <Stack ID="AgreementButtons" StackGrowth="Right" Padding="12">
+                        <GridButton ID="ContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_SIGN"/>
+                        <GridButton ID="AccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_JOIN"/>
+                    </Stack>
+                    <Stack ID="WithdrawalButtons" StackGrowth="Right" Padding="12">
+                        <GridButton ID="EndContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_END"/>
+                        <GridButton ID="LeaveAccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_LEAVE"/>
+                    </Stack>
+                    <Label ID="AgreementResponse" Style="FontNormal15" WrapWidth="744"/>
                 </Stack>
-                <Stack ID="WithdrawalButtons" StackGrowth="Right" Padding="12">
-                    <GridButton ID="EndContractButton" Size="330,34" Style="TabButton" String="LOC_A27_CONTRACT_END"/>
-                    <GridButton ID="LeaveAccordButton" Size="330,34" Style="TabButton" String="LOC_A27_ACCORD_LEAVE"/>
+
+                <!-- TAB 3: AI NETWORK & AUTONOMY -->
+                <Stack ID="TabNetwork" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
+                    <Label ID="AutonomyTitle" Style="FontFlair18" String="LOC_A27_AUT_TITLE"/>
+                    <Label ID="Autonomy" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="AutopilotSummary" Style="FontNormal14" WrapWidth="744" Hidden="1"/>
+                    <Label ID="Demand" Style="FontNormal15" WrapWidth="744"/>
+                    <Stack ID="AutonomyButtons" StackGrowth="Right" Padding="10">
+                        <GridButton ID="ComplyButton" Size="180,32" Style="TabButton"
+                                    String="LOC_A27_AUT_COMPLY"/>
+                        <GridButton ID="CancelCedeButton" Size="160,32" Style="TabButton"
+                                    String="LOC_A27_AUT_CEDE_CANCEL" Hidden="1"/>
+                        <GridButton ID="RefuseButton" Size="160,32" Style="TabButton"
+                                    String="LOC_A27_AUT_REFUSE"/>
+                        <GridButton ID="DirectiveButton" Size="260,32" Style="TabButton"/>
+                    </Stack>
+                    <Label ID="AutonomyResponse" Style="FontNormal14" WrapWidth="744" Hidden="1"/>
                 </Stack>
-                <Label ID="AgreementResponse" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Meters" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Trend" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Infrastructure" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Proof" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Projects" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Economy" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Roster" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="AutonomyTitle" Style="FontFlair18" String="LOC_A27_AUT_TITLE"/>
-                <Label ID="Autonomy" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Demand" Style="FontNormal16" WrapWidth="744"/>
-                <Stack ID="AutonomyButtons" StackGrowth="Right" Padding="12">
-                    <GridButton ID="ComplyButton" Size="180,34" Style="TabButton"
-                                String="LOC_A27_AUT_COMPLY"/>
-                    <GridButton ID="RefuseButton" Size="180,34" Style="TabButton"
-                                String="LOC_A27_AUT_REFUSE"/>
-                    <GridButton ID="DirectiveButton" Size="300,34" Style="TabButton"/>
+
+                <!-- TAB 4: CITY 01 -->
+                <Stack ID="TabCity01" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
+                    <Label ID="City01Title" Style="FontFlair18" String="LOC_A27_CITY01_TITLE"/>
+                    <Label ID="City01Status" Style="FontNormal15" WrapWidth="744"/>
+                    <Stack ID="City01Diplomacy" StackGrowth="Right" Padding="10">
+                        <GridButton ID="City01Envoy" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_ENVOY"/>
+                        <GridButton ID="City01Compact" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_COMPACT"/>
+                        <GridButton ID="City01Inspect" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_INSPECT"/>
+                    </Stack>
+                    <Stack ID="City01Cooperation" StackGrowth="Right" Padding="10">
+                        <GridButton ID="City01Supply" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_SUPPLY"/>
+                        <GridButton ID="City01Accord" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_ACCORD"/>
+                        <GridButton ID="City01Peace" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_PEACE"/>
+                    </Stack>
+                    <Stack ID="City01Sovereignty" StackGrowth="Right" Padding="10">
+                        <GridButton ID="City01Leave" Size="230,32" Style="TabButton" String="LOC_A27_CITY01_LEAVE"/>
+                        <GridButton ID="City01Protectorate" Size="270,32" Style="TabButton" String="LOC_A27_CITY01_PROTECTORATE"/>
+                        <GridButton ID="City01Cancel" Size="180,32" Style="TabButton" String="LOC_A27_CITY01_CANCEL" Hidden="1"/>
+                    </Stack>
+                    <Label ID="City01Response" Style="FontNormal15" WrapWidth="744"/>
                 </Stack>
-                <Label ID="City01Title" Style="FontFlair18" String="LOC_A27_CITY01_TITLE"/>
-                <Label ID="City01Status" Style="FontNormal16" WrapWidth="744"/>
-                <Stack ID="City01Diplomacy" StackGrowth="Right" Padding="10">
-                    <GridButton ID="City01Envoy" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_ENVOY"/>
-                    <GridButton ID="City01Compact" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_COMPACT"/>
-                    <GridButton ID="City01Inspect" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_INSPECT"/>
+
+                <!-- TAB 5: RACE & MOMENTS -->
+                <Stack ID="TabRace" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
+                    <Label ID="RaceTickerTitle" Style="FontFlair18" String="LOC_A27_RACE_TICKER_TITLE"/>
+                    <Label ID="RaceTicker" Style="FontNormal14" WrapWidth="744"/>
+                    <Label ID="RivalsTitle" Style="FontFlair18" String="LOC_A27_RIVALS_TITLE"/>
+                    <Label ID="Rivals" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="MomentsTitle" Style="FontFlair18" String="LOC_A27_MOMENTS_TITLE"/>
+                    <Label ID="Moments" Style="FontNormal15" WrapWidth="744"/>
                 </Stack>
-                <Stack ID="City01Cooperation" StackGrowth="Right" Padding="10">
-                    <GridButton ID="City01Supply" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_SUPPLY"/>
-                    <GridButton ID="City01Accord" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_ACCORD"/>
-                    <GridButton ID="City01Peace" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_PEACE"/>
-                </Stack>
-                <Stack ID="City01Sovereignty" StackGrowth="Right" Padding="10">
-                    <GridButton ID="City01Leave" Size="230,34" Style="TabButton" String="LOC_A27_CITY01_LEAVE"/>
-                    <GridButton ID="City01Protectorate" Size="270,34" Style="TabButton" String="LOC_A27_CITY01_PROTECTORATE"/>
-                    <GridButton ID="City01Cancel" Size="180,34" Style="TabButton" String="LOC_A27_CITY01_CANCEL" Hidden="1"/>
-                </Stack>
-                <Label ID="City01Response" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="MomentsTitle" Style="FontFlair18" String="LOC_A27_MOMENTS_TITLE"/>
-                <Label ID="Moments" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="RivalsTitle" Style="FontFlair18" String="LOC_A27_RIVALS_TITLE"/>
-                <Label ID="Rivals" Style="FontNormal16" WrapWidth="744"/>
-                <Label ID="Result" Style="FontNormal16" WrapWidth="744"/>
+
             </Stack>
         </ScrollPanel>
-        <Label Anchor="C,B" Offset="0,18" Style="FontNormal14"
+        <Label Anchor="C,B" Offset="0,14" Style="FontNormal14"
                String="LOC_A27_REPORT_FOOTER"/>
     </Grid>
 </Context>

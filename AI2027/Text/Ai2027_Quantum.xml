@@ -8,7 +8,7 @@
             <Text>Unlocks the Quantum Datacenter, upgrading existing Datacenter Cores with fault-tolerant cryogenic processors that expand [ICON_Science] Science, [ICON_RESOURCE_A27_COMPUTE] Compute output, and scientific breakthrough research.</Text>
         </Row>
         <Row Tag="LOC_TECH_A27_QUANTUM_COMPUTING_QUOTE" Language="en_US">
-            <Text>"Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical."[NEWLINE]– Richard Feynman</Text>
+            <Text>"Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical."[NEWLINE]— Richard Feynman</Text>
         </Row>
         <Row Tag="LOC_BOOST_TRIGGER_A27_QUANTUM_COMPUTING" Language="en_US">
             <Text>Build 2 Datacenter Cores.</Text>
@@ -20,7 +20,7 @@
             <Text>Quantum Datacenter</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_QUANTUM_DATACENTER_DESCRIPTION" Language="en_US">
-            <Text>Upgrades this city's Datacenter Core with fault-tolerant cryogenic quantum processors. Requires a Datacenter Core. Costs 660 [ICON_Production] Production at Standard speed, 10 [ICON_RESOURCE_A27_COMPUTE] Compute upfront, 8 [ICON_Gold] Gold per turn and 4 [ICON_Power] Power. Provides +2 [ICON_Science] Science (+8 [ICON_Science] Science total when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn.[NEWLINE][NEWLINE]While this building and the city's Datacenter Core are intact, powered and no breach is active, adds +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn, +15% [ICON_Science] Science in this city, and +25% [ICON_Production] Production toward scientific breakthrough projects here (Break RSA-2048, Solve the Riemann Hypothesis, Resolve Navier&#x2013;Stokes, Protein Folding, Room-Temperature Superconductors, Prove P vs NP, and Simulation Hypothesis Test).</Text>
+            <Text>Upgrades this city's Datacenter Core with cryogenic quantum processors. Requires a Datacenter Core, 10 [ICON_RESOURCE_A27_COMPUTE] Compute, 8 [ICON_Gold] Gold upkeep, and 4 [ICON_Power] Power. Provides +2 [ICON_Science] Science (+8 when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn.[NEWLINE][NEWLINE]While intact, powered, and free of a breach, adds +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn, +15% [ICON_Science] Science here, and +25% [ICON_Production] Production toward optional scientific breakthrough projects (including Break RSA-2048, Solve the Riemann Hypothesis, and Resolve Navier&#x2013;Stokes).</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_QUANTUM_OPERATING_NAME" Language="en_US">
             <Text>Cryogenic Qubit Core</Text>
@@ -29,7 +29,7 @@
             <Text>+3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn, +15% [ICON_Science] Science, and +25% [ICON_Production] Production toward scientific breakthrough projects from an intact, powered Quantum Datacenter.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_TECHNOLOGIES_PAGE_TECH_A27_QUANTUM_COMPUTING_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_TECHNOLOGIES_PAGE_TECH_A27_QUANTUM_COMPUTING_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Quantum Computing moves computation beyond classical binary transistors by harnessing superposition, entanglement and fault-tolerant quantum error correction inside millikelvin dilution refrigerators. While classical accelerators remain the backbone of neural network training, logical qubits unlock exponential speedups for molecular simulation, materials discovery, optimization and integer factoring.</Text>
@@ -38,13 +38,13 @@
             <Text>Positioned in the Information Era directly after Telecommunications, Quantum Computing is boosted by building 2 Datacenter Cores. Researching it lets any city with a Datacenter Core construct a Quantum Datacenter, turning late-game compute hubs into high-output research engines without altering the mandatory AI stage progression.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_QUANTUM_DATACENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_QUANTUM_DATACENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A Quantum Datacenter pairs classical high-density server halls with cryogenically cooled dilution refrigerators and real-time error-correction control stacks. Rather than replacing classical Compute, it augments an existing Datacenter Core so hybrid quantum-classical workloads can run side by side on the same district tile.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_QUANTUM_DATACENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Unlocked at Quantum Computing, the upgrade costs 660 Production at Standard speed, 10 Compute upfront, 8 Gold per turn and 4 Power (bringing a combined Core and Quantum Datacenter city to 10 Power demand). It provides +2 Science (+8 Science when powered) and +2 Great Scientist points per turn. While both the Quantum Datacenter and Datacenter Core are intact, powered and free of an active containment breach, the city also gains +3 Compute per turn, +15% Science, and +25% Production toward optional scientific breakthrough projects including Break RSA-2048, Solve the Riemann Hypothesis, Resolve Navier&#x2013;Stokes, Protein Folding, Room-Temperature Superconductors, Prove P vs NP, and Simulation Hypothesis Test.</Text>
+            <Text>Unlocked at Quantum Computing, the upgrade costs 660 Production at Standard speed, 10 Compute upfront, 8 Gold per turn, and 4 Power (bringing a combined Core and Quantum Datacenter city to 10 Power demand). It provides +2 Science (+8 Science when powered) and +2 Great Scientist points per turn. While both the Quantum Datacenter and Datacenter Core are intact, powered, and free of an active containment breach, the city also gains +3 Compute per turn, +15% Science, and +25% Production toward optional scientific breakthrough projects: Break RSA-2048, Solve the Riemann Hypothesis, Resolve Navier&#x2013;Stokes, Solve Protein Folding, Synthesize Room-Temp Superconductors, Prove P vs. NP, and Run the Simulation Hypothesis Test.</Text>
         </Row>
     </LocalizedText>
 </GameData>

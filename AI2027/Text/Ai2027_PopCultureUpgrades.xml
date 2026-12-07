@@ -5,10 +5,13 @@
             <Text>Electric Sheep Emporium</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_ELECTRIC_SHEEP_DESCRIPTION" Language="en_US">
-            <Text>While this building is intact and the city is powered, provides +2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture, and +1 Appeal to tiles in this city. Owning at least one powered Electric Sheep Emporium grants a non-stacking +5% empire [ICON_Tourism] Tourism. One per city in an Entertainment Complex. Requires 4 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 2 Gold per turn and requires 1 Power.</Text>
+            <Text>While intact and powered, provides +2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture, and +1 Appeal in this city, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one is powered. One per city in an Entertainment Complex. Requires 4 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 1 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_ELECTRIC_SHEEP_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+2 Amenities, +2 Culture, +1 city Appeal, and a non-stacking +5% empire Tourism bonus supplied by this city's powered Electric Sheep Emporium.</Text>
+            <Text>+2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture, +1 city Appeal, and a non-stacking +5% empire [ICON_Tourism] Tourism bonus supplied by this city's powered Electric Sheep Emporium.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_ELECTRIC_SHEEP_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_ELECTRIC_SHEEP_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Synthetic pet sanctuaries fill dense late-modern neighborhoods with gentle robotic companions, from wool-coated grazing quadrupeds on rooftop terraces to expressive mechanical house pets. Families who cannot keep biological livestock or rare fauna adopt tuned synthetic companions that answer to voice, learn routines and brighten neighborhood parks.</Text>
@@ -21,10 +24,13 @@
             <Text>DiJi Network</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_HOLO_COMPANION_DESCRIPTION" Language="en_US">
-            <Text>While this building and its Datacenter Core are intact and the city is powered, provides +2 [ICON_Amenities] Amenities, +4 [ICON_Gold] Gold and +3 [ICON_Culture] Culture, but reduces city Growth by 10%. Without Public Intelligence Services in this city, adds extra Trust erosion pressure from Agentic AI onward. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, costs 2 Gold per turn and requires 2 Power.</Text>
+            <Text>While this building and its Datacenter Core are intact and powered, provides +2 [ICON_Amenities] Amenities, +4 [ICON_Gold] Gold, and +3 [ICON_Culture] Culture, at -10% city Growth. Without Public Intelligence Services here, adds extra Trust erosion from Agentic AI onward. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_HOLO_COMPANION_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+2 Amenities, +4 Gold, +3 Culture and -10% city Growth supplied by this city's powered DiJi Network.</Text>
+            <Text>+2 [ICON_Amenities] Amenities, +4 [ICON_Gold] Gold, +3 [ICON_Culture] Culture, and -10% city Growth supplied by this city's powered DiJi Network.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_HOLO_COMPANION_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_HOLO_COMPANION_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The DiJi Network's representative greets commuters in transit plazas and remembers where each conversation left off. Cyan light traces the brim of her cap and the seams of her blue uniform. Volumetric light-field emitters bring the same hologram into apartments and late-night cafes. Personalized companions ease urban loneliness and drive a brisk subscription economy, even as demographers worry about households retreating from community life.</Text>
@@ -37,10 +43,13 @@
             <Text>Hyper-Personalized Feed</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_HYPER_PERSONALIZED_FEED_DESCRIPTION" Language="en_US">
-            <Text>+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity in this city while it has power and both the Feed and its Datacenter Core are intact. Requires 4 [ICON_RESOURCE_A27_COMPUTE] Compute to build, 2 Gold per turn and 1 Power.</Text>
+            <Text>+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity in this city while powered and both the Feed and its Datacenter Core are intact. Requires 4 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 1 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_FEED_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>This city's holographic broadcaster supplies +4 Culture and +1 Amenity.</Text>
+            <Text>+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity supplied by this city's powered Hyper-Personalized Feed.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_HYPER_PERSONALIZED_FEED_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_HYPER_PERSONALIZED_FEED_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>At six o'clock, a copper-haired presenter flickers into view above kitchen counters across the city. In one apartment he leads with the football scores. Next door he introduces a string quartet. Both households recognize his white dinner jacket and the blue light that curves around his sunglasses. By morning each swears the other missed the best part.</Text>
@@ -53,13 +62,16 @@
             <Text>Synthetic Cinema</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SYNTHETIC_CINEMA_DESCRIPTION" Language="en_US">
-            <Text>While this building and a local Datacenter Core are intact and the city is powered, provides +4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity. Owning at least one powered Synthetic Cinema also grants a non-stacking +5% empire [ICON_Tourism] Tourism bonus, +10% concert [ICON_Tourism] Tourism for your 2P4C units, and unlocks the repeatable Algorithmic Blockbusters project here. Requires Applied AI, Computers, 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 3 Gold upkeep and 2 Power.</Text>
+            <Text>While intact with a powered local Datacenter Core, provides +4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity. Unlocks Algorithmic Blockbusters here, and while at least one is powered, grants a non-stacking +5% empire [ICON_Tourism] Tourism and +10% concert [ICON_Tourism] Tourism for 2P4C. Requires Applied AI, Computers, 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 3 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_SYNTHETIC_CINEMA_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+4 Culture and +1 Amenity supplied by this city's powered Synthetic Cinema.</Text>
+            <Text>+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity supplied by this city's powered Synthetic Cinema.</Text>
         </Row>
         <Row Tag="LOC_A27_SYNTHETIC_CINEMA_TOUR_DESCRIPTION" Language="en_US">
-            <Text>Non-stacking +5% empire Tourism and +10% concert Tourism for your 2P4C units while at least one powered Synthetic Cinema is active.</Text>
+            <Text>Non-stacking +5% empire [ICON_Tourism] Tourism and +10% concert [ICON_Tourism] Tourism for your 2P4C units while at least one powered Synthetic Cinema is active.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SYNTHETIC_CINEMA_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SYNTHETIC_CINEMA_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Real-time generative rendering stages turn small teams of directors, writers and musicians into full studio ecosystems. Audiences gather inside projection domes where lighting, score and cinematography adapt to live theatrical premieres, blending bespoke cinema with touring machine performances.</Text>
@@ -78,7 +90,10 @@
             <Text>Repeatable Theater Square project requiring a Synthetic Cinema and 4 [ICON_RESOURCE_A27_COMPUTE] Compute. Upon completion, earns 150 [ICON_Gold] Gold scaled by game speed and activates a 5-turn festival surge (+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity locally, plus a non-stacking +5% empire [ICON_Tourism] Tourism while the Synthetic Cinema stays powered). Grants +2 Trust if this city has Public Intelligence Services.</Text>
         </Row>
         <Row Tag="LOC_A27_BLOCKBUSTER_SURGE_DESCRIPTION" Language="en_US">
-            <Text>+4 Culture, +1 Amenity and a non-stacking +5% empire Tourism bonus from an active Algorithmic Blockbusters premiere season.</Text>
+            <Text>+4 [ICON_Culture] Culture, +1 [ICON_Amenities] Amenity, and a non-stacking +5% empire [ICON_Tourism] Tourism bonus from an active Algorithmic Blockbusters premiere season.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ALGORITHMIC_BLOCKBUSTERS_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ALGORITHMIC_BLOCKBUSTERS_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>When a Synthetic Cinema launches a seasonal premiere slate, predictive editing suites and holographic staging turn the Theater Square into a global media event. Box-office returns fund civic treasuries while cultural exports ripple across foreign borders.</Text>
@@ -91,10 +106,13 @@
             <Text>Longevity and Bioprinting Clinic</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_LONGEVITY_CLINIC_DESCRIPTION" Language="en_US">
-            <Text>While this building is intact and the city is powered, provides +3 [ICON_Housing] Housing, +15% city Growth, and +10 healing per turn for your human ground troops within 3 tiles. One per city in a Campus. Requires AGI, Robotics, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 Gold upkeep and 2 Power.</Text>
+            <Text>While intact and powered, provides +3 [ICON_Housing] Housing, +15% city Growth, and +10 healing per turn for your human ground troops within 3 tiles. One per city in a Campus. Requires General Intelligence, Robotics, a powered Datacenter in this city, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_LONGEVITY_CLINIC_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+3 Housing, +15% city Growth and +10 healing for nearby human ground troops from this city's powered Longevity and Bioprinting Clinic.</Text>
+            <Text>+3 [ICON_Housing] Housing, +15% city Growth, and +10 healing for nearby human ground troops from this city's powered Longevity and Bioprinting Clinic.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_LONGEVITY_CLINIC_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_LONGEVITY_CLINIC_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Automated tissue bioprinters and AGI-guided cellular diagnostics shift medicine from late intervention to routine organ renewal. Citizens stay healthier longer, urban households expand comfortably and injured human troops recover rapidly near clinical campuses.</Text>
@@ -107,10 +125,13 @@
             <Text>Neural Link Clinic</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_NEURAL_LINK_CLINIC_DESCRIPTION" Language="en_US">
-            <Text>While this building and its Datacenter Core are intact and the city is powered, provides +5 [ICON_Science] Science, +2 [ICON_GreatScientist] Great Scientist points, +2 [ICON_GreatEngineer] Great Engineer points, and +25% combat experience for units trained here. Active Neural Link Clinics add +1 Exposure per Standard turn (up to +2 empire-wide). Requires Robotics, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 Gold upkeep and 2 Power.</Text>
+            <Text>While intact with its Datacenter Core powered, provides +5 [ICON_Science] Science, +2 [ICON_GreatScientist] Great Scientist points, +2 [ICON_GreatEngineer] Great Engineer points, and +25% combat experience for units trained here. Active clinics add +1 Exposure per Standard turn (max +2 empire-wide). Requires Robotics, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_NEURAL_LINK_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+5 Science, +2 Great Scientist points, +2 Great Engineer points and +25% trained-unit experience supplied by this city's powered Neural Link Clinic.</Text>
+            <Text>+5 [ICON_Science] Science, +2 [ICON_GreatScientist] Great Scientist points, +2 [ICON_GreatEngineer] Great Engineer points, and +25% trained-unit experience supplied by this city's powered Neural Link Clinic.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_NEURAL_LINK_CLINIC_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_NEURAL_LINK_CLINIC_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>High-bandwidth brain-computer interfaces let researchers, engineers and tactical operators collaborate with frontier models at the speed of thought. Direct neural telemetry accelerates discovery and training alike, while creating a tempting new attack surface that raises operational Exposure.</Text>
@@ -123,10 +144,13 @@
             <Text>San Junipero Node</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SAN_JUNIPERO_DESCRIPTION" Language="en_US">
-            <Text>Cloud afterlife upgrade to the FDVR Simulacrum. While this building, the FDVR Simulacrum and the Datacenter Core are intact and the city is powered, provides +4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith and +1 [ICON_Amenities] Amenity locally, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one node is active. One per city in a Datacenter. Requires Telecommunications, FDVR Simulacrum, 8 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, 4 Gold per turn and 2 Power.</Text>
+            <Text>Cloud afterlife upgrade to the Full-Dive Virtual Reality (FDVR) Simulacrum. While intact with the Simulacrum and Datacenter Core powered, provides +4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith, and +1 [ICON_Amenities] Amenity locally, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one node is active. Requires Telecommunications, FDVR Simulacrum, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_SAN_JUNIPERO_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+4 Culture, +4 Faith, +1 Amenity and a non-stacking +5% empire Tourism bonus supplied by this city's powered San Junipero Node.</Text>
+            <Text>+4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith, +1 [ICON_Amenities] Amenity, and a non-stacking +5% empire [ICON_Tourism] Tourism bonus supplied by this city's powered San Junipero Node.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SAN_JUNIPERO_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SAN_JUNIPERO_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Behind climate-controlled vault doors, rows of obsidian server blades blink in quiet amber and cyan rhythm, hosting an eternal coastal town where uploaded minds meet under neon boardwalk skies. What began as nostalgic therapy inside the FDVR Simulacrum becomes a permanent cloud sanctuary that draws pilgrims, artists and philosophers from across the globe.</Text>
@@ -139,10 +163,13 @@
             <Text>Baseline Screening Bureau</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_BASELINE_BUREAU_DESCRIPTION" Language="en_US">
-            <Text>While this building and its Datacenter Core are intact and the city is powered, provides +2 [ICON_Science] Science, causes enemy Spies to operate at 2 levels below normal in this city, grants +20% [ICON_Production] Production toward Independent Safety Audits and Emergency Containment here, and repels rival Autonomy Broadcast Array subversion regardless of Control. One per city in a Datacenter. Requires Telecommunications, 6 [ICON_RESOURCE_A27_COMPUTE] Compute to construct, 3 Gold per turn and 2 Power.</Text>
+            <Text>While intact with its Datacenter Core powered, provides +2 [ICON_Science] Science, reduces enemy Spies here by 2 levels, grants +20% [ICON_Production] Production toward Independent Safety Audits and Emergency Containment here, and repels rival Autonomy Broadcast Array subversion regardless of Control. Requires Telecommunications, 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 3 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_BASELINE_BUREAU_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+2 Science, -2 enemy Spy levels, +20% Audit and Containment Production, and subversion defense supplied by this city's powered Baseline Screening Bureau.</Text>
+            <Text>+2 [ICON_Science] Science, -2 enemy Spy levels, +20% Audit and Containment [ICON_Production] Production, and subversion defense supplied by this city's powered Baseline Screening Bureau.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_BASELINE_BUREAU_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_BASELINE_BUREAU_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Inside concrete diagnostic booths, optical irises and biometric waveform consoles measure millisecond hesitations as operators and synthetic agents recite cadence drills to confirm they remain within baseline. Designed to catch subtle drift and foreign intrusion alike, the bureau hardens critical laboratories against spies and hostile autonomous broadcasts.</Text>

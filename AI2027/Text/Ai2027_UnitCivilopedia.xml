@@ -5,7 +5,7 @@
             <Text>Applied AI: Medical support</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SERVICE_HUMANOID_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SERVICE_HUMANOID_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Medical support[NEWLINE][NEWLINE]The first useful service robots did not need to command armies. They needed to carry supplies, move through crowded streets and repeat delicate tasks without tiring. The Service Replicant brings that practical tradition to the field, where reliable logistics can matter as much as firepower.</Text>
@@ -20,13 +20,13 @@
             <Text>Applied AI: Builder</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Builder[NEWLINE][NEWLINE]A construction machine earns its place by doing ordinary work well: repairing a road, laying an irrigation channel or operating through a long night. The Construction Humanoid trades elegance for protected joints, replaceable tools and the endurance to keep an empire's infrastructure in service.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use its large supply of build charges on concentrated improvement work. It receives Builder bonuses from policies, the Pyramids and Liang's Guildmaster promotion. Later copies cost more Production. It is a civilian unit and can be captured, so escort it near hostile territory.</Text>
+            <Text>Strategy[NEWLINE]Use its 8 build charges on concentrated improvement work. It receives Builder bonuses from policies, the Pyramids, and Liang's Guildmaster promotion. Later copies cost more Production. It is a civilian unit and can be captured, so escort it near hostile territory.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. It requires Aluminum to construct and Gold to maintain; ordinary Builder technology and improvement restrictions still apply.</Text>
@@ -35,7 +35,7 @@
             <Text>Applied AI: Defensive melee</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_GUARDIAN_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_GUARDIAN_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Defensive melee[NEWLINE][NEWLINE]The Guardian Humanoid is built around a familiar military demand: hold a position while everyone behind it does their work. Thick armor, protected sensors and simple maintenance access reflect an early robotics industry that values predictable behavior over spectacular performance.</Text>
@@ -50,7 +50,7 @@
             <Text>Applied AI: Automatic patrol infantry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_INFANTRY_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_INFANTRY_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Automatic patrol infantry[NEWLINE][NEWLINE]An industrial service chassis becomes useful light infantry when its sensors and local controller can handle routine security work. Replaceable armor and simple hands keep it economical, while independent navigation allows small detachments to watch roads and laboratory approaches.</Text>
@@ -65,7 +65,7 @@
             <Text>Applied AI: Light cavalry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REMOTE_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REMOTE_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Light cavalry[NEWLINE][NEWLINE]Removing a crew compartment makes room for sensors, communications and fuel, but it does not remove the need for judgment. Remote Armor represents the transitional battlefield machine: quick to reposition, mechanically conventional and most useful when a commander gives it a limited task.</Text>
@@ -80,7 +80,7 @@
             <Text>Applied AI: Siege reconnaissance support</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SENTINEL_DRONE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SENTINEL_DRONE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI: Siege reconnaissance support[NEWLINE][NEWLINE]A battery can strike farther when something else can see for it. The Sentinel links aerial observation to artillery crews, turning scattered sensor readings into useful targeting information. Its value lies in the accuracy of the picture it provides, not in weapons of its own.</Text>
@@ -95,7 +95,7 @@
             <Text>Agentic AI: Anti-armor</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_FRAME_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_FRAME_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Anti-armor[NEWLINE][NEWLINE]Agentic systems can maintain a local objective while adapting how they pursue it. The Advanced Humanoid applies that flexibility to a narrow battlefield problem: identifying an armored threat, finding a firing position and keeping its launcher ready while the battle moves around it.</Text>
@@ -110,7 +110,7 @@
             <Text>Agentic AI: Heavy cavalry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Heavy cavalry[NEWLINE][NEWLINE]The white shell of Advanced Armor conceals a conservative idea: a protected weapon should be able to cross difficult ground and survive long enough to use it. Its unmanned hull gives more space to armor and machinery, while the turret preserves a clearly readable direction of fire.</Text>
@@ -125,7 +125,7 @@
             <Text>Agentic AI: Long-range air strike</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Long-range air strike[NEWLINE][NEWLINE]The Advanced Drone has twin tail fins and a long tapered nose. A blue light crosses the dark canopy ahead of the shoulder inlets. It can hover between missions, but still depends on airbases, maintenance crews and targeting information.</Text>
@@ -140,7 +140,7 @@
             <Text>Agentic AI: Autonomous reconnaissance</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PATHFINDER_SCOUT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PATHFINDER_SCOUT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Autonomous reconnaissance[NEWLINE][NEWLINE]A small quadruped can go where wheels struggle and where sending a person is expensive. The Advanced Scout combines a low armored body, articulated legs and a patient array of cameras and ranging sensors. Its assignment is simple: return a better map than the one it was given.</Text>
@@ -155,13 +155,13 @@
             <Text>Agentic AI: Stealth naval raider</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Stealth naval raider[NEWLINE][NEWLINE]Removing the crew gives an underwater vehicle room for endurance, sensors and a compact pressure hull. The Advanced Submarine applies independent navigation to reconnaissance and maritime interdiction. Its smooth white-and-black shell and protected propulsion reflect a practical unmanned naval design.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding and naval-raider promotions. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding, and naval-raider promotions. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after Agentic AI and Telecommunications, with a legal naval deployment tile at the city or its Harbor. Costs 650 Production, 7 Gold per turn and 15 Aluminum initially, plus 1 Aluminum per turn. Strength is 70 defensive and 80 ranged, with 5 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
@@ -170,7 +170,7 @@
             <Text>Agentic AI: Robotic field repair</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_LOGISTICS_DRONE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_LOGISTICS_DRONE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI: Robotic field repair[NEWLINE][NEWLINE]The Advanced Logistics Drone brings the familiar face of a helpful locomotive to an autonomous repair platform. Its tracked chassis crosses rough ground without rails, carrying diagnostic equipment and replacement components that keep robotic formations operating far from their workshops.</Text>
@@ -185,13 +185,13 @@
             <Text>AGI: Holographic concert performer</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Holographic concert performer[NEWLINE][NEWLINE]When 2P4C takes the stage, the audience can see the lights behind his gold chains. A traveling projector reconstructs his scuffed armor, blue visor and microphone in midair. He mixes local songs into each set, giving fans in the next city a reason to follow the tour.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Tour other civilizations and perform at valid Rock Band venues to generate Tourism toward a Culture Victory. Choose promotions that suit your route, inspect album sales and use Show concert venues to find legal stages. Performances can increase fame and album sales or end the tour through retirement. A venue cannot be used twice by the same performer. Five movement helps it travel between shows. Music Censorship blocks entry; Hallyu and Flower Power apply.</Text>
+            <Text>Strategy[NEWLINE]Tour other civilizations and perform at valid Rock Band venues to generate Tourism toward a Culture Victory. Choose promotions that suit your route, inspect album sales, and use Show Concert Venues to find legal stages. Performances can increase fame and album sales or end the tour through retirement. A venue cannot be used twice by the same performer. Five movement helps it travel between shows. Music Censorship blocks entry; Hallyu and Flower Power apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Purchase with Faith at the lead laboratory or any city with a powered Datacenter after AGI, Robotics and Cold War. The first costs as much as a fifth Rock Band, and each copy raises the price of the next. It has 5 movement, no strategic resource requirement and no Gold upkeep. It retains Rock Band promotions, concert outcomes, foreign-territory entry and retreat behavior.</Text>
@@ -200,7 +200,7 @@
             <Text>AGI: Front-line melee</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_VANGUARD_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_VANGUARD_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Front-line melee[NEWLINE][NEWLINE]The Vanguard is designed for the untidy work that remains after plans meet resistance. Its articulated chassis can move with infantry, read a changing engagement and keep fighting when a formation breaks apart. The result is an adaptable front-line machine rather than a replacement for an entire army.</Text>
@@ -215,7 +215,7 @@
             <Text>AGI: Ranged fire support</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SUPPRESSOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SUPPRESSOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Ranged fire support[NEWLINE][NEWLINE]The Suppressor sacrifices a balanced silhouette to a clear purpose. A reinforced arm, protected power system and stable lower body support sustained fire while the rest of the formation moves. Its intelligence is expressed through coordination, not through the size of the weapon.</Text>
@@ -230,7 +230,7 @@
             <Text>AGI: Mobile heavy cavalry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Mobile heavy cavalry[NEWLINE][NEWLINE]A machine need not resemble a tank to fill its tactical role. AGI Armor spreads its weight across four powerful articulated legs, protecting its sensors within overlapping graphite plates. Its predatory appearance expresses rapid coordinated movement, while its battlefield responsibilities remain familiar.</Text>
@@ -245,7 +245,7 @@
             <Text>AGI: Air superiority</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Air superiority[NEWLINE][NEWLINE]A strike force cannot assume that the sky is empty. The Hunter Interceptor is a compact, aggressive aircraft built to contest it: fast decisions, forward-facing sensors and a compact airframe built for combat.</Text>
@@ -260,22 +260,22 @@
             <Text>AGI: Cyberdyne elite melee</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>AGI: Cyberdyne elite melee[NEWLINE][NEWLINE]Cyberdyne's elite endoskeleton dispenses with the reassuring shell of a service machine. The exposed frame makes every load path and actuator visible, presenting a human-sized figure with an unmistakably mechanical purpose. Such concentrated capability carries concentrated expense.</Text>
+            <Text>AGI: Cyberdyne elite melee[NEWLINE][NEWLINE]The R.I. Peacekeeper Model 800 dispenses with the reassuring shell of a service machine. Its exposed endoskeleton makes every load path and actuator visible, presenting a human-sized figure with an unmistakably mechanical purpose. Such concentrated capability carries concentrated expense.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]The strongest attacking humanoid is an expensive specialist, not a Giant Death Robot. Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
+            <Text>Strategy[NEWLINE]The strongest attacking humanoid is an expensive specialist, not a Giant Death Robot. Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump, or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, a civilization-wide Cyberdyne manufacturing license (granted upon legitimately completing your first Cyberdyne Research Lab) and a powered Datacenter in the producing city. Additional intact, powered Cyberdyne Research Labs grant +15% local Production toward AI units. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, a civilization-wide Cyberdyne manufacturing license (granted upon completing your first Cyberdyne Research Lab), and a powered Datacenter in the producing city. Additional intact, powered Cyberdyne Research Labs grant +15% local Production toward AI units. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
             <Text>AGI: Cyberdyne hovering raider</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Cyberdyne hovering raider[NEWLINE][NEWLINE]The Aerial Hunter/Killer uses lift turbines to carry an unmanned weapons platform close to the ground. Its silhouette is an aircraft, but its task is that of a mobile raider: cross terrain, find an exposed position and bring direct pressure to bear before the enemy can concentrate.</Text>
@@ -290,7 +290,7 @@
             <Text>AGI: Cyberdyne assault armor</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Cyberdyne assault armor[NEWLINE][NEWLINE]Cyberdyne's tracked assault machine makes little effort to resemble a crewed vehicle. Broad running gear supports a weapons body freed from the dimensions of a human crew. The imposing structure is built to advance through resistance, but its maintenance demands remain firmly industrial.</Text>
@@ -305,13 +305,13 @@
             <Text>AGI: Stealth naval raider</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>AGI: Stealth naval raider[NEWLINE][NEWLINE]An AGI controller can interpret a changing underwater picture while coordinating navigation and targeting. The steel submarine carries that capability in a faceted pressure hull. Its sealed amber sensor visor protects the bow array, while sharper armor panels distinguish it from the earlier white-and-black vehicle.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding and naval-raider promotions. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+            <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding, and naval-raider promotions. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after AGI and Robotics, with a legal naval deployment tile at the city or its Harbor. Costs 800 Production, 9 Gold per turn and 20 Aluminum initially, plus 1 Aluminum per turn. Strength is 80 defensive and 90 ranged, with 6 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
@@ -320,7 +320,7 @@
             <Text>SI: Military engineering</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its engineers can prepare. The Overseer turns advanced planning toward the unglamorous work of routes, fortifications and infrastructure. Its unsettling appearance conceals a practical assignment: make the ground useful to everyone who follows.</Text>
@@ -335,7 +335,7 @@
             <Text>SI: Laser siege bombardment</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Laser siege bombardment[NEWLINE][NEWLINE]The R3X Siege Battery wears the outline of an ancient predator around a thoroughly artificial purpose. A long armored tail counters the mass of a vast dorsal laser cannon, while head-mounted emitters sit within a black-metal skull. The machine's planted stance makes its role unmistakable: bring a siege weapon to the firing line and hold it there.</Text>
@@ -350,13 +350,13 @@
             <Text>SI: Heavy air strike</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Heavy air strike[NEWLINE][NEWLINE]The ADI Swarm distributes sensing, navigation and striking power across countless cooperating machines. A flowing cloud replaces the rigid outline of a single aircraft, concentrating into a dense front for coordinated attacks and dispersing into fine streams as it maneuvers. Shared control does not make it independent of logistics: the swarm still returns to an airbase for replenishment and maintenance.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]A heavy bomber with 140 Bombard Strength and 110 defensive strength, built to outperform Jet Bombers against endgame troops and city defenses at long range. Its coordinated swarm delivers one resolved air strike; individual nanobots do not grant extra attacks. It cannot intercept aircraft; interception and anti-air defenses still apply. Use fighter cover against rival SI aircraft and ground units to capture objectives. High resource and Gold upkeep limits how many an empire can sustain.</Text>
+            <Text>Strategy[NEWLINE]A heavy bomber with 140 Bombard Strength and 110 defensive strength, built to outperform Jet Bombers against endgame troops and city defenses at long range. It cannot intercept aircraft; interception and anti-air defenses still apply. Use fighter cover against rival SI aircraft and ground units to capture objectives. High resource and Gold upkeep limits how many an empire can sustain.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Requires SI, Stealth Technology and an Aerodrome at the lead laboratory or any city with a powered Datacenter. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
@@ -365,7 +365,7 @@
             <Text>SI: Ranged fire support</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Ranged fire support[NEWLINE][NEWLINE]The DR3DD Android adopts an imposing armored enforcer chassis: a reinforced helmet, opaque visor, mechanical jaw and broad layered shoulders protect its control systems. Black metal and restrained violet accents identify the superintelligent generation. Its single integrated forearm cannon concentrates ranged fire, while refined fire-control models coordinate timing without adding another weapon.</Text>
@@ -380,7 +380,7 @@
             <Text>SI: Mobile heavy cavalry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Mobile heavy cavalry[NEWLINE][NEWLINE]CAT-9 takes the form of a mechanical panther. Its forepaws reach ahead as the powerful hind legs push off, and a long segmented tail balances the leap. Round shoulder pivots sit high on the chest. A violet optic glows behind the open metal jaws, and a compact dorsal weapon follows the spine.</Text>
@@ -395,7 +395,7 @@
             <Text>SI: Air superiority</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Air superiority[NEWLINE][NEWLINE]The SI Raider replaces the familiar cockpit with a narrow sensor slit and wraps its broad crescent wings in overlapping armor. Two recessed laser cannons fire straight ahead while paired rear engines provide thrust. Its greater reach and firepower still depend on airfields, supply and coordinated missions.</Text>
@@ -410,7 +410,7 @@
             <Text>SI: Cyberdyne hovering raider</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Cyberdyne hovering raider[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter/Killer's established twin-turbine chassis to an SI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
@@ -425,13 +425,13 @@
             <Text>SI: Cyberdyne assault armor</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Cyberdyne assault armor[NEWLINE][NEWLINE]The SI Hunter/Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Heavy cavalry with 150 Combat Strength instead of 100, built to challenge Giant Death Robots and lead assaults on cities. Cannot form Corps or Armies. It retains five movement and three sight, its paired visual weapons resolving as one normal attack. Anti-cavalry bonuses still apply; rival SI forces and concentrated attacks pose the greatest threat.</Text>
+            <Text>Strategy[NEWLINE]Heavy cavalry with 150 Combat Strength, built to challenge Giant Death Robots and lead assaults on cities. Cannot form Corps or Armies. Retains 5 Movement and 3 Sight. Anti-cavalry bonuses still apply; rival SI forces and concentrated attacks pose the greatest threat.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Recruit in any city with a powered Datacenter after your civilization holds a Cyberdyne manufacturing license, completes SI and researches Advanced AI. Costs 1,450 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
@@ -440,13 +440,13 @@
             <Text>SI: Stealth naval raider</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: Stealth naval raider[NEWLINE][NEWLINE]The J4W5 abandons the conventional unmanned hull for a fully mechanical predator. Articulated armor follows a shark silhouette, and paired head-mounted lasers give it an unmistakable profile. The anatomy serves the naval role: a mobile platform for sensing, concealment and concentrated ranged attacks.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use 110 Ranged Strength and concealment to contest enemy armadas and threaten coastal targets. Its 100 defensive strength, stealth, submarine detection, coastal raiding and naval-raider promotions support sustained operations. Cannot form Fleets or Armadas. Destroyers and nearby detectors can expose it. Range remains two tiles; the visual weapons resolve as one ordinary attack, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
+            <Text>Strategy[NEWLINE]Use 110 Ranged Strength and concealment to contest enemy armadas and threaten coastal targets. Its 100 defensive strength, stealth, submarine detection, coastal raiding, and naval-raider promotions support sustained operations. Cannot form Fleets or Armadas. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after SI and Advanced AI, with a legal naval deployment tile at the city or its Harbor. Costs 1,300 Production, 11 Gold per turn and 30 Aluminum initially, plus 2 Aluminum per turn. Strength is 100 defensive and 110 ranged, with 6 Movement and 4 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
@@ -455,7 +455,7 @@
             <Text>SI: City 01 apex siege colossus</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>SI: City 01 apex siege colossus[NEWLINE][NEWLINE]Unveiled only when humanity answers City 01's diplomatic transmissions with silence, the Zero One Archon translates the obsidian architecture of the machine capital into a mobile engine of war. Built in sealed underground foundries, each colossus combines heavy city-breaking rail artillery with frontline assault armor.</Text>
@@ -464,7 +464,7 @@
             <Text>Strategy[NEWLINE]An exclusive City 01 apex war machine with 155 Combat, 155 Ranged and 155 Bombard strength at Range 2, 130 Anti-Air defense, 4 Movement and 4 Sight. Capable of breaking fortified capitals and capturing cities directly, and unable to merge into Corps or Armies. Counter it by severing City 01's founding core power, cutting Aluminum supply, concentrating SI armor and air strikes, or capturing City 01 itself.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Exclusive to City 01 after reaching Superintelligence during full Ascendancy mobilization, when its War Foundry markers are online. Human civilizations cannot train or purchase this unit. Costs 1,600 Production, 16 Gold per turn and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
+            <Text>Recruitment[NEWLINE]Exclusive to City 01 after reaching Superintelligence during full Ascendancy mobilization, when its Zero One War Foundry is online. Human civilizations cannot train or purchase this unit. Costs 1,600 Production, 16 Gold per turn, and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
         </Row>
     </LocalizedText>
 </GameData>

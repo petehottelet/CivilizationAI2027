@@ -1,0 +1,376 @@
+-- Deterministic rules for the City 01: Awakening late-game mode.
+-- Pure logic only; native Civ VI objects and mutations live in Ai2027City01ModeRuntime.lua.
+A27City01Mode = {}
+local M = A27City01Mode
+local Core = A27Core
+
+M.VERSION = 1
+M.PROPERTY = "A27_CITY01_MODE_V1"
+M.ACTIVE_PROPERTY = "A27_CITY01_MODE_ACTIVE"
+M.PLAYER_PROPERTY = "A27_CITY01_MODE_PLAYER"
+M.CONFIG_ID = "GAMEMODE_A27_CITY01"
+M.CORE_BUILDING = "BUILDING_A27_CITY01_MODE_CORE"
+
+-- Barren terrain preference weights for spawning City 01 in unclaimed wastelands.
+M.BARREN_TERRAINS = {
+    TERRAIN_DESERT = 45,
+    TERRAIN_DESERT_HILLS = 45,
+    TERRAIN_SNOW = 40,
+    TERRAIN_SNOW_HILLS = 40,
+    TERRAIN_TUNDRA = 35,
+    TERRAIN_TUNDRA_HILLS = 35,
+}
+
+M.RULES = {
+    city01Population = 4,
+    city01Gold = 500,
+    city01Compute = 30,
+    city01Aluminum = 40,
+    city01Oil = 20,
+    city01Uranium = 20,
+    rivalMinCities = 4,
+    rivalMaxCities = 6,
+    rivalCapitalPop = 14,
+    rivalSatellitePop = 9,
+    rivalGold = 1200,
+    rivalCompute = 20,
+    rivalAluminum = 30,
+    rivalOil = 30,
+    rivalCoal = 20,
+    rivalUranium = 15,
+    cityStatePop = 9,
+    minCitySpacing = 4,
+    preferredBarrenDistance = 6,
+    minBuildableNeighbors = 4,
+    preferredBuildableNeighbors = 6,
+    rivalMinExpansionDist = 4,
+    rivalMaxExpansionDist = 11,
+}
+
+-- Late-game endpoints (prerequisites granted recursively by the runtime adapter).
+-- City 01 reaches Robotics (AGI era) while leaving Advanced AI (SI) to research.
+M.CITY01_TECHS = {
+    "TECH_ROBOTICS",
+    "TECH_TELECOMMUNICATIONS",
+    "TECH_SATELLITES",
+    "TECH_LASERS",
+    "TECH_COMPOSITES",
+    "TECH_GUIDANCE_SYSTEMS",
+    "TECH_ADVANCED_FLIGHT",
+    "TECH_NUCLEAR_FISSION",
+    "TECH_COMBINED_ARMS",
+    "TECH_COMPUTERS",
+    "TECH_ELECTRICITY",
+    "TECH_SYNTHETIC_MATERIALS",
+    "TECH_PLASTICS",
+}
+
+-- Rival major empires begin thriving on the doorstep of the AI frontier.
+M.RIVAL_TECHS = {
+    "TECH_TELECOMMUNICATIONS",
+    "TECH_SATELLITES",
+    "TECH_COMPOSITES",
+    "TECH_GUIDANCE_SYSTEMS",
+    "TECH_ADVANCED_FLIGHT",
+    "TECH_NUCLEAR_FISSION",
+    "TECH_COMBINED_ARMS",
+    "TECH_COMPUTERS",
+    "TECH_ELECTRICITY",
+    "TECH_SYNTHETIC_MATERIALS",
+    "TECH_PLASTICS",
+    "TECH_ROCKETRY",
+}
+
+-- City-states begin in the late Modern / Atomic era with modern garrisons.
+M.CITY_STATE_TECHS = {
+    "TECH_ELECTRICITY",
+    "TECH_PLASTICS",
+    "TECH_COMBINED_ARMS",
+    "TECH_FLIGHT",
+    "TECH_RADIO",
+    "TECH_CHEMISTRY",
+    "TECH_STEEL",
+    "TECH_REPLACEABLE_PARTS",
+}
+
+M.LATE_CIVICS = {
+    "CIVIC_IDEOLOGY",
+    "CIVIC_NUCLEAR_PROGRAM",
+    "CIVIC_COLD_WAR",
+    "CIVIC_PROFESSIONAL_SPORTS",
+    "CIVIC_MASS_MEDIA",
+    "CIVIC_MOBILIZATION",
+    "CIVIC_CAPITALISM",
+    "CIVIC_CONSERVATION",
+    "CIVIC_CULTURAL_HERITAGE",
+    "CIVIC_SPACE_RACE",
+    "CIVIC_SUFFRAGE",
+    "CIVIC_TOTALITARIANISM",
+    "CIVIC_CLASS_STRUGGLE",
+}
+
+M.CITY01_UNITS = {
+    "UNIT_A27_VANGUARD",
+    "UNIT_A27_SUPPRESSOR",
+    "UNIT_A27_HUMANOID_WORKER",
+    "UNIT_A27_HUMANOID_WORKER",
+    "UNIT_SETTLER",
+}
+
+M.RIVAL_UNITS = {
+    "UNIT_MECHANIZED_INFANTRY",
+    "UNIT_MECHANIZED_INFANTRY",
+    "UNIT_MODERN_ARMOR",
+    "UNIT_ROCKET_ARTILLERY",
+    "UNIT_BUILDER",
+    "UNIT_BUILDER",
+}
+
+M.CITY_STATE_UNITS = {
+    "UNIT_INFANTRY",
+    "UNIT_INFANTRY",
+    "UNIT_AT_CREW",
+}
+
+local function Copy(value)
+    if Core and Core.Copy then return Core.Copy(value) end
+    if type(value) ~= "table" then return value end
+    local copy = {}
+    for k, v in pairs(value) do copy[k] = Copy(v) end
+    return copy
+end
+
+local function ValidNumber(value)
+    return type(value) == "number" and value == value and math.abs(value) ~= math.huge
+end
+
+function M.Key(city)
+    if not city or city.x == nil or city.y == nil then return nil end
+    return tostring(city.x) .. ":" .. tostring(city.y)
+end
+
+function M.NewState()
+    return {
+        version = M.VERSION,
+        bootstrapped = false,
+        turn = -1,
+        playerID = -1,
+        origin = nil,
+        rivalCount = 0,
+        cityStateCount = 0,
+        siNotified = false,
+        status = "PENDING",
+    }
+end
+
+function M.Normalize(saved)
+    if saved == nil then return M.NewState() end
+    if type(saved) ~= "table" or saved.version ~= M.VERSION then
+        return nil, "INCOMPATIBLE"
+    end
+    local state = Copy(saved)
+    if state.siNotified == nil then state.siNotified = false end
+    if state.status == nil then state.status = state.bootstrapped and "ACTIVE" or "PENDING" end
+    if type(state.bootstrapped) ~= "boolean" or type(state.siNotified) ~= "boolean"
+        or type(state.status) ~= "string" then
+        return nil, "INCOMPATIBLE"
+    end
+    for _, key in ipairs({"turn", "playerID", "rivalCount", "cityStateCount"}) do
+        if not ValidNumber(state[key]) then return nil, "INCOMPATIBLE" end
+    end
+    if state.bootstrapped then
+        if state.playerID < 0 or type(state.origin) ~= "table"
+            or not ValidNumber(state.origin.id)
+            or not ValidNumber(state.origin.x)
+            or not ValidNumber(state.origin.y) then
+            return nil, "INCOMPATIBLE"
+        end
+    end
+    return state
+end
+
+-- Determine how many cities each thriving rival major empire should hold for a given map.
+function M.TargetRivalCities(plotCount, majorCount)
+    local plots = tonumber(plotCount) or 2600
+    local majors = math.max(1, tonumber(majorCount) or 6)
+    local plotsPerMajor = plots / majors
+    if plotsPerMajor >= 650 then return M.RULES.rivalMaxCities end
+    if plotsPerMajor >= 420 then return 5 end
+    return M.RULES.rivalMinCities
+end
+
+-- Top 2 rival powers start at Agentic AI (Stage 2); remaining rivals at Applied AI (Stage 1).
+function M.RivalAIStage(rivalRank)
+    if (tonumber(rivalRank) or 99) <= 2 then return 2 end
+    return 1
+end
+
+-- Deterministic late-game population for thriving rival empires.
+function M.RivalCityPopulation(isCapital, cityIndex, playerID)
+    local salt = ((tonumber(playerID) or 0) * 3 + (tonumber(cityIndex) or 1) * 5) % 5
+    if isCapital then
+        return 12 + salt -- 12..16
+    end
+    return 7 + salt -- 7..11
+end
+
+function M.IsBarrenTerrain(terrainType)
+    return terrainType ~= nil and M.BARREN_TERRAINS[terrainType] ~= nil
+end
+
+-- Score fertile expansion sites for thriving rival empires (opposite of City 01's barren bias).
+function M.ScoreRivalExpansionSite(site)
+    if not site or not site.legal or site.owned or site.occupied or site.water
+        or site.impassable or site.wonder then
+        return nil
+    end
+    local spacing = site.distance or 0
+    local capDist = site.capitalDistance or 0
+    if spacing < M.RULES.minCitySpacing then return nil end
+    if capDist < M.RULES.rivalMinExpansionDist or capDist > M.RULES.rivalMaxExpansionDist then
+        return nil
+    end
+    local barrenPenalty = M.IsBarrenTerrain(site.terrain) and -35 or 0
+    local landmassBonus = site.sameArea ~= false and 25 or -20
+    local waterBonus = (site.freshWater and 18 or 0) + (site.coastal and 8 or 0)
+    return (site.fertility or 0) * 14
+        + (site.adjacentFood or 0) * 4
+        + (site.resources or 0) * 12
+        + waterBonus
+        + landmassBonus
+        + barrenPenalty
+        - math.abs(capDist - 6) * 3
+end
+
+function M.ChooseRivalSite(sites)
+    local best, bestScore
+    for _, site in ipairs(sites or {}) do
+        local score = M.ScoreRivalExpansionSite(site)
+        if score and (not best or score > bestScore
+            or (score == bestScore and (site.index or 0) < (best.index or 0))) then
+            best, bestScore = site, score
+        end
+    end
+    return best
+end
+
+-- Score barren, remote, unclaimed founding sites for City 01 across four graceful fallback tiers.
+-- Tier 1: Barren terrain (Desert/Snow/Tundra), >= 6 tiles from all cities, >= 6 buildable land neighbors.
+-- Tier 2: Barren terrain, >= 4 tiles from all cities, >= 4 buildable land neighbors.
+-- Tier 3: Any remote low-fertility land tile, >= 4 tiles from all cities, >= 4 buildable land neighbors.
+-- Tier 4: Any legal unclaimed land tile >= 4 tiles from all cities.
+function M.ScoreBarrenSite(site, tier)
+    if not site or not site.legal or site.owned or site.occupied or site.water
+        or site.impassable or site.wonder then
+        return nil
+    end
+    local dist = site.distance or 0
+    local buildable = site.buildableLand or 0
+    local barrenBonus = M.BARREN_TERRAINS[site.terrain] or 0
+    tier = tier or 1
+    if tier == 1 then
+        if barrenBonus <= 0 or dist < M.RULES.preferredBarrenDistance
+            or buildable < M.RULES.preferredBuildableNeighbors then
+            return nil
+        end
+    elseif tier == 2 then
+        if barrenBonus <= 0 or dist < M.RULES.minCitySpacing
+            or buildable < M.RULES.minBuildableNeighbors then
+            return nil
+        end
+    elseif tier == 3 then
+        if dist < M.RULES.minCitySpacing or buildable < M.RULES.minBuildableNeighbors then
+            return nil
+        end
+    else
+        if dist < M.RULES.minCitySpacing then return nil end
+    end
+    return barrenBonus
+        + math.min(18, dist) * 6
+        + math.min(10, buildable) * 3
+        - (site.fertility or 0) * 10
+        - (site.adjacentFood or 0) * 3
+        - (site.resources or 0) * 8
+end
+
+function M.ChooseBarrenSite(sites)
+    for tier = 1, 4 do
+        local best, bestScore
+        for _, site in ipairs(sites or {}) do
+            local score = M.ScoreBarrenSite(site, tier)
+            if score and (not best or score > bestScore
+                or (score == bestScore and (site.index or 0) < (best.index or 0))) then
+                best, bestScore = site, score
+            end
+        end
+        if best then return best, tier end
+    end
+    return nil, 0
+end
+
+-- Build City 01's starting AI 2027 program state: AGI (Stage 3) with pre-AGI software chain complete.
+function M.BuildCity01CoreState(origin)
+    local state = Core.NewState()
+    state.stage = Core.STAGES.AGI
+    state.control = 70
+    state.trust = 65
+    state.exposure = 15
+    state.mode = "SUPERVISED"
+    state.crisis = "NONE"
+    state.lab = origin and Copy(origin) or nil
+    state.breakthroughs = {
+        LLM = true,
+        REASONING = true,
+        LONG_AGENTS = true,
+        SOFTWARE_FACTORY = true,
+    }
+    state.status = "NEEDS_SI"
+    state.message = "AGI"
+    return state
+end
+
+-- Build a thriving rival empire's starting AI 2027 program state (Stage 1 or Stage 2).
+function M.BuildRivalCoreState(stage, labCity)
+    local clamped = (stage and stage >= 2) and Core.STAGES.AGENTIC or Core.STAGES.AI
+    local state = Core.NewState()
+    state.stage = clamped
+    state.control = 65
+    state.trust = 60
+    state.exposure = clamped == Core.STAGES.AGENTIC and 12 or 5
+    state.mode = "SUPERVISED"
+    state.crisis = "NONE"
+    state.lab = labCity and Copy(labCity) or nil
+    state.breakthroughs = clamped == Core.STAGES.AGENTIC
+        and {LLM = true, REASONING = true} or {LLM = true}
+    state.status = clamped == Core.STAGES.AGENTIC and "NEEDS_AGI" or "NEEDS_AGENTIC"
+    return state
+end
+
+-- City 01 unlocks War Foundries (and the Zero One Archon) once it reaches Superintelligence (Stage 4)
+-- while its founding core remains owned and powered.
+function M.WarFoundryAllowed(modeState, coreState, originOwned, originPowered, cityPowered)
+    if not modeState or not modeState.bootstrapped or not coreState then return false end
+    return coreState.stage >= Core.STAGES.SI and originOwned == true
+        and originPowered == true and cityPowered == true
+end
+
+-- Record initial world bootstrap idempotently.
+function M.RecordBootstrap(saved, playerID, origin, turn, rivalCount, cityStateCount)
+    local state, failure = M.Normalize(saved)
+    if not state then return nil, false, failure end
+    if state.bootstrapped then return state, false, "ALREADY_BOOTSTRAPPED" end
+    if not ValidNumber(playerID) or playerID < 0 or type(origin) ~= "table"
+        or not ValidNumber(origin.id) or not ValidNumber(origin.x) or not ValidNumber(origin.y) then
+        return state, false, "INVALID_ORIGIN"
+    end
+    state.bootstrapped = true
+    state.playerID = playerID
+    state.origin = Copy(origin)
+    state.turn = tonumber(turn) or 0
+    state.rivalCount = math.max(0, math.floor(tonumber(rivalCount) or 0))
+    state.cityStateCount = math.max(0, math.floor(tonumber(cityStateCount) or 0))
+    state.status = "ACTIVE"
+    return state, true, "BOOTSTRAPPED"
+end
+
+return M

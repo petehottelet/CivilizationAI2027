@@ -5,7 +5,8 @@ include("Ai2027Planner")
 if not A27Core then include("Ai2027Core") end
 
 local P = A27Planner
-A27Autopilot = {planned = {}, failures = 0, budgetTurn = -1, spentThisTurn = 0, lastTreasury = nil}
+A27Autopilot = {planned = {}, failures = 0, budgetTurn = -1, spentThisTurn = 0,
+    ordersThisTurn = 0, purchasesThisTurn = 0, lastTreasury = nil, lastSummary = nil}
 local Autopilot = A27Autopilot
 local YIELD_KEYS = {
     YIELD_FOOD = "FOOD", YIELD_PRODUCTION = "PRODUCTION", YIELD_GOLD = "GOLD",
@@ -292,6 +293,7 @@ local function Order(city, item, current)
         return false
     end
     CityManager.RequestOperation(city, CityOperationTypes.BUILD, parameters)
+    Autopilot.ordersThisTurn = (Autopilot.ordersThisTurn or 0) + 1
     return true
 end
 
@@ -315,6 +317,7 @@ local function Purchase(player, city, item, budget)
         if budget and cost and cost > 0 then
             budget.gold = math.max(0, budget.gold - cost)
             Autopilot.spentThisTurn = Autopilot.spentThisTurn + cost
+            Autopilot.purchasesThisTurn = (Autopilot.purchasesThisTurn or 0) + 1
         end
         return true
     end
@@ -354,6 +357,7 @@ local function BuyTile(player, city, budget)
         if budget and choice.cost and choice.cost > 0 then
             budget.gold = math.max(0, budget.gold - choice.cost)
             Autopilot.spentThisTurn = Autopilot.spentThisTurn + choice.cost
+            Autopilot.purchasesThisTurn = (Autopilot.purchasesThisTurn or 0) + 1
         end
     end
 end
@@ -399,6 +403,8 @@ function Autopilot.Run()
     if turn ~= Autopilot.budgetTurn or treasury ~= Autopilot.lastTreasury then
         Autopilot.budgetTurn = turn
         Autopilot.spentThisTurn = 0
+        Autopilot.ordersThisTurn = 0
+        Autopilot.purchasesThisTurn = 0
         Autopilot.lastTreasury = treasury
     end
     local budget = {gold = math.max(0, treasury - Autopilot.spentThisTurn)}
@@ -413,6 +419,14 @@ function Autopilot.Run()
                 print("AI 2027 autopilot: " .. tostring(failure))
             end
         end
+    end
+    if Autopilot.ordersThisTurn > 0 or Autopilot.purchasesThisTurn > 0 or Autopilot.spentThisTurn > 0 then
+        Autopilot.lastSummary = {
+            turn = turn,
+            spent = Autopilot.spentThisTurn,
+            orders = Autopilot.ordersThisTurn,
+            purchases = Autopilot.purchasesThisTurn,
+        }
     end
 end
 

@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027PatrolPanel">
-    <Grid ID="PatrolPanel" Anchor="R,B" Offset="380,18" Size="304,126"
-          Style="GridPanel" ConsumeMouse="1" Hidden="1">
-        <Label ID="PatrolTitle" Anchor="C,T" Offset="0,12" Style="FontFlair18"
+    <!-- Docked cleanly above bottom-right UnitPanel with unified EventPopupFrame chrome. -->
+    <Grid ID="PatrolPanel" Anchor="R,B" Offset="18,248" Size="304,132"
+          Style="EventPopupFrame" ConsumeMouse="1" Hidden="1">
+        <Label ID="PatrolTitle" Anchor="L,T" Offset="18,12" Style="FontFlair18"
                String="LOC_A27_PATROL_TITLE"/>
-        <Label ID="PatrolStatus" Anchor="C,T" Offset="0,39" Style="FontNormal14"
-               WrapWidth="276"/>
-        <GridButton ID="PatrolToggle" Anchor="C,B" Offset="0,12" Size="272,34"
-                    Style="TabButton" String="LOC_A27_PATROL_START"/>
+        <GridButton ID="PatrolCollapse" Anchor="R,T" Offset="12,10" Size="28,24"
+                    Style="TabButton" String="LOC_A27_MINIMIZE_GLYPH"/>
+        <Stack ID="PatrolBody" Anchor="L,T" Offset="16,42" Size="272,0" StackGrowth="Bottom" Padding="10">
+            <Label ID="PatrolStatus" Style="FontNormal14" WrapWidth="272"/>
+            <GridButton ID="PatrolToggle" Size="272,34"
+                        Style="TabButton" String="LOC_A27_PATROL_START"/>
+        </Stack>
     </Grid>
 </Context>

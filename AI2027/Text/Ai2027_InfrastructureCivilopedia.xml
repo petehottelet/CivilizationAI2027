@@ -2,7 +2,7 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_DATACENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_DATACENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A Datacenter turns electricity, cooling and specialized processors into a foundation for machine intelligence. Charcoal computing halls, cyan service lights and utility yards make the district an industrial neighbor to the Campus. The district provides a site for the Datacenter Core and later AI services; the Core supplies the computing infrastructure those services require.</Text>
@@ -11,7 +11,7 @@
             <Text>Plan its location around Campuses, Industrial Zones and Rivers to benefit from adjacency. Electricity unlocks the district and Core before Computers unlocks the first AI training project. Provide sufficient Power before expanding into household services, vehicle automation or Cyberdyne manufacturing. A second powered Datacenter can recruit already-unlocked robotic units without moving the lead laboratory.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_COMPUTE_CENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_COMPUTE_CENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The Datacenter Core is the working heart of an AI program: processors, cooling and control systems housed within the Datacenter district. It produces the strategic resource Compute and supports research, automation and robotic recruitment. The first city to complete Train Applied AI becomes the lead laboratory for later capability breakthroughs.</Text>
@@ -20,7 +20,7 @@
             <Text>Keep both the district and Core intact and the Core fully powered. A Datacenter district alone does not qualify a city for AI production. Expansion spreads recruitment and service coverage across the empire, while advanced research remains anchored to the lead laboratory. Power shortages and containment breaches suspend the benefits that depend on an operational program.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CYBERDYNE_LAB_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CYBERDYNE_LAB_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Behind its reflective blue glass and pale concrete frontage, Cyberdyne develops specialized robotic weapons and the industrial processes needed to reproduce them. Constructing the first Cyberdyne Research Lab grants a lasting civilization-wide manufacturing license for its designs. Capturing someone else's laboratory does not grant that license.</Text>
@@ -29,16 +29,16 @@
             <Text>After acquiring the license, recruit unlocked Cyberdyne units in any city with a powered Datacenter. Additional laboratories improve local AI-unit production while operational, but are not required in every recruiting city. Budget for the laboratory's additional Power, Compute and Gold upkeep, and retain any Aerodrome or other requirement belonging to the unit itself.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Three broadcast towers carry the autonomous network into nearby cities. The network can use Transmission Charge to bring one of your cities into its control or subvert a rival city. The transmitter requires an autonomous host city and a Datacenter Core.</Text>
+            <Text>The Autonomy Broadcast Array's three broadcast towers carry the autonomous network into nearby cities. The network spends Transmission Charge to bring one of your cities into its control or subvert a rival city. The array requires an autonomous host city and a Datacenter Core.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Use an operational transmitter to reach eligible cities within eight tiles. A transmission takes time to arrive, allowing defenders to prepare a powered Datacenter and sufficient Control. Friendly cities join the autonomous network; foreign cities suffer subversion and Loyalty pressure rather than changing ownership immediately. Pillaging or capturing every transmitter stops new transmissions.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_RESOURCES_PAGE_RESOURCE_A27_COMPUTE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_RESOURCES_PAGE_RESOURCE_A27_COMPUTE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Compute is a stockpiled strategic resource synthesized by powered Datacenter Cores. It does not appear on map tiles and needs no mine or other resource improvement. A powered Core supplies 2 Compute per turn; Agentic AI, AGI and SI automation raise the total to 3, 4 and 6 respectively while their benefits are active. An operational Orbital Datacenter adds another 3 per turn. A Campus Research Lab in a city with a powered Datacenter Core adds 1 Compute per turn, Nanotechnology adds 1 per powered Core, and an operational Chip Terafab supplies 1 Compute per turn (or 2 with Frontier Wafers) to up to 4 powered Datacenter Core cities within 6 tiles of its Industrial Zone.</Text>
@@ -50,7 +50,7 @@
             <Text>The world-compute shares used by victory conditions measure a different quantity: the Population of operational Datacenter cities multiplied by their civilization's AI capability. Spending stockpiled Compute does not directly reduce that share. Consult AI 2027 Victories and the Intelligence report for the current victory requirements.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AI_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AI_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Applied AI turns specialized machine intelligence into a working national program. Completing this project establishes the lead laboratory and opens the first generation of robotic recruitment. Choose a city with infrastructure and enough Production to support the more demanding research that follows.</Text>
@@ -59,7 +59,7 @@
             <Text>Build and power a Datacenter Core, research Computers, then select Train Applied AI. Later robotic units can be recruited in other powered Datacenter cities, but the next capability breakthroughs depend on the lead laboratory. Restore Control after training and keep a reserve of Power available for new services.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AGENTIC_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AGENTIC_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Agentic AI extends useful automation from individual responses to sustained assignments. Independent planning supports a second generation of military machines, reconnaissance systems and unmanned submarines. Its greater autonomy also increases the burden on oversight.</Text>
@@ -68,7 +68,7 @@
             <Text>Continue from Applied AI after Telecommunications at the powered lead laboratory. The new capability does not waive each unit's other requirements: aircraft still need suitable technology and bases, and submarines need coastal recruitment infrastructure. Use the unit's Civilopedia page for its complete recruitment guidance.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AGI_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AGI_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>General Intelligence brings a broader range of research and administrative tasks within reach of the AI program. It enables stronger automation, advanced robotic forces and new institutions, including the Public Charter and Delegated Administration. Cyberdyne designs require a separately constructed Cyberdyne Research Lab to establish their license.</Text>
@@ -77,7 +77,7 @@
             <Text>Complete Agentic AI and Robotics before starting at the powered lead laboratory. Review Control and Exposure before taking the next step: powerful automation creates new responsibilities as well as new yields. AGI also opens the Long Accord path, which pursues verified cooperation without advancing to Superintelligence.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_SI_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_SI_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Superintelligence is the final capability stage of the AI program. It supports the strongest automation and robotic forces, including the R3X Siege Battery, Overseer, ADI Swarm and SI variants. The stage provides an opportunity to pursue four of the five AI victories, but research completion alone does not win the game.</Text>
@@ -86,7 +86,7 @@
             <Text>Research Advanced AI and complete General Intelligence before training at the powered lead laboratory. Prepare for the additional Control cost and Exposure. Unit-specific technology and infrastructure requirements still apply. Long Accord members suspend SI training; remaining at AGI is part of that victory's commitment.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DEVELOP_LLM_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DEVELOP_LLM_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Large language models provide a foundation for systems that interpret and produce language, code and other structured information. This optional research project recognizes that foundation with the Attention is All You Need Historic Moment.</Text>
@@ -95,7 +95,7 @@
             <Text>Complete it after Computers at an intact, powered Datacenter, even before Applied AI. It begins the optional research sequence leading through reasoning models, long-running agents and software factories. It does not replace Train Applied AI or independently advance the capability stage.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_REASONING_MODELS_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_REASONING_MODELS_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Reasoning models devote additional computation to working through a problem and checking intermediate results. Their value comes from more deliberate processing, while verification remains necessary. The project awards the Let It Think Historic Moment.</Text>
@@ -104,7 +104,7 @@
             <Text>Develop Large Language Models and reach Applied AI before beginning at the powered lead laboratory. This is optional research on the route to long-running agents, not a substitute for Train Agentic AI. Its completion preserves the existing capability stage.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LONG_AGENTS_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LONG_AGENTS_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Long-running agents carry assignments across interruptions, preserve their progress and resume unfinished work. That persistence makes extended research and engineering tasks possible. The project marks this development with The Long Run Historic Moment.</Text>
@@ -113,7 +113,7 @@
             <Text>Reach Agentic AI and complete Introduce Reasoning Models before beginning at the powered lead laboratory. Deploying these agents does not grant authority over a city; Grant Autonomy is a separate political choice. The next optional research step is Establish a Software Factory.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SOFTWARE_FACTORY_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SOFTWARE_FACTORY_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A software factory organizes agents into an implementation, testing and maintenance pipeline under human review. It turns isolated automated tasks into a repeatable engineering process. Completion awards The Software Factory Historic Moment.</Text>
@@ -122,43 +122,43 @@
             <Text>Complete Deploy Long-Running Agents and reach Agentic AI before starting at the powered lead laboratory. This project prepares the optional path toward Demonstrate Recursive Self-Improvement. The factory itself does not advance AI capability or grant additional city yields.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RECURSIVE_IMPROVEMENT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RECURSIVE_IMPROVEMENT_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Recursive Self-Improvement closes a research loop in which an AI system contributes to the design and verification of its successors. The mirror reflecting increasingly sophisticated intelligence cores represents a verified cycle of self-improvement, rewarded by The Intelligence Explosion Historic Moment and stronger Science and Production in operational Datacenter cities.</Text>
+            <Text>Recursive Self-Improvement closes a research loop in which an AI system contributes to the design and verification of its successors. A verified cycle of self-improvement earns The Intelligence Explosion Historic Moment and stronger Science and Production in operational Datacenter cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RECURSIVE_IMPROVEMENT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Reach General Intelligence and complete Establish a Software Factory before making this investment. Its city bonuses depend on an operational lead laboratory, intact powered Datacenter Cores and no active breach, and are suspended during Long Accord membership. Develop Superintelligence remains a separate project; victory proof periods and ending requirements remain unchanged.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RESOLVE_NAVIER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RESOLVE_NAVIER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>This optional mathematical research seeks a verified resolution of the Navier-Stokes existence and smoothness problem. A numerical simulation of fluid motion is not sufficient: the project includes independent checking of the mathematical result.</Text>
+            <Text>This optional mathematical research seeks a verified resolution of the Navier&#x2013;Stokes existence and smoothness problem. A numerical simulation of fluid motion is not sufficient: the project includes independent checking of the mathematical result.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RESOLVE_NAVIER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Pursue the project after General Intelligence at an operational, powered lead laboratory with no active breach. Each civilization can complete its own verification once, with a larger Era Score award for the world first. This achievement does not replace a capability-training project.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SOLVE_RIEMANN_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SOLVE_RIEMANN_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>The Riemann Hypothesis links the zeros of the zeta function with the distribution of prime numbers. This fictional breakthrough requires a proof and independent mathematical verification; checking a large collection of individual zeros is not enough. The chalkboard and proof manuscript represent that work.</Text>
+            <Text>The Riemann Hypothesis links the zeros of the zeta function with the distribution of prime numbers. This breakthrough requires a formal proof and independent mathematical verification; checking individual zeros is not enough.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SOLVE_RIEMANN_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>After General Intelligence and Robotics, commit Production at the operational lead laboratory to earn The Music of the Primes Historic Moment. Each civilization may verify the result once. It is independent of the Navier-Stokes and RSA-2048 projects and does not advance the AI capability stage.</Text>
+            <Text>After General Intelligence and Robotics, commit Production at the operational lead laboratory to earn The Music of the Primes Historic Moment. Each civilization may verify the result once. It is independent of the Navier&#x2013;Stokes and RSA-2048 projects and does not advance the AI capability stage.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_BREAK_RSA2048_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_BREAK_RSA2048_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>This fictional cryptanalytic breakthrough demonstrates a practical attack against a securely generated RSA-2048 challenge key and independently verifies the result. It defeats that cryptosystem rather than every form of encryption, earning the Encryption Broken Historic Moment.</Text>
+            <Text>This cryptanalytic breakthrough demonstrates a practical attack against a securely generated RSA-2048 challenge key and independently verifies the result. It defeats that cryptosystem rather than every form of encryption, earning the Encryption Broken Historic Moment.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_BREAK_RSA2048_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Requires General Intelligence, Robotics and an intact, powered lead laboratory without a breach. Reserve Compute as well as Production for the project. Solving the Riemann Hypothesis or the Navier-Stokes problem is not a prerequisite. Completion grants no espionage ability and does not advance AI capability.</Text>
+            <Text>Requires General Intelligence, Robotics, and an intact, powered lead laboratory without a breach. Reserve Compute as well as Production for the project. Solving the Riemann Hypothesis or the Navier&#x2013;Stokes problem is not a prerequisite. Completion grants no espionage ability and does not advance AI capability.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>An Orbital Datacenter places computing infrastructure in orbit while keeping its ground connection in a Spaceport city. The orbital platform and cyan-ringed ground uplink form a single service: useful output requires the host city's intact, powered Datacenter and no active breach. The completed platform remains visible during a temporary outage, but its benefits pause.</Text>
@@ -167,7 +167,7 @@
             <Text>Research Satellites, launch an Earth Satellite and provide both a Spaceport and a powered Datacenter before launch. The completed orbital addition floats above the Datacenter district on the same tile. Each city can support one installation, with three per civilization. Keep the ground station online to receive local Science and Compute and the empire's non-stacking training bonus. Additional stations increase local output but do not multiply that training bonus.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>An Orbital Proof Relay places high-bandwidth telemetry and cryptographic verification satellites in orbit to accelerate confirmation of a civilization's AI victory proof. Unlocked by Offworld Mission and launched from an intact Spaceport, up to three relays may be completed while any AI ending is enabled.</Text>
@@ -176,7 +176,7 @@
             <Text>Each completed relay shortens the consecutive proof period required for your civilization's AI ending by 1 Standard turn (speed-scaled, never below 6 Standard turns; for the Long Accord, the host civilization's relays count), at the cost of +5 Exposure. Weigh the speed-up carefully against your Exposure budget, since Machines of Loving Grace requires Exposure 25 or less, Situational Awareness requires 20 or less, and containment warnings begin at 70.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>An independent safety audit examines the AI program's behavior and the institutions supervising it. It strengthens Control and Trust while reducing Exposure, though rapid back-to-back audits remove less Exposure until the program has time to recover between reviews.</Text>
@@ -185,7 +185,7 @@
             <Text>Begin at the lead laboratory. During a containment warning, restore the required Control and Exposure before the deadline shown in Intelligence. An audit can improve the meters but cannot resolve an active breach; that requires Emergency Containment. Schedule audits before a warning becomes an emergency.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PUBLIC_DEPLOYMENT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PUBLIC_DEPLOYMENT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Public Intelligence Services turn an AI program's capabilities into everyday food, production, culture, housing and amenities. Deployment is local: each participating city needs its own powered Datacenter to sustain the benefits.</Text>
@@ -194,7 +194,7 @@
             <Text>Prioritize populous cities when building coverage for Machines of Loving Grace, while meeting its minimum number of qualifying cities. From Agentic AI onward, public services also prevent automation displacement in powered automated cities from eroding Trust. Power loss or a breach suspends services and can break the victory proof. The Public Charter is a separate requirement. Repeating deployment at an existing location improves Trust without creating a second service installation.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONTAINMENT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONTAINMENT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Emergency Containment restores supervision when an AI program enters a warning or breach. It ends the crisis, improves safety and allows infrastructure-dependent benefits to resume once their operating requirements are met.</Text>
@@ -203,7 +203,7 @@
             <Text>Use this project to resolve an active breach; Independent Safety Audit alone cannot do so. Containment restarts the Machines of Loving Grace proof period. After recovery, maintain Control, reduce Exposure and restore any damaged or unpowered Datacenters before relying on the program's services again.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RELOCATE_LAB_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RELOCATE_LAB_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Reconstituting the lead laboratory moves the center of the AI program to another Datacenter without discarding the civilization's research. It provides a route to recovery when the former laboratory is captured or destroyed.</Text>
@@ -212,7 +212,7 @@
             <Text>Choose a defensible city with reliable Power and enough Production for later research. Relocation costs Control and restarts the Machines of Loving Grace proof period. Ordinary robotic recruitment already works in other powered Datacenter cities, so moving the lead laboratory is not necessary merely to train units elsewhere.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CHARTER_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CHARTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The Public Charter establishes independent oversight, rights of appeal and a mandate to share the benefits of machine intelligence. It is an institutional commitment rather than another increase in computational capability.</Text>
@@ -221,7 +221,7 @@
             <Text>After General Intelligence, adopt the charter to improve Trust and satisfy one requirement of Machines of Loving Grace. Public services must still be deployed in individual cities, and the full victory proof requires the remaining safety, coverage and infrastructure conditions. The charter can be adopted once per civilization.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DELEGATE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DELEGATE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Delegated Administration assigns more of the empire's routine administration to the AI program. Operational Datacenters gain additional yields, but reduced human oversight steadily lowers Control and raises Exposure.</Text>
@@ -230,7 +230,7 @@
             <Text>Use the additional output only while you can support the safety burden. Check the Intelligence report and schedule audits before reaching a warning. Restore Supervised Administration ends the additional yields and reverses the ordinary safety trend. Delegation is separate from Grant Autonomy, which gives the network control of city decisions.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_OVERSIGHT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_OVERSIGHT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Supervised Administration returns routine AI decisions to human oversight. It ends the extra yields from delegation while allowing Control to recover and Exposure to decline over time.</Text>
@@ -239,7 +239,7 @@
             <Text>Restore supervision when the gains from delegation no longer justify its safety pressure. An existing breach does not disappear with this administrative change: complete Emergency Containment to resolve it. City autonomy is a separate arrangement and is ended through Pull the Plug while that option remains available.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_GRANT_AUTONOMY_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_GRANT_AUTONOMY_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Grant Autonomy authorizes the AI to manage the lead laboratory's city, including production, purchases and tiles. The city remains in the empire, while the network follows the Directive selected in the Intelligence report and gains influence as it develops.</Text>
@@ -248,7 +248,7 @@
             <Text>Powered autonomous Datacenter cities support network growth and tier benefits. Expansion brings stronger demands for authority, and an active autonomous network prevents Machines of Loving Grace. Review The Velvet Cage guide before committing to the AI-led path. Pull the Plug can reverse autonomy before control is ceded.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SHUTDOWN_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SHUTDOWN_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Pull the Plug returns an autonomous city to human control. The network does not cancel the project, preserving a human means of ending its authority while shutdown remains available.</Text>
@@ -257,25 +257,25 @@
             <Text>Shutting down a city costs Trust and reduces network Influence. Completing the project in the network's origin city permanently ends the AI-led path; in a revolting city it removes the network's Loyalty penalty. After ceding control, this option is unavailable, so consider the decision before accepting that demand.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SECURE_COMPUTE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SECURE_COMPUTE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A secured compute site combines a working Datacenter with the safeguards needed for a national AI program. The project improves local Production while the site qualifies and makes it eligible to support Situational Awareness.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SECURE_COMPUTE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Secure sites in several cities instead of concentrating every investment at the lead laboratory. The victory requires three qualifying sites as well as a National AI Mandate and the remaining safety and compute conditions. Captured, damaged or unpowered sites cannot sustain the proof; maintain their infrastructure throughout it.</Text>
+            <Text>Secure sites in at least 3 cities instead of concentrating every investment at the lead laboratory. Situational Awareness requires 3 qualifying sites as well as a National AI Mandate and the remaining safety and compute conditions. Captured, damaged, or unpowered sites cannot sustain the proof; maintain their infrastructure throughout it.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_NATIONAL_MANDATE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_NATIONAL_MANDATE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The National AI Mandate places the AI program within a coordinated national strategy. Situational Awareness requires that strategy to produce a sustained lead in operational compute while preserving strong human control.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_NATIONAL_MANDATE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Complete the mandate at the lead laboratory, secure Datacenters in several cities and advance to SI. Grow the populations served by those centers to improve your world-compute share. Rival teammates combine their compute for the comparison, so a lead over each individual rival may still be insufficient.</Text>
+            <Text>Complete the mandate at the lead laboratory, secure Datacenters in at least 3 cities, and advance to SI. Grow the populations served by those centers to improve your world-compute share. Rival teammates combine their compute for the comparison, so a lead over each individual rival may still be insufficient.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_COMPUTE_EXCHANGE_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_COMPUTE_EXCHANGE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>A Compute Exchange offers willing foreign civilizations access to an operating AI supplier. Clients receive production and research benefits in their powered Datacenters in return for payments, creating the relationships needed for The Intelligence Curse.</Text>
@@ -284,7 +284,7 @@
             <Text>Client agreements are voluntary and can be cancelled. Establish them early enough to mature, maintain the provider's program and watch the foreign population covered by eligible clients. Opening the exchange does not itself satisfy the victory: SI, human control, mature relationships and a sustained proof are still required.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ACCORD_SECRETARIAT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ACCORD_SECRETARIAT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The Long Accord creates an international agreement to remain at General Intelligence while developing verifiable alignment. Members accept inspections, suspend frontier development and contribute to a shared safety program instead of competing to reach SI first.</Text>
@@ -293,7 +293,7 @@
             <Text>Convene the accord to become its first inspected signatory, then recruit partners and keep verification current. SI training and Recursive Self-Improvement are suspended during membership. Any member may withdraw; the coalition must retain enough verified compute and shared research throughout its victory proof.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_OPEN_INSPECTION_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_OPEN_INSPECTION_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Open Compute Inspection renews confidence that an Accord member is honoring its commitments. Verification has a limited duration, making continued access and functioning infrastructure part of the agreement.</Text>
@@ -302,7 +302,7 @@
             <Text>Renew inspection before the window shown in Intelligence expires. Power loss, war, withdrawal or frontier development can invalidate coalition proof even if an inspection was recently completed. Verifiable Alignment Research also renews inspection while adding a shared safety proof, subject to each member's contribution limit.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_VERIFIABLE_ALIGNMENT_CHAPTER_HISTORY_TITLE" Language="en_US">
-            <Text>Background and strategy</Text>
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_VERIFIABLE_ALIGNMENT_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>Verifiable Alignment Research adds evidence that the Accord's systems can be supervised and constrained. Its safety proofs are shared across the coalition, so cooperation is part of the victory requirement rather than an optional source of bonuses.</Text>
