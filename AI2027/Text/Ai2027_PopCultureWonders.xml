@@ -57,7 +57,7 @@
 
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_NAME" Language="en_US"><Text>Replicant Theme Park</Text></Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_DESCRIPTION" Language="en_US">
-            <Text>Replicant hosts run a frontier town where guests step into the story. Provides +6 [ICON_Gold] Gold, +4 [ICON_Culture] Culture and +3 [ICON_Amenities] Amenities in this city, and +10% empire [ICON_Tourism] Tourism.[NEWLINE][NEWLINE]Returning Serial grants an additional +10% empire [ICON_Tourism] Tourism while Synthetic Cinema operates in this city. With the Three Laws Protocol active, the park adds +1 Trust per Standard turn outside a breach (combined passive Trust bonuses cap at +2). Must be built on flat Desert or Plains adjacent to an Entertainment Complex.</Text>
+            <Text>Replicant hosts run a frontier town where guests step into the story. Provides +6 [ICON_Gold] Gold, +4 [ICON_Culture] Culture, and +3 [ICON_Amenities] Amenities in this city, and +10% empire [ICON_Tourism] Tourism.[NEWLINE][NEWLINE]Returning Serial grants an additional +10% empire [ICON_Tourism] Tourism while Synthetic Cinema operates in this city. With the Three Laws Protocol active, the park adds +1 Trust per Standard turn outside a breach (combined passive Trust bonuses cap at +2). Must be built on flat Desert or Plains adjacent to an Entertainment Complex.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_QUOTE" Language="en_US">
             <Text>"You left your coat on the noon coach last summer. Shall I tell you what happened after you left?"[NEWLINE]— Mae Bell, replicant station agent</Text>
@@ -67,6 +67,9 @@
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY_DESCRIPTION" Language="en_US">
             <Text>An operating Synthetic Cinema in the park city turns its hosts' continuing stories into a serial, granting +10% empire [ICON_Tourism] Tourism.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_EDEN_BIOSPHERE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_EDEN_BIOSPHERE_CHAPTER_HISTORY_PARA_1" Language="en_US">
             <Text>The noon coach arrives with a broken axle and a mailbag one letter short. At the depot, Mae Bell asks a guest to help sort the mail. Across the square the saloon pianist knows who took the letter, but he owes the blacksmith a favor. By supper, one visitor has solved a mystery and another has married into it. Behind the depot, technicians service the hosts under a strip of blue light.</Text>
