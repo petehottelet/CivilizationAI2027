@@ -16,8 +16,10 @@ INSERT INTO AiLists (ListType, LeaderType, System) VALUES
 
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorDistricts', 'DISTRICT_A27_DATACENTER', 1, 80),
+('A27_MajorDistricts', 'DISTRICT_INDUSTRIAL_ZONE', 1, 50),
 ('A27_MajorDistricts', 'DISTRICT_SPACEPORT', 1, 35),
 ('A27_MajorBuildings', 'BUILDING_A27_COMPUTE_CENTER', 1, 90),
+('A27_MajorBuildings', 'BUILDING_FACTORY', 1, 55),
 ('A27_MajorBuildings', 'BUILDING_A27_VR_SIMULACRUM', 1, 40),
 ('A27_MajorBuildings', 'BUILDING_A27_CYBERDYNE_LAB', 1, 50),
 ('A27_MajorProjects', 'PROJECT_A27_TRAIN_AI', 1, 100),

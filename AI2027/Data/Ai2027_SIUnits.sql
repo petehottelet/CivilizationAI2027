@@ -93,13 +93,15 @@ SELECT
     u.CanEarnExperience
 FROM A27_SITemplates t JOIN Units u ON u.UnitType=t.BaseType;
 
+-- SI combat units cannot merge into Corps/Armies (matching Giant Death Robots)
+-- so late-game engagements stay contestable rather than routine one-hit kills.
 INSERT INTO Units_XP2
     (UnitType, ResourceCost, ResourceMaintenanceType, ResourceMaintenanceAmount,
      TourismBomb, CanEarnExperience, TourismBombPossible, CanFormMilitaryFormation,
      MajorCivOnly, CanCauseDisasters, CanSacrificeUnits)
 SELECT t.UnitType, u.ResourceCost + 5, u.ResourceMaintenanceType,
        u.ResourceMaintenanceAmount, u.TourismBomb, u.CanEarnExperience,
-       u.TourismBombPossible, u.CanFormMilitaryFormation, u.MajorCivOnly,
+       u.TourismBombPossible, 0, u.MajorCivOnly,
        u.CanCauseDisasters, u.CanSacrificeUnits
 FROM A27_SITemplates t JOIN Units_XP2 u ON u.UnitType=t.BaseType;
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <!-- Asimov's Three Laws Protocol -->
+        <Row Tag="LOC_PROJECT_A27_THREE_LAWS_NAME" Language="en_US"><Text>Asimov's Three Laws Protocol</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_THREE_LAWS_SHORT_NAME" Language="en_US"><Text>Three Laws Protocol</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_THREE_LAWS_DESCRIPTION" Language="en_US">
+            <Text>Toggle strict human-safety governors across your autonomous fleet. Requires Applied AI and a powered lead laboratory. While active, grants +1 Trust and trims 1 Exposure per Standard turn (combined passive Trust bonuses from Three Laws, Universal Basic Compute and The Eden Biosphere cap at +2 per Standard turn), while robotic combat units suffer -3 Combat Strength from mandatory collateral-restraint locks. Complete this project again to repeal the protocol.</Text>
+        </Row>
+        <Row Tag="LOC_A27_THREE_LAWS_ACTIVE_DESCRIPTION" Language="en_US">
+            <Text>Asimov's Three Laws Protocol active: +1 Trust and -1 Exposure per Standard turn; robotic combat units receive -3 Combat Strength.</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_THREE_LAWS_RESTRAINT_NAME" Language="en_US"><Text>Three Laws Restraint</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_THREE_LAWS_RESTRAINT_DESCRIPTION" Language="en_US"><Text>-3 Combat Strength while Asimov's Three Laws Protocol is enacted.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_THREE_LAWS_RESTRAINT_PREVIEW" Language="en_US"><Text>-3 Combat Strength from Asimov's Three Laws Protocol</Text></Row>
+        <Row Tag="LOC_A27_EVENT_THREE_LAWS_ENABLED" Language="en_US"><Text>Asimov's Three Laws Protocol enacted: robotic combat units accept -3 Combat Strength while Trust rises and Exposure cools.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_THREE_LAWS_REPEALED" Language="en_US"><Text>Asimov's Three Laws Protocol repealed: robotic combat limiters lifted.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_THREE_LAWS_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Modeled on Isaac Asimov's classic fictional ethics rules, the Three Laws Protocol embeds conservative human-safety interlocks directly into military and civic robotics firmware. Citizens trust machines that visibly hesitate before risking bystanders, though commanders feel the constraint on the battlefield.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_THREE_LAWS_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Costs 200 Production at Standard speed in your lead laboratory after Applied AI. Running it toggles the protocol on or off: while active, your program gains +1 Trust and -1 Exposure per Standard turn while robotic combat units take -3 Combat Strength.</Text>
+        </Row>
+
+        <!-- Dead Internet Protocol -->
+        <Row Tag="LOC_PROJECT_A27_DEAD_INTERNET_NAME" Language="en_US"><Text>Dead Internet Protocol</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_DEAD_INTERNET_SHORT_NAME" Language="en_US"><Text>Dead Internet Protocol</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_DEAD_INTERNET_DESCRIPTION" Language="en_US">
+            <Text>Toggle synthetic counter-messaging and bot-swarm information defenses across your national networks. Requires Agentic AI, Telecommunications and a powered lead laboratory. While active, grants +4 Loyalty per turn and +10% [ICON_Culture] Culture defense across all cities plus +2 Counterspy defense level, at the cost of -1 Trust per Standard turn. Complete this project again to shut down the bot networks.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DEAD_INTERNET_ACTIVE_DESCRIPTION" Language="en_US">
+            <Text>Dead Internet Protocol active: +4 Loyalty per turn, +10% Culture and +2 Counterspy defense across your empire; -1 Trust per Standard turn.</Text>
+        </Row>
+        <Row Tag="LOC_A27_EVENT_DEAD_INTERNET_ENABLED" Language="en_US"><Text>Dead Internet Protocol activated: synthetic networks harden Loyalty, Culture and Counterspy defenses at the cost of public Trust.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_DEAD_INTERNET_REPEALED" Language="en_US"><Text>Dead Internet Protocol dismantled: synthetic bot networks taken offline.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DEAD_INTERNET_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>When automated personas flood public channels to drown out rival propaganda and foreign cultural sway, borders become harder to subvert from outside. The price is civic cynicism: citizens soon realize half the voices online are state-run agents.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DEAD_INTERNET_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Costs 200 Production at Standard speed in your lead laboratory after Agentic AI and Telecommunications. Running it toggles the protocol on or off: while active, all cities gain +4 Loyalty per turn, +10% Culture and +2 Counterspy defense while public Trust erodes by 1 per Standard turn.</Text>
+        </Row>
+
+        <!-- Easter-Egg Historic Moments -->
+        <Row Tag="LOC_A27_MOMENT_CYBER_TRIFECTA" Language="en_US"><Text>Chrome, Bugs, and Dreams</Text></Row>
+        <Row Tag="LOC_A27_CARD_CYBER_TRIFECTA" Language="en_US"><Text>A single city houses Cyberdyne robotics, full-dive virtual worlds and a protein farm under neon rain.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_LIVE_AT_ZERO_ONE" Language="en_US"><Text>Live at Zero One</Text></Row>
+        <Row Tag="LOC_A27_CARD_LIVE_AT_ZERO_ONE" Language="en_US"><Text>2P4C projects an encore set inside City 01 as rows of machine citizens flash in rhythm.</Text></Row>
+
+        <!-- Intelligence Report trend and modifier disclosures -->
+        <Row Tag="LOC_A27_TREND_THREE_LAWS" Language="en_US"><Text>Asimov's Three Laws Protocol active: +1 Trust and -1 Exposure per Standard turn (-3 robot Combat Strength).</Text></Row>
+        <Row Tag="LOC_A27_TREND_DEAD_INTERNET" Language="en_US"><Text>Dead Internet Protocol active: -1 Trust per Standard turn (+4 Loyalty, +10% Culture and +2 Counterspy defense).</Text></Row>
+        <Row Tag="LOC_A27_TREND_NEURAL_LINK" Language="en_US"><Text>Neural Link Clinics: +{1_Exposure} Exposure per Standard turn.</Text></Row>
+        <Row Tag="LOC_A27_TREND_PAPERCLIP" Language="en_US"><Text>Paperclip Stress Test verified: -1 Exposure pressure per Standard turn; Audit strain recovers every 3 turns.</Text></Row>
+        <Row Tag="LOC_A27_TREND_UBC" Language="en_US"><Text>Universal Basic Compute active: +1 Trust per Standard turn and +2 Amenities per city.</Text></Row>
+        <Row Tag="LOC_A27_TREND_EDEN" Language="en_US"><Text>The Eden Biosphere active: +1 Trust per Standard turn under Supervised Administration or The Long Accord.</Text></Row>
+        <Row Tag="LOC_A27_TREND_PASSIVE_TRUST_CAP" Language="en_US"><Text>Combined passive Trust bonuses are capped at +{1_Cap} per Standard turn.</Text></Row>
+        <Row Tag="LOC_A27_TREND_SVALBARD" Language="en_US"><Text>The Svalbard Digital Vault protects your lead laboratory: relocation costs -2 Control and preserves half of validation hold.</Text></Row>
+    </LocalizedText>
+</GameData>

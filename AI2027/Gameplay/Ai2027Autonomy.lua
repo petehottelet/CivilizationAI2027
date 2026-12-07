@@ -137,7 +137,7 @@ function A.CanProject(state, main, projectType, context)
         if state.phase ~= "NONE" then return false, "AUTONOMY_ALREADY_DECIDED" end
         if (main.stage or 0) < A.AGI_STAGE then return false, "NEEDS_AGI" end
         local lab = main.lab
-        if not lab or lab.id ~= city.id or lab.x ~= city.x or lab.y ~= city.y then
+        if not completed and (not lab or lab.id ~= city.id or lab.x ~= city.x or lab.y ~= city.y) then
             return false, "NEEDS_LEAD_LAB"
         end
         if not completed then
@@ -160,7 +160,7 @@ function A.ApplyProject(saved, main, projectType, context)
     if not allowed then return state, false, reason, {} end
     local turn, city = context.turn or 0, context.city
     if state.seenTurn ~= turn then state.seenTurn, state.seenProjects = turn, {} end
-    local eventKey = A.Key(city) .. ":" .. projectType
+    local eventKey = (A.Key(city) or "") .. ":" .. projectType
     if state.seenProjects[eventKey] then return state, false, "DUPLICATE_EVENT", {} end
     state.seenProjects[eventKey] = true
     local effects = {}
@@ -307,6 +307,13 @@ local function Candidates(state, context)
     return best
 end
 
+local function AddNotify(effects, owner, message)
+    local entry = {owner = owner, message = message}
+    effects.notify = entry
+    effects.notifications = effects.notifications or {}
+    effects.notifications[#effects.notifications + 1] = entry
+end
+
 local function ResolveInfection(state, context, turn, effects)
     local infection = state.infection
     state.infection = nil
@@ -320,13 +327,14 @@ local function ResolveInfection(state, context, turn, effects)
             if city.own then
                 state.cities[infection.key] = city.id
                 Message(state, "INFECTED_OWN", turn)
-            elseif city.center and city.powered and (city.ownerControl or 0) >= A.RULES.resistControl then
+            elseif city.center and city.powered
+                and ((city.ownerControl or 0) >= A.RULES.resistControl or city.baselineBureau) then
                 Message(state, "INFECTION_RESISTED", turn)
-                effects.notify = {owner = city.owner, message = "INFECTION_REPELLED"}
+                AddNotify(effects, city.owner, "INFECTION_REPELLED")
             else
                 state.infiltrated[infection.key] = {owner = city.owner, id = city.id}
                 Message(state, "INFECTED_FOREIGN", turn)
-                effects.notify = {owner = city.owner, message = "CITY_INFILTRATED"}
+                AddNotify(effects, city.owner, "CITY_INFILTRATED")
             end
             return
         end
@@ -360,7 +368,7 @@ function A.Tick(saved, main, context)
             if state.phase == "ACTIVE" or state.phase == "CEDED" then state.cities[key] = owned[key] end
         elseif not live or live.id ~= record.id or live.owner ~= record.owner or live.defended then
             state.infiltrated[key] = nil
-            if live and live.defended then effects.notify = {owner = live.owner, message = "INFECTION_REPELLED"} end
+            if live and live.defended then AddNotify(effects, live.owner, "INFECTION_REPELLED") end
         end
     end
     if state.phase ~= "REVOLT" and (not state.origin or owned[A.Key(state.origin)] ~= state.origin.id) then
@@ -426,7 +434,7 @@ function A.Tick(saved, main, context)
                 due = turn + A.Scale(A.RULES.infectWarning, speed)}
             Message(state, "INFECTION_STARTED", turn)
             if not target.own then
-                effects.notify = {owner = target.owner, message = "INFECTION_INCOMING"}
+                AddNotify(effects, target.owner, "INFECTION_INCOMING")
             end
         end
     end

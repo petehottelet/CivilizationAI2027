@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <AssetObjects..ArtDefSet>
     <m_Version>
         <major>4</major>
@@ -2959,7 +2959,7 @@
                 <m_Fields>
                     <m_Values>
                         <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="SingleUnitCentered" />
+                            <m_ElementName text="Archer" />
                             <m_RootCollectionName text="UnitFormationTypes" />
                             <m_ArtDefPath text="Units.artdef" />
                             <m_CollectionIsLocked>true</m_CollectionIsLocked>
@@ -3044,11 +3044,11 @@
                                         <m_ParamName text="Count" />
                                     </Element>
                                     <Element class="AssetObjects..ArtDefReferenceValue">
-                                        <m_ElementName text="A27_a27_humanoid" />
+                                        <m_ElementName text="A27_a27_service_replicant" />
                                         <m_RootCollectionName text="UnitMemberTypes" />
-                                        <m_ArtDefPath text="Units.artdef" />
+                                        <m_ArtDefPath text="ServiceReplicant.artdef" />
                                         <m_CollectionIsLocked>true</m_CollectionIsLocked>
-                                        <m_TemplateName text="" />
+                                        <m_TemplateName text="Units" />
                                         <m_ParamName text="Type" />
                                     </Element>
                                 </m_Values>

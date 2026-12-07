@@ -3,6 +3,42 @@
 A27Strategy = {}
 local S, E, Core, Auto = A27Strategy, A27Endings, A27Core, A27Autonomy
 
+local function AccordViable(record, world)
+    if not record or not record.main or record.main.stage >= 4 then return false end
+    local totalCompute, potentialCompute = 0, 0
+    local civTeams, potentialTeams = {}, {}
+    local ownCompute = E.Compute(record)
+    for _, otherID in ipairs(world.ids) do
+        local other = world.players[otherID]
+        if other then
+            local comp = E.Compute(other)
+            totalCompute = totalCompute + comp
+            if not other.city01 and other.team ~= record.team then
+                civTeams[other.team] = true
+            end
+            local isSelf = other.id == record.id
+            local eligible = isSelf or (
+                E.HumanLed(other)
+                and (other.main and other.main.stage or 0) <= 3
+                and (other.city01 or E.Peace(record, other))
+            )
+            if eligible then
+                potentialCompute = potentialCompute + comp
+                potentialTeams[other.team] = true
+            end
+        end
+    end
+    local civTeamCount, potentialTeamCount = 0, 0
+    for _ in pairs(civTeams) do civTeamCount = civTeamCount + 1 end
+    for _ in pairs(potentialTeams) do potentialTeamCount = potentialTeamCount + 1 end
+    local requiredTeams = math.min(E.RULES.members, math.max(1, civTeamCount) + 1)
+    if potentialTeamCount < requiredTeams then return false end
+    if totalCompute > 0 and ownCompute > 0 and (potentialCompute * 100 / totalCompute) < E.RULES.accordShare then
+        return false
+    end
+    return true
+end
+
 local function RoutePossible(route, record, world)
     if not route or not world.enabled[route] then return false end
     if route == "GRACE" and Auto.IsActive(record.autonomy) then return false end
@@ -10,6 +46,7 @@ local function RoutePossible(route, record, world)
         if record.main.stage >= 4 then return false end
         local sponsor = record.ending and record.ending.sponsor or -1
         if sponsor >= 0 and not world.players[sponsor] then return false end
+        if sponsor < 0 and not AccordViable(record, world) then return false end
     end
     return true
 end
@@ -76,7 +113,9 @@ function S.Choose(record, world)
         return state
     end
     local stage = record.main and record.main.stage or 0
-    local committed = state.aiChosen == true and stage >= 3 and RoutePossible(state.route, record, world)
+    local accordStalled = state.route == "ACCORD" and (state.sponsor or -1) < 0 and not AccordViable(record, world)
+    local committed = state.aiChosen == true and stage >= 3 and not accordStalled
+        and RoutePossible(state.route, record, world)
     if committed then return state end
 
     local scores = ScoreRoutes(record, world)
@@ -117,10 +156,13 @@ function S.Diplomacy(record, world)
     end
     local rivalTeamCount = 0
     for _ in pairs(rivalTeams) do rivalTeamCount = rivalTeamCount + 1 end
-    -- Sovereignty-minded rivals boycott a near-winning exporter with a cooldown
-    -- so they do not immediately re-sign after resetting the supplier's hold.
-    local boycott = provider and route ~= "CAGE" and route ~= "CURSE"
-        and (provider.ending.holds.CURSE or 0) >= E.Scale(E.RULES.hold / 2, world.speed)
+    -- Sovereignty-minded rivals with domestic compute capacity (>= 2 powered Cores)
+    -- boycott a near-winning exporter (at 2/3 hold) with a cooldown; single-center
+    -- dependent clients stay locked in, giving Intelligence Curse a real winnable window.
+    local _, _, ownSites = E.Compute(record)
+    local boycottThreshold = E.Scale(math.ceil(E.RULES.hold * 2 / 3), world.speed)
+    local boycott = provider and route ~= "CAGE" and route ~= "CURSE" and ownSites >= 2
+        and (provider.ending.holds.CURSE or 0) >= boycottThreshold
     if provider and (boycott or not E.ContractValid(record, provider)) then
         actions[#actions + 1] = {action = "LEAVE_CONTRACT", target = boycott and "BOYCOTT" or nil}
     elseif not provider and record.gold >= E.RULES.fee * 5
@@ -128,7 +170,7 @@ function S.Diplomacy(record, world)
         local best, bestScore = nil, -1
         for _, otherID in ipairs(world.ids) do
             local other = world.players[otherID]
-            local threatened = (other.ending.holds.CURSE or 0) >= E.Scale(E.RULES.hold / 2, world.speed)
+            local threatened = ownSites >= 2 and (other.ending.holds.CURSE or 0) >= boycottThreshold
             local cooling = (boycotts[tostring(otherID)] or -1) > world.turn
             local stageAdvantage = other.main.stage > record.main.stage
                 and (route ~= "AWARENESS" or other.main.stage >= record.main.stage + 2)
@@ -141,35 +183,92 @@ function S.Diplomacy(record, world)
         end
         if best then actions[#actions + 1] = {action = "SIGN_CONTRACT", target = best} end
     end
-    if state.sponsor < 0 and record.main.stage == 3 and E.HumanLed(record)
-        and (route == "ACCORD" or route == "GRACE") then
-        local best, score = nil, -1
+    -- Join an Accord host at AGI; a solo secretariat with no partners can also fold into a larger coalition.
+    local soloHost = state.sponsor == record.id
+    if soloHost then
         for _, otherID in ipairs(world.ids) do
             local other = world.players[otherID]
-            local _, allowed = E.Action(state, "JOIN_ACCORD", otherID, world, record.id)
-            if allowed then
-                local value = other.ending.research * 100 + E.Compute(other)
-                if value > score then best, score = otherID, value end
+            if other and otherID ~= record.id and other.ending.sponsor == record.id then
+                soloHost = false
+                break
+            end
+        end
+    end
+    if (state.sponsor < 0 or soloHost) and record.main.stage == 3 and E.HumanLed(record)
+        and route == "ACCORD" then
+        local best, score = nil, -1
+        for _, otherID in ipairs(world.ids) do
+            if otherID ~= record.id then
+                local other = world.players[otherID]
+                local _, allowed = E.Action(state, "JOIN_ACCORD", otherID, world, record.id)
+                if allowed then
+                    local value = other.ending.research * 100 + E.Compute(other)
+                    local ownValue = state.research * 100 + E.Compute(record)
+                    if (not soloHost or value > ownValue) and value > score then
+                        best, score = otherID, value
+                    end
+                end
             end
         end
         if best then actions[#actions + 1] = {action = "JOIN_ACCORD", target = best} end
     end
-    -- A grace-oriented participant contributes three proofs, then resumes its
-    -- own frontier if the coalition still cannot sustain a verified slowdown.
-    if route == "GRACE" and state.sponsor >= 0 and state.research >= E.RULES.researchPerMember
-        and world.turn - state.accordTurn >= E.Scale(36, world.speed) then
+    -- Detect whether an outside rival is actively holding a victory countdown.
+    local rivalHolding = false
+    for _, otherID in ipairs(world.ids) do
+        local other = world.players[otherID]
+        if other and other.team ~= record.team and not other.city01 then
+            local graceHold = other.main and (other.main.hold or 0) or 0
+            local cageHold = other.autonomy and (other.autonomy.hold or 0) or 0
+            local holds = other.ending and other.ending.holds or {}
+            local otherSponsor = other.ending and other.ending.sponsor or -1
+            if graceHold > 0 or cageHold > 0 or (holds.AWARENESS or 0) > 0 or (holds.CURSE or 0) > 0
+                or ((holds.ACCORD or 0) > 0 and otherSponsor ~= state.sponsor) then
+                rivalHolding = true
+                break
+            end
+        end
+    end
+    -- Participants resume their own frontier if a coalition stalls, loses viability, or a rival is holding.
+    if state.sponsor >= 0 then
         local host = world.players[state.sponsor]
-        local statuses = host and E.Evaluate(host, world)
-        if host and statuses.ACCORD ~= "HOLD" then
+        local statuses, metrics
+        if host then statuses, metrics = E.Evaluate(host, world) end
+        local accordHolding = statuses and statuses.ACCORD == "HOLD"
+        local waited = world.turn - state.accordTurn >= E.Scale(24, world.speed)
+        local graceDone = route == "GRACE" and not accordHolding
+        local doomedAccord = route == "ACCORD" and waited and metrics
+            and (metrics.accordShare or 0) < 50 and not accordHolding
+        local rivalThreat = rivalHolding and not accordHolding
+        if host and (graceDone or doomedAccord or rivalThreat) then
             actions[#actions + 1] = {action = "LEAVE_ACCORD"}
         end
     end
     return actions
 end
 
+local PROJECT_COMPUTE = {
+    PROJECT_A27_TRAIN_AI = 6, PROJECT_A27_TRAIN_AGENTIC = 12,
+    PROJECT_A27_TRAIN_AGI = 20, PROJECT_A27_TRAIN_SI = 35,
+    PROJECT_A27_GRANT_AUTONOMY = 15, PROJECT_A27_NATIONAL_MANDATE = 15,
+    PROJECT_A27_COMPUTE_EXCHANGE = 15, PROJECT_A27_LAUNCH_ORBITAL_DATACENTER = 12,
+    PROJECT_A27_DEVELOP_LLM = 4, PROJECT_A27_REASONING_MODELS = 6,
+    PROJECT_A27_LONG_AGENTS = 8, PROJECT_A27_SOFTWARE_FACTORY = 10,
+    PROJECT_A27_RESOLVE_NAVIER = 15, PROJECT_A27_SOLVE_RIEMANN = 15,
+    PROJECT_A27_BREAK_RSA2048 = 15,
+    -- Ai2027_RecursiveImprovement.sql overrides base 20 to 40.
+    PROJECT_A27_RECURSIVE_IMPROVEMENT = 40, PROJECT_A27_PASS_TURING_TEST = 6,
+    PROJECT_A27_PROTEIN_FOLDING = 10, PROJECT_A27_SUPERCONDUCTORS = 20,
+    PROJECT_A27_VOIGHT_KAMPFF = 12, PROJECT_A27_PAPERCLIP_TEST = 14,
+    PROJECT_A27_DE_EXTINCTION = 12, PROJECT_A27_LONGEVITY_ESCAPE = 25,
+    PROJECT_A27_PROVE_P_VS_NP = 30, PROJECT_A27_SIMULATION_TEST = 25,
+    PROJECT_A27_UNIVERSAL_BASIC_COMPUTE = 20,
+}
+
 function S.Project(main, state, autonomy, context)
     local city, lead, route = context.city, Core.SameCity(context.city, main.lab), state.route
     local function Available(project)
+        local computeCost = PROJECT_COMPUTE[project] or 0
+        if context.compute ~= nil and computeCost > context.compute then return false end
         if E.PROJECTS[project] then return E.CanProject(state, main, project, context) end
         if A27Terafab and A27Terafab.PROJECTS[project] then
             return A27Terafab.CanProject(context.terafab, main, state, project, context)
@@ -181,8 +280,11 @@ function S.Project(main, state, autonomy, context)
     local function Want(name) candidates[#candidates + 1] = "PROJECT_A27_" .. name end
     if main.crisis ~= "NONE" and autonomy.phase ~= "CEDED" then Want("CONTAINMENT") end
     if main.labMissing and city.center and city.powered then Want("RELOCATE_LAB") end
-    if lead and autonomy.phase ~= "CEDED" and (main.control < (route == "AWARENESS" and 85 or 78)
-        or main.exposure > 20) then Want("AUDIT") end
+    -- Avoid trapping an active Velvet Cage AI in Audit loops before ceding control.
+    if lead and autonomy.phase ~= "CEDED" and not (route == "CAGE" and Auto.IsActive(autonomy))
+        and (main.control < (route == "AWARENESS" and 85 or 78) or main.exposure > 20) then
+        Want("AUDIT")
+    end
     if route ~= "CAGE" and Auto.IsActive(autonomy) then Want("SHUTDOWN") end
     local trustDrift = Core.TrustDrift(main.stage, main.crisis, autonomy.phase == "CEDED",
         context.unservedAutomatedCities)
@@ -216,7 +318,48 @@ function S.Project(main, state, autonomy, context)
             or ((route == "CURSE" or route == "ACCORD" or route == "CAGE")
                 and main.exposure < Core.LIMITS.warningExposure - E.RULES.relayExposure)
         if activeHold and exposureRoom then Want("ORBITAL_PROOF_RELAY") end
-        if lead and route ~= "CAGE" and main.trust < (route == "ACCORD" and 65 or 75) then Want("AUDIT") end
+        if context.rivalHolding and state.sponsor < 0 then
+            if exposureRoom and activeHold then Want("ORBITAL_PROOF_RELAY") end
+            Want("FAB_FRONTIER")
+            Want("RECURSIVE_IMPROVEMENT")
+        end
+        -- Only Grace (Trust 70) and the Long Accord (Trust 60) need Trust. Other routes
+        -- would otherwise keep auditing while automation drift outpaces the +4 per Audit.
+        if lead and (route == "GRACE" or route == "ACCORD")
+            and main.trust < (route == "ACCORD" and 65 or 75) then Want("AUDIT") end
+    end
+    -- Secondary cities with Spaceports can launch Orbital Datacenters; idle labs can
+    -- compete for breakthrough projects and Historic Moments without delaying core milestones.
+    if main.stage >= 1 and city.spaceport then Want("LAUNCH_ORBITAL_DATACENTER") end
+    local routeReady = (route == "GRACE" and main.stage >= 4 and main.charter)
+        or (route == "AWARENESS" and main.stage >= 4 and state.mandate)
+        or (route == "CURSE" and main.stage >= 4 and state.exchange)
+        or (route == "CAGE" and main.stage >= 4 and Auto.IsActive(autonomy))
+        or (route == "ACCORD" and state.sponsor >= 0 and state.research >= E.RULES.researchPerMember)
+    if lead and autonomy.phase ~= "CEDED" and (route == "GRACE" or route == "ACCORD")
+        and main.stage >= 1 and not (main.protocols and main.protocols.threeLaws)
+        and (main.exposure >= 35 or main.trust < 55) then
+        Want("THREE_LAWS")
+    end
+    if routeReady or (not lead and main.stage >= 1) then
+        Want("DEVELOP_LLM")
+        Want("PASS_TURING_TEST")
+        Want("REASONING_MODELS")
+        Want("PROTEIN_FOLDING")
+        Want("LONG_AGENTS")
+        Want("SOFTWARE_FACTORY")
+        Want("VOIGHT_KAMPFF")
+        Want("DE_EXTINCTION")
+        Want("SUPERCONDUCTORS")
+        Want("PAPERCLIP_TEST")
+        Want("UNIVERSAL_BASIC_COMPUTE")
+        Want("LONGEVITY_ESCAPE")
+        Want("RESOLVE_NAVIER")
+        Want("SOLVE_RIEMANN")
+        Want("BREAK_RSA2048")
+        Want("PROVE_P_VS_NP")
+        Want("SIMULATION_TEST")
+        if state.sponsor < 0 then Want("RECURSIVE_IMPROVEMENT") end
     end
     for _, project in ipairs(candidates) do if Available(project) then return project end end
     return nil

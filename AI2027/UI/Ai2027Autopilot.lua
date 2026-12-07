@@ -5,7 +5,7 @@ include("Ai2027Planner")
 if not A27Core then include("Ai2027Core") end
 
 local P = A27Planner
-A27Autopilot = {planned = {}, failures = 0}
+A27Autopilot = {planned = {}, failures = 0, budgetTurn = -1, spentThisTurn = 0, lastTreasury = nil}
 local Autopilot = A27Autopilot
 local YIELD_KEYS = {
     YIELD_FOOD = "FOOD", YIELD_PRODUCTION = "PRODUCTION", YIELD_GOLD = "GOLD",
@@ -188,6 +188,34 @@ local function BestDistrictPlot(player, city, row, yieldType)
     return best, math.max(0, bestBonus)
 end
 
+local function BuildParams(item, current)
+    local insertMode = (current ~= nil and CityOperationTypes.VALUE_PREPEND ~= nil)
+        and CityOperationTypes.VALUE_PREPEND or CityOperationTypes.VALUE_REPLACE_AT
+    local parameters = {
+        [CityOperationTypes.PARAM_INSERT_MODE] = insertMode,
+        [CityOperationTypes.PARAM_QUEUE_DESTINATION_LOCATION] = 0,
+    }
+    if item.kind == "BUILDING" then
+        parameters[CityOperationTypes.PARAM_BUILDING_TYPE] = item.hash
+    elseif item.kind == "DISTRICT" then
+        parameters[CityOperationTypes.PARAM_DISTRICT_TYPE] = item.hash
+        parameters[CityOperationTypes.PARAM_X] = item.plot:GetX()
+        parameters[CityOperationTypes.PARAM_Y] = item.plot:GetY()
+    elseif item.kind == "PROJECT" then
+        parameters[CityOperationTypes.PARAM_PROJECT_TYPE] = item.hash
+    else
+        parameters[CityOperationTypes.PARAM_UNIT_TYPE] = item.hash
+    end
+    return parameters
+end
+
+local function CanBuildItem(city, item)
+    if not CityManager or not CityManager.CanStartOperation then return true end
+    local ok, allowed = pcall(CityManager.CanStartOperation, city, CityOperationTypes.BUILD,
+        BuildParams(item, nil))
+    return ok and allowed == true
+end
+
 local function Candidates(player, city, needs)
     local queue, items = city:GetBuildQueue(), {}
     local yields = BuildingYields()
@@ -196,12 +224,13 @@ local function Candidates(player, city, needs)
             and (not needs.hasFactory or (needs.terafabCoresInRange or 0) < 1)
         if not skipTerafab and not row.InternalOnly and not row.IsWonder and not row.MustPurchase
             and not row.RequiresPlacement and queue:CanProduce(row.Hash, true) then
-            items[#items + 1] = {kind = "BUILDING", name = row.BuildingType, hash = row.Hash,
+            local item = {kind = "BUILDING", name = row.BuildingType, hash = row.Hash,
                 yields = yields[row.BuildingType] or {}, housing = row.Housing or 0,
                 amenities = row.Entertainment or 0, defense = (row.OuterDefenseHitPoints or 0) > 0,
                 computeChain = COMPUTE_CHAIN[BaseBuilding(row.BuildingType)] == true,
                 generatesPower = GeneratesPower(player, row.BuildingType),
                 turns = queue:GetTurnsLeft(row.Hash)}
+            if CanBuildItem(city, item) then items[#items + 1] = item end
         end
     end
     local districts = city:GetDistricts()
@@ -219,25 +248,27 @@ local function Candidates(player, city, needs)
                 if family.yield then
                     item.yields[family.yield] = family.fixed or (2 + adjacency * 1.5)
                 end
-                items[#items + 1] = item
+                if CanBuildItem(city, item) then items[#items + 1] = item end
             end
         end
     end
     for row in GameInfo.Projects() do
         local bonus = P.PROJECTS[row.ProjectType]
         if bonus and queue:CanProduce(row.Hash, true) then
-            items[#items + 1] = {kind = "PROJECT", name = row.ProjectType, hash = row.Hash, bonus = bonus,
+            local item = {kind = "PROJECT", name = row.ProjectType, hash = row.Hash, bonus = bonus,
                 turns = queue:GetTurnsLeft(row.Hash)}
+            if CanBuildItem(city, item) then items[#items + 1] = item end
         end
     end
     if needs.threatened or Autopilot.directive == "MILITARY" then
         for row in GameInfo.Units() do
             if row.Domain == "DOMAIN_LAND" and row.FormationClass == "FORMATION_CLASS_LAND_COMBAT"
                 and (row.Combat or 0) > 0 and queue:CanProduce(row.Hash, true) then
-                items[#items + 1] = {kind = "UNIT", name = row.UnitType, hash = row.Hash,
+                local item = {kind = "UNIT", name = row.UnitType, hash = row.Hash,
                     combat = math.max(row.Combat or 0, row.RangedCombat or 0),
                     robot = string.find(row.UnitType, "UNIT_A27_", 1, true) == 1,
                     turns = queue:GetTurnsLeft(row.Hash)}
+                if CanBuildItem(city, item) then items[#items + 1] = item end
             end
         end
     end
@@ -254,27 +285,18 @@ local function CurrentName(queue)
     return nil
 end
 
-local function Order(city, item)
-    local parameters = {
-        [CityOperationTypes.PARAM_INSERT_MODE] = CityOperationTypes.VALUE_REPLACE_AT,
-        [CityOperationTypes.PARAM_QUEUE_DESTINATION_LOCATION] = 0,
-    }
-    if item.kind == "BUILDING" then
-        parameters[CityOperationTypes.PARAM_BUILDING_TYPE] = item.hash
-    elseif item.kind == "DISTRICT" then
-        parameters[CityOperationTypes.PARAM_DISTRICT_TYPE] = item.hash
-        parameters[CityOperationTypes.PARAM_X] = item.plot:GetX()
-        parameters[CityOperationTypes.PARAM_Y] = item.plot:GetY()
-    elseif item.kind == "PROJECT" then
-        parameters[CityOperationTypes.PARAM_PROJECT_TYPE] = item.hash
-    else
-        parameters[CityOperationTypes.PARAM_UNIT_TYPE] = item.hash
+local function Order(city, item, current)
+    local parameters = BuildParams(item, current)
+    if CityManager.CanStartOperation
+        and not CityManager.CanStartOperation(city, CityOperationTypes.BUILD, parameters) then
+        return false
     end
     CityManager.RequestOperation(city, CityOperationTypes.BUILD, parameters)
+    return true
 end
 
-local function Purchase(player, city, item)
-    if item.kind ~= "BUILDING" and item.kind ~= "UNIT" then return end
+local function Purchase(player, city, item, budget)
+    if item.kind ~= "BUILDING" and item.kind ~= "UNIT" then return false end
     local goldIndex = GameInfo.Yields["YIELD_GOLD"].Index
     local parameters = {[CityCommandTypes.PARAM_YIELD_TYPE] = goldIndex}
     local cost
@@ -286,13 +308,20 @@ local function Purchase(player, city, item)
         parameters[CityCommandTypes.PARAM_MILITARY_FORMATION_TYPE] = MilitaryFormationTypes.STANDARD_MILITARY_FORMATION
         cost = city:GetGold():GetPurchaseCost(goldIndex, item.hash, MilitaryFormationTypes.STANDARD_MILITARY_FORMATION)
     end
-    if P.ShouldPurchase(cost, player:GetTreasury():GetGoldBalance())
+    local availableGold = budget and budget.gold or player:GetTreasury():GetGoldBalance()
+    if P.ShouldPurchase(cost, availableGold)
         and CityManager.CanStartCommand(city, CityCommandTypes.PURCHASE, parameters) then
         CityManager.RequestCommand(city, CityCommandTypes.PURCHASE, parameters)
+        if budget and cost and cost > 0 then
+            budget.gold = math.max(0, budget.gold - cost)
+            Autopilot.spentThisTurn = Autopilot.spentThisTurn + cost
+        end
+        return true
     end
+    return false
 end
 
-local function BuyTile(player, city)
+local function BuyTile(player, city, budget)
     local plotParam = UI.GetInterfaceModeParameter
         and UI.GetInterfaceModeParameter(CityCommandTypes.PARAM_PLOT_PURCHASE)
     if plotParam == nil then plotParam = 1 end
@@ -315,27 +344,39 @@ local function BuyTile(player, city)
             options[#options + 1] = option
         end
     end
-    local choice = P.ChoosePlot(options, player:GetTreasury():GetGoldBalance())
+    local availableGold = budget and budget.gold or player:GetTreasury():GetGoldBalance()
+    local choice = P.ChoosePlot(options, availableGold)
     if not choice then return end
     parameters[CityCommandTypes.PARAM_X] = choice.plot:GetX()
     parameters[CityCommandTypes.PARAM_Y] = choice.plot:GetY()
     if CityManager.CanStartCommand(city, CityCommandTypes.PURCHASE, parameters) then
         CityManager.RequestCommand(city, CityCommandTypes.PURCHASE, parameters)
+        if budget and choice.cost and choice.cost > 0 then
+            budget.gold = math.max(0, budget.gold - choice.cost)
+            Autopilot.spentThisTurn = Autopilot.spentThisTurn + choice.cost
+        end
     end
 end
 
-local function RunCity(player, city, transmitters)
+local function RunCity(player, city, transmitters, budget)
     local queue = city:GetBuildQueue()
     local current = CurrentName(queue)
-    local key = city:GetID()
+    local key = tostring(player:GetID()) .. ":" .. tostring(city:GetID())
     if P.KeepCurrent(current, Autopilot.planned[key]) then return end
     local needs = Needs(player, city, transmitters)
     local choice = P.Choose(Candidates(player, city, needs), needs, Autopilot.directive)
     if not choice then return end
     Autopilot.planned[key] = choice.name
-    if current ~= choice.name then Order(city, choice) end
-    Purchase(player, city, choice)
-    BuyTile(player, city)
+    if choice.kind == "UNIT" then
+        -- Purchasing a unit spawns it immediately; skip queuing a duplicate copy.
+        if not Purchase(player, city, choice, budget) and current ~= choice.name then
+            Order(city, choice, current)
+        end
+    else
+        if current ~= choice.name then Order(city, choice, current) end
+        Purchase(player, city, choice, budget)
+    end
+    BuyTile(player, city, budget)
 end
 
 function Autopilot.Run()
@@ -351,13 +392,22 @@ function Autopilot.Run()
     end
     local state = A27Core.Read(player:GetProperty(A27Core.PROPERTY), player:GetProperty(A27Core.LEGACY_PROPERTY))
     if not state or player:GetProperty("A27_SAVE_BLOCKED") == 1 then return end
-    Autopilot.directive = player:GetProperty("A27_AUT_DIRECTIVE") or "BALANCED"
+    local rawDirective = player:GetProperty("A27_AUT_DIRECTIVE")
+    Autopilot.directive = (type(rawDirective) == "string" and rawDirective ~= "") and rawDirective or "BALANCED"
+    local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or -1
+    local treasury = player.GetTreasury and player:GetTreasury():GetGoldBalance() or 0
+    if turn ~= Autopilot.budgetTurn or treasury ~= Autopilot.lastTreasury then
+        Autopilot.budgetTurn = turn
+        Autopilot.spentThisTurn = 0
+        Autopilot.lastTreasury = treasury
+    end
+    local budget = {gold = math.max(0, treasury - Autopilot.spentThisTurn)}
     local found, transmitters = pcall(Transmitters, player)
     if not found then transmitters = {} end
     for _, city in player:GetCities():Members() do
         local autonomous = city:GetProperty("A27_AUTONOMOUS")
         if (tonumber(autonomous) or 0) == 1 then
-            local ok, failure = pcall(RunCity, player, city, transmitters)
+            local ok, failure = pcall(RunCity, player, city, transmitters, budget)
             if not ok and Autopilot.failures < 5 then
                 Autopilot.failures = Autopilot.failures + 1
                 print("AI 2027 autopilot: " .. tostring(failure))
@@ -368,6 +418,13 @@ end
 
 function Autopilot.OnProductionCompleted(playerID)
     if playerID == Game.GetLocalPlayer() then Autopilot.Run() end
+end
+
+function Autopilot.Shutdown()
+    if Events and Events.LocalPlayerTurnBegin then Events.LocalPlayerTurnBegin.Remove(Autopilot.Run) end
+    if Events and Events.CityProductionCompleted then
+        Events.CityProductionCompleted.Remove(Autopilot.OnProductionCompleted)
+    end
 end
 
 Events.LocalPlayerTurnBegin.Add(Autopilot.Run)

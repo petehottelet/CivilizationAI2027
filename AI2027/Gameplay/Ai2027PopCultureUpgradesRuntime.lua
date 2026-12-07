@@ -1,0 +1,143 @@
+-- Register after Domestic Robots and before FDVR Simulacrum so FDVR reads updated Amenities and Housing.
+include("Ai2027PopCultureUpgrades")
+local U = A27PopCultureUpgrades
+local syncing = false
+
+local WATCHED = {
+    [U.CENTER] = true,
+    [U.VR_SIMULACRUM] = true,
+    [U.ELECTRIC_SHEEP] = true,
+    [U.ELECTRIC_SHEEP_SERVICE] = true,
+    [U.ELECTRIC_SHEEP_TOUR] = true,
+    [U.HOLO_COMPANION] = true,
+    [U.HOLO_COMPANION_SERVICE] = true,
+    [U.FEED] = true,
+    [U.FEED_SERVICE] = true,
+    [U.SYNTHETIC_CINEMA] = true,
+    [U.SYNTHETIC_CINEMA_SERVICE] = true,
+    [U.SYNTHETIC_CINEMA_TOUR] = true,
+    [U.BLOCKBUSTER_SURGE] = true,
+    [U.BLOCKBUSTER_TOUR] = true,
+    [U.LONGEVITY_CLINIC] = true,
+    [U.LONGEVITY_CLINIC_SERVICE] = true,
+    [U.NEURAL_LINK_CLINIC] = true,
+    [U.NEURAL_LINK_SERVICE] = true,
+    [U.SAN_JUNIPERO] = true,
+    [U.SAN_JUNIPERO_SERVICE] = true,
+    [U.SAN_JUNIPERO_TOUR] = true,
+    [U.BASELINE_BUREAU] = true,
+    [U.BASELINE_BUREAU_SERVICE] = true,
+}
+
+local function CurrentTurn()
+    return Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
+end
+
+local function SpeedMultiplier()
+    if not GameConfiguration or not GameConfiguration.GetGameSpeedType or not GameInfo.GameSpeeds then
+        return 100
+    end
+    local row = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
+    return row and row.CostMultiplier or 100
+end
+
+local function RefreshPlayer(playerID)
+    if syncing then return end
+    local player = Players[playerID]
+    if not player or not player:IsAlive() or not player:IsMajor() then return end
+    syncing = true
+    local ok = pcall(function()
+        local cities = {}
+        for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
+        table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
+        local turn = CurrentTurn()
+        local assigned = {cinema = false, sheep = false, junipero = false, blockbuster = false}
+        for _, city in ipairs(cities) do
+            local hosts = {
+                cinema = not assigned.cinema,
+                sheep = not assigned.sheep,
+                junipero = not assigned.junipero,
+                blockbuster = not assigned.blockbuster,
+            }
+            local _, activeMap = U.SyncCity(city, turn, not assigned.cinema, hosts)
+            if activeMap then
+                if not assigned.cinema and activeMap[U.SYNTHETIC_CINEMA] then assigned.cinema = true end
+                if not assigned.sheep and activeMap[U.ELECTRIC_SHEEP] then assigned.sheep = true end
+                if not assigned.junipero and activeMap[U.SAN_JUNIPERO] then assigned.junipero = true end
+                if not assigned.blockbuster and activeMap[U.BLOCKBUSTER_SURGE] then assigned.blockbuster = true end
+            end
+        end
+    end)
+    syncing = false
+    if not ok then print("A27_POP_CULTURE: sync error") end
+end
+
+local function RefreshAll()
+    if syncing then return end
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, id in ipairs(ids) do RefreshPlayer(id) end
+end
+
+local function OnBuildingTrigger(playerID, _, buildingIndex)
+    local row = GameInfo.Buildings[buildingIndex]
+    if row and WATCHED[row.BuildingType] then RefreshPlayer(playerID) end
+end
+
+local function OnBuildingChanged(_, _, buildingIndex, playerID)
+    OnBuildingTrigger(playerID, nil, buildingIndex)
+end
+
+local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
+    if playerID ~= nil then
+        OnBuildingTrigger(playerID, nil, buildingIndex)
+        return
+    end
+    if x ~= nil and y ~= nil and Map and Map.GetPlot then
+        local plot = Map.GetPlot(x, y)
+        local owner = plot and plot.GetOwner and plot:GetOwner()
+        if owner ~= nil and owner >= 0 then RefreshPlayer(owner); return end
+    end
+    RefreshAll()
+end
+
+local function IsCity01Actor(playerID)
+    local config = PlayerConfigurations and PlayerConfigurations[playerID]
+    return config and config:GetCivilizationTypeName() == "CIVILIZATION_A27_CITY01" or false
+end
+
+local function OnProjectCompleted(playerID, cityID, projectID, _, _, _, cancelled)
+    if cancelled or IsCity01Actor(playerID) then return end
+    local row = GameInfo.Projects[projectID]
+    if not row or row.ProjectType ~= U.BLOCKBUSTER_PROJECT then return end
+    local player = Players[playerID]
+    if not player or not player:IsAlive() or not player:IsMajor() then return end
+    local city = player:GetCities():FindID(cityID)
+    if not city or not U.CinemaOnline(city) then return end
+    local turn = CurrentTurn()
+    local paidTurn = city:GetProperty("A27_BLOCKBUSTER_PAID_TURN")
+    if paidTurn ~= nil and tonumber(paidTurn) == turn then return end
+    city:SetProperty("A27_BLOCKBUSTER_PAID_TURN", turn)
+    local speed = SpeedMultiplier()
+    local duration = U.BlockbusterDuration(speed)
+    city:SetProperty("A27_BLOCKBUSTER_UNTIL", turn + duration - 1)
+    if player.GetTreasury then
+        player:GetTreasury():ChangeGoldBalance(U.BlockbusterGold(speed))
+    end
+    RefreshPlayer(playerID)
+end
+
+if GameInfo.Buildings[U.ELECTRIC_SHEEP] then
+    GameEvents.OnGameTurnStarted.Add(RefreshAll)
+    GameEvents.BuildingConstructed.Add(OnBuildingTrigger)
+    GameEvents.BuildingPillageStateChanged.Add(OnBuildingTrigger)
+    Events.BuildingChanged.Add(OnBuildingChanged)
+    Events.BuildingAddedToMap.Add(OnBuildingChanged)
+    Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
+    Events.CityAddedToMap.Add(RefreshPlayer)
+    Events.CityRemovedFromMap.Add(RefreshPlayer)
+    Events.CityTransfered.Add(RefreshAll)
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(RefreshPlayer) end
+    Events.CityProjectCompleted.Add(OnProjectCompleted)
+    RefreshAll()
+end

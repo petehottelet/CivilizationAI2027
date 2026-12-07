@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027_2P4CPanel">
-    <Grid ID="TourPanel" Anchor="R,B" Offset="20,300" Size="304,142"
+    <Grid ID="TourPanel" Anchor="R,B" Offset="380,154" Size="304,166"
           Style="GridPanel" ConsumeMouse="1" Hidden="1">
         <Label ID="TourTitle" Anchor="C,T" Offset="0,12" Style="FontFlair18"
                String="LOC_A27_2P4C_TOUR_TITLE"/>
         <Label ID="TourStats" Anchor="C,T" Offset="0,40" Style="FontNormal14"
+               WrapWidth="276"/>
+        <Label ID="TourAlbum" Anchor="C,T" Offset="0,84" Style="FontNormal14"
                WrapWidth="276"/>
         <GridButton ID="ShowVenues" Anchor="C,B" Offset="0,12" Size="272,34"
                     Style="TabButton" String="LOC_A27_2P4C_SHOW_VENUES"/>

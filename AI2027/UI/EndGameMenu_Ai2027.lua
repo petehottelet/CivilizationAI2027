@@ -1,5 +1,5 @@
 -- Loaded by the native EndGameMenu_ extension point.
--- Register the new victory without replacing the endgame screen.
+-- Register the new victories without replacing the endgame screen.
 if Styles then
     local base = Styles.GENERIC_VICTORY or Styles.VICTORY_SCORE
     if base then
@@ -17,16 +17,49 @@ if Styles then
             Styles[victoryType] = style
         end
     end
+    local ascendantBase = Styles.VICTORY_CONQUEST or Styles.GENERIC_DEFEAT or base
+    if ascendantBase then
+        local style = {}
+        for key, value in pairs(ascendantBase) do style[key] = value end
+        style.RibbonIcon = "ICON_VICTORY_A27_ZERO_ONE"
+        style.Background = "A27_EndGame_ZeroOne.dds"
+        style.Color = "COLOR_VICTORY_DOMINATION"
+        style.Movie, style.SndStart, style.SndStop = nil, nil, nil
+        Styles["VICTORY_A27_ZERO_ONE"] = style
+    end
 end
 
--- Preserve the native presentation and substitute only the machine-world epilogue.
+-- Preserve the native presentation and substitute the machine-world epilogue or
+-- the hidden Zero One Ascendant takeover screen when City 01 claims Earth.
 if TeamVictoryData then
     local previousTeamVictoryData = TeamVictoryData
     function TeamVictoryData(team, victoryType)
         local data = previousTeamVictoryData(team, victoryType)
-        if data and victoryType == "VICTORY_A27_AUTOPIA" and Game.GetProperty
-            and Game:GetProperty("A27_CITY01_ENDING") == 1 then
+        if not data or not Game or not Game.GetProperty then return data end
+        local ending = Game:GetProperty("A27_CITY01_ENDING")
+        if ending == 1 and victoryType == "VICTORY_A27_AUTOPIA" then
             data.VictoryBlurb = Locale.Lookup("LOC_A27_CITY01_ENDING")
+        elseif ending == 2 then
+            local vector = Game:GetProperty("A27_CITY01_VECTOR")
+            if vector ~= "FORCE" and vector ~= "ECONOMIC" and vector ~= "SCIENCE" then
+                vector = "FORCE"
+            end
+            data.RibbonText = Locale.Lookup("LOC_A27_ZERO_ONE_RIBBON")
+            data.RibbonIcon = "ICON_VICTORY_A27_ZERO_ONE"
+            data.VictoryTypeIcon = "ICON_VICTORY_A27_ZERO_ONE"
+            data.VictoryTypeColor = "COLOR_VICTORY_DOMINATION"
+            data.VictoryTypeHeader = Locale.Lookup("LOC_A27_ZERO_ONE_HEADER_" .. vector)
+            data.VictoryBlurb = Locale.Lookup("LOC_A27_ZERO_ONE_ENDING_" .. vector)
+            data.PlayerPortrait = "A27_ZeroOne_Hostile_Portrait.dds"
+            if Styles and Styles["VICTORY_A27_ZERO_ONE"] then
+                data.RibbonStyle = Styles["VICTORY_A27_ZERO_ONE"]
+            elseif data.RibbonStyle then
+                local copy = {}
+                for k, v in pairs(data.RibbonStyle) do copy[k] = v end
+                copy.Background = "A27_EndGame_ZeroOne.dds"
+                copy.Movie, copy.SndStart, copy.SndStop = nil, nil, nil
+                data.RibbonStyle = copy
+            end
         end
         return data
     end

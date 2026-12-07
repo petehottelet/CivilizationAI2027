@@ -5,16 +5,25 @@
             <Text>Chip Terafab</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_TERAFAB_DESCRIPTION" Language="en_US">
-            <Text>One built per civilization. Requires a Factory (or its unique replacement). Provides +2 [ICON_Production] Production, plus +4 [ICON_Production] Production and +2 [ICON_Science] Science when powered, and +1 [ICON_GreatEngineer] Great Engineer point per turn (local yields only). Costs 6 Gold per turn and requires 8 Power.[NEWLINE][NEWLINE]While this building and its Industrial Zone are intact, powered and operational, up to 4 owned cities within 6 tiles of the Industrial Zone that have an intact, powered Datacenter Core each gain +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn (nearest first; a city is supplied at most once), and all owned cities within 6 tiles gain +25% [ICON_Production] Production toward Datacenter Cores. After General Intelligence, run Frontier Wafers or Verified Silicon here to choose a fab allocation. Captured Terafabs enter 10 turns of Requalification on Standard speed (scaled by game speed), pausing supply and discount and resetting allocation. First completion awards the First Silicon Historic Moment (1 Era Score, or 2 if first in the world).</Text>
+            <Text>One built per civilization. Requires a Factory (or its unique replacement). Provides +2 [ICON_Production] Production, plus +4 [ICON_Production] Production and +2 [ICON_Science] Science when powered, and +1 [ICON_GreatEngineer] Great Engineer point per turn (local yields only). Costs 6 Gold per turn and requires 8 Power.[NEWLINE][NEWLINE]While this building and its Industrial Zone are intact, powered and operational, up to 4 owned cities within 6 tiles of the Industrial Zone that have an intact, powered Datacenter Core each gain +1 [ICON_RESOURCE_A27_COMPUTE] Compute and +2 [ICON_Science] Science per turn (nearest first; a city is supplied at most once), and all owned cities within 6 tiles gain +25% [ICON_Production] Production toward Datacenter Cores. After General Intelligence, run Frontier Wafers or Verified Silicon here to choose a fab allocation. Captured Terafabs enter 10 turns of Requalification on Standard speed (scaled by game speed), pausing supply and discount and resetting allocation. First completion awards the First Silicon Historic Moment (1 Era Score, or 2 if first in the world).</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_CAN_TERAFAB_NAME" Language="en_US">
             <Text>One Chip Terafab per Civilization</Text>
         </Row>
+        <Row Tag="LOC_BUILDING_A27_TERAFAB_SUPPLY_1_NAME" Language="en_US">
+            <Text>Chip Terafab Supply</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_TERAFAB_SUPPLY_2_NAME" Language="en_US">
+            <Text>Frontier Wafer Supply</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_TERAFAB_CORE_DISCOUNT_NAME" Language="en_US">
+            <Text>Terafab Core Tooling</Text>
+        </Row>
         <Row Tag="LOC_A27_TERAFAB_SUPPLY_1_DESCRIPTION" Language="en_US">
-            <Text>+1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn supplied by an operational Chip Terafab within 6 tiles.</Text>
+            <Text>+1 [ICON_RESOURCE_A27_COMPUTE] Compute and +2 [ICON_Science] Science per turn supplied by an operational Chip Terafab within 6 tiles.</Text>
         </Row>
         <Row Tag="LOC_A27_TERAFAB_SUPPLY_2_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn supplied by a Frontier Wafers Chip Terafab within 6 tiles.</Text>
+            <Text>+2 [ICON_RESOURCE_A27_COMPUTE] Compute and +4 [ICON_Science] Science per turn supplied by a Frontier Wafers Chip Terafab within 6 tiles.</Text>
         </Row>
         <Row Tag="LOC_A27_TERAFAB_CORE_DISCOUNT_DESCRIPTION" Language="en_US">
             <Text>+25% [ICON_Production] Production toward Datacenter Cores from an operational Chip Terafab within 6 tiles.</Text>
@@ -23,7 +32,7 @@
             <Text>Frontier Wafers</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_FAB_FRONTIER_DESCRIPTION" Language="en_US">
-            <Text>Requires General Intelligence and an operational, powered Chip Terafab in this city. Costs 300 [ICON_Production] Production at Standard speed and 0 Compute. Sets this Terafab's allocation to Frontier Wafers, raising Chip Supply from +1 to +2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn for each supplied Datacenter Core city (up to +8 per turn). Replaces Verified Silicon. Cannot be started during Long Accord membership, and its extra Compute is suspended while you remain a member.</Text>
+            <Text>Requires General Intelligence and an operational, powered Chip Terafab in this city. Costs 300 [ICON_Production] Production at Standard speed and 0 Compute. Sets this Terafab's allocation to Frontier Wafers, raising Chip Supply from +1 Compute/+2 Science to +2 [ICON_RESOURCE_A27_COMPUTE] Compute and +4 [ICON_Science] Science per turn for each supplied Datacenter Core city (up to +8 Compute and +16 Science per turn). Replaces Verified Silicon. Cannot be started during Long Accord membership, and its extra Compute is suspended while you remain a member.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_FAB_VERIFIED_NAME" Language="en_US">
             <Text>Verified Silicon</Text>
@@ -56,7 +65,7 @@
             <Text>A Chip Terafab concentrates extreme ultraviolet lithography, ultrapure cleanrooms and precision metrology into one industrial complex capable of turning blank silicon wafers into frontier processors. Unlocking at Lasers after a Factory or its unique replacement, it anchors the hardware layer of the AI economy inside the Industrial Zone.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERAFAB_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Only one Chip Terafab can be built per civilization. It costs 900 Production at Standard speed, 0 Compute, 6 Gold per turn and 8 Power, providing local yields of +2 Production (+6 Production and +2 Science when powered) and +1 Great Engineer point. While intact, powered and operational, it supplies +1 Compute per turn to up to 4 owned cities with intact, powered Datacenter Cores within 6 tiles of its Industrial Zone (chosen nearest first, never double-supplying a city) and grants +25% Production toward Datacenter Cores in owned cities within 6 tiles. It stacks with Nanotechnology's Core bonus, never alters victory compute shares or proof durations, and continues operating during an AI containment breach.</Text>
+            <Text>Only one Chip Terafab can be built per civilization. It costs 900 Production at Standard speed, 0 Compute, 6 Gold per turn and 8 Power, providing local yields of +2 Production (+6 Production and +2 Science when powered) and +1 Great Engineer point. While intact, powered and operational, it supplies +1 Compute and +2 Science per turn to up to 4 owned cities with intact, powered Datacenter Cores within 6 tiles of its Industrial Zone (chosen nearest first, never double-supplying a city) and grants +25% Production toward Datacenter Cores in owned cities within 6 tiles. It stacks with Nanotechnology's Core bonus, never alters victory compute shares or proof durations, and continues operating during an AI containment breach.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERAFAB_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Place the Terafab near your core Datacenter cluster and defend its Industrial Zone from raids and spies: pillaging, losing power or destroying the district halts supply, Core discount and allocation until repaired. Capturing a rival's Terafab transfers the building into 10 Standard turns of Requalification (scaled by game speed), during which supply and discount stop and its allocation resets before serving the captor's nearby cities. Constructing your first Terafab earns the First Silicon Historic Moment (1 Era Score, or 2 if first in the world).</Text>
@@ -65,7 +74,7 @@
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_FAB_FRONTIER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Frontier Wafers dedicates the Chip Terafab's lithography lines to maximum-density training accelerators. After General Intelligence and Robotics, completing this 300-Production Industrial Zone project at an operational Terafab doubles its Chip Supply from +1 to +2 Compute per turn for each supplied Datacenter Core city, up to +8 Compute per turn across 4 cities.</Text>
+            <Text>Frontier Wafers dedicates the Chip Terafab's lithography lines to maximum-density training accelerators. After General Intelligence and Robotics, completing this 300-Production Industrial Zone project at an operational Terafab doubles its Chip Supply from +1 Compute/+2 Science to +2 Compute and +4 Science per turn for each supplied Datacenter Core city, up to +8 Compute and +16 Science per turn across 4 cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_FAB_FRONTIER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Frontier Wafers replaces Verified Silicon and favors rapid capability expansion, Situational Awareness and The Velvet Cage, while pushing your Compute stockpile toward the 100 cap so you can invest in civilian services or orbital infrastructure. It cannot be started during Long Accord membership, and its extra Compute is suspended while you remain a signatory; pillaging, outages or capture also suspend or reset it.</Text>

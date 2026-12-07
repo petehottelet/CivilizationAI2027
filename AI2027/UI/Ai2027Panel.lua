@@ -134,11 +134,72 @@ local function SendOperation(parameters)
     UI.RequestPlayerOperation(Game.GetLocalPlayer(), PlayerOperations.EXECUTE_SCRIPT, parameters)
 end
 
+local function PlayUiSound(soundName)
+    if UI and UI.PlaySound and type(soundName) == "string" then
+        pcall(UI.PlaySound, soundName)
+    end
+end
+
+local function IsVictoryEnabled(victoryType)
+    if not Game or not Game.IsVictoryEnabled then return true end
+    local ok, enabled = pcall(Game.IsVictoryEnabled, victoryType)
+    return ok and enabled ~= false
+end
+
+local LEADER_MODELS = {
+    LEADER_SEONDEOK = "Seondeok-4-Ultra",
+    LEADER_GANDHI = "Gandhi-mini (nuclear-tuned)",
+    LEADER_TRAJAN = "Trajan-o3-Imperator",
+    LEADER_CLEOPATRA = "Cleopatra-4.5-Nile",
+    LEADER_PETER_GREAT = "Peter-o3-Lavra",
+    LEADER_TOMYRIS = "Tomyris-Turbo",
+    LEADER_PERICLES = "Pericles-o4-Agora",
+    LEADER_GILGAMESH = "Gilgamesh-Pro",
+    LEADER_QIN = "Qin-o4-Mandate",
+    LEADER_VICTORIA = "Victoria-Prime",
+    LEADER_T_ROOSEVELT = "Teddy-o3-Bull",
+    LEADER_MONTEZUMA = "Montezuma-4-Obsidian",
+    LEADER_SALADIN = "Saladin-4-Madrasa",
+    LEADER_HOJO = "Hojo-o4-Divine",
+    LEADER_BARBAROSSA = "Hansa-4-Turbo",
+    LEADER_MANSA_MUSA = "Mansa-4-Gold",
+    LEADER_HAMMURABI = "Hammurabi-o5-Eureka",
+    LEADER_KRISTINA = "Minerva-4-Royal",
+    LEADER_KUBLAI_KHAN_CHINA = "Kublai-4-Silk",
+    LEADER_YONGLE = "Yongle-o4-Lijia",
+}
+local STAGE_MODEL_SUFFIX = {"-1-Core", "-2-Agent", "-3-Frontier", "-4-Ultra"}
+
+local function ModelNameFor(playerID, stage, civName)
+    local cfg = PlayerConfigurations and PlayerConfigurations[playerID]
+    local leader = cfg and cfg.GetLeaderTypeName and cfg:GetLeaderTypeName() or nil
+    if leader and LEADER_MODELS[leader] then return LEADER_MODELS[leader] end
+    return civName .. (STAGE_MODEL_SUFFIX[stage] or "-1-Core")
+end
+
 local function NextDirective(current)
     for index, directive in ipairs(DIRECTIVES) do
         if directive == current then return DIRECTIVES[index % #DIRECTIVES + 1] end
     end
     return DIRECTIVES[1]
+end
+
+local function RivalEndingText(player)
+    local saved = player:GetProperty(A27Endings.PROPERTY)
+    local state = saved and A27Endings.Normalize(saved)
+    if not state or not state.holds then return "" end
+    local parts = {}
+    local metrics = state.metrics or {}
+    for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+        local hold = tonumber(state.holds[route]) or 0
+        if hold > 0 then
+            local req = route == "ACCORD" and (metrics.accordHold or A27Endings.RULES.hold)
+                or (metrics.holdRequired or A27Endings.RULES.hold)
+            local label = Lookup("LOC_" .. A27Endings.VICTORIES[route] .. "_NAME")
+            parts[#parts + 1] = " — " .. label .. " " .. tostring(hold) .. "/" .. tostring(req)
+        end
+    end
+    return table.concat(parts, "")
 end
 
 local function RivalText(localID, localPlayer)
@@ -153,7 +214,7 @@ local function RivalText(localID, localPlayer)
             local progress = Property(player, "HOLD", 0)
             lines[#lines + 1] = Text("RIVAL_ROW", name, Text("STAGE_" .. stage),
                 progress, Property(player, "HOLD_REQUIRED", 10), LabName(player, localID))
-                .. NetworkText(player)
+                .. NetworkText(player) .. RivalEndingText(player)
         end
     end
     return #lines == 0 and Text("RIVALS_NONE") or table.concat(lines, "[NEWLINE]")
@@ -162,12 +223,190 @@ end
 local shuttingDown = false
 local selectedEnding, selectedPartner = 1, nil
 local surrenderArmed = false
+local lastRefreshSig = nil
+local lastSeenStage, lastSeenCrisis, lastSeenDemand = nil, nil, nil
 local E = A27Endings
+
+local function CollectActiveHolds(localID, localPlayer, speed)
+    local holds = {}
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, playerID in ipairs(ids) do
+        local player = Players[playerID]
+        local visible = player and (playerID == localID
+            or (localPlayer:GetDiplomacy().HasMet and localPlayer:GetDiplomacy():HasMet(playerID)))
+        if visible then
+            local cfg = PlayerConfigurations and PlayerConfigurations[playerID]
+            local civName = cfg and cfg.GetCivilizationShortDescription
+                and Lookup(cfg:GetCivilizationShortDescription()) or Text("RIVAL_CIV_FALLBACK")
+            local graceHold = Property(player, "HOLD", 0)
+            if graceHold > 0 then
+                local req = Property(player, "HOLD_REQUIRED", 10)
+                holds[#holds + 1] = {playerID = playerID, civ = civName, route = "GRACE",
+                    label = Lookup("LOC_" .. E.VICTORIES.GRACE .. "_NAME"),
+                    hold = graceHold, required = req, remaining = math.max(0, req - graceHold)}
+            end
+            local autHold = Property(player, "AUT_HOLD", 0)
+            if autHold > 0 then
+                local req = Property(player, "AUT_HOLD_REQUIRED", 10)
+                holds[#holds + 1] = {playerID = playerID, civ = civName, route = "CAGE",
+                    label = Lookup("LOC_" .. E.VICTORIES.CAGE .. "_NAME"),
+                    hold = autHold, required = req, remaining = math.max(0, req - autHold)}
+            end
+            local saved = player:GetProperty(E.PROPERTY)
+            local ending = saved and E.Normalize(saved)
+            if ending and ending.holds then
+                local metrics = ending.metrics or {}
+                for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+                    local hold = tonumber(ending.holds[route]) or 0
+                    if hold > 0 then
+                        local req = route == "ACCORD" and (metrics.accordHold or E.RULES.hold)
+                            or (metrics.holdRequired or E.RULES.hold)
+                        holds[#holds + 1] = {playerID = playerID, civ = civName, route = route,
+                            label = Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME"),
+                            hold = hold, required = req, remaining = math.max(0, req - hold)}
+                    end
+                end
+            end
+        end
+    end
+    local savedMachine = Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
+    local machine = savedMachine and A27City01.Normalize(savedMachine)
+    if machine and machine.born >= 0 and not machine.won then
+        if machine.ascendant and (machine.ascendantHold or 0) > 0 then
+            local vec = machine.ascendantVector ~= "NONE" and machine.ascendantVector or "FORCE"
+            local req = A27City01.Scale(A27City01.VectorHoldRule(vec), speed)
+            holds[#holds + 1] = {playerID = -1, civ = Text("CITY01_TITLE"), route = "ZERO_ONE",
+                label = Text("ZERO_ONE_HEADER_" .. vec), hold = machine.ascendantHold, required = req,
+                remaining = math.max(0, req - machine.ascendantHold)}
+        elseif machine.hold and machine.hold > 0 then
+            local req = A27City01.Scale(A27City01.RULES.hold, speed)
+            holds[#holds + 1] = {playerID = -1, civ = Text("CITY01_TITLE"), route = "CITY01",
+                label = Text("CITY01_TITLE"), hold = machine.hold, required = req,
+                remaining = math.max(0, req - machine.hold)}
+        end
+    end
+    table.sort(holds, function(a, b)
+        if a.remaining ~= b.remaining then return a.remaining < b.remaining end
+        if a.hold ~= b.hold then return a.hold > b.hold end
+        return a.playerID < b.playerID
+    end)
+    return holds
+end
+
+local function RaceTickerText(localID, localPlayer, speed)
+    local models = {}
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, playerID in ipairs(ids) do
+        local player = Players[playerID]
+        local visible = player and (playerID == localID
+            or (localPlayer:GetDiplomacy().HasMet and localPlayer:GetDiplomacy():HasMet(playerID)))
+        if visible then
+            local stage = Property(player, "STAGE", 0)
+            if stage >= 1 then
+                local cfg = PlayerConfigurations and PlayerConfigurations[playerID]
+                local civName = cfg and cfg.GetCivilizationShortDescription
+                    and Lookup(cfg:GetCivilizationShortDescription()) or Text("RIVAL_CIV_FALLBACK")
+                models[#models + 1] = {playerID = playerID, stage = stage, civ = civName,
+                    model = ModelNameFor(playerID, stage, civName)}
+            end
+        end
+    end
+    table.sort(models, function(a, b)
+        if a.stage ~= b.stage then return a.stage > b.stage end
+        return a.playerID < b.playerID
+    end)
+    local lines = {}
+    for index = 1, math.min(#models, 4) do
+        local entry = models[index]
+        lines[#lines + 1] = Text("RACE_MODEL_ROW", entry.model, entry.civ, Text("STAGE_" .. entry.stage))
+    end
+    local holds = CollectActiveHolds(localID, localPlayer, speed)
+    local seenCounterplay = {}
+    for _, entry in ipairs(holds) do
+        lines[#lines + 1] = Text("RACE_HOLD_ROW", entry.civ, entry.label, entry.hold, entry.required,
+            entry.remaining)
+        if not seenCounterplay[entry.route] then
+            seenCounterplay[entry.route] = true
+            lines[#lines + 1] = Text("HOLD_COUNTERPLAY_" .. entry.route)
+        end
+    end
+    return #lines == 0 and Text("RACE_TICKER_EMPTY") or table.concat(lines, "[NEWLINE]")
+end
+
+local function HasAlertCondition(player, localID)
+    local crisis = Property(player, "CRISIS", "NONE")
+    if crisis == "WARNING" or crisis == "BREACH" then return true end
+    if Property(player, "AUT_DEMAND", "") ~= "" then return true end
+    local savedMachine = Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
+    local machine = savedMachine and A27City01.Normalize(savedMachine)
+    if machine and machine.born >= 0 and not machine.won
+        and (machine.target == localID or (machine.hold or 0) > 0
+            or machine.ascendant or (machine.ascendantHold or 0) > 0) then
+        return true
+    end
+    local ids = PlayerManager and PlayerManager.GetAliveMajorIDs and PlayerManager.GetAliveMajorIDs() or {}
+    for _, playerID in ipairs(ids) do
+        local other = Players[playerID]
+        if playerID ~= localID and other and player:GetDiplomacy().HasMet
+            and player:GetDiplomacy():HasMet(playerID) then
+            if Property(other, "HOLD", 0) > 0 or Property(other, "AUT_HOLD", 0) > 0 then return true end
+            local saved = other:GetProperty(E.PROPERTY)
+            local ending = saved and E.Normalize(saved)
+            if ending and ending.holds then
+                for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+                    if (tonumber(ending.holds[route]) or 0) > 0 then return true end
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function UpdateOpenButtonAlert(player, localID)
+    local alert = HasAlertCondition(player, localID)
+    Controls.OpenButton:SetText(Text(alert and "REPORT_BUTTON_ALERT" or "REPORT_BUTTON"))
+    Controls.OpenButton:SetToolTipString(Text(alert and "REPORT_TOOLTIP_ALERT" or "REPORT_TOOLTIP"))
+end
+
+local function DirtySignature(localID, player)
+    local savedMachine = Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
+    local machine = savedMachine and A27City01.Normalize(savedMachine)
+    local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
+    return table.concat({
+        tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
+        tostring(surrenderArmed), tostring(Property(player, "STAGE", 0)),
+        tostring(Property(player, "STATUS", "")), tostring(Property(player, "HOLD", 0)),
+        tostring(Property(player, "CONTROL", 0)), tostring(Property(player, "TRUST", 0)),
+        tostring(Property(player, "EXPOSURE", 0)), tostring(Property(player, "CRISIS", "")),
+        tostring(Property(player, "AUT_PHASE", "")), tostring(Property(player, "AUT_DEMAND", "")),
+        tostring(Property(player, "AUT_HOLD", 0)), tostring(Property(player, "AUT_DIRECTIVE", "")),
+        tostring(Property(player, "MESSAGE", "")), tostring(Property(player, "LAST_PROJECT_RESULT", "")),
+        tostring(Property(player, "ENDING_RESPONSE", "")), tostring(Property(player, "CITY01_RESPONSE", "")),
+        tostring(Property(player, "RUNTIME_ERROR", "")), tostring(Property(player, "SAVE_BLOCKED", 0)),
+        tostring(Property(player, "ORBITALS", 0)), tostring(ComputeStockpile(player)),
+        machine and (tostring(machine.phase) .. ":" .. tostring(machine.hold) .. ":"
+            .. tostring(machine.ascendant) .. ":" .. tostring(machine.ascendantVector) .. ":"
+            .. tostring(machine.ascendantHold) .. ":" .. tostring(machine.target)) or "nil",
+    }, ";")
+end
 
 local function City01Text(player, localID, speed)
     local M = A27City01
     local saved = Game.GetProperty and Game:GetProperty(M.PROPERTY) or nil
     local state = M.Normalize(saved)
+    -- Keep City 01 completely hidden until its signal emerges (or save version is incompatible).
+    if state and state.phase == "DORMANT" and state.born < 0 and not state.won then
+        surrenderArmed = false
+        for _, control in ipairs({"City01Title", "City01Status", "City01Response",
+            "City01Diplomacy", "City01Cooperation", "City01Sovereignty"}) do
+            Controls[control]:SetHide(true)
+        end
+        return
+    end
+    Controls.City01Title:SetHide(false)
+    Controls.City01Status:SetHide(false)
     local available = state and state.born >= 0 and state.phase ~= "ENDED" and not state.won
     if not available then surrenderArmed = false end
     Controls.City01Response:SetHide(not available)
@@ -178,23 +417,57 @@ local function City01Text(player, localID, speed)
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
     local contact = M.Contact(state, localID)
     local lines = {Text("CITY01_STATUS_" .. state.status)}
+    if state.phase and state.phase ~= "DORMANT" then
+        if not state.humanAcknowledged and not state.ascendant and (state.neglect or 0) >= 6 then
+            lines[#lines + 1] = Text("CITY01_HAIKU_UNACKNOWLEDGED")
+        else
+            lines[#lines + 1] = Text("CITY01_HAIKU_" .. state.phase)
+        end
+    end
+    if state.phase == "SIGNAL" and state.signalTurn and state.signalTurn >= 0 then
+        local left = math.max(0, M.Scale(M.RULES.signal, speed) - (turn - state.signalTurn))
+        lines[#lines + 1] = Text("CITY01_COMPILING", left)
+    end
     if state.born >= 0 then
         lines[#lines + 1] = Text("CITY01_SUMMARY", Text("CITY01_PHASE_" .. state.phase),
             math.floor(state.isolation), math.floor(state.industry), contact.envoys,
             contact.compact and contact.inspected >= 0
                 and math.max(0, M.Scale(M.RULES.inspection, speed) - (turn - contact.inspected)) or 0)
-        lines[#lines + 1] = Text("CITY01_PROGRESS", state.computeShare or 0, state.capitalsHeld or 0,
-            state.capitalsRequired or 1, state.hold, M.Scale(M.RULES.hold, speed))
+        if state.ascendant then
+            local vec = state.ascendantVector ~= "NONE" and state.ascendantVector or "FORCE"
+            local req = M.Scale(M.VectorHoldRule(vec), speed)
+            lines[#lines + 1] = Text("CITY01_ASCENDANT_PROGRESS",
+                Text("ZERO_ONE_HEADER_" .. vec),
+                state.computeShare or 0, state.capitalsHeld or 0, state.capitalsRequired or 1,
+                math.floor(state.goldShare or 0), math.floor(state.research or 0),
+                state.ascendantHold or 0, req)
+            if (state.ascendantHold or 0) > 0 and not state.won then
+                lines[#lines + 1] = Text("CITY01_COMPILING", math.max(0, req - state.ascendantHold))
+            end
+        elseif state.humanAcknowledged or (state.hold or 0) > 0 then
+            lines[#lines + 1] = Text("CITY01_PROGRESS", state.computeShare or 0, state.capitalsHeld or 0,
+                state.capitalsRequired or 1, state.hold, M.Scale(M.RULES.hold, speed))
+            if (state.hold or 0) > 0 and not state.won then
+                lines[#lines + 1] = Text("CITY01_COMPILING",
+                    math.max(0, M.Scale(M.RULES.hold, speed) - state.hold))
+            end
+        end
         lines[#lines + 1] = Text("CITY01_ECONOMY", math.floor(state.gold or 0),
             math.floor(state.aluminum or 0), math.floor(state.research))
-        if state.target >= 0 then
+        if state.target >= 0 and not state.ascendant then
             local target = PlayerConfigurations[state.target]
             local name = target and Lookup(target:GetCivilizationShortDescription()) or Text("CITY01_FOREIGN")
             lines[#lines + 1] = Text("CITY01_WARNING", math.max(0, state.warTurn - turn), name)
         end
-        lines[#lines + 1] = Text("CITY01_RULES")
+        lines[#lines + 1] = Text(state.ascendant and "CITY01_ASCENDANT_RULES" or "CITY01_RULES")
     end
-    if state.won then lines[#lines + 1] = Text("CITY01_ENDING") end
+    if state.won then
+        if state.wonVector and state.wonVector ~= "NONE" then
+            lines[#lines + 1] = Text("ZERO_ONE_ENDING_" .. state.wonVector)
+        else
+            lines[#lines + 1] = Text("CITY01_ENDING")
+        end
+    end
     Controls.City01Status:SetText(table.concat(lines, "[NEWLINE]"))
     if not available then return end
     local influence = player.GetInfluence and player:GetInfluence()
@@ -278,7 +551,7 @@ local function EndingText(player, localID, speed)
         progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", state.holds[route] or 0,
             required, Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
     end
-    if Game.IsVictoryEnabled and not Game.IsVictoryEnabled(E.VICTORIES[route]) then
+    if not IsVictoryEnabled(E.VICTORIES[route]) then
         progress = Text("ENDING_STATUS_VICTORY_DISABLED") .. "[NEWLINE]" .. progress
     end
     Controls.EndingProgress:SetText(progress)
@@ -318,12 +591,13 @@ local function EndingText(player, localID, speed)
     Controls.AgreementResponse:SetText(Text("ENDING_RESPONSE_" .. response))
 end
 
-local function Refresh()
+local function Refresh(force)
     if shuttingDown then return end
     -- A final publish event can arrive while the game is returning to the main menu.
     local localID = Game and Game.GetLocalPlayer() or -1
     local player = Players and Players[localID]
     if not player or not player:IsAlive() or not player:IsMajor() then
+        lastRefreshSig = nil
         ContextPtr:SetHide(true)
         Controls.ReportPanel:SetHide(true)
         Controls.OpenButton:SetHide(true)
@@ -332,15 +606,33 @@ local function Refresh()
     -- InGame loads additional UI contexts hidden, independently of their controls.
     ContextPtr:SetHide(false)
     Controls.OpenButton:SetHide(false)
+    UpdateOpenButtonAlert(player, localID)
+    local stageNow = Property(player, "STAGE", 0)
+    local crisisNow = Property(player, "CRISIS", "NONE")
+    local demandNow = Property(player, "AUT_DEMAND", "")
+    if lastSeenStage ~= nil and stageNow > lastSeenStage then
+        PlayUiSound("UI_Tech_Completed")
+    end
+    if lastSeenCrisis ~= nil and crisisNow ~= "NONE" and crisisNow ~= lastSeenCrisis then
+        PlayUiSound("Alert_Negative")
+    elseif lastSeenDemand ~= nil and demandNow ~= "" and demandNow ~= lastSeenDemand then
+        PlayUiSound("Alert_Negative")
+    end
+    lastSeenStage, lastSeenCrisis, lastSeenDemand = stageNow, crisisNow, demandNow
     if Controls.ReportPanel:IsHidden() then return end
+    local sig = DirtySignature(localID, player)
+    if force ~= true and sig == lastRefreshSig then return end
+    lastRefreshSig = sig
     local compatible = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
     if not compatible or Property(player, "SAVE_BLOCKED", 0) == 1 then
         Controls.Program:SetText(Text("SAVE_INCOMPATIBLE"))
         Controls.Status:SetText(Text("SAVE_NEW_CAMPAIGN"))
-        for _, name in ipairs({"Meters", "Trend", "Infrastructure", "Proof", "Projects", "Economy",
+        for _, name in ipairs({"RaceTicker", "Meters", "Trend", "Infrastructure", "Proof", "Projects", "Economy",
             "Roster", "Rivals", "Autonomy", "Demand", "Result", "Moments"}) do
             Controls[name]:SetText("")
         end
+        Controls.RaceTickerTitle:SetHide(true)
+        Controls.RaceTicker:SetHide(true)
         for _, name in ipairs({"City01Title", "City01Status", "City01Diplomacy", "City01Cooperation",
             "City01Sovereignty", "City01Response"}) do Controls[name]:SetHide(true) end
         for _, name in ipairs({"AutonomyTitle", "RivalsTitle", "ComplyButton", "RefuseButton",
@@ -352,6 +644,8 @@ local function Refresh()
         Controls.ReportScroll:CalculateInternalSize()
         return
     end
+    Controls.RaceTickerTitle:SetHide(false)
+    Controls.RaceTicker:SetHide(false)
     Controls.AutonomyTitle:SetHide(false)
     Controls.RivalsTitle:SetHide(false)
     Controls.MomentsTitle:SetHide(false)
@@ -376,9 +670,7 @@ local function Refresh()
         Text("MODE_" .. Property(player, "MODE", "SUPERVISED"))))
     local speedRow = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
     local speed = speedRow and speedRow.CostMultiplier or 100
-    Controls.City01Title:SetHide(false)
-    Controls.City01Status:SetHide(false)
-    Controls.City01Response:SetHide(false)
+    Controls.RaceTicker:SetText(RaceTickerText(localID, player, speed))
     City01Text(player, localID, speed)
     EndingText(player, localID, speed)
     local mode = Property(player, "MODE", "SUPERVISED")
@@ -396,9 +688,33 @@ local function Refresh()
         trendText = trendText .. "[NEWLINE]" .. Text("TREND_DISPLACEMENT",
             Property(player, "UNSERVED_CITIES", 0), trustDrift)
     end
+    if stage >= Stage.AI and crisis ~= "BREACH" and Property(player, "AUT_PHASE", "NONE") ~= "CEDED" then
+        local threeLaws = Property(player, "THREE_LAWS", 0) == 1
+        local deadInternet = Property(player, "DEAD_INTERNET", 0) == 1
+        local neuralExposure = Property(player, "NEURAL_LINK_EXPOSURE", 0)
+        local paperclip = Property(player, "PAPERCLIP", 0) == 1
+        local ubcActive = Property(player, "UBC_ACTIVE", 0) == 1
+        local edenActive = Property(player, "EDEN_ACTIVE", 0) == 1
+        if threeLaws then trendText = trendText .. "[NEWLINE]" .. Text("TREND_THREE_LAWS") end
+        if deadInternet then trendText = trendText .. "[NEWLINE]" .. Text("TREND_DEAD_INTERNET") end
+        if neuralExposure > 0 then
+            trendText = trendText .. "[NEWLINE]" .. Text("TREND_NEURAL_LINK", neuralExposure)
+        end
+        if paperclip then trendText = trendText .. "[NEWLINE]" .. Text("TREND_PAPERCLIP") end
+        if ubcActive then trendText = trendText .. "[NEWLINE]" .. Text("TREND_UBC") end
+        if edenActive then trendText = trendText .. "[NEWLINE]" .. Text("TREND_EDEN") end
+        local trustSources = (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (edenActive and 1 or 0)
+        if trustSources > Core.LIMITS.maxPassiveTrust then
+            trendText = trendText .. "[NEWLINE]" .. Text("TREND_PASSIVE_TRUST_CAP",
+                Core.LIMITS.maxPassiveTrust)
+        end
+    end
+    if stage >= Stage.AI and Property(player, "SVALBARD_VAULT", 0) == 1 then
+        trendText = trendText .. "[NEWLINE]" .. Text("TREND_SVALBARD")
+    end
     Controls.Trend:SetText(trendText)
     Controls.Infrastructure:SetText(Text("INFRASTRUCTURE", ComputeStockpile(player),
-        Property(player, "ORBITALS", 0), Core.LIMITS.maxOrbitals,
+        Property(player, "ORBITALS", 0), Property(player, "MAX_ORBITALS", Core.LIMITS.maxOrbitals),
         Property(player, "CYBERDYNE_LICENSED", 0) == 1 and Text("LICENSED") or Text("NOT_LICENSED")))
     Controls.Proof:SetText(Text("PROOF", Property(player, "COVERAGE", 0),
         Property(player, "DEPLOYED_CITIES", 0), Property(player, "REQUIRED_CITIES", 3),
@@ -439,12 +755,14 @@ end
 local function Close()
     surrenderArmed = false
     Controls.ReportPanel:SetHide(true)
+    PlayUiSound("Play_UI_Click")
 end
 
 local function Toggle()
     surrenderArmed = false
     Controls.ReportPanel:SetHide(not Controls.ReportPanel:IsHidden())
-    Refresh()
+    PlayUiSound("Play_UI_Click")
+    Refresh(true)
 end
 
 local function OnInput(input)
@@ -466,12 +784,14 @@ local function OnInput(input)
 end
 
 local function Respond(answer)
+    PlayUiSound("Play_UI_Click")
     SendOperation({OnStart = "A27_AutonomyResponse", Answer = answer})
 end
 
 local function CycleDirective()
     local player = Players[Game.GetLocalPlayer()]
     if not player then return end
+    PlayUiSound("Play_UI_Click")
     SendOperation({OnStart = "A27_AutonomyDirective",
         Directive = NextDirective(Property(player, "AUT_DIRECTIVE", "BALANCED"))})
 end
@@ -484,7 +804,8 @@ Controls.RefuseButton:RegisterCallback(Mouse.eLClick, function() Respond("REFUSE
 Controls.DirectiveButton:RegisterCallback(Mouse.eLClick, CycleDirective)
 local function CycleEnding(delta)
     selectedEnding = (selectedEnding - 1 + delta) % #E.ORDER + 1
-    Refresh()
+    PlayUiSound("Play_UI_Click")
+    Refresh(true)
 end
 Controls.PreviousEnding:RegisterCallback(Mouse.eLClick, function() CycleEnding(-1) end)
 Controls.NextEnding:RegisterCallback(Mouse.eLClick, function() CycleEnding(1) end)
@@ -495,9 +816,11 @@ Controls.PartnerButton:RegisterCallback(Mouse.eLClick, function()
     for index, partner in ipairs(options) do
         if partner == selectedPartner then selectedPartner = options[index % #options + 1]; break end
     end
-    Refresh()
+    PlayUiSound("Play_UI_Click")
+    Refresh(true)
 end)
 local function Agreement(action)
+    PlayUiSound("Play_UI_Click")
     SendOperation({OnStart = "A27_EndingAction", Action = action, Target = selectedPartner})
 end
 Controls.ContractButton:RegisterCallback(Mouse.eLClick, function() Agreement("SIGN_CONTRACT") end)
@@ -509,27 +832,36 @@ for control, action in pairs({City01Envoy = "ENVOY", City01Compact = "COMPACT", 
     local chosen = action
     Controls[control]:RegisterCallback(Mouse.eLClick, function()
         surrenderArmed = false
+        PlayUiSound("Play_UI_Click")
         SendOperation({OnStart = "A27_City01Action", Action = chosen})
     end)
 end
 Controls.City01Protectorate:RegisterCallback(Mouse.eLClick, function()
+    PlayUiSound("Play_UI_Click")
     if surrenderArmed then
         surrenderArmed = false
-        SendOperation({OnStart = "A27_City01Action", Action = "PROTECTORATE", Confirm = true})
+        SendOperation({OnStart = "A27_City01Action", Action = "PROTECTORATE", Confirm = 1})
     else surrenderArmed = true end
-    Refresh()
+    Refresh(true)
 end)
-Controls.City01Cancel:RegisterCallback(Mouse.eLClick, function() surrenderArmed = false; Refresh() end)
+Controls.City01Cancel:RegisterCallback(Mouse.eLClick, function()
+    surrenderArmed = false
+    PlayUiSound("Play_UI_Click")
+    Refresh(true)
+end)
+local function ForceRefresh() Refresh(true) end
+local function ThrottledRefresh() Refresh(false) end
 ContextPtr:SetInputHandler(OnInput, true)
-Events.LocalPlayerTurnBegin.Add(Refresh)
-Events.CityProjectCompleted.Add(Refresh)
-Events.GameCoreEventPublishComplete.Add(Refresh)
+Events.LocalPlayerTurnBegin.Add(ForceRefresh)
+Events.CityProjectCompleted.Add(ForceRefresh)
+Events.GameCoreEventPublishComplete.Add(ThrottledRefresh)
 Events.LocalPlayerChanged.Add(Close)
-ContextPtr:SetInitHandler(Refresh)
+ContextPtr:SetInitHandler(ForceRefresh)
 ContextPtr:SetShutdown(function()
     shuttingDown = true
-    Events.LocalPlayerTurnBegin.Remove(Refresh)
-    Events.CityProjectCompleted.Remove(Refresh)
-    Events.GameCoreEventPublishComplete.Remove(Refresh)
+    Events.LocalPlayerTurnBegin.Remove(ForceRefresh)
+    Events.CityProjectCompleted.Remove(ForceRefresh)
+    Events.GameCoreEventPublishComplete.Remove(ThrottledRefresh)
     Events.LocalPlayerChanged.Remove(Close)
+    if A27Autopilot and A27Autopilot.Shutdown then A27Autopilot.Shutdown() end
 end)

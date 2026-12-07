@@ -34,6 +34,15 @@ VALUES ('BUILDING_A27_PROTEIN_FARM_CORE', 'YIELD_FOOD', 4);
 INSERT INTO Building_YieldChangesBonusWithPower (BuildingType, YieldType, YieldChange)
 VALUES ('BUILDING_A27_PROTEIN_FARM_CORE', 'YIELD_FOOD', 4);
 
+-- Native power bridge so gameplay scripts can evaluate Protein Farm power without UI-only CityPower.
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('A27_PROTEIN_FARM_POWER_PROPERTY', 'MODIFIER_SINGLE_CITY_ADJUST_PROPERTY', 'A27_CITY_POWERED_REQUIREMENTS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('A27_PROTEIN_FARM_POWER_PROPERTY', 'Key', 'A27_PROTEIN_FARM_POWERED'),
+('A27_PROTEIN_FARM_POWER_PROPERTY', 'Amount', 1);
+INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
+('BUILDING_A27_PROTEIN_FARM_CORE', 'A27_PROTEIN_FARM_POWER_PROPERTY');
+
 -- Sensible Food-oriented district build preference for major civilizations.
 INSERT INTO AiListTypes (ListType) VALUES ('A27_ProteinFarmDistricts');
 INSERT INTO AiLists (ListType, LeaderType, System) VALUES

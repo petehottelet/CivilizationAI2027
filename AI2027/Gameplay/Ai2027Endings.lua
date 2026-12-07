@@ -98,8 +98,9 @@ function E.CanProject(state, main, project, context)
         if (state.relays or 0) >= E.RULES.maxRelays then return false, "ALREADY_COMPLETED" end
         if not context.completed then
             if not city.spaceport then return false, "NEEDS_SPACEPORT" end
+            local cityKey = Core.CityKey(city) or ""
             if context.turn ~= nil and state.seenTurn == context.turn
-                and state.seenProjects[Core.CityKey(city) .. ":" .. tostring(city.id) .. ":" .. project] then
+                and state.seenProjects[cityKey .. ":" .. tostring(city.id) .. ":" .. project] then
                 return false, "DUPLICATE_PROJECT"
             end
         end
@@ -140,7 +141,7 @@ function E.ApplyProject(saved, main, project, context)
     local turn, kind = context.turn or 0, E.PROJECTS[project]
     if turn < math.max(state.lastTurn, state.seenTurn) then return state, false, "STALE_EVENT" end
     if state.seenTurn ~= turn then state.seenTurn, state.seenProjects = turn, {} end
-    local key = Core.CityKey(context.city) .. ":" .. tostring(context.city.id) .. ":" .. project
+    local key = (Core.CityKey(context.city) or "") .. ":" .. tostring(context.city.id) .. ":" .. project
     if state.seenProjects[key] then return state, false, "DUPLICATE_PROJECT" end
     state.seenProjects[key] = true
     local effects = nil
@@ -228,6 +229,19 @@ function E.Verified(record, sponsor, world)
         and world.turn - record.ending.inspected <= E.Scale(E.InspectionTurns(record), world.speed)
 end
 
+function E.HasVerifiedComputeTreaty(sponsorID, world)
+    local sponsor = world.players[sponsorID]
+    if not sponsor or not sponsor.ending.secretariat or not E.Verified(sponsor, sponsorID, world) then
+        return false
+    end
+    for _, partner in pairs(world.players) do
+        if not partner.city01 and E.Peace(sponsor, partner) and E.Verified(partner, sponsorID, world) then
+            return true
+        end
+    end
+    return false
+end
+
 local function Percent(part, whole) return whole > 0 and math.floor(100 * part / whole) or 0 end
 
 -- Every player is evaluated against the same turn snapshot. Treasury settlement
@@ -265,10 +279,11 @@ function E.Evaluate(record, world)
                 end
             end
             if peaceful then
-                members, research, memberCompute = members + 1, research + other.ending.research, memberCompute + amount
+                local memberResearch = other.ending.research + (other.genevaInstitute and 1 or 0)
+                members, research, memberCompute = members + 1, research + memberResearch, memberCompute + amount
                 memberTeams[other.team] = true
                 memberKeys[#memberKeys + 1] = tostring(other.id)
-                if other.ending.research > 0 then researchMembers = researchMembers + 1 end
+                if memberResearch > 0 then researchMembers = researchMembers + 1 end
                 if other.city01 then machineMember = true end
             end
         end
@@ -322,6 +337,18 @@ function E.Evaluate(record, world)
     return statuses, metrics, footprints
 end
 
+local function FootprintRetained(previous, current)
+    if previous == nil or previous == "" then return false end
+    if previous == current then return true end
+    if current == nil or current == "" then return false end
+    local present = {}
+    for token in string.gmatch(current, "[^;]+") do present[token] = true end
+    for token in string.gmatch(previous, "[^;]+") do
+        if not present[token] then return false end
+    end
+    return true
+end
+
 function E.Tick(saved, world, playerID)
     local state, failure = E.Normalize(saved)
     if not state then return nil, false, failure end
@@ -342,7 +369,10 @@ function E.Tick(saved, world, playerID)
     end
     local statuses, metrics, footprints = E.Evaluate(record, world)
     for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
-        local holds = state.footprints[route] == footprints[route] and (state.holds[route] or 0) or 0
+        -- Adding a new client, Accord member or conquered city never punishes an active hold;
+        -- losing any previously held city, client or coalition member resets the hold.
+        local retained = FootprintRetained(state.footprints[route], footprints[route])
+        local holds = retained and (state.holds[route] or 0) or 0
         state.holds[route] = statuses[route] == "HOLD" and holds + 1 or 0
         local required = route == "ACCORD" and metrics.accordHold or metrics.holdRequired
         state.winners[route] = statuses[route] == "HOLD" and state.holds[route] >= required

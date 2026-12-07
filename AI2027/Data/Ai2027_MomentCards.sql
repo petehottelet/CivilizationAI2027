@@ -18,7 +18,22 @@ INSERT INTO A27_MomentCards VALUES
     ('ABUNDANCE', 2),
     ('AUTONOMOUS', 2),
     ('NETWORK', 2),
-    ('TERAFAB', 1);
+    ('TERAFAB', 1),
+    ('TURING', 1),
+    ('PROTEIN_FOLDING', 2),
+    ('SUPERCONDUCTORS', 3),
+    ('VOIGHT_KAMPFF', 2),
+    ('PAPERCLIP', 2),
+    ('DE_EXTINCTION', 2),
+    ('LONGEVITY', 3),
+    ('P_VS_NP', 3),
+    ('SIMULATION', 3),
+    ('CYBER_TRIFECTA', 1),
+    ('LIVE_AT_ZERO_ONE', 1),
+    ('FUSION_GRID', 3),
+    ('ECOSYSTEM_RESTORATION', 2),
+    ('COMPUTE_TREATY', 2),
+    ('SECOND_RENAISSANCE', 3);
 
 INSERT INTO Types (Type, Kind)
 SELECT 'MOMENT_A27_' || Id, 'KIND_MOMENT' FROM A27_MomentCards

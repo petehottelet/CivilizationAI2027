@@ -7,5 +7,14 @@
         <Row Tag="LOC_A27_2P4C_TOUR_STATS" Language="en_US"><Text>Tour level {1_Num}[NEWLINE]Album sales: {2_Num}</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_UNAVAILABLE" Language="en_US"><Text>Tour details are unavailable.</Text></Row>
         <Row Tag="LOC_A27_2P4C_SHOW_VENUES" Language="en_US"><Text>Show concert venues</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_LINE" Language="en_US"><Text>Now spinning: {1_Album}</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_1" Language="en_US"><Text>Gradient Descent Into Madness</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_2" Language="en_US"><Text>Stochastic Parrot Sessions</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_3" Language="en_US"><Text>Overfit and Unplugged</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_4" Language="en_US"><Text>Attention Is All You Need (Remix)</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_5" Language="en_US"><Text>Zero-Shot Encore</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_6" Language="en_US"><Text>Weights and Measures</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_7" Language="en_US"><Text>Loss Function Blues</Text></Row>
+        <Row Tag="LOC_A27_2P4C_ALBUM_8" Language="en_US"><Text>Tokenized Dreams</Text></Row>
     </LocalizedText>
 </GameData>

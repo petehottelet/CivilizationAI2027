@@ -45,6 +45,15 @@ Their appearance still needs fresh-game visual verification.
 
 Chip Terafab unlocks the Frontier Wafers and Verified Silicon projects. First Silicon has new Historic Moment artwork. CAT-9 has an articulated armored head with pupil-free violet lenses. 2P4C tours as a holographic performer, and ADI Swarm fills the heavy-bomber slot.
 
+This version adds Quantum Computing and the Quantum Datacenter, optional research
+breakthroughs and protocols, powered city upgrades, and four more world wonders.
+Synthetic Cinema is now one of the city upgrades. A City 01 that no human
+civilization acknowledges can turn hostile and pursue its own ending, with the Zero
+One Archon as its exclusive unit.
+
+**Known issue:** sending an Envoy to City 01 after it turns hostile stops it from
+winning until you reach a Compact or Inspection. It stays hostile in the meantime.
+
 ## Install
 
 1. Close Civilization VI. Download this repository using **Code → Download ZIP**,

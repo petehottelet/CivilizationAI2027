@@ -11,17 +11,26 @@ local function SelectedPerformer()
 end
 
 function M.Refresh()
+    if ContextPtr and ContextPtr.SetHide then ContextPtr:SetHide(false) end
     local unit = SelectedPerformer()
     Controls.TourPanel:SetHide(unit == nil)
     if not unit then return end
     local band = unit:GetRockBand()
     if not band then
         Controls.TourStats:SetText(Locale.Lookup("LOC_A27_2P4C_TOUR_UNAVAILABLE"))
+        if Controls.TourAlbum then Controls.TourAlbum:SetText("") end
         Controls.ShowVenues:SetDisabled(true)
         return
     end
+    local level = band:GetRockBandLevel()
     Controls.TourStats:SetText(Locale.Lookup("LOC_A27_2P4C_TOUR_STATS",
-        band:GetRockBandLevel(), band:GetAlbumSales()))
+        level, band:GetAlbumSales()))
+    if Controls.TourAlbum then
+        local unitID = unit.GetID and unit:GetID() or 0
+        local albumIdx = ((unitID + (tonumber(level) or 0)) % 8) + 1
+        Controls.TourAlbum:SetText(Locale.Lookup("LOC_A27_2P4C_ALBUM_LINE",
+            Locale.Lookup("LOC_A27_2P4C_ALBUM_" .. tostring(albumIdx))))
+    end
     Controls.ShowVenues:SetDisabled(UI.IsGameCoreBusy())
 end
 
@@ -49,7 +58,7 @@ end
 Controls.ShowVenues:RegisterCallback(Mouse.eLClick, M.ShowVenues)
 for _, name in ipairs({"UnitSelectionChanged", "UnitMoveComplete", "UnitPromoted",
     "UnitOperationDeactivated", "UnitRemovedFromMap", "LocalPlayerTurnBegin",
-    "LocalPlayerTurnEnd"}) do
+    "LocalPlayerTurnEnd", "LocalPlayerChanged"}) do
     if Events[name] then
         Events[name].Add(M.Refresh)
         subscriptions[#subscriptions + 1] = Events[name]

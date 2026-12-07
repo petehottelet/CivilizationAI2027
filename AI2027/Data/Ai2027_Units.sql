@@ -95,6 +95,9 @@ FROM Improvement_ValidBuildUnits WHERE UnitType = 'UNIT_BUILDER';
 UPDATE Units_XP2 SET CanEarnExperience = 0, CanFormMilitaryFormation = 0
 WHERE UnitType IN ('UNIT_A27_HUMANOID_WORKER', 'UNIT_A27_SERVICE_HUMANOID',
                   'UNIT_A27_ADVANCED_LOGISTICS_DRONE', 'UNIT_A27_SENTINEL_DRONE');
+-- SI siege batteries cannot merge into Corps/Armies (matching Giant Death Robots).
+UPDATE Units_XP2 SET CanFormMilitaryFormation = 0
+WHERE UnitType = 'UNIT_A27_ADAPTIVE_SIEGE';
 INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType)
 VALUES ('UNIT_A27_HUMANOID_WORKER', 'UNIT_A27_HUMANOID_WORKER');
 DROP TABLE A27_UnitTemplates;

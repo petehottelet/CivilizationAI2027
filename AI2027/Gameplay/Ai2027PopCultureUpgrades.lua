@@ -1,0 +1,180 @@
+-- Reversible city-service synchronization for the pop-culture city upgrades
+-- and the timed Algorithmic Blockbusters surge.
+A27PopCultureUpgrades = {}
+local U = A27PopCultureUpgrades
+
+U.CENTER = "BUILDING_A27_COMPUTE_CENTER"
+U.VR_SIMULACRUM = "BUILDING_A27_VR_SIMULACRUM"
+U.ELECTRIC_SHEEP = "BUILDING_A27_ELECTRIC_SHEEP"
+U.ELECTRIC_SHEEP_SERVICE = "BUILDING_A27_ELECTRIC_SHEEP_SERVICE"
+U.ELECTRIC_SHEEP_TOUR = "BUILDING_A27_ELECTRIC_SHEEP_TOUR"
+U.HOLO_COMPANION = "BUILDING_A27_HOLO_COMPANION"
+U.HOLO_COMPANION_SERVICE = "BUILDING_A27_HOLO_COMPANION_SERVICE"
+U.FEED = "BUILDING_A27_HYPER_PERSONALIZED_FEED"
+U.FEED_SERVICE = "BUILDING_A27_HYPER_PERSONALIZED_FEED_SERVICE"
+U.SYNTHETIC_CINEMA = "BUILDING_A27_SYNTHETIC_CINEMA"
+U.SYNTHETIC_CINEMA_SERVICE = "BUILDING_A27_SYNTHETIC_CINEMA_SERVICE"
+U.SYNTHETIC_CINEMA_TOUR = "BUILDING_A27_SYNTHETIC_CINEMA_TOUR"
+U.BLOCKBUSTER_SURGE = "BUILDING_A27_BLOCKBUSTER_SURGE"
+U.BLOCKBUSTER_TOUR = "BUILDING_A27_BLOCKBUSTER_TOUR"
+U.BLOCKBUSTER_PROJECT = "PROJECT_A27_ALGORITHMIC_BLOCKBUSTERS"
+U.LONGEVITY_CLINIC = "BUILDING_A27_LONGEVITY_CLINIC"
+U.LONGEVITY_CLINIC_SERVICE = "BUILDING_A27_LONGEVITY_CLINIC_SERVICE"
+U.NEURAL_LINK_CLINIC = "BUILDING_A27_NEURAL_LINK_CLINIC"
+U.NEURAL_LINK_SERVICE = "BUILDING_A27_NEURAL_LINK_SERVICE"
+U.SAN_JUNIPERO = "BUILDING_A27_SAN_JUNIPERO"
+U.SAN_JUNIPERO_SERVICE = "BUILDING_A27_SAN_JUNIPERO_SERVICE"
+U.SAN_JUNIPERO_TOUR = "BUILDING_A27_SAN_JUNIPERO_TOUR"
+U.BASELINE_BUREAU = "BUILDING_A27_BASELINE_BUREAU"
+U.BASELINE_BUREAU_SERVICE = "BUILDING_A27_BASELINE_BUREAU_SERVICE"
+
+U.RULES = {
+    blockbusterGold = 150,
+    blockbusterSurgeTurns = 5,
+    blockbusterPublicTrust = 2,
+}
+
+U.SERVICES = {
+    {
+        building = U.ELECTRIC_SHEEP,
+        service = U.ELECTRIC_SHEEP_SERVICE,
+        property = "A27_ELECTRIC_SHEEP_ACTIVE",
+        needsCenter = false,
+    },
+    {
+        building = U.HOLO_COMPANION,
+        service = U.HOLO_COMPANION_SERVICE,
+        property = "A27_HOLO_COMPANION_ACTIVE",
+        needsCenter = true,
+    },
+    {
+        building = U.FEED,
+        service = U.FEED_SERVICE,
+        property = "A27_FEED_ACTIVE",
+        needsCenter = true,
+    },
+    {
+        building = U.SYNTHETIC_CINEMA,
+        service = U.SYNTHETIC_CINEMA_SERVICE,
+        property = "A27_SYNTHETIC_CINEMA_ACTIVE",
+        needsCenter = true,
+    },
+    {
+        building = U.LONGEVITY_CLINIC,
+        service = U.LONGEVITY_CLINIC_SERVICE,
+        property = "A27_LONGEVITY_CLINIC_ACTIVE",
+        needsCenter = false,
+    },
+    {
+        building = U.NEURAL_LINK_CLINIC,
+        service = U.NEURAL_LINK_SERVICE,
+        property = "A27_NEURAL_LINK_ACTIVE",
+        needsCenter = true,
+    },
+    {
+        building = U.SAN_JUNIPERO,
+        service = U.SAN_JUNIPERO_SERVICE,
+        property = "A27_SAN_JUNIPERO_ACTIVE",
+        needsCenter = true,
+        prereq = U.VR_SIMULACRUM,
+    },
+    {
+        building = U.BASELINE_BUREAU,
+        service = U.BASELINE_BUREAU_SERVICE,
+        property = "A27_BASELINE_BUREAU_ACTIVE",
+        needsCenter = true,
+    },
+}
+
+local function Intact(city, name)
+    local row = GameInfo.Buildings[name]
+    local buildings = city:GetBuildings()
+    return row ~= nil and buildings:HasBuilding(row.Index) and not buildings:IsPillaged(row.Index)
+end
+
+local function SetMarker(city, name, desired)
+    local row = GameInfo.Buildings[name]
+    if not row then return false end
+    local buildings = city:GetBuildings()
+    if buildings:HasBuilding(row.Index) and (not desired or buildings:IsPillaged(row.Index)) then
+        buildings:RemoveBuilding(row.Index)
+    end
+    if desired and not buildings:HasBuilding(row.Index) then
+        city:GetBuildQueue():CreateBuilding(row.Index)
+    end
+    return Intact(city, name) == desired
+end
+
+-- Reads live power and building state, so a premiere finished during an outage pays nothing.
+function U.CinemaOnline(city)
+    local power = city:GetProperty("A27_POWERED")
+    return (tonumber(power) or 0) > 0 and Intact(city, U.CENTER) and Intact(city, U.SYNTHETIC_CINEMA)
+end
+
+function U.BlockbusterGold(speed)
+    local mult = tonumber(speed) or 100
+    if mult < 25 then mult = 25 elseif mult > 1000 then mult = 1000 end
+    return math.max(50, math.floor(U.RULES.blockbusterGold * mult / 100))
+end
+
+function U.BlockbusterDuration(speed)
+    local mult = tonumber(speed) or 100
+    if mult < 25 then mult = 25 elseif mult > 1000 then mult = 1000 end
+    return math.max(2, math.ceil(U.RULES.blockbusterSurgeTurns * mult / 100))
+end
+
+function U.SyncCity(city, currentTurn, hasTourHost, hosts)
+    local rawPower = city:GetProperty("A27_POWERED")
+    local rawUpgradePower = city:GetProperty("A27_UPGRADE_POWERED")
+    local corePowered = (tonumber(rawPower) or 0) > 0
+    local upgradePowered = (tonumber(rawUpgradePower) or 0) > 0 or corePowered
+    local centerIntact = Intact(city, U.CENTER)
+    local allOk = true
+    local activeMap = {}
+    for _, spec in ipairs(U.SERVICES) do
+        local isPowered = spec.needsCenter and corePowered or upgradePowered
+        local online = isPowered and Intact(city, spec.building)
+            and (not spec.needsCenter or centerIntact)
+            and (not spec.prereq or Intact(city, spec.prereq))
+        if not SetMarker(city, spec.service, online) then allOk = false end
+        local active = Intact(city, spec.service)
+        city:SetProperty(spec.property, active and 1 or 0)
+        activeMap[spec.building] = active
+    end
+    local hostTable = type(hosts) == "table" and hosts or {}
+    local cinemaTourHost = hostTable.cinema ~= nil and hostTable.cinema or (hasTourHost == true)
+    local sheepTourHost = hostTable.sheep ~= nil and hostTable.sheep or (hasTourHost == true)
+    local juniperoTourHost = hostTable.junipero ~= nil and hostTable.junipero or (hasTourHost == true)
+    local blockbusterTourHost = hostTable.blockbuster ~= nil and hostTable.blockbuster or (hasTourHost == true)
+    local tourWanted = cinemaTourHost and activeMap[U.SYNTHETIC_CINEMA] == true
+    if GameInfo.Buildings[U.SYNTHETIC_CINEMA_TOUR] then
+        if not SetMarker(city, U.SYNTHETIC_CINEMA_TOUR, tourWanted) then allOk = false end
+    end
+    if GameInfo.Buildings[U.ELECTRIC_SHEEP_TOUR] then
+        if not SetMarker(city, U.ELECTRIC_SHEEP_TOUR, sheepTourHost and activeMap[U.ELECTRIC_SHEEP] == true) then
+            allOk = false
+        end
+    end
+    if GameInfo.Buildings[U.SAN_JUNIPERO_TOUR] then
+        if not SetMarker(city, U.SAN_JUNIPERO_TOUR, juniperoTourHost and activeMap[U.SAN_JUNIPERO] == true) then
+            allOk = false
+        end
+    end
+    local rawSurge = city:GetProperty("A27_BLOCKBUSTER_UNTIL")
+    local surgeUntil = tonumber(rawSurge) or -1
+    local turn = tonumber(currentTurn) or 0
+    local surgeOnline = activeMap[U.SYNTHETIC_CINEMA] == true and surgeUntil >= turn
+    if GameInfo.Buildings[U.BLOCKBUSTER_SURGE] then
+        if not SetMarker(city, U.BLOCKBUSTER_SURGE, surgeOnline) then allOk = false end
+    end
+    if GameInfo.Buildings[U.BLOCKBUSTER_TOUR] then
+        if not SetMarker(city, U.BLOCKBUSTER_TOUR, blockbusterTourHost and surgeOnline) then
+            allOk = false
+        end
+    end
+    city:SetProperty("A27_BLOCKBUSTER_ACTIVE", surgeOnline and 1 or 0)
+    activeMap[U.BLOCKBUSTER_SURGE] = surgeOnline
+    return allOk, activeMap
+end
+
+return U

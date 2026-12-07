@@ -14,6 +14,8 @@
             <Stack ID="ReportStack" Anchor="L,T" Size="752,0" StackGrowth="Bottom" Padding="16">
                 <Label ID="Program" Style="FontFlair20" WrapWidth="744"/>
                 <Label ID="Status" Style="FontNormal16" WrapWidth="744"/>
+                <Label ID="RaceTickerTitle" Style="FontFlair18" String="LOC_A27_RACE_TICKER_TITLE"/>
+                <Label ID="RaceTicker" Style="FontNormal14" WrapWidth="744"/>
                 <Stack ID="EndingNavigation" StackGrowth="Right" Padding="12">
                     <GridButton ID="PreviousEnding" Size="170,34" Style="TabButton" String="LOC_A27_ENDING_PREVIOUS"/>
                     <GridButton ID="NextEnding" Size="170,34" Style="TabButton" String="LOC_A27_ENDING_NEXT"/>

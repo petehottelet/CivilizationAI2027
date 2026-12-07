@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027GlowPanel">
-    <Grid ID="GlowPanel" Anchor="R,B" Offset="20,300" Size="304,314"
+    <Grid ID="GlowPanel" Anchor="R,B" Offset="696,18" Size="304,314"
           Style="EventPopupFrame" ConsumeMouse="1" Hidden="1">
         <Label Anchor="C,T" Offset="0,12" Style="FontFlair18" String="LOC_A27_GLOW_TITLE"/>
         <ScrollPanel ID="GlowScroll" Anchor="L,T" Offset="14,42" Size="276,258"

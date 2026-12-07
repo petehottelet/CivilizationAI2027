@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027PatrolPanel">
-    <Grid ID="PatrolPanel" Anchor="R,B" Offset="20,300" Size="304,126"
+    <Grid ID="PatrolPanel" Anchor="R,B" Offset="380,18" Size="304,126"
           Style="GridPanel" ConsumeMouse="1" Hidden="1">
         <Label ID="PatrolTitle" Anchor="C,T" Offset="0,12" Style="FontFlair18"
                String="LOC_A27_PATROL_TITLE"/>

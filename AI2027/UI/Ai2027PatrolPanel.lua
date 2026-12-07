@@ -73,6 +73,7 @@ local function Candidates(player, unit, order)
 end
 
 function R.Refresh()
+    if ContextPtr and ContextPtr.SetHide then ContextPtr:SetHide(false) end
     local unit = Selected()
     local playerID = Game.GetLocalPlayer()
     local shown = unit and unit:GetOwner() == playerID and P.IsUnit(unit)
@@ -124,6 +125,11 @@ local function RunUnit(player, unit)
         if UnitOperationTypes.FORTIFY and UnitManager.CanStartOperation(
             unit, UnitOperationTypes.FORTIFY, nil, {}) then
             UnitManager.RequestOperation(unit, UnitOperationTypes.FORTIFY, {})
+            return true
+        end
+        if UnitOperationTypes.SKIP_TURN and UnitManager.CanStartOperation(
+            unit, UnitOperationTypes.SKIP_TURN, nil, {}) then
+            UnitManager.RequestOperation(unit, UnitOperationTypes.SKIP_TURN, {})
             return true
         end
         return false
@@ -203,10 +209,12 @@ Controls.PatrolToggle:RegisterCallback(Mouse.eLClick, R.Toggle)
 Events.UnitSelectionChanged.Add(R.Refresh)
 Events.LocalPlayerTurnBegin.Add(R.Refresh)
 Events.LocalPlayerTurnEnd.Add(R.Refresh)
+if Events.LocalPlayerChanged then Events.LocalPlayerChanged.Add(R.Refresh) end
 ContextPtr:SetInitHandler(function() R.Refresh(); ContextPtr:SetUpdate(R.Update) end)
 ContextPtr:SetShutdown(function()
     Events.UnitSelectionChanged.Remove(R.Refresh)
     Events.LocalPlayerTurnBegin.Remove(R.Refresh)
     Events.LocalPlayerTurnEnd.Remove(R.Refresh)
+    if Events.LocalPlayerChanged then Events.LocalPlayerChanged.Remove(R.Refresh) end
     ContextPtr:ClearUpdate()
 end)

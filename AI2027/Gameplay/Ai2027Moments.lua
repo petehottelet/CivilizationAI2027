@@ -7,6 +7,7 @@ local Stage = Core.STAGES
 
 Moments.PROPERTY = "A27_MOMENTS_V1"
 Moments.WORLD_PROPERTY = "A27_WORLD_FIRSTS_V1"
+local CATALOG_VERSION = 3
 Moments.CATALOG = {
     {id = "LLM", score = 1, first = 2},
     {id = "REASONING", score = 1, first = 2},
@@ -25,6 +26,21 @@ Moments.CATALOG = {
     {id = "AUTONOMOUS", score = 2, first = 3},
     {id = "NETWORK", score = 2, first = 4},
     {id = "TERAFAB", score = 1, first = 2},
+    {id = "TURING", score = 1, first = 2},
+    {id = "PROTEIN_FOLDING", score = 2, first = 3},
+    {id = "SUPERCONDUCTORS", score = 3, first = 5},
+    {id = "VOIGHT_KAMPFF", score = 2, first = 3},
+    {id = "PAPERCLIP", score = 2, first = 3},
+    {id = "DE_EXTINCTION", score = 2, first = 3},
+    {id = "LONGEVITY", score = 3, first = 5},
+    {id = "P_VS_NP", score = 3, first = 5},
+    {id = "SIMULATION", score = 3, first = 5},
+    {id = "CYBER_TRIFECTA", score = 1, first = 2},
+    {id = "LIVE_AT_ZERO_ONE", score = 1, first = 2},
+    {id = "FUSION_GRID", score = 3, first = 5, since = 2},
+    {id = "ECOSYSTEM_RESTORATION", score = 2, first = 4, since = 2},
+    {id = "COMPUTE_TREATY", score = 2, first = 4, since = 2},
+    {id = "SECOND_RENAISSANCE", score = 3, first = 5, since = 3},
 }
 
 function Moments.Achievements(state, autonomy, context)
@@ -52,15 +68,35 @@ function Moments.Achievements(state, autonomy, context)
         AUTONOMOUS = network == true,
         NETWORK = network == true and autonomy.tier >= 3,
         TERAFAB = context.terafabBuilt == true,
+        TURING = state.breakthroughs and state.breakthroughs.TURING == true,
+        PROTEIN_FOLDING = state.breakthroughs and state.breakthroughs.PROTEIN_FOLDING == true,
+        SUPERCONDUCTORS = state.breakthroughs and state.breakthroughs.SUPERCONDUCTORS == true,
+        VOIGHT_KAMPFF = state.breakthroughs and state.breakthroughs.VOIGHT_KAMPFF == true,
+        PAPERCLIP = state.breakthroughs and state.breakthroughs.PAPERCLIP == true,
+        DE_EXTINCTION = state.breakthroughs and state.breakthroughs.DE_EXTINCTION == true,
+        LONGEVITY = state.breakthroughs and state.breakthroughs.LONGEVITY == true,
+        P_VS_NP = state.breakthroughs and state.breakthroughs.P_VS_NP == true,
+        SIMULATION = state.breakthroughs and state.breakthroughs.SIMULATION == true,
+        CYBER_TRIFECTA = context.cyberTrifecta == true,
+        LIVE_AT_ZERO_ONE = state.easterEggs and state.easterEggs.concertAtZeroOne == true,
+        FUSION_GRID = (context.fusionGridCities or 0) >= 3,
+        ECOSYSTEM_RESTORATION = (context.habitatCities or 0) >= 3
+            and state.breakthroughs and state.breakthroughs.DE_EXTINCTION == true,
+        COMPUTE_TREATY = context.verifiedComputeTreaty == true,
+        SECOND_RENAISSANCE = context.secondRenaissance == true,
     }
 end
 
 function Moments.Read(saved)
-    if saved == nil then return {version = 1, entries = {}} end
+    if saved == nil then return {version = 1, catalogVersion = CATALOG_VERSION, entries = {}} end
     if type(saved) ~= "table" or saved.version ~= 1 or type(saved.entries) ~= "table" then
         return nil
     end
+    if saved.catalogVersion ~= nil and saved.catalogVersion ~= 1
+        and saved.catalogVersion ~= 2 and saved.catalogVersion ~= CATALOG_VERSION then return nil end
     local ledger = Core.Copy(saved)
+    ledger.entries.LIVE_AT_ZERO_ONE = ledger.entries.LIVE_AT_ZERO_ONE or ledger.entries.HYPEBOT_CITY01
+    ledger.entries.HYPEBOT_CITY01 = nil
     for _, definition in ipairs(Moments.CATALOG) do
         local entry = ledger.entries[definition.id]
         if entry ~= nil and (type(entry) ~= "table" or type(entry.turn) ~= "number"
@@ -76,10 +112,12 @@ function Moments.Prepare(saved, savedWorld, achieved, playerID, turn, era)
     local ledger = Moments.Read(saved)
     if not ledger or (savedWorld ~= nil and type(savedWorld) ~= "table") then return nil end
     local world = Core.Copy(savedWorld or {})
+    world.LIVE_AT_ZERO_ONE = world.LIVE_AT_ZERO_ONE or world.HYPEBOT_CITY01
+    world.HYPEBOT_CITY01 = nil
     for _, definition in ipairs(Moments.CATALOG) do
         local id = definition.id
         if achieved[id] and ledger.entries[id] == nil then
-            local baseline = saved == nil
+            local baseline = saved == nil or (definition.since or 1) > (ledger.catalogVersion or 1)
             local first = world[id] == nil and not baseline
             ledger.entries[id] = {
                 turn = turn, era = era,
@@ -89,6 +127,7 @@ function Moments.Prepare(saved, savedWorld, achieved, playerID, turn, era)
             if world[id] == nil then world[id] = baseline and -1 or playerID end
         end
     end
+    ledger.catalogVersion = CATALOG_VERSION
     return ledger, world
 end
 

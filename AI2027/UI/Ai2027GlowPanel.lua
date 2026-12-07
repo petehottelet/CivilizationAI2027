@@ -131,7 +131,25 @@ Events.LocalPlayerChanged.Add(R.Changed)
 Events.LocalPlayerTurnBegin.Add(R.Refresh)
 Events.LocalPlayerTurnEnd.Add(R.Refresh)
 Events.LoadGameViewStateDone.Add(V.Sync)
-ContextPtr:SetInitHandler(function() R.Refresh(); V.Sync(); ContextPtr:SetUpdate(R.Update) end)
+local function HasGlowBindings()
+    local art = GameInfo and GameInfo.A27_UnitGlowArt
+    if not art then return false end
+    local mt = getmetatable(art)
+    if type(art) == "function" or (type(mt) == "table" and mt.__call) then
+        for _ in art() do return true end
+        return false
+    end
+    for _ in pairs(art) do return true end
+    return false
+end
+
+ContextPtr:SetInitHandler(function()
+    R.Refresh()
+    if HasGlowBindings() then
+        V.Sync()
+        ContextPtr:SetUpdate(R.Update)
+    end
+end)
 ContextPtr:SetShutdown(function()
     Events.UnitSelectionChanged.Remove(R.Changed)
     Events.LocalPlayerChanged.Remove(R.Changed)

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <Mod id="4db7f42d-83e9-4bd1-9e80-abf3d7c92701" version="2">
     <Properties>
         <Name>AI 2027: Intelligence Victory</Name>
@@ -19,6 +19,9 @@
     <FrontEndActions>
         <UpdateDatabase id="A27_CONFIGURATION">
             <File>Config/Ai2027_Config.sql</File>
+            <Properties>
+                <LoadOrder>100</LoadOrder>
+            </Properties>
         </UpdateDatabase>
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
@@ -213,15 +216,7 @@
             </Properties>
             <File>Data/Ai2027_Civilopedia.sql</File>
         </UpdateDatabase>
-        <UpdateDatabase id="A27_GAMEPLAY_DATA_SYNTHETIC_CINEMA">
-            <Criteria>A27_GATHERING_STORM</Criteria>
-            <Properties>
-                <LoadOrder>124</LoadOrder>
-            </Properties>
-            <File>Data/Ai2027_SyntheticCinema.sql</File>
-        </UpdateDatabase>
         <UpdateText id="A27_GAMEPLAY_TEXT">
-            <File>Text/Ai2027_SyntheticCinema.xml</File>
             <File>Text/Ai2027_ProteinFarm.xml</File>
             <File>Text/Ai2027_SolarRoofs.xml</File>
             <File>Text/Ai2027_DomesticRobots.xml</File>
@@ -238,6 +233,11 @@
             <File>Text/Ai2027_InfrastructureCivilopedia.xml</File>
             <File>Text/Ai2027_Terafab.xml</File>
             <File>Text/Ai2027_Wonders.xml</File>
+            <File>Text/Ai2027_PopCultureUpgrades.xml</File>
+            <File>Text/Ai2027_PopCultureResearch.xml</File>
+            <File>Text/Ai2027_PopCultureWonders.xml</File>
+            <File>Text/Ai2027_PopCultureProtocols.xml</File>
+            <File>Text/Ai2027_Quantum.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -273,6 +273,7 @@
             <File>UI/EndGameMenu_Ai2027.lua</File>
             <File>Gameplay/Ai2027Terafab.lua</File>
             <File>Gameplay/Ai2027Wonders.lua</File>
+            <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -585,6 +586,23 @@
             <File>Moments/A27_Moment_AUTONOMOUS.dds</File>
             <File>Moments/A27_Moment_NETWORK.dds</File>
             <File>Moments/A27_Moment_TERAFAB.dds</File>
+            <File>Moments/A27_Moment_TURING.dds</File>
+            <File>Moments/A27_Moment_PROTEIN_FOLDING.dds</File>
+            <File>Moments/A27_Moment_SUPERCONDUCTORS.dds</File>
+            <File>Moments/A27_Moment_VOIGHT_KAMPFF.dds</File>
+            <File>Moments/A27_Moment_PAPERCLIP.dds</File>
+            <File>Moments/A27_Moment_DE_EXTINCTION.dds</File>
+            <File>Moments/A27_Moment_LONGEVITY.dds</File>
+            <File>Moments/A27_Moment_P_VS_NP.dds</File>
+            <File>Moments/A27_Moment_SIMULATION.dds</File>
+            <File>Moments/A27_Moment_CYBER_TRIFECTA.dds</File>
+            <File>Moments/A27_Moment_LIVE_AT_ZERO_ONE.dds</File>
+            <File>Moments/A27_Moment_FUSION_GRID.dds</File>
+            <File>Moments/A27_Moment_ECOSYSTEM_RESTORATION.dds</File>
+            <File>Moments/A27_Moment_COMPUTE_TREATY.dds</File>
+            <File>Moments/A27_Moment_SECOND_RENAISSANCE.dds</File>
+            <File>Textures/A27_EndGame_ZeroOne.dds</File>
+            <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
         </ImportFiles>
         <ReplaceUIScript id="A27_HISTORIC_MOMENTS">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -597,8 +615,59 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Wonders.dep</File>
         </UpdateArt>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_POP_CULTURE_UPGRADES">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>124</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_PopCultureUpgrades.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_POP_CULTURE_RESEARCH">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>125</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_PopCultureResearch.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_POP_CULTURE_WONDERS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>126</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_PopCultureWonders.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_POP_CULTURE_PROTOCOLS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>127</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_PopCultureProtocols.sql</File>
+        </UpdateDatabase>
+        <AddGameplayScripts id="A27_POP_CULTURE_UPGRADES_SCRIPT">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>1</LoadOrder>
+            </Properties>
+            <File>Gameplay/Ai2027PopCultureUpgradesRuntime.lua</File>
+        </AddGameplayScripts>
+        <UpdateArt id="A27_SERVICE_REPLICANT_ART">
+            <Properties>
+                <LoadOrder>1012</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>ServiceReplicant.dep</File>
+        </UpdateArt>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_QUANTUM">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>128</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_Quantum.sql</File>
+        </UpdateDatabase>
         <UpdateArt id="A27_ZERO_ONE_ARCHON_ART">
-            <Properties><LoadOrder>1009</LoadOrder></Properties>
+            <Properties>
+                <LoadOrder>1013</LoadOrder>
+            </Properties>
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>ZeroOneArchon.dep</File>
         </UpdateArt>
@@ -2192,8 +2261,6 @@
         <File>Data/Ai2027_Wonders.sql</File>
         <File>Gameplay/Ai2027Wonders.lua</File>
         <File>Text/Ai2027_Wonders.xml</File>
-        <File>Data/Ai2027_SyntheticCinema.sql</File>
-        <File>Text/Ai2027_SyntheticCinema.xml</File>
         <File>Wonders.dep</File>
         <File>ArtDefs/WonderBuildings.artdef</File>
         <File>ArtDefs/WonderLandmarks.artdef</File>
@@ -2326,6 +2393,133 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_uplink_normal1</File>
+        <File>Data/Ai2027_PopCultureProtocols.sql</File>
+        <File>Data/Ai2027_PopCultureResearch.sql</File>
+        <File>Data/Ai2027_PopCultureUpgrades.sql</File>
+        <File>Data/Ai2027_PopCultureWonders.sql</File>
+        <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
+        <File>Gameplay/Ai2027PopCultureUpgradesRuntime.lua</File>
+        <File>Moments/A27_Moment_CYBER_TRIFECTA.dds</File>
+        <File>Moments/A27_Moment_DE_EXTINCTION.dds</File>
+        <File>Moments/A27_Moment_LIVE_AT_ZERO_ONE.dds</File>
+        <File>Moments/A27_Moment_FUSION_GRID.dds</File>
+        <File>Moments/A27_Moment_ECOSYSTEM_RESTORATION.dds</File>
+        <File>Moments/A27_Moment_COMPUTE_TREATY.dds</File>
+        <File>Moments/A27_Moment_LONGEVITY.dds</File>
+        <File>Moments/A27_Moment_PAPERCLIP.dds</File>
+        <File>Moments/A27_Moment_PROTEIN_FOLDING.dds</File>
+        <File>Moments/A27_Moment_P_VS_NP.dds</File>
+        <File>Moments/A27_Moment_SIMULATION.dds</File>
+        <File>Moments/A27_Moment_SUPERCONDUCTORS.dds</File>
+        <File>Moments/A27_Moment_TURING.dds</File>
+        <File>Moments/A27_Moment_VOIGHT_KAMPFF.dds</File>
+        <File>Text/Ai2027_PopCultureProtocols.xml</File>
+        <File>Text/Ai2027_PopCultureResearch.xml</File>
+        <File>Text/Ai2027_PopCultureUpgrades.xml</File>
+        <File>Text/Ai2027_PopCultureWonders.xml</File>
+        <File>ArtDefs/ServiceReplicant.artdef</File>
+        <File>ArtDefs/WonderStrategicView.artdef</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_service_replicant_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_eden_biosphere_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_geneva_institute_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_helios_fusion_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_luminous_sphere_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_space_elevator_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_colossus_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_eden_biosphere_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_geneva_institute_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_helios_fusion_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_luminous_sphere_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_neo_arcology_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_space_elevator_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_svalbard_vault_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_service_replicant_material_0_BaseColor_a27_service_replicant_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/a27_service_replicant.blp</File>
+        <File>Platforms/Windows/BLPs/a27_wonder_sprites.blp</File>
+        <File>Platforms/Windows/BLPs/a27_wonders.blp</File>
+        <File>ServiceReplicant.dep</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_0_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_1_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_2_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_3_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_4_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_5_BaseColor_a27_2p4c_projection_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_1_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_2_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_3_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_4_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_2p4c_projection_armor_5_Emissive</File>
+        <File>Data/Ai2027_Quantum.sql</File>
+        <File>Text/Ai2027_Quantum.xml</File>
+        <File>Moments/A27_Moment_SECOND_RENAISSANCE.dds</File>
+        <File>Textures/A27_EndGame_ZeroOne.dds</File>
+        <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
         <File>ZeroOneArchon.dep</File>
         <File>ArtDefs/ZeroOneArchon.artdef</File>
         <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>
@@ -2342,12 +2536,12 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_TurnRight</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Victory</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Work</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_zero_one_archon_material_0_BaseColor_a27_zero_one_archon_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_zero_one_archon_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_zero_one_archon_material_0_BaseColor_a27_zero_one_archon_material_0_TintMask</File>
     </Files>
 </Mod>

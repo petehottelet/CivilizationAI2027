@@ -94,6 +94,6 @@ include("HistoricMoments")
 local showNativeMoment = ShowNewTimelineMoment
 function ShowNewTimelineMoment(popup)
     -- A hotseat turn may change while the stock screen is waiting in the queue.
-    if popup.momentID < -1 and popup.playerID ~= engineGame.GetLocalPlayer() then return end
+    if popup and popup.momentID and popup.momentID < -1 and popup.playerID ~= engineGame.GetLocalPlayer() then return end
     showNativeMoment(popup)
 end

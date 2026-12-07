@@ -6,8 +6,9 @@ local syncing = false
 local function RefreshCity(playerID, cityID)
     if syncing or playerID == nil or cityID == nil then return end
     syncing = true
-    P.SyncCity(playerID, cityID)
+    local ok = pcall(P.SyncCity, playerID, cityID)
     syncing = false
+    if not ok then print("A27_PROTEIN_FARM: city sync error") end
 end
 
 local function RefreshPlayer(playerID)
@@ -15,14 +16,17 @@ local function RefreshPlayer(playerID)
     local player = Players[playerID]
     if not player then return end
     syncing = true
-    P.PrunePlayerLedger(playerID)
-    if player:IsAlive() and player:IsMajor() and player.GetCities then
-        local cities = {}
-        for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
-        table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
-        for _, city in ipairs(cities) do P.SyncCity(playerID, city:GetID()) end
-    end
+    local ok = pcall(function()
+        P.PrunePlayerLedger(playerID)
+        if player:IsAlive() and player:IsMajor() and player.GetCities then
+            local cities = {}
+            for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
+            table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
+            for _, city in ipairs(cities) do P.SyncCity(playerID, city:GetID()) end
+        end
+    end)
     syncing = false
+    if not ok then print("A27_PROTEIN_FARM: player sync error") end
 end
 
 local function RefreshAll()
@@ -65,18 +69,46 @@ local function OnCoreBuildingEvent(playerID, cityID, buildingIndex)
     end
 end
 
-local function OnBuildingChanged(_, _, buildingIndex, playerID, cityID)
-    OnCoreBuildingEvent(playerID, cityID, buildingIndex)
+local function OnBuildingChanged(_, _, buildingIndex, playerID)
+    -- In Civ VI, Events.BuildingChanged passes iPercentComplete (not cityID) as the 5th arg.
+    OnCoreBuildingEvent(playerID, nil, buildingIndex)
+end
+
+local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
+    -- Civ VI passes only (iX, iY) on BuildingRemovedFromMap; support 4-arg test mocks too.
+    if playerID ~= nil then
+        OnCoreBuildingEvent(playerID, nil, buildingIndex)
+        return
+    end
+    if x ~= nil and y ~= nil and Map and Map.GetPlot then
+        local plot = Map.GetPlot(x, y)
+        local owner = plot and plot.GetOwner and plot:GetOwner()
+        if owner ~= nil and owner >= 0 then
+            RefreshPlayer(owner)
+            return
+        end
+    end
+    RefreshAll()
+end
+
+local function OnDistrictBuildProgressChanged(playerID, _, cityID, _, _, _, _, arg8, arg9)
+    -- Civ VI passes percentComplete as arg 9 (after civilization); keep 8-arg fallback for mocks.
+    local percent = arg9 ~= nil and arg9 or arg8
+    if percent ~= nil and tonumber(percent) and tonumber(percent) < 100 then return end
+    OnDistrictChanged(playerID, nil, cityID)
 end
 
 local function OnCityRemoved(playerID, cityID)
     if syncing then return end
     syncing = true
-    if playerID ~= nil and cityID ~= nil then
-        P.DeleteCityState(playerID, cityID)
-    end
-    if playerID ~= nil then P.PrunePlayerLedger(playerID) end
+    local ok = pcall(function()
+        if playerID ~= nil and cityID ~= nil then
+            P.DeleteCityState(playerID, cityID)
+        end
+        if playerID ~= nil then P.PrunePlayerLedger(playerID) end
+    end)
     syncing = false
+    if not ok then print("A27_PROTEIN_FARM: city removal sync error") end
 end
 
 local function OnCityConquered(newPlayerID, oldPlayerID)
@@ -98,7 +130,7 @@ if GameInfo.Districts and GameInfo.Districts[P.DISTRICT]
     if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(OnDistrictChanged) end
     if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(OnDistrictChanged) end
     if Events.DistrictBuildProgressChanged then
-        Events.DistrictBuildProgressChanged.Add(OnDistrictChanged)
+        Events.DistrictBuildProgressChanged.Add(OnDistrictBuildProgressChanged)
     end
     if GameEvents.DistrictPillageStateChanged then
         GameEvents.DistrictPillageStateChanged.Add(OnDistrictPillageChanged)
@@ -108,7 +140,7 @@ if GameInfo.Districts and GameInfo.Districts[P.DISTRICT]
     GameEvents.BuildingPillageStateChanged.Add(OnCoreBuildingEvent)
     Events.BuildingChanged.Add(OnBuildingChanged)
     Events.BuildingAddedToMap.Add(OnBuildingChanged)
-    Events.BuildingRemovedFromMap.Add(OnBuildingChanged)
+    Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
     Events.CityAddedToMap.Add(RefreshPlayer)
     Events.CityRemovedFromMap.Add(OnCityRemoved)
     Events.CityTransfered.Add(RefreshAll)

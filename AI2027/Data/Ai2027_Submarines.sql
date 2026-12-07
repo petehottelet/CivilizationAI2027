@@ -33,7 +33,8 @@ INSERT INTO Units_XP2
      TourismBomb, CanEarnExperience, TourismBombPossible, CanFormMilitaryFormation,
      MajorCivOnly, CanCauseDisasters, CanSacrificeUnits)
 SELECT t.UnitType, t.Aluminum, 'RESOURCE_ALUMINUM', t.Upkeep,
-       u.TourismBomb, u.CanEarnExperience, u.TourismBombPossible, u.CanFormMilitaryFormation,
+       u.TourismBomb, u.CanEarnExperience, u.TourismBombPossible,
+       CASE WHEN t.UnitType='UNIT_A27_SI_SUBMARINE' THEN 0 ELSE u.CanFormMilitaryFormation END,
        u.MajorCivOnly, u.CanCauseDisasters, u.CanSacrificeUnits
 FROM A27_SubmarineTemplates t JOIN Units_XP2 u ON u.UnitType=t.BaseType;
 INSERT INTO UnitAiInfos (UnitType, AiType)

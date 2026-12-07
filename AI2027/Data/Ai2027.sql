@@ -68,7 +68,8 @@ INSERT INTO Types (Type, Kind) VALUES
 ('VICTORY_A27_INTELLIGENCE', 'KIND_VICTORY');
 
 -- Dedicated Datacenter specialty district unlocked at Electricity (Modern era).
--- RequiresPopulation=0 mirrors Aerodrome/Spaceport so existing cities can place one.
+-- RequiresPopulation=0 keeps it outside the population district limit, like the Spaceport:
+-- the AI victories depend on it, so a city with no free district slot can still place one.
 INSERT INTO Districts
     (DistrictType, Name, Description, PrereqTech, Cost, RequiresPlacement,
      RequiresPopulation, NoAdjacentCity, Aqueduct, InternalOnly, ZOC,
@@ -227,7 +228,7 @@ INSERT INTO Projects (ProjectType, Name, ShortName, Description, Cost, PrereqTec
                       PrereqDistrict, RequiredBuilding, MaxPlayerInstances, AdvisorType)
 VALUES ('PROJECT_A27_LAUNCH_ORBITAL_DATACENTER', 'LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_NAME',
         'LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_NAME', 'LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_DESCRIPTION',
-        1000, 'TECH_SATELLITES', 'DISTRICT_SPACEPORT', 'BUILDING_A27_CAN_LAUNCH_ORBITAL', 3,
+        1000, 'TECH_SATELLITES', 'DISTRICT_SPACEPORT', 'BUILDING_A27_CAN_LAUNCH_ORBITAL', NULL,
         'ADVISOR_TECHNOLOGY');
 
 INSERT INTO BuildingPrereqs (Building, PrereqBuilding)
@@ -330,6 +331,37 @@ INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
 ('BUILDING_A27_COMPUTE_CENTER', 'A27_NANOTECH_COMPUTE');
 UPDATE Technologies SET Description = 'LOC_TECH_A27_NANOTECHNOLOGY_DESCRIPTION'
 WHERE TechnologyType = 'TECH_NANOTECHNOLOGY';
+
+-- Smart Materials: give this Future-era tech an AI-era role while Exoplanet Expedition is hidden.
+-- Each city with an intact, powered Datacenter Core gains +15% Production.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('A27_PLAYER_HAS_SMART_MATERIALS', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('A27_PLAYER_HAS_SMART_MATERIALS', 'TechnologyType', 'TECH_SMART_MATERIALS');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('A27_CITY_HAS_POWERED_DATACENTER_SMART_MATERIALS', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('A27_CITY_HAS_POWERED_DATACENTER_SMART_MATERIALS', 'A27_CITY_HAS_COMPUTE_CENTER'),
+('A27_CITY_HAS_POWERED_DATACENTER_SMART_MATERIALS', 'A27_CITY_POWERED'),
+('A27_CITY_HAS_POWERED_DATACENTER_SMART_MATERIALS', 'A27_PLAYER_HAS_SMART_MATERIALS');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('A27_SMART_MATERIALS_PRODUCTION', 'MODIFIER_SINGLE_CITY_ADJUST_CITY_YIELD_MODIFIER',
+ 'A27_CITY_HAS_POWERED_DATACENTER_SMART_MATERIALS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('A27_SMART_MATERIALS_PRODUCTION', 'YieldType', 'YIELD_PRODUCTION'),
+('A27_SMART_MATERIALS_PRODUCTION', 'Amount', 15);
+INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
+('BUILDING_A27_COMPUTE_CENTER', 'A27_SMART_MATERIALS_PRODUCTION');
+UPDATE Technologies SET Description = 'LOC_TECH_A27_SMART_MATERIALS_DESCRIPTION'
+WHERE TechnologyType = 'TECH_SMART_MATERIALS';
+
+-- Anchor Advanced AI deterministically to Robotics so randomized Future-era links
+-- cannot bury Superintelligence behind 10-25 dead turns of unrelated techs.
+UPDATE Technologies_XP2
+SET RandomPrereqs = 0, HiddenUntilPrereqComplete = 0
+WHERE TechnologyType = 'TECH_ADVANCED_AI';
+INSERT OR IGNORE INTO TechnologyPrereqs (Technology, PrereqTech)
+VALUES ('TECH_ADVANCED_AI', 'TECH_ROBOTICS');
 
 -- Hide victory-only space projects while the native Science Victory is disabled.
 -- Gameplay grants BUILDING_A27_SPACE_RACE_ENABLED to Spaceport cities only when VICTORY_TECHNOLOGY is enabled.
@@ -446,6 +478,18 @@ UPDATE Projects SET RequiredBuilding = 'BUILDING_A27_CAN_CONTAIN'
 WHERE ProjectType = 'PROJECT_A27_CONTAINMENT';
 UPDATE Projects SET RequiredBuilding = 'BUILDING_A27_CAN_RELOCATE'
 WHERE ProjectType = 'PROJECT_A27_RELOCATE_LAB';
+
+-- Integrate AI training and orbital compute projects with vanilla Space-Race accelerators
+-- (Carl Sagan, Sergei Korolev, Wernher von Braun, Stephanie Kwolek, Robert Goddard,
+-- Pingala's Space Initiative and Integrated Space Cell).
+UPDATE Projects SET SpaceRace = 1
+WHERE ProjectType IN (
+    'PROJECT_A27_TRAIN_AI',
+    'PROJECT_A27_TRAIN_AGENTIC',
+    'PROJECT_A27_TRAIN_AGI',
+    'PROJECT_A27_TRAIN_SI',
+    'PROJECT_A27_LAUNCH_ORBITAL_DATACENTER'
+);
 
 -- Frontier AI research and breakthrough projects consume accumulated Compute.
 -- Safety, containment, relocation, public services and diplomatic actions cost 0 Compute.

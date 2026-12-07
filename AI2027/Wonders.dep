@@ -26,6 +26,17 @@
       </LibraryDependencies>
       <LoadsLibraries>true</LoadsLibraries>
     </Element>
+    <Element>
+      <ConsumerName text="StrategicView_Sprite" />
+      <ArtDefDependencyPaths>
+        <Element text="WonderStrategicView.artdef" />
+        <Element text="WonderBuildings.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies>
+        <Element text="StrategicView_Sprite" />
+      </LibraryDependencies>
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
   </SystemDependencies>
   <ArtDefDependencies>
     <Element>
@@ -40,14 +51,24 @@
         <Element text="WonderLandmarks.artdef" />
       </ArtDefDependencyPaths>
     </Element>
+    <Element>
+      <ArtDefPath text="WonderStrategicView.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="WonderStrategicView.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
   </ArtDefDependencies>
   <LibraryDependencies>
     <Element>
       <LibraryName text="TileBase" />
       <PackageDependencies>
-        <Element text="a27_datacenter.blp" />
-        <Element text="a27_cyberdyne.blp" />
-        <Element text="a27_city01.blp" />
+        <Element text="a27_wonders.blp" />
+      </PackageDependencies>
+    </Element>
+    <Element>
+      <LibraryName text="StrategicView_Sprite" />
+      <PackageDependencies>
+        <Element text="a27_wonder_sprites.blp" />
       </PackageDependencies>
     </Element>
   </LibraryDependencies>

@@ -24,8 +24,7 @@ function P.ResolveState(snapshot)
     end
     local districtPillaged = snapshot.districtPillaged == true
     local corePillaged = snapshot.corePillaged == true
-    local coreDamagedPending = snapshot.coreDamagedPending == true
-    if districtPillaged or corePillaged or coreDamagedPending then
+    if districtPillaged or corePillaged then
         return {
             state = "pillaged",
             wantCore = false,
@@ -117,8 +116,14 @@ end
 
 local function ReadNativeCorePower(city)
     -- Never reuse A27_POWERED (Datacenter flag) or mere power-plant ownership.
-    -- CityPower is UI-context-specific in Civ VI; fail closed to false when absent.
-    if not city or not city.GetPower then return false end
+    -- Prefer the Protein Farm's own native city-property power bridge in Gameplay context;
+    -- fall back to CityPower when available (UI/test harness), failing closed to false.
+    if not city then return false end
+    if city.GetProperty then
+        local prop = city:GetProperty("A27_PROTEIN_FARM_POWERED")
+        if prop ~= nil then return (tonumber(prop) or 0) > 0 end
+    end
+    if not city.GetPower then return false end
     local ok, power = pcall(city.GetPower, city)
     if not ok or not power then return false end
     if power.IsFullyPowered then
@@ -261,7 +266,9 @@ function P.SyncCity(playerID, cityID)
         if transferred then
             SetCityProperty(city, P.DAMAGE_PROPERTY, 0)
         else
-            SetCityProperty(city, P.DAMAGE_PROPERTY, 1)
+            -- SetPillaged is unavailable or failed on an intact district; clear the
+            -- damage flag instead of locking out core recreation permanently.
+            SetCityProperty(city, P.DAMAGE_PROPERTY, 0)
         end
     elseif decision.clearCoreDamage and snapshot.coreDamagedPending then
         SetCityProperty(city, P.DAMAGE_PROPERTY, 0)

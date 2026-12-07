@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <AssetObjects..GameDependencyData>
     <ID>
         <name text="AI 2027 Intelligence Victory" />
@@ -44,6 +44,14 @@
         <Element>
             <name text="AI 2027 2P4C Art" />
             <id text="10ded4e5-887e-4eec-8e27-12636239b89f" />
+        </Element>
+        <Element>
+            <name text="AI 2027 Service Replicant Art" />
+            <id text="2e4d15fb-a19e-44ef-bd3e-94dbedcca896" />
+        </Element>
+        <Element>
+            <name text="AI 2027 Zero One Archon Art" />
+            <id text="8a2f7c14-9b3e-4d51-a201-c01a7c400001" />
         </Element>
     </RequiredGameArtIDs>
     <SystemDependencies>

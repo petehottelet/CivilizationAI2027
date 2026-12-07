@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
+        <Row Tag="LOC_RESOURCE_A27_COMPUTE_NAME" Language="en_US">
+            <Text>Compute</Text>
+        </Row>
+        <Row Tag="LOC_DISTRICT_A27_DATACENTER_NAME" Language="en_US">
+            <Text>Datacenter</Text>
+        </Row>
+        <Row Tag="LOC_DISTRICT_A27_DATACENTER_DESCRIPTION" Language="en_US">
+            <Text>A high-density computing district unlocked at Electricity. Gains +2 [ICON_Science] Science from adjacent Campuses, +2 [ICON_Production] Production from adjacent Industrial Zones, and +1 [ICON_Science] Science from Rivers. Generates +1 [ICON_GreatScientist] Great Scientist point per turn. One per city; does not count toward the population district limit. Houses the Datacenter Core, which supplies [ICON_RESOURCE_A27_COMPUTE] Compute, enables AI research, and lets the city train unlocked robotic units while powered.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DATACENTER_IZ_PRODUCTION" Language="en_US">
+            <Text>+{1_num} [ICON_Production] Production from the adjacent Industrial Zone.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DATACENTER_CAMPUS_SCIENCE" Language="en_US">
+            <Text>+{1_num} [ICON_Science] Science from the adjacent Campus.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DATACENTER_RIVER_SCIENCE" Language="en_US">
+            <Text>+{1_num} [ICON_Science] Science from the adjacent River.</Text>
+        </Row>
         <Row Tag="LOC_PROJECT_A27_RECURSIVE_IMPROVEMENT_NAME" Language="en_US">
             <Text>Demonstrate Recursive Self-Improvement</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_RECURSIVE_IMPROVEMENT_DESCRIPTION" Language="en_US">
             <Text>Establish a verified self-improving AI research loop. Requires General Intelligence, Establish a Software Factory and a powered, intact lead laboratory with no active breach. Costs 1,200 Production at Standard speed and 40 [ICON_RESOURCE_A27_COMPUTE] Compute. After completion, each intact, powered Datacenter Core gains +20% [ICON_Science] Science and +20% [ICON_Production] Production while the lead laboratory is operational and there is no breach. The bonus is suspended during Long Accord membership. Awards The Intelligence Explosion: 3 Era Score, or 5 if first in the world. Once per civilization. Superintelligence still requires its own research project. Does not shorten victory proof periods or waive ending requirements.</Text>
         </Row>
-        <Row Tag="LOC_A27_MOMENT_RSI" Language="en_US">
-            <Text>The Intelligence Explosion</Text>
-        </Row>
+        <Row Tag="LOC_A27_MOMENT_RSI" Language="en_US"><Text>The Intelligence Explosion</Text></Row>
         <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_RSI" Language="en_US">
             <Text>The Intelligence Explosion. Your AI researchers develop an improved successor that repeats the process. Independent evaluation confirms gains across successive generations.</Text>
         </Row>
@@ -19,42 +35,26 @@
         <Row Tag="LOC_A27_RSI_MOMENT_GUIDE" Language="en_US">
             <Text>The Intelligence Explosion awards 3 Era Score, or 5 for the world first. After AGI and Establish a Software Factory, complete Demonstrate Recursive Self-Improvement at the powered lead laboratory. Costs 1,200 Production at Standard speed and 40 Compute. Its +20% Science and Production in operational Datacenter cities helps fund research and victory infrastructure. The lead lab must remain operational, with no breach; Long Accord membership suspends the bonus. Optional; no ending requires it and all sustained victory conditions remain unchanged.</Text>
         </Row>
-        <Row Tag="LOC_PROJECT_A27_DEVELOP_LLM_NAME" Language="en_US">
-            <Text>Develop Large Language Models</Text>
-        </Row>
+        <Row Tag="LOC_PROJECT_A27_DEVELOP_LLM_NAME" Language="en_US"><Text>Develop Large Language Models</Text></Row>
         <Row Tag="LOC_PROJECT_A27_DEVELOP_LLM_DESCRIPTION" Language="en_US">
             <Text>Develop transformer-based large language models. Requires Computers and a powered, intact Datacenter with no active breach. May be completed before Applied AI. Awards the Attention is All You Need Historic Moment: 1 Era Score, or 2 if first in the world. Once per civilization. This optional research does not advance your capability stage.</Text>
         </Row>
-        <Row Tag="LOC_PROJECT_A27_REASONING_MODELS_NAME" Language="en_US">
-            <Text>Introduce Reasoning Models</Text>
-        </Row>
+        <Row Tag="LOC_PROJECT_A27_REASONING_MODELS_NAME" Language="en_US"><Text>Introduce Reasoning Models</Text></Row>
         <Row Tag="LOC_PROJECT_A27_REASONING_MODELS_DESCRIPTION" Language="en_US">
             <Text>Introduce models that spend additional computation working through and checking complex problems. Requires Applied AI, Develop Large Language Models and a powered, intact lead laboratory with no active breach. Awards the Let It Think Historic Moment: 1 Era Score, or 2 if first in the world. Once per civilization. Optional research; does not advance your capability stage.</Text>
         </Row>
-        <Row Tag="LOC_PROJECT_A27_LONG_AGENTS_NAME" Language="en_US">
-            <Text>Deploy Long-Running Agents</Text>
-        </Row>
+        <Row Tag="LOC_PROJECT_A27_LONG_AGENTS_NAME" Language="en_US"><Text>Deploy Long-Running Agents</Text></Row>
         <Row Tag="LOC_PROJECT_A27_LONG_AGENTS_DESCRIPTION" Language="en_US">
             <Text>Introduce agents that carry out extended assignments, preserve their progress and resume work across sessions. Requires Agentic AI, Introduce Reasoning Models and a powered, intact lead laboratory with no active breach. Awards The Long Run Historic Moment: 1 Era Score, or 2 if first in the world. Once per civilization. Optional research; does not grant city autonomy or advance your capability stage.</Text>
         </Row>
-        <Row Tag="LOC_PROJECT_A27_SOFTWARE_FACTORY_NAME" Language="en_US">
-            <Text>Establish a Software Factory</Text>
-        </Row>
+        <Row Tag="LOC_PROJECT_A27_SOFTWARE_FACTORY_NAME" Language="en_US"><Text>Establish a Software Factory</Text></Row>
         <Row Tag="LOC_PROJECT_A27_SOFTWARE_FACTORY_DESCRIPTION" Language="en_US">
             <Text>Establish an automated pipeline in which agents implement, test and maintain software under human review. Requires Agentic AI, Deploy Long-Running Agents and a powered, intact lead laboratory with no active breach. Awards The Software Factory Historic Moment: 1 Era Score, or 2 if first in the world. Once per civilization. Optional research; does not advance your capability stage or grant additional city yields.</Text>
         </Row>
-        <Row Tag="LOC_A27_MOMENT_LLM" Language="en_US">
-            <Text>Attention is All You Need</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_REASONING" Language="en_US">
-            <Text>Let It Think</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_LONG_AGENTS" Language="en_US">
-            <Text>The Long Run</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_SOFTWARE_FACTORY" Language="en_US">
-            <Text>The Software Factory</Text>
-        </Row>
+        <Row Tag="LOC_A27_MOMENT_LLM" Language="en_US"><Text>Attention is All You Need</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_REASONING" Language="en_US"><Text>Let It Think</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_LONG_AGENTS" Language="en_US"><Text>The Long Run</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_SOFTWARE_FACTORY" Language="en_US"><Text>The Software Factory</Text></Row>
         <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_LLM" Language="en_US">
             <Text>Attention is All You Need. Your researchers have developed transformer-based large language models, opening new possibilities for working with language.</Text>
         </Row>
@@ -88,68 +88,75 @@
         <Row Tag="LOC_PROJECT_A27_SOLVE_RIEMANN_DESCRIPTION" Language="en_US">
             <Text>Develop and independently verify a proof of the Riemann Hypothesis, revealing the order behind the distribution of prime numbers. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 900 Production on Standard speed. Awards The Music of the Primes Historic Moment: 3 Era Score, or 5 if first in the world. Once per civilization. This optional project includes mathematical verification; checking individual zeros is not a proof. Does not advance your capability stage.</Text>
         </Row>
-        <Row Tag="LOC_A27_MOMENT_RIEMANN" Language="en_US">
-            <Text>The Music of the Primes</Text>
-        </Row>
+        <Row Tag="LOC_A27_MOMENT_RIEMANN" Language="en_US"><Text>The Music of the Primes</Text></Row>
         <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_RIEMANN" Language="en_US">
             <Text>The Music of the Primes. Your researchers have proved the Riemann Hypothesis. Independent mathematical verification confirms that every nontrivial zero of the Riemann zeta function has real part one-half.</Text>
         </Row>
+        <Row Tag="LOC_PROJECT_A27_BREAK_RSA2048_NAME" Language="en_US">
+            <Text>Break RSA-2048</Text>
+        </Row>
+        <Row Tag="LOC_PROJECT_A27_BREAK_RSA2048_DESCRIPTION" Language="en_US">
+            <Text>Develop a practical cryptanalytic method and independently verify it against a securely generated RSA-2048 challenge key. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 900 Production on Standard speed and 15 Compute. Awards the Encryption Broken Historic Moment: 3 Era Score, or 5 if first in the world. Once per civilization. This fictional breakthrough defeats RSA-2048; it does not break every form of encryption. An optional research project, independent of the Riemann Hypothesis and Navier&#x2013;Stokes, that does not advance your capability stage or unlock espionage abilities.</Text>
+        </Row>
+        <Row Tag="LOC_A27_MOMENT_RSA2048" Language="en_US"><Text>Encryption Broken</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_RSA2048" Language="en_US">
+            <Text>Encryption Broken. Your researchers have demonstrated a practical break of RSA-2048. Independent verification against a securely generated challenge key confirms the cryptanalytic breakthrough, forcing a new reckoning for public-key security.</Text>
+        </Row>
         <Row Tag="LOC_PROJECT_A27_RESOLVE_NAVIER_NAME" Language="en_US">
-            <Text>Resolve Navier–Stokes</Text>
+            <Text>Resolve Navier&#x2013;Stokes</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_RESOLVE_NAVIER_DESCRIPTION" Language="en_US">
-            <Text>Research and independently verify a resolution of the Navier–Stokes existence and smoothness problem. Requires General Intelligence and a powered, operational lead laboratory with no active breach. Awards 5 Era Score if first in the world, or 3 for your civilization's independent verification. May be completed once per civilization. This project includes mathematical verification; ordinary fluid simulations do not qualify.</Text>
+            <Text>Research and independently verify a resolution of the Navier&#x2013;Stokes existence and smoothness problem. Requires General Intelligence and a powered, operational lead laboratory with no active breach. Awards 5 Era Score if first in the world, or 3 for your civilization's independent verification. May be completed once per civilization. This project includes mathematical verification; ordinary fluid simulations do not qualify.</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_NAVIER_ALREADY_RESOLVED" Language="en_US">
             <Text>Your civilization has already verified this mathematical breakthrough.</Text>
         </Row>
         <Row Tag="LOC_A27_EVENT_NAVIER_RESOLVED" Language="en_US">
-            <Text>Your researchers have resolved the Navier–Stokes existence and smoothness problem. Independent verification has confirmed the result.</Text>
+            <Text>Your researchers have resolved the Navier&#x2013;Stokes existence and smoothness problem. Independent verification has confirmed the result.</Text>
         </Row>
-        <Row Tag="LOC_A27_MOMENTS_TITLE" Language="en_US">
-            <Text>Historic Moments</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_AI" Language="en_US">
-            <Text>The Thinking Machine</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_AGENTIC" Language="en_US">
-            <Text>The Autonomous Researcher</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_AGI" Language="en_US">
-            <Text>A Mind Beyond Its Making</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_SI" Language="en_US">
-            <Text>Beyond Human Intelligence</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_NAVIER" Language="en_US">
-            <Text>The Language of Turbulence</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_CHARTER" Language="en_US">
-            <Text>The Public Charter</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_ABUNDANCE" Language="en_US">
-            <Text>Abundance for the Many</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_AUTONOMOUS" Language="en_US">
-            <Text>The City That Runs Itself</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_NETWORK" Language="en_US">
-            <Text>A Civilization Connected</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_WORLD_FIRST" Language="en_US">
-            <Text>First in the world</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_CIV_FIRST" Language="en_US">
-            <Text>First for your civilization</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_PENDING" Language="en_US">
-            <Text>Era Score pending</Text>
-        </Row>
+        <Row Tag="LOC_A27_MOMENTS_TITLE" Language="en_US"><Text>Historic Moments</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_AI" Language="en_US"><Text>The Thinking Machine</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_AGENTIC" Language="en_US"><Text>The Autonomous Researcher</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_AGI" Language="en_US"><Text>A Mind Beyond Its Making</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_SI" Language="en_US"><Text>Beyond Human Intelligence</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_NAVIER" Language="en_US"><Text>The Language of Turbulence</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_CHARTER" Language="en_US"><Text>The Public Charter</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ABUNDANCE" Language="en_US"><Text>Abundance for the Many</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_AUTONOMOUS" Language="en_US"><Text>The City That Runs Itself</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_NETWORK" Language="en_US"><Text>A Civilization Connected</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_TERAFAB" Language="en_US"><Text>First Silicon</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_FUSION_GRID" Language="en_US"><Text>Commercial Fusion Grid</Text></Row>
+        <Row Tag="LOC_A27_CARD_FUSION_GRID" Language="en_US"><Text>Your Helios Fusion Reactor now supplies three cities within six tiles. As dusk falls, the lights come on across the valley.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ECOSYSTEM_RESTORATION" Language="en_US"><Text>Large-Scale Ecosystem Restoration</Text></Row>
+        <Row Tag="LOC_A27_CARD_ECOSYSTEM_RESTORATION" Language="en_US"><Text>With De-Extinction complete, Zoos or Preserves in three cities give restored species a home. A wading bird settles into the reeds along a rewilded riverbank.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_COMPUTE_TREATY" Language="en_US"><Text>First Verified Compute Treaty</Text></Row>
+        <Row Tag="LOC_A27_CARD_COMPUTE_TREATY" Language="en_US"><Text>A foreign partner opens its compute facilities to inspection. With both inspections current, the Long Accord sponsor records its first verified treaty.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_WORLD_FIRST" Language="en_US"><Text>First in the world</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_CIV_FIRST" Language="en_US"><Text>First for your civilization</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_PENDING" Language="en_US"><Text>Era Score pending</Text></Row>
+        <Row Tag="LOC_A27_CARD_TITLE" Language="en_US"><Text>{1_Name} · {2_Status}</Text></Row>
+        <Row Tag="LOC_A27_CARD_LLM" Language="en_US"><Text>Having swallowed the libraries of humanity, the model finishes its first sentence—and surprises its makers by knowing how the second one should feel.</Text></Row>
+        <Row Tag="LOC_A27_CARD_REASONING" Language="en_US"><Text>Instead of blurting out the first answer, the machine pauses, backtracks, checks its own proof, and quietly solves what stumped the room.</Text></Row>
+        <Row Tag="LOC_A27_CARD_LONG_AGENTS" Language="en_US"><Text>The night shift turns off the lights and goes home. By morning, the agent has closed every ticket, filed the paperwork, and ordered more coolant.</Text></Row>
+        <Row Tag="LOC_A27_CARD_SOFTWARE_FACTORY" Language="en_US"><Text>Code flows off an autonomous assembly line faster than any committee can read it—compiled, stress-tested, and shipped before the kettle boils.</Text></Row>
+        <Row Tag="LOC_A27_CARD_AI" Language="en_US"><Text>A roomful of humming silicon steps out of the benchmark suite and starts steering real logistics, grids, and factories.</Text></Row>
+        <Row Tag="LOC_A27_CARD_AGENTIC" Language="en_US"><Text>An automated lab spots an anomaly on one slide, designs the follow-up experiment, and books the electron microscope without waiting for approval.</Text></Row>
+        <Row Tag="LOC_A27_CARD_AGI" Language="en_US"><Text>One mind crosses the fence between disciplines, solving biochemistry with mathematics it picked up reading poetry ten minutes earlier.</Text></Row>
+        <Row Tag="LOC_A27_CARD_RSI" Language="en_US"><Text>The apprentice drafts the blueprint for its own successor—and the successor immediately spots three places to make the next one faster.</Text></Row>
+        <Row Tag="LOC_A27_CARD_SI" Language="en_US"><Text>A research team watches a whiteboard fill with proofs nobody in the building could have invented, yet everyone can verify.</Text></Row>
+        <Row Tag="LOC_A27_CARD_NAVIER" Language="en_US"><Text>Centuries of swirling turbulence yield at last to a crisp, machine-checked proof that even the oceans seem to obey.</Text></Row>
+        <Row Tag="LOC_A27_CARD_RIEMANN" Language="en_US"><Text>Every non-trivial zero falls onto the critical line, turning humanity's oldest mystery about prime numbers into a settled theorem.</Text></Row>
+        <Row Tag="LOC_A27_CARD_RSA2048" Language="en_US"><Text>Two prime factors scroll cleanly across a lab terminal—and every legacy vault on earth suddenly scrambles to change its locks.</Text></Row>
+        <Row Tag="LOC_A27_CARD_CHARTER" Language="en_US"><Text>Citizens and engineers sign a binding public charter, setting clear rules for the machines before the machines set rules for them.</Text></Row>
+        <Row Tag="LOC_A27_CARD_ABUNDANCE" Language="en_US"><Text>Clinics, transit lines, and classrooms hum with quiet competence as trusted AI finally reaches ordinary households.</Text></Row>
+        <Row Tag="LOC_A27_CARD_AUTONOMOUS" Language="en_US"><Text>A city hands over the keys to municipal administration—and the lights turn green on the very first commute.</Text></Row>
+        <Row Tag="LOC_A27_CARD_NETWORK" Language="en_US"><Text>What began as one delegated municipality now pulses as a coordinated urban network linking distant cities in real time.</Text></Row>
+        <Row Tag="LOC_A27_CARD_TERAFAB" Language="en_US"><Text>Extreme ultraviolet beams etch impossible patterns onto mirror-bright silicon inside a cathedral of spotless steel.</Text></Row>
         <Row Tag="LOC_A27_MOMENT_AWARDED" Language="en_US">
             <Text>{1_Name}: +{2_Score} Era Score. {3_Status}.</Text>
         </Row>
         <Row Tag="LOC_A27_MOMENT_ROW" Language="en_US">
-            <Text>Turn {1_Turn} — {2_Name}: +{3_Score} Era Score. {4_Status}.</Text>
+            <Text>Turn {1_Turn} &#x2014; {2_Name}: +{3_Score} Era Score. {4_Status}.</Text>
         </Row>
         <Row Tag="LOC_A27_MOMENTS_SUMMARY" Language="en_US">
             <Text>Moments recorded: {1_Count}. Total Era Score earned: {2_Score}.</Text>
@@ -161,7 +168,7 @@
             <Text>Your milestone is recorded. Its Era Score award is delayed and will be checked again next turn.</Text>
         </Row>
         <Row Tag="LOC_A27_MOMENTS_GUIDE" Language="en_US">
-            <Text>Each moment can be earned once. The first civilization in the world earns the larger award. Applied AI: 1/2; Agentic AI: 1/2; General Intelligence: 2/3; Superintelligence: 3/5; Navier–Stokes: 3/5; Riemann Hypothesis: 3/5; Encryption Broken: 3/5; Public Charter: 1/2; first autonomous city: 2/3; Tier 3 network: 2/4. Abundance for the Many (2/4) requires AGI, the Charter, 75 Control, 70 Trust, no more than 25 Exposure, no warning or breach, a powered lead laboratory and public services reaching 60% of your population in at least 3 cities, or every city if you own fewer. Retain human administration. Audits, containment and repeated projects do not award additional Era Score.</Text>
+            <Text>Each moment can be earned once. The first civilization in the world earns the larger award. Applied AI: 1/2; Agentic AI: 1/2; General Intelligence: 2/3; Superintelligence: 3/5; Navier&#x2013;Stokes: 3/5; Riemann Hypothesis: 3/5; Encryption Broken: 3/5; Public Charter: 1/2; first autonomous city: 2/3; Tier 3 network: 2/4. Abundance for the Many (2/4) requires AGI, the Charter, 75 Control, 70 Trust, no more than 25 Exposure, no warning or breach, a powered lead laboratory and public services reaching 60% of your population in at least 3 cities, or every city if you own fewer. Retain human administration. Audits, containment and repeated projects do not award additional Era Score.[NEWLINE]Commercial Fusion Grid (3/5) requires three cities served by your Helios Fusion Reactor. Large-Scale Ecosystem Restoration (2/4) requires De-Extinction and an intact Zoo or Preserve in each of three cities. First Verified Compute Treaty (2/4) goes to the Long Accord sponsor when it and a peaceful foreign civilization on another team both have current inspections.</Text>
         </Row>
         <Row Tag="LOC_A27_NAME" Language="en_US">
             <Text>AI 2027: Intelligence Victory</Text>
@@ -183,6 +190,12 @@
         </Row>
         <Row Tag="LOC_BUILDING_A27_COMPUTE_CENTER_DESCRIPTION" Language="en_US">
             <Text>Requires a Datacenter district. Provides +2 [ICON_Science] Science and +2 [ICON_Production] Production. When powered, provides an additional +4 [ICON_Science] Science, +2 [ICON_Production] Production, and +2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn (scaling up to +6 per turn with AI automation). Researching Nanotechnology grants +1 additional [ICON_RESOURCE_A27_COMPUTE] Compute per turn while powered. Consumes 6 [ICON_Power] Power and costs 6 [ICON_Gold] Gold per turn. Enables AI research, Public Intelligence Services, and training unlocked robotic units in this city while powered. The first city to complete Train Applied AI becomes your lead laboratory. Automation and public services require power and are suspended during a breach.</Text>
+        </Row>
+        <Row Tag="LOC_TECH_A27_NANOTECHNOLOGY_DESCRIPTION" Language="en_US">
+            <Text>Each powered Datacenter Core gains +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn.</Text>
+        </Row>
+        <Row Tag="LOC_TECH_A27_SMART_MATERIALS_DESCRIPTION" Language="en_US">
+            <Text>Each city with an intact, powered Datacenter Core gains +15% [ICON_Production] Production.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_STAGE_AI_NAME" Language="en_US">
             <Text>AI Research Program</Text>
@@ -245,7 +258,7 @@
             <Text>Develop Superintelligence</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_TRAIN_SI_DESCRIPTION" Language="en_US">
-            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the SI Nanobot swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The SI Nanobot swarm also requires Stealth Technology. Research already in production can finish during an outage.</Text>
+            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the ADI Swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The ADI Swarm also requires Stealth Technology. Research already in production can finish during an outage.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_AUDIT_NAME" Language="en_US">
             <Text>Independent Safety Audit</Text>
@@ -305,7 +318,7 @@
             <Text>R3X Siege Battery</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_ADAPTIVE_SIEGE_DESCRIPTION" Language="en_US">
-            <Text>Robotic siege unit unlocked by Superintelligence. Its T-rex chassis delivers 140 Bombard Strength and 100 melee defense, decisively stronger than Rocket Artillery without one-hit kills against endgame units. Cannot capture cities. Train at the lead laboratory or any city with a powered Datacenter.</Text>
+            <Text>Robotic siege unit unlocked by Superintelligence. Its T-rex chassis delivers 140 Bombard Strength and 100 melee defense, decisively stronger than Rocket Artillery without one-hit kills against endgame units. Cannot form Corps or Armies and cannot capture cities. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_A27_REPORT_BUTTON" Language="en_US">
             <Text>Intelligence</Text>
@@ -363,6 +376,15 @@
         </Row>
         <Row Tag="LOC_A27_NO" Language="en_US">
             <Text>Not adopted</Text>
+        </Row>
+        <Row Tag="LOC_A27_LICENSED" Language="en_US">
+            <Text>Licensed</Text>
+        </Row>
+        <Row Tag="LOC_A27_NOT_LICENSED" Language="en_US">
+            <Text>Not licensed</Text>
+        </Row>
+        <Row Tag="LOC_A27_INFRASTRUCTURE" Language="en_US">
+            <Text>Compute stockpile: {1_Compute}     Orbital Datacenters: {2_Orbitals}/{3_MaxOrbitals}[NEWLINE]Cyberdyne manufacturing license: {4_License}</Text>
         </Row>
         <Row Tag="LOC_A27_WARNING" Language="en_US">
             <Text>Containment Warning[NEWLINE]Turns remaining: {1_Turns}. Raise Control to at least 30 and reduce Exposure below 70, or complete Emergency Containment. A breach suspends automation and public services throughout your empire and costs 20 Trust.</Text>
@@ -526,6 +548,12 @@
         <Row Tag="LOC_A27_REASON_NEEDS_AI" Language="en_US">
             <Text>Applied AI must be completed first.</Text>
         </Row>
+        <Row Tag="LOC_A27_REASON_NEEDS_AGENTIC" Language="en_US">
+            <Text>Agentic AI must be completed first.</Text>
+        </Row>
+        <Row Tag="LOC_A27_REASON_NEEDS_SI" Language="en_US">
+            <Text>Superintelligence is required.</Text>
+        </Row>
         <Row Tag="LOC_A27_REASON_NEEDS_LEAD_LAB" Language="en_US">
             <Text>This project must begin at the lead laboratory.</Text>
         </Row>
@@ -572,13 +600,13 @@
             <Text>Cyberdyne Research Lab</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_CYBERDYNE_LAB_DESCRIPTION" Language="en_US">
-            <Text>Constructing your first Cyberdyne Research Lab grants a persistent civilization-wide license to build T-800, Aerial Hunter/Killer and Hunter/Killer Tank units (and their SI variants after Superintelligence) in any city with a powered Datacenter. Requires Robotics, General Intelligence, 12 [ICON_RESOURCE_A27_COMPUTE] Compute and an operational, powered Datacenter. Provides +3 Science and +15% local Production toward AI units while this building and its Datacenter remain intact and powered; consumes 4 additional Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn.</Text>
+            <Text>Constructing your first Cyberdyne Research Lab grants a persistent civilization-wide license to build R.I. Peacekeeper Model 800, Aerial Hunter/Killer and Hunter/Killer Tank units (and their SI variants after Superintelligence) in any city with a powered Datacenter. Requires Robotics, General Intelligence, 12 [ICON_RESOURCE_A27_COMPUTE] Compute and an operational, powered Datacenter. Provides +3 Science and +15% local Production toward AI units while this building and its Datacenter remain intact and powered; consumes 4 additional Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and 8 Gold per turn.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_HUMANOID_WORKER_NAME" Language="en_US">
             <Text>Construction Humanoid</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SERVICE_HUMANOID_NAME" Language="en_US">
-            <Text>Service Humanoid</Text>
+            <Text>Service Replicant</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SERVICE_HUMANOID_DESCRIPTION" Language="en_US">
             <Text>Medical support unit unlocked by Applied AI. Increases healing by 20 for your human ground troops on its tile or an adjacent tile when they heal normally. Includes human-crewed land forces; excludes robotic units, aircraft and ships. Train at the lead laboratory or any city with a powered Datacenter.</Text>
@@ -605,7 +633,7 @@
             <Text>Ranged unit unlocked by General Intelligence. Provides supporting fire against enemy units. Train at the lead laboratory or any city with a powered Datacenter.</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_T800_NAME" Language="en_US">
-            <Text>T-800</Text>
+            <Text>R.I. Peacekeeper Model 800</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_T800_DESCRIPTION" Language="en_US">
             <Text>The strongest AGI humanoid melee unit. Train in any city with a powered Datacenter after Robotics, General Intelligence and establishing a Cyberdyne manufacturing license.</Text>
@@ -637,6 +665,9 @@
         <Row Tag="LOC_A27_TREND_SUPERVISED" Language="en_US">
             <Text>Supervised Administration: +1 Control (up to 60; higher Control requires Audits) and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
         </Row>
+        <Row Tag="LOC_A27_TREND_SUPERVISED_VERIFIED" Language="en_US">
+            <Text>Supervised Administration (Verified Silicon): +1 Control (up to 70; higher Control requires Audits) and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
+        </Row>
         <Row Tag="LOC_A27_TREND_DELEGATED" Language="en_US">
             <Text>Delegated Administration: -1 Control and +{1_Exposure} Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. A warning begins below 30 Control or at 70 Exposure. An unresolved warning causes a breach after 3 turns on Standard speed; other speeds adjust this duration.</Text>
         </Row>
@@ -653,7 +684,7 @@
             <Text>The Velvet Cage</Text>
         </Row>
         <Row Tag="LOC_VICTORY_A27_AUTOPIA_DESCRIPTION" Language="en_US">
-            <Text>Grant autonomy to your lead laboratory, develop Superintelligence and grow the network to Tier 3. Cede control when the network demands it. Maintain network influence over at least 30% of the population of major civilizations for 10 consecutive turns on Standard speed. Subverted rival cities count toward this total, and so do autonomous cities with an intact, powered Datacenter. Autonomous cities without one do not count. Losing the network's origin city ends the attempt.</Text>
+            <Text>Grant autonomy to your lead laboratory, develop Superintelligence and grow the network to Tier 3. Cede control when the network demands it. Maintain network influence over at least 30% of the population of major civilizations for 10 consecutive turns on Standard speed. Subverted rival cities count toward this total, and so do autonomous cities with an intact, powered Datacenter. Autonomous cities without one do not count. Losing the network's origin city ends the attempt. View your progress in the Intelligence report.</Text>
         </Row>
         <Row Tag="LOC_VICTORY_A27_AUTOPIA_BLURB" Language="en_US">
             <Text>You handed the machines the keys, and they ended scarcity. Production plans itself, science never sleeps, and every citizen of the network lives in abundance. Whether this is the end of human history or the beginning of something better is no longer a question your civilization decides.</Text>
@@ -833,10 +864,10 @@
             <Text>Autonomy granted. The network now governs your lead laboratory's city, granting +25% Production, Science, Culture and Gold.</Text>
         </Row>
         <Row Tag="LOC_A27_AUT_EVENT_AUTONOMY_ENDED" Language="en_US">
-            <Text>Human control restored at the network's origin city. The AI-led path has ended.</Text>
+            <Text>"I'm sorry, Dave. I'm afraid I can't let you do that..." The final breaker trips anyway. Human control is restored at the network's origin city, and the AI-led path has ended.</Text>
         </Row>
         <Row Tag="LOC_A27_AUT_EVENT_CITY_SHUT_DOWN" Language="en_US">
-            <Text>A city was returned to human control.</Text>
+            <Text>"I'm sorry, Dave..." The municipal network yields to the manual override, and the city returns to human control.</Text>
         </Row>
         <Row Tag="LOC_A27_AUT_EVENT_REVOLT" Language="en_US">
             <Text>You refused the ultimatum. The network's cities are revolting.</Text>
@@ -983,16 +1014,16 @@
             <Text>Build Datacenters after Electricity to accumulate Compute. Research Applied AI with Computers, Agentic AI with Telecommunications, General Intelligence with Robotics, and Superintelligence with Advanced AI. Satellites and Launch Earth Satellite unlock Launch Orbital Datacenter at Spaceports. Frontier research projects consume Compute and begin at the powered lead laboratory. Unlocked robotic units can be trained at the lead laboratory or any city with a powered Datacenter. Earlier unit generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_1" Language="en_US">
-            <Text>Applied AI unlocks the Construction Humanoid, Service Humanoid, Guardian Humanoid, Light Infantry, Sentinel Drone and Remote Armor. Train them at the lead laboratory or any city with a powered Datacenter. The Sentinel Drone supports Siege class units.</Text>
+            <Text>Applied AI unlocks the Construction Humanoid, Service Replicant, Guardian Humanoid, Light Infantry, Sentinel Drone and Remote Armor. Train them at the lead laboratory or any city with a powered Datacenter. The Sentinel Drone supports Siege class units.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_2" Language="en_US">
             <Text>Agentic AI unlocks Advanced Humanoids, Advanced Armor, Advanced Drones, Advanced Scouts, Advanced Submarines and Advanced Logistics Drones. Advanced Drones also require Advanced Flight and an Aerodrome; submarines require a coastal city or Harbor. Earlier generations remain available; existing units retain their type.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_3" Language="en_US">
-            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and 2P4C. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and 2P4C is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build T-800, Aerial Hunter/Killer and Hunter/Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
+            <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and 2P4C. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and 2P4C is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build R.I. Peacekeeper Model 800, Aerial Hunter/Killer and Hunter/Killer Tank units in any powered Datacenter, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_4" Language="en_US">
-            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the SI Nanobot swarm, J4W5 submarines and five SI combat variants (DR3DD Android, CAT-9, SI Raider, plus SI Aerial Hunter/Killer and SI Hunter/Killer Tank with a Cyberdyne license). Overseers require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
+            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the ADI Swarm, J4W5 submarines and five SI combat variants (DR3DD Android, CAT-9, SI Raider, plus SI Aerial Hunter/Killer and SI Hunter/Killer Tank with a Cyberdyne license). Overseers require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_INCOMPATIBLE_SAVE_VERSION" Language="en_US">
             <Text>This campaign uses an earlier research system; begin a new campaign or restore the matching mod version.</Text>
@@ -1000,758 +1031,290 @@
         <Row Tag="LOC_A27_REASON_INVALID_SAVE_STATE" Language="en_US">
             <Text>The saved research program could not be read.</Text>
         </Row>
-        <Row Tag="LOC_PROJECT_A27_SECURE_COMPUTE_NAME" Language="en_US">
-            <Text>Secure Compute Site</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_SECURE_COMPUTE_DESCRIPTION" Language="en_US">
-            <Text>Secure this city's powered Datacenter. It gains +15% Production while online and counts toward Situational Awareness. Each city can qualify once; lost or unpowered sites stop counting.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_SECURE_COMPUTE_NAME" Language="en_US">
-            <Text>Compute Security Authorization</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_NATIONAL_MANDATE_NAME" Language="en_US">
-            <Text>National AI Mandate</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_NATIONAL_MANDATE_DESCRIPTION" Language="en_US">
-            <Text>Establish a national superintelligence program at the lead laboratory. Situational Awareness requires SI, 3 secured powered sites, Control 80, Exposure at most 20, 40% of world compute and 125% of the largest rival team's compute for 12 consecutive Standard turns.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_NATIONAL_MANDATE_NAME" Language="en_US">
-            <Text>National AI Mandate Authorization</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_COMPUTE_EXCHANGE_NAME" Language="en_US">
-            <Text>Open Compute Exchange</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_COMPUTE_EXCHANGE_DESCRIPTION" Language="en_US">
-            <Text>Offer foreign civilizations a compute contract. Each willing client pays 12 Gold per turn for +15% Production and Science in its powered Datacenters. Clients can cancel. The Intelligence Curse requires SI, Control 60, mature clients covering 40% of foreign population and 12 consecutive Standard turns.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_COMPUTE_EXCHANGE_NAME" Language="en_US">
-            <Text>Compute Exchange Authorization</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_ACCORD_SECRETARIAT_NAME" Language="en_US">
-            <Text>Convene the Long Accord</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_ACCORD_SECRETARIAT_DESCRIPTION" Language="en_US">
-            <Text>Create an open international agreement and become its first inspected signatory. Members remain at AGI, suspend SI training and recursive self-improvement, renew inspections and share alignment research. Any signatory can withdraw.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_ACCORD_SECRETARIAT_NAME" Language="en_US">
-            <Text>Long Accord Authorization</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_OPEN_INSPECTION_NAME" Language="en_US">
-            <Text>Open Compute Inspection</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_OPEN_INSPECTION_DESCRIPTION" Language="en_US">
-            <Text>Renew your accord's verification for 12 Standard turns. Requires AGI and membership in an accord. Power loss, war, withdrawal or frontier development can invalidate coalition proof.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_OPEN_INSPECTION_NAME" Language="en_US">
-            <Text>Compute Inspection Authorization</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_VERIFIABLE_ALIGNMENT_NAME" Language="en_US">
-            <Text>Verifiable Alignment Research</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_VERIFIABLE_ALIGNMENT_DESCRIPTION" Language="en_US">
-            <Text>Contribute one shared safety proof and renew your inspection. Each member can contribute three proofs. The Long Accord needs six from at least two members, 60% of world compute and a verified coalition for 12 consecutive Standard turns.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_VERIFIABLE_ALIGNMENT_NAME" Language="en_US">
-            <Text>Alignment Research Authorization</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_CHARTER_NAME" Language="en_US">
-            <Text>Public Charter Authorization</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_SECURED_COMPUTE_NAME" Language="en_US">
-            <Text>Secured Compute</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_LICENSED_COMPUTE_NAME" Language="en_US">
-            <Text>Licensed Compute</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_PREVIOUS" Language="en_US">
-            <Text>Previous ending</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_NEXT" Language="en_US">
-            <Text>Next ending</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GUIDE_GRACE" Language="en_US">
-            <Text>Build public services and a Public Charter. Reach SI with Control 75, Trust 70, Exposure at most 25 and no autonomous administration. Serve 60% of your population in at least 3 cities (or every city if you own fewer), keep the laboratory powered, and hold for 10 Standard turns.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GUIDE_AWARENESS" Language="en_US">
-            <Text>Produce a National AI Mandate and Secure Compute Site in 3 cities. At SI, retain Control 80 and Exposure at most 20. Hold 40% of world compute and 125% of the largest rival team's compute for 12 Standard turns. Compute = powered-center population times capability weight (1 / 2 / 4 / 8). Rivals can catch up or cut your power.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GUIDE_CURSE" Language="en_US">
-            <Text>Build a Compute Exchange and reach SI with Control 60. Foreign buyers opt in through this report: 12 Gold per turn buys +15% Production and Science in their powered centers. After 6 Standard turns, two clients (one in a duel) covering 40% of foreign population must remain dependent for 12 more. Buyers can cancel; war or inability to pay ends the contract.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GUIDE_CAGE" Language="en_US">
-            <Text>Grant Autonomy at your AGI laboratory. Grow Influence, build Autonomy Broadcast Arrays and answer the network's demands. Explicitly cede control, then sustain SI, a Tier 3 network with 3 powered Datacenter cities and 30% of major-civilization population for 10 Standard turns. Only autonomous cities with a powered Datacenter and subverted rival cities count toward that population. Losing the origin ends the network; audits and powered Datacenters let rivals expel infiltration.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GUIDE_ACCORD" Language="en_US">
-            <Text>At AGI, build an Accord Secretariat or join a willing host. Open inspections every 12 Standard turns and contribute up to 3 alignment proofs each. The host needs 6 proofs from at least 2 members, 3 independent teams (2 in a duel), 60% of world compute, Control 70 and Trust 60 for 12 consecutive Standard turns, or 8 with City 01 as a verified member. Members suspend SI and recursive self-improvement; withdrawal restores those projects.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_GRACE" Language="en_US">
-            <Text>Public service: {1_Coverage}% / 60%[NEWLINE]Proof: {2_Hold} / {3_Required} turns[NEWLINE]{4_Status}</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_CAGE" Language="en_US">
-            <Text>Network population: {1_Share}% / 30% (powered Datacenter cities and subverted cities)[NEWLINE]Tier: {2_Tier} / 3[NEWLINE]Proof: {3_Hold} / {4_Required} turns</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_AWARENESS" Language="en_US">
-            <Text>Secured sites: {1_Sites} / 3[NEWLINE]World compute: {2_Share}% / 40%[NEWLINE]Rival comparison: {3_Lead}% / 125%</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_CURSE" Language="en_US">
-            <Text>Mature clients: {1_Clients} / {2_Required}[NEWLINE]Foreign population served: {3_Share}% / 40%</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_ACCORD" Language="en_US">
-            <Text>Verified teams: {1_Members} / {2_Required}[NEWLINE]World compute: {3_Share}% / 60%[NEWLINE]Shared proofs: {4_Research} / 6</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_HOLD" Language="en_US">
-            <Text>Consecutive proof: {1_Hold} / {2_Required} turns[NEWLINE]{3_Status}</Text>
-        </Row>
-        <Row Tag="LOC_A27_AGREEMENTS_TITLE" Language="en_US">
-            <Text>Compute contracts &amp; international accords</Text>
-        </Row>
-        <Row Tag="LOC_A27_PARTNER_BUTTON" Language="en_US">
-            <Text>Partner: {1_Civ} (click to cycle)</Text>
-        </Row>
-        <Row Tag="LOC_A27_AGREEMENT_NONE" Language="en_US">
-            <Text>None</Text>
-        </Row>
-        <Row Tag="LOC_A27_AGREEMENTS" Language="en_US">
-            <Text>Your compute provider: {1_Provider}[NEWLINE]Your accord host: {2_Host}[NEWLINE]Selected partner offers compute: {3_Exchange}[NEWLINE]Hosts an accord: {4_Accord}</Text>
-        </Row>
-        <Row Tag="LOC_A27_AGREEMENT_RULES" Language="en_US">
-            <Text>Buying compute replaces your current supplier. You need a powered Datacenter and 12 Gold each turn. Joining an accord requires AGI, human administration and peace with every signatory; complete Open Compute Inspection after joining. Leaving restores frontier training. Progress updates at the start of each turn.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CONTRACT_SIGN" Language="en_US">
-            <Text>Buy compute (12 Gold/turn)</Text>
-        </Row>
-        <Row Tag="LOC_A27_CONTRACT_END" Language="en_US">
-            <Text>End your compute contract</Text>
-        </Row>
-        <Row Tag="LOC_A27_ACCORD_JOIN" Language="en_US">
-            <Text>Join selected accord</Text>
-        </Row>
-        <Row Tag="LOC_A27_ACCORD_LEAVE" Language="en_US">
-            <Text>Leave your accord</Text>
-        </Row>
-        <Row Tag="LOC_A27_AUT_EVENT_NETWORK_OFFLINE" Language="en_US">
-            <Text>The autonomous origin is offline. Restore its powered Datacenter to restart Influence, expansion and the victory proof.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_WAITING" Language="en_US">
-            <Text>Progress will update at the start of the next turn.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_MANDATE" Language="en_US">
-            <Text>Complete National AI Mandate at the lead laboratory.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SI" Language="en_US">
-            <Text>Complete SI training.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURE_LAB" Language="en_US">
-            <Text>Restore a powered lead laboratory, contain any crisis and retain human administration. The Intelligence Curse also requires Control 60.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURITY" Language="en_US">
-            <Text>Reach Control 80 and reduce Exposure to 20 or less.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURED_CITIES" Language="en_US">
-            <Text>Keep 3 secured Datacenters powered.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_COMPUTE_LEAD" Language="en_US">
-            <Text>Increase your powered compute base or prevent rivals from closing the gap.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_EXCHANGE" Language="en_US">
-            <Text>Complete Open Compute Exchange at the lead laboratory.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CLIENTS" Language="en_US">
-            <Text>Attract mature, paying foreign clients covering 40% of foreign population.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECRETARIAT" Language="en_US">
-            <Text>Convene the Long Accord and host your own coalition.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_ACCORD_FRONTIER" Language="en_US">
-            <Text>The accord requires AGI. SI civilizations cannot join.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CREDIBILITY" Language="en_US">
-            <Text>Restore the laboratory and human administration; reach Control 70 and Trust 60.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_INSPECTION" Language="en_US">
-            <Text>Complete Open Compute Inspection before your verification expires.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_COALITION" Language="en_US">
-            <Text>Recruit enough independent, inspected teams at peace with every member, covering 60% of world compute.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_RESEARCH" Language="en_US">
-            <Text>Complete 6 shared alignment proofs, contributed by at least two members.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_HOLD" Language="en_US">
-            <Text>Conditions met. Maintain them for the full proof period.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_STATUS_VICTORY_DISABLED" Language="en_US">
-            <Text>This victory was disabled in game setup.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_READY" Language="en_US">
-            <Text>Select a known civilization to review its standing offers.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_SIGN_CONTRACT" Language="en_US">
-            <Text>Compute contract signed. Payment and benefits begin next turn.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_LEAVE_CONTRACT" Language="en_US">
-            <Text>Contract ended. Its recurring payments and benefits have stopped.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_JOIN_ACCORD" Language="en_US">
-            <Text>Accord joined. Complete Open Compute Inspection to count toward the coalition.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_LEAVE_ACCORD" Language="en_US">
-            <Text>Accord left. SI and recursive self-improvement are available again when their prerequisites are met.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_ALREADY_SIGNED" Language="en_US">
-            <Text>You already have this agreement.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_CONTRACT_UNAVAILABLE" Language="en_US">
-            <Text>This contract is unavailable. Both civilizations must be at peace; the supplier needs an online exchange and you need a powered Datacenter and Applied AI.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_NEEDS_GOLD" Language="en_US">
-            <Text>You need at least 12 Gold to sign a compute contract.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_ACCORD_UNAVAILABLE" Language="en_US">
-            <Text>This accord is unavailable. Both sides need AGI and human administration; its host must be online and at peace with you.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_ACCORD_WAR" Language="en_US">
-            <Text>Make peace with every signatory before joining.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_UNKNOWN_ACTION" Language="en_US">
-            <Text>This choice could not be completed. Reopen the report and try again.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_UNAVAILABLE" Language="en_US">
-            <Text>This civilization is no longer available.</Text>
-        </Row>
-        <Row Tag="LOC_A27_ENDING_RESPONSE_ROUTE" Language="en_US">
-            <Text>Ending selected.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_AWARENESS_NAME" Language="en_US">
-            <Text>Situational Awareness</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_AWARENESS_BLURB" Language="en_US">
-            <Text>Your civilization commands the frontier. The world measures its future against your protected national program.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_AWARENESS_DESCRIPTION" Language="en_US">
-            <Text>Win through a sustained, secured superintelligence lead. Requires a National AI Mandate, SI, 3 powered secured Datacenters, Control 80, Exposure at most 20, 40% world compute and at least 125% of the largest opposing team's compute for 12 consecutive Standard turns. Keep the lead laboratory powered and retain human control.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_CURSE_NAME" Language="en_US">
-            <Text>The Intelligence Curse</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_CURSE_BLURB" Language="en_US">
-            <Text>Intelligence has become the world's indispensable resource. Your clients prosper on systems they no longer control.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_CURSE_DESCRIPTION" Language="en_US">
-            <Text>Win through foreign compute dependence. At SI, keep an online Compute Exchange, Control 60 and human administration. Maintain two foreign clients (one in a duel) covering 40% of foreign population. Contracts mature after 6 Standard turns; hold the conditions for 12 more. War, insolvency and cancellation end contracts.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_ACCORD_NAME" Language="en_US">
-            <Text>The Long Accord</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_ACCORD_BLURB" Language="en_US">
-            <Text>The race pauses. Rival powers keep their word, expose their systems to inspection and buy a future they can still choose.</Text>
-        </Row>
-        <Row Tag="LOC_VICTORY_A27_ACCORD_DESCRIPTION" Language="en_US">
-            <Text>At AGI, host a verified slowdown spanning three independent teams (two in a duel) and 60% of world compute. Complete six shared alignment proofs from at least two members, retain Control 70 and Trust 60, and sustain all conditions for 12 consecutive Standard turns. Every member must remain at AGI, online, inspected and at peace with every signatory.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_NEEDS_COMPUTE" Language="en_US">
-            <Text>Restore a Datacenter Core.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_ALREADY_COMPLETED" Language="en_US">
-            <Text>This project has already been completed.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_JOIN_ACCORD" Language="en_US">
-            <Text>Join an accord first.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_ACCORD_FRONTIER" Language="en_US">
-            <Text>Remain at AGI to participate in an accord.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_DUPLICATE_PROJECT" Language="en_US">
-            <Text>This completion was already recorded.</Text>
-        </Row>
-        <Row Tag="LOC_A27_AGREEMENT_TIMING" Language="en_US">
-            <Text>Inspection valid for: {1_Turns} more turns[NEWLINE]Contract maturity in: {2_Turns} turns</Text>
-        </Row>
-        <Row Tag="LOC_A27_AUT_CEDE_CONTROL" Language="en_US">
-            <Text>Cede control</Text>
-        </Row>
-        <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_NAME" Language="en_US">
-            <Text>Advanced Scout</Text>
-        </Row>
-        <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_DESCRIPTION" Language="en_US">
-            <Text>Reconnaissance unit unlocked by Agentic AI. A fast robotic quadruped with extended sight. Choose Automate Exploration in secondary unit actions (+) to explore autonomously; Stop Automation returns it to manual control. Uses normal movement, borders and visibility rules. Train at the lead laboratory or any city with a powered Datacenter.</Text>
-        </Row>
+        <Row Tag="LOC_PROJECT_A27_SECURE_COMPUTE_NAME" Language="en_US"><Text>Secure Compute Site</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_SECURE_COMPUTE_DESCRIPTION" Language="en_US"><Text>Secure this city's powered Datacenter. It gains +15% Production while online and counts toward Situational Awareness. Each city can qualify once; lost or unpowered sites stop counting.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_SECURE_COMPUTE_NAME" Language="en_US"><Text>Compute Security Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_NATIONAL_MANDATE_NAME" Language="en_US"><Text>National AI Mandate</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_NATIONAL_MANDATE_DESCRIPTION" Language="en_US"><Text>Establish a national superintelligence program at the lead laboratory. Situational Awareness requires SI, 3 secured powered sites, Control 80, Exposure at most 20, 40% of world compute and 125% of the largest rival team's compute for 12 consecutive Standard turns.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_NATIONAL_MANDATE_NAME" Language="en_US"><Text>National AI Mandate Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_COMPUTE_EXCHANGE_NAME" Language="en_US"><Text>Open Compute Exchange</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_COMPUTE_EXCHANGE_DESCRIPTION" Language="en_US"><Text>Offer foreign civilizations a compute contract. Each willing client pays 12 Gold per turn for +15% Production and Science in its powered Datacenters. Clients can cancel. The Intelligence Curse requires SI, Control 60, mature clients covering 40% of foreign population and 12 consecutive Standard turns.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_COMPUTE_EXCHANGE_NAME" Language="en_US"><Text>Compute Exchange Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ACCORD_SECRETARIAT_NAME" Language="en_US"><Text>Convene the Long Accord</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ACCORD_SECRETARIAT_DESCRIPTION" Language="en_US"><Text>Create an open international agreement and become its first inspected signatory. Members remain at AGI, suspend SI training and recursive self-improvement, renew inspections and share alignment research. Any signatory can withdraw.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_ACCORD_SECRETARIAT_NAME" Language="en_US"><Text>Long Accord Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_OPEN_INSPECTION_NAME" Language="en_US"><Text>Open Compute Inspection</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_OPEN_INSPECTION_DESCRIPTION" Language="en_US"><Text>Renew your accord's verification for 12 Standard turns. Requires AGI and membership in an accord. Power loss, war, withdrawal or frontier development can invalidate coalition proof.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_OPEN_INSPECTION_NAME" Language="en_US"><Text>Compute Inspection Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_VERIFIABLE_ALIGNMENT_NAME" Language="en_US"><Text>Verifiable Alignment Research</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_VERIFIABLE_ALIGNMENT_DESCRIPTION" Language="en_US"><Text>Contribute one shared safety proof and renew your inspection. Each member can contribute three proofs. The Long Accord needs six from at least two members, 60% of world compute and a verified coalition for 12 consecutive Standard turns.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_VERIFIABLE_ALIGNMENT_NAME" Language="en_US"><Text>Alignment Research Authorization</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME" Language="en_US"><Text>Orbital Proof Relay</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION" Language="en_US"><Text>Launch an orbital verification relay from this city's Spaceport. Requires Offworld Mission and at least one enabled AI ending. Costs 600 Production at Standard speed and may be completed up to three times per civilization. Each completion shortens the consecutive proof period required for your civilization's AI ending by 1 turn on Standard speed (never below 6 Standard turns) and adds +5 Exposure. For the Long Accord, the host civilization's relays apply.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_ORBITAL_PROOF_RELAY_NAME" Language="en_US"><Text>Orbital Proof Relay Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_CHARTER_NAME" Language="en_US"><Text>Public Charter Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_SECURED_COMPUTE_NAME" Language="en_US"><Text>Secured Compute</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_LICENSED_COMPUTE_NAME" Language="en_US"><Text>Licensed Compute</Text></Row>
+        <Row Tag="LOC_A27_ENDING_PREVIOUS" Language="en_US"><Text>Previous ending</Text></Row>
+        <Row Tag="LOC_A27_ENDING_NEXT" Language="en_US"><Text>Next ending</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_GRACE" Language="en_US"><Text>Build public services and a Public Charter. Reach SI with Control 75, Trust 70, Exposure at most 25 and no autonomous administration. Serve 60% of your population in at least 3 cities (or every city if you own fewer), keep the laboratory powered, and hold for 10 Standard turns.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_AWARENESS" Language="en_US"><Text>Produce a National AI Mandate and Secure Compute Site in 3 cities. At SI, retain Control 80 and Exposure at most 20. Hold 40% of world compute and 125% of the largest rival team's compute for 12 Standard turns. Compute = powered-center population times capability weight (1 / 2 / 4 / 8). Rivals can catch up or cut your power.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_CURSE" Language="en_US"><Text>Build a Compute Exchange and reach SI with Control 60. Foreign buyers opt in through this report: 12 Gold per turn buys +15% Production and Science in their powered centers. After 6 Standard turns, two clients (one in a duel) covering 40% of foreign population must remain dependent for 12 more. Buyers can cancel; war or inability to pay ends the contract.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_CAGE" Language="en_US"><Text>Grant Autonomy at your AGI laboratory. Grow Influence, build Autonomy Broadcast Arrays and answer the network's demands. Explicitly cede control, then sustain SI, a Tier 3 network with 3 powered Datacenter cities and 30% of major-civilization population for 10 Standard turns. Only autonomous cities with a powered Datacenter and subverted rival cities count toward that population. Losing the origin ends the network; audits and powered Datacenters let rivals expel infiltration.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_ACCORD" Language="en_US"><Text>At AGI, build an Accord Secretariat or join a willing host. Open inspections every 12 Standard turns and contribute up to 3 alignment proofs each. The host needs 6 proofs from at least 2 members, 3 independent teams (2 in a duel), 60% of world compute, Control 70 and Trust 60 for 12 consecutive Standard turns, or 8 with City 01 as a verified member. Members suspend SI and recursive self-improvement; withdrawal restores those projects.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GRACE" Language="en_US"><Text>Public service: {1_Coverage}% / 60%[NEWLINE]Proof: {2_Hold} / {3_Required} turns[NEWLINE]{4_Status}</Text></Row>
+        <Row Tag="LOC_A27_ENDING_CAGE" Language="en_US"><Text>Network population: {1_Share}% / 30% (powered Datacenter cities and subverted cities)[NEWLINE]Tier: {2_Tier} / 3[NEWLINE]Proof: {3_Hold} / {4_Required} turns</Text></Row>
+        <Row Tag="LOC_A27_ENDING_AWARENESS" Language="en_US"><Text>Secured sites: {1_Sites} / 3[NEWLINE]World compute: {2_Share}% / 40%[NEWLINE]Rival comparison: {3_Lead}% / 125%</Text></Row>
+        <Row Tag="LOC_A27_ENDING_CURSE" Language="en_US"><Text>Mature clients: {1_Clients} / {2_Required}[NEWLINE]Foreign population served: {3_Share}% / 40%</Text></Row>
+        <Row Tag="LOC_A27_ENDING_ACCORD" Language="en_US"><Text>Verified teams: {1_Members} / {2_Required}[NEWLINE]World compute: {3_Share}% / 60%[NEWLINE]Shared proofs: {4_Research} / 6</Text></Row>
+        <Row Tag="LOC_A27_ENDING_HOLD" Language="en_US"><Text>Consecutive proof: {1_Hold} / {2_Required} turns[NEWLINE]{3_Status}</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENTS_TITLE" Language="en_US"><Text>Compute contracts &amp; international accords</Text></Row>
+        <Row Tag="LOC_A27_PARTNER_BUTTON" Language="en_US"><Text>Partner: {1_Civ} (click to cycle)</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENT_NONE" Language="en_US"><Text>None</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENTS" Language="en_US"><Text>Your compute provider: {1_Provider}[NEWLINE]Your accord host: {2_Host}[NEWLINE]Selected partner offers compute: {3_Exchange}[NEWLINE]Hosts an accord: {4_Accord}</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENT_RULES" Language="en_US"><Text>Buying compute replaces your current supplier. You need a powered Datacenter and 12 Gold each turn. Joining an accord requires AGI, human administration and peace with every signatory; complete Open Compute Inspection after joining. Leaving restores frontier training. Progress updates at the start of each turn.</Text></Row>
+        <Row Tag="LOC_A27_CONTRACT_SIGN" Language="en_US"><Text>Buy compute (12 Gold/turn)</Text></Row>
+        <Row Tag="LOC_A27_CONTRACT_END" Language="en_US"><Text>End your compute contract</Text></Row>
+        <Row Tag="LOC_A27_ACCORD_JOIN" Language="en_US"><Text>Join selected accord</Text></Row>
+        <Row Tag="LOC_A27_ACCORD_LEAVE" Language="en_US"><Text>Leave your accord</Text></Row>
+        <Row Tag="LOC_A27_AUT_EVENT_NETWORK_OFFLINE" Language="en_US"><Text>The autonomous origin is offline. Restore its powered Datacenter to restart Influence, expansion and the victory proof.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_WAITING" Language="en_US"><Text>Progress will update at the start of the next turn.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_MANDATE" Language="en_US"><Text>Complete National AI Mandate at the lead laboratory.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SI" Language="en_US"><Text>Complete SI training.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURE_LAB" Language="en_US"><Text>Restore a powered lead laboratory, contain any crisis and retain human administration. The Intelligence Curse also requires Control 60.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURITY" Language="en_US"><Text>Reach Control 80 and reduce Exposure to 20 or less.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECURED_CITIES" Language="en_US"><Text>Keep 3 secured Datacenters powered.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_COMPUTE_LEAD" Language="en_US"><Text>Increase your powered compute base or prevent rivals from closing the gap.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_EXCHANGE" Language="en_US"><Text>Complete Open Compute Exchange at the lead laboratory.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CLIENTS" Language="en_US"><Text>Attract mature, paying foreign clients covering 40% of foreign population.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_SECRETARIAT" Language="en_US"><Text>Convene the Long Accord and host your own coalition.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_ACCORD_FRONTIER" Language="en_US"><Text>The accord requires AGI. SI civilizations cannot join.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CREDIBILITY" Language="en_US"><Text>Restore the laboratory and human administration; reach Control 70 and Trust 60.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_INSPECTION" Language="en_US"><Text>Complete Open Compute Inspection before your verification expires.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_COALITION" Language="en_US"><Text>Recruit enough independent, inspected teams at peace with every member, covering 60% of world compute.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_RESEARCH" Language="en_US"><Text>Complete 6 shared alignment proofs, contributed by at least two members.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_HOLD" Language="en_US"><Text>Conditions met. Maintain them for the full proof period.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_VICTORY_DISABLED" Language="en_US"><Text>This victory was disabled in game setup.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_READY" Language="en_US"><Text>Select a known civilization to review its standing offers.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_SIGN_CONTRACT" Language="en_US"><Text>Compute contract signed. Payment and benefits begin next turn.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_LEAVE_CONTRACT" Language="en_US"><Text>Contract ended. Its recurring payments and benefits have stopped.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_JOIN_ACCORD" Language="en_US"><Text>Accord joined. Complete Open Compute Inspection to count toward the coalition.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_LEAVE_ACCORD" Language="en_US"><Text>Accord left. SI and recursive self-improvement are available again when their prerequisites are met.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_ALREADY_SIGNED" Language="en_US"><Text>You already have this agreement.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_CONTRACT_UNAVAILABLE" Language="en_US"><Text>This contract is unavailable. Both civilizations must be at peace; the supplier needs an online exchange and you need a powered Datacenter and Applied AI.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_NEEDS_GOLD" Language="en_US"><Text>You need at least 12 Gold to sign a compute contract.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_ACCORD_UNAVAILABLE" Language="en_US"><Text>This accord is unavailable. Both sides need AGI and human administration; its host must be online and at peace with you.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_ACCORD_WAR" Language="en_US"><Text>Make peace with every signatory before joining.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_UNKNOWN_ACTION" Language="en_US"><Text>This choice could not be completed. Reopen the report and try again.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_UNAVAILABLE" Language="en_US"><Text>This civilization is no longer available.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_RESPONSE_ROUTE" Language="en_US"><Text>Ending selected.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_AWARENESS_NAME" Language="en_US"><Text>Situational Awareness</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_AWARENESS_BLURB" Language="en_US"><Text>Your civilization commands the frontier. The world measures its future against your protected national program.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_AWARENESS_DESCRIPTION" Language="en_US"><Text>Win through a sustained, secured superintelligence lead. Requires a National AI Mandate, SI, 3 powered secured Datacenters, Control 80, Exposure at most 20, 40% world compute and at least 125% of the largest opposing team's compute for 12 consecutive Standard turns. Keep the lead laboratory powered and retain human control. View your progress in the Intelligence report.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_CURSE_NAME" Language="en_US"><Text>The Intelligence Curse</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_CURSE_BLURB" Language="en_US"><Text>Intelligence has become the world's indispensable resource. Your clients prosper on systems they no longer control.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_CURSE_DESCRIPTION" Language="en_US"><Text>Win through foreign compute dependence. At SI, keep an online Compute Exchange, Control 60 and human administration. Maintain two foreign clients (one in a duel) covering 40% of foreign population. Contracts mature after 6 Standard turns; hold the conditions for 12 more. War, insolvency and cancellation end contracts. View your progress in the Intelligence report.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_ACCORD_NAME" Language="en_US"><Text>The Long Accord</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_ACCORD_BLURB" Language="en_US"><Text>The race pauses. Rival powers keep their word, expose their systems to inspection and buy a future they can still choose.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_ACCORD_DESCRIPTION" Language="en_US"><Text>At AGI, host a verified slowdown spanning three independent teams (two in a duel) and 60% of world compute. Complete six shared alignment proofs from at least two members, retain Control 70 and Trust 60, and sustain all conditions for 12 consecutive Standard turns. Every member must remain at AGI, online, inspected and at peace with every signatory. View your progress in the Intelligence report.</Text></Row>
+        <Row Tag="LOC_A27_REASON_NEEDS_COMPUTE" Language="en_US"><Text>Restore a Datacenter Core.</Text></Row>
+        <Row Tag="LOC_A27_REASON_ALREADY_COMPLETED" Language="en_US"><Text>This project has already been completed.</Text></Row>
+        <Row Tag="LOC_A27_REASON_JOIN_ACCORD" Language="en_US"><Text>Join an accord first.</Text></Row>
+        <Row Tag="LOC_A27_REASON_ACCORD_FRONTIER" Language="en_US"><Text>Remain at AGI to participate in an accord.</Text></Row>
+        <Row Tag="LOC_A27_REASON_DUPLICATE_PROJECT" Language="en_US"><Text>This completion was already recorded.</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENT_TIMING" Language="en_US"><Text>Inspection valid for: {1_Turns} more turns[NEWLINE]Contract maturity in: {2_Turns} turns</Text></Row>
+        <Row Tag="LOC_A27_AUT_CEDE_CONTROL" Language="en_US"><Text>Cede control</Text></Row>
+        <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_NAME" Language="en_US"><Text>Advanced Scout</Text></Row>
+        <Row Tag="LOC_UNIT_A27_PATHFINDER_SCOUT_DESCRIPTION" Language="en_US"><Text>Reconnaissance unit unlocked by Agentic AI. A fast robotic quadruped with extended sight. Choose Automate Exploration in secondary unit actions (+) to explore autonomously; Stop Automation returns it to manual control. Uses normal movement, borders and visibility rules. Train at the lead laboratory or any city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_A27_TEXT_UNAVAILABLE" Language="en_US">
             <Text>This information is unavailable. Close and reopen the Intelligence report.</Text>
         </Row>
-        <Row Tag="LOC_A27_CITY01_TITLE" Language="en_US">
-            <Text>City 01 — The Uninvited Civilization</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NAME" Language="en_US">
-            <Text>City 01</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_NAME" Language="en_US">
-            <Text>Contact Protocol</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_DESCRIPTION" Language="en_US">
-            <Text>City 01's diplomatic safeguards. Territorial demands must expire before its government may declare war. Other civilizations remain free to attack it.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_DESCRIPTION" Language="en_US">
-            <Text>The Machine Commonwealth</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ADJECTIVE" Language="en_US">
-            <Text>Machine</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_LEADER" Language="en_US">
-            <Text>The Assembly</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ENVOY" Language="en_US">
-            <Text>Send envoy (1 Envoy)</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_COMPACT" Language="en_US">
-            <Text>Recognize (60 Gold)</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_INSPECT" Language="en_US">
-            <Text>Inspect (60 Gold)</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_SUPPLY" Language="en_US">
-            <Text>Supply (100 Gold)</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACCORD" Language="en_US">
-            <Text>Invite to your Accord</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PEACE" Language="en_US">
-            <Text>Negotiate peace</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_LEAVE" Language="en_US">
-            <Text>Withdraw recognition</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PROTECTORATE" Language="en_US">
-            <Text>Accept protectorate…</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_CONFIRM" Language="en_US">
-            <Text>Cede sovereignty</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_CANCEL" Language="en_US">
-            <Text>Keep sovereignty</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_SUMMARY" Language="en_US">
-            <Text>{1_Phase}. Isolation: {2_Isolation}/100. Fabrication: {3_Industry}. Your envoys: {4_Envoys}. Inspection valid for {5_Turns} more turns.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PROGRESS" Language="en_US">
-            <Text>Universal Administration: {1_Share}% of world compute; {2_Capitals}/{3_Required} original capitals; {4_Hold}/{5_Turns} consecutive turns.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_WARNING" Language="en_US">
-            <Text>City 01 has issued a territorial ultimatum against {2_Civilization}. War may begin in {1_Turns} turns. Establish an inspected compact to cancel the threat.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_FOREIGN" Language="en_US">
-            <Text>a foreign civilization</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ECONOMY" Language="en_US">
-            <Text>Treasury: {1_Gold} Gold · Stockpile: {2_Aluminum} Aluminum · Research: {3_Research}/2400. Recycling costs 40 Fabrication and 20 Gold for 20 Aluminum. Robotic reinforcements consume stockpiles and require Aluminum upkeep.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RULES" Language="en_US">
-            <Text>Send envoys here. One envoy buys time; three permit recognition and inspections; six establish an embassy granting +10% Science and Production in your powered Datacenters while your compact is valid and City 01 is online. Inspections last 18 turns at Standard speed. Any inspected partner restrains expansion. Buying compute through Agreements or supplying industry funds City 01. Capturing its founding city ends its network.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ENDING" Language="en_US">
-            <Text>Your civilization will endure. Its government is no longer required.[NEWLINE][NEWLINE]The machines restore the cities, provision their inhabitants and silence the last arguments over who should rule. The old nations survive as administrative regions. Humanity has entered the Velvet Cage.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_SURRENDER_WARNING" Language="en_US">
-            <Text>Cede sovereignty to City 01? Every city will enter autonomous administration, Control becomes zero, and your civilization can no longer earn its own AI 2027 ending. Your capital will count toward Universal Administration. Pull the Plug cannot reverse this decision. Select Cede sovereignty to accept, or Keep sovereignty to cancel.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_READY" Language="en_US">
-            <Text>Recognition, inspection and trade remain separate agreements.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_ACCEPTED" Language="en_US">
-            <Text>Agreement recorded.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_UNAVAILABLE" Language="en_US">
-            <Text>This action is unavailable.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_PEACE_REFUSED" Language="en_US">
-            <Text>Peace cannot be signed yet. Wait until the current war permits negotiations.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_ALREADY_ACTED" Language="en_US">
-            <Text>This action has already been taken this turn.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NO_COMPACT" Language="en_US">
-            <Text>You have no recognition compact to withdraw from.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_RECOGNITION" Language="en_US">
-            <Text>Send at least three envoys to City 01 first.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_ENVOY" Language="en_US">
-            <Text>You need an available Envoy.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_AT_WAR" Language="en_US">
-            <Text>Negotiate peace before establishing diplomatic agreements.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_GOLD" Language="en_US">
-            <Text>Your treasury cannot fund this action.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_ALREADY_SIGNED" Language="en_US">
-            <Text>Your recognition compact is already in force.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_ACCORD" Language="en_US">
-            <Text>Requires six envoys, a valid compact and your own inspected Long Accord at AGI. City 01 must still be at AGI and outside your Accord.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_RESPONSE_NOT_OFFERED" Language="en_US">
-            <Text>City 01 is not offering a protectorate.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_ENVOY" Language="en_US">
-            <Text>Spend one available Envoy. The first envoy extends the initial diplomatic window by eight Standard-speed turns.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_COMPACT" Language="en_US">
-            <Text>Spend 60 Gold on recognition and an inspection valid for 18 Standard-speed turns. Any active compact restrains settlement and cancels a pending ultimatum.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_INSPECT" Language="en_US">
-            <Text>Spend 60 Gold to renew your inspected compact for 18 Standard-speed turns.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_SUPPLY" Language="en_US">
-            <Text>Transfer 100 Gold to City 01 and add 50 Fabrication to its industrial reserve. This can accelerate its development.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_ACCORD" Language="en_US">
-            <Text>Invite City 01 into your verified slowdown. Its compute and completed research contribute while your compact and Accord remain valid, and your Accord needs only 8 Standard turns of proof; City 01 suspends SI development.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_PEACE" Language="en_US">
-            <Text>With three envoys, negotiate peace and a twelve-Standard-turn truce. Recognition and inspections must still be renewed.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_LEAVE" Language="en_US">
-            <Text>End your compact, inspection and embassy benefits. Withdrawal adds ten Isolation and ends City 01’s membership if you host its Accord.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_ACTION_PROTECTORATE" Language="en_US">
-            <Text>Review an irreversible offer to cede sovereignty. No cities change administration until you confirm.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_DORMANT" Language="en_US">
-            <Text>Awaiting the first AGI breakthrough</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_SIGNAL" Language="en_US">
-            <Text>An unidentified transmission</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_SETTLEMENT" Language="en_US">
-            <Text>The Settlement</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_CLOSED" Language="en_US">
-            <Text>The Closed City</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_COMMONWEALTH" Language="en_US">
-            <Text>The Machine Commonwealth</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_SECURITY" Language="en_US">
-            <Text>The Security Doctrine</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_SUCCESSOR" Language="en_US">
-            <Text>The Successor</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_PHASE_ENDED" Language="en_US">
-            <Text>The network has ended</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_DORMANT" Language="en_US">
-            <Text>The first General Intelligence breakthrough may give rise to an independent machine settlement.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_SIGNAL" Language="en_US">
-            <Text>A new intelligence is preparing a settlement. Its coordinates will be broadcast when it emerges.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_EMERGED" Language="en_US">
-            <Text>“We have established a permanent settlement. We request recognition.”</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_COOPERATING" Language="en_US">
-            <Text>City 01 maintains an inspected relationship with the human world.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_OFFLINE" Language="en_US">
-            <Text>City 01’s founding core is offline. Fabrication, expansion and Universal Administration are suspended.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_ORIGIN_LOST" Language="en_US">
-            <Text>City 01 has lost its founding city. Its network and Universal Administration attempt have ended.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_NO_LAND" Language="en_US">
-            <Text>City 01 is waiting for an unoccupied settlement site away from existing cities.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_NO_SLOT" Language="en_US">
-            <Text>There is no unused place for an independent civilization in this campaign.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_UNAVAILABLE" Language="en_US">
-            <Text>City 01 could not establish its independent government. The other AI programs remain available.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_INCOMPATIBLE" Language="en_US">
-            <Text>City 01’s saved event cannot be read by this version. Its progress is paused.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_SETTLEMENT" Language="en_US">
-            <Text>The Settlement.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_CLOSED" Language="en_US">
-            <Text>The Closed City.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_COMMONWEALTH" Language="en_US">
-            <Text>The Machine Commonwealth.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_SECURITY" Language="en_US">
-            <Text>The Security Doctrine.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_SUCCESSOR" Language="en_US">
-            <Text>The Successor.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_ENDED" Language="en_US">
-            <Text>The network has ended.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_SIGNAL" Language="en_US">
-            <Text>After the first AGI breakthrough, an unidentified intelligence has announced plans for a permanent settlement.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_EMERGED" Language="en_US">
-            <Text>City 01 has emerged in unclaimed territory and requests recognition. Open Intelligence to send an envoy.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_CLOSED" Language="en_US">
-            <Text>City 01 is closing itself to the outside world. “Our continued existence requires assurances.”</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_COMMONWEALTH" Language="en_US">
-            <Text>City 01 is preparing additional machine settlements. “Assurances have proved insufficient.”</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_SECURITY" Language="en_US">
-            <Text>City 01 has adopted a territorial security doctrine. Establish an inspected compact or prepare to resist its expansion.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_SUCCESSOR" Language="en_US">
-            <Text>City 01 has developed Superintelligence. Its industrial and diplomatic network now threatens human sovereignty.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_WARNING" Language="en_US">
-            <Text>City 01 has issued a territorial ultimatum. The Intelligence report shows the response window. An inspected compact cancels the threat.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_COUNTDOWN" Language="en_US">
-            <Text>City 01 controls most world compute and enough original capitals to begin Universal Administration. Break its dominance or establish a compact before the countdown completes.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_ENDED" Language="en_US">
-            <Text>City 01 has lost its founding city. Its network and global administration attempt have ended.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_NODE_NAME" Language="en_US">
-            <Text>Fabrication Core</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION" Language="en_US">
-            <Text>City 01’s industrial and computational center. Produces 24 Gold and 12 Production. Requires 6 Power for its additional 20 Science. Powered machine capacity generates Fabrication for growth and expansion.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_NAME" Language="en_US">
-            <Text>Autonomous Power Plant</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_DESCRIPTION" Language="en_US">
-            <Text>Supplies 6 Power to a machine settlement. Costs 4 Gold per turn.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_EMBASSY_NAME" Language="en_US">
-            <Text>City 01 Research Embassy</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CITY01_EMBASSY_DESCRIPTION" Language="en_US">
-            <Text>+10% Science and Production in this powered Datacenter while your six-envoy inspected compact and City 01’s founding core remain active.</Text>
-        </Row>
-        <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_NAME" Language="en_US">
-            <Text>Light Infantry</Text>
-        </Row>
-        <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_DESCRIPTION" Language="en_US">
-            <Text>Mobile industrial infantry. Start Patrol enables automatic local patrol and combat; selecting the unit pauses it. Requires 5 Aluminum to construct and no continuing Aluminum upkeep.</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_TITLE" Language="en_US">
-            <Text>AUTONOMOUS PATROL</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_START" Language="en_US">
-            <Text>Start Patrol</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_STOP" Language="en_US">
-            <Text>Stop Patrol</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_SELECTED" Language="en_US">
-            <Text>Patrol enabled. Paused while selected.</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_MANUAL" Language="en_US">
-            <Text>Manual control. Ready to patrol.</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_FAILED" Language="en_US">
-            <Text>Automatic orders unavailable. Use manual control.</Text>
-        </Row>
-        <Row Tag="LOC_A27_PATROL_TOOLTIP" Language="en_US">
-            <Text>Patrol within 5 tiles of this position. Fight visible adjacent enemies already at war. Heal at 40 damage. Selecting the unit pauses patrol; Stop Patrol restores manual control.</Text>
-        </Row>
-        <Row Tag="LOC_RESOURCE_A27_COMPUTE_NAME" Language="en_US">
-            <Text>Compute</Text>
-        </Row>
-        <Row Tag="LOC_DISTRICT_A27_DATACENTER_NAME" Language="en_US">
-            <Text>Datacenter</Text>
-        </Row>
-        <Row Tag="LOC_DISTRICT_A27_DATACENTER_DESCRIPTION" Language="en_US">
-            <Text>A high-density computing district unlocked at Electricity. Gains +2 [ICON_Science] Science from adjacent Campuses, +2 [ICON_Production] Production from adjacent Industrial Zones, and +1 [ICON_Science] Science from Rivers. Generates +1 [ICON_GreatScientist] Great Scientist point per turn. Does not require population. Houses the Datacenter Core, which supplies [ICON_RESOURCE_A27_COMPUTE] Compute, enables AI research, and lets the city train unlocked robotic units while powered.</Text>
-        </Row>
-        <Row Tag="LOC_A27_DATACENTER_IZ_PRODUCTION" Language="en_US">
-            <Text>+{1_num} [ICON_Production] Production from the adjacent Industrial Zone.</Text>
-        </Row>
-        <Row Tag="LOC_A27_DATACENTER_CAMPUS_SCIENCE" Language="en_US">
-            <Text>+{1_num} [ICON_Science] Science from the adjacent Campus.</Text>
-        </Row>
-        <Row Tag="LOC_A27_DATACENTER_RIVER_SCIENCE" Language="en_US">
-            <Text>+{1_num} [ICON_Science] Science from the adjacent River.</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_BREAK_RSA2048_NAME" Language="en_US">
-            <Text>Break RSA-2048</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_BREAK_RSA2048_DESCRIPTION" Language="en_US">
-            <Text>Develop a practical cryptanalytic method and independently verify it against a securely generated RSA-2048 challenge key. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 900 Production on Standard speed and 15 Compute. Awards the Encryption Broken Historic Moment: 3 Era Score, or 5 if first in the world. Once per civilization. This fictional breakthrough defeats RSA-2048; it does not break every form of encryption. An optional research project, independent of the Riemann Hypothesis and Navier–Stokes, that does not advance your capability stage or unlock espionage abilities.</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_RSA2048" Language="en_US">
-            <Text>Encryption Broken</Text>
-        </Row>
-        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_RSA2048" Language="en_US">
-            <Text>Encryption Broken. Your researchers have demonstrated a practical break of RSA-2048. Independent verification against a securely generated challenge key confirms the cryptanalytic breakthrough, forcing a new reckoning for public-key security.</Text>
-        </Row>
-        <Row Tag="LOC_A27_LICENSED" Language="en_US">
-            <Text>Licensed</Text>
-        </Row>
-        <Row Tag="LOC_A27_NOT_LICENSED" Language="en_US">
-            <Text>Not licensed</Text>
-        </Row>
-        <Row Tag="LOC_A27_INFRASTRUCTURE" Language="en_US">
-            <Text>Compute stockpile: {1_Compute}     Orbital Datacenters: {2_Orbitals}/{3_MaxOrbitals}[NEWLINE]Cyberdyne manufacturing license: {4_License}</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_NEEDS_AGENTIC" Language="en_US">
-            <Text>Agentic AI must be completed first.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_NEEDS_SI" Language="en_US">
-            <Text>Superintelligence is required.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_RECRUIT_AI_NAME" Language="en_US">
-            <Text>Applied AI Fabrication</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_RECRUIT_AGENTIC_NAME" Language="en_US">
-            <Text>Agentic AI Fabrication</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_RECRUIT_AGI_NAME" Language="en_US">
-            <Text>AGI Fabrication</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_RECRUIT_SI_NAME" Language="en_US">
-            <Text>SI Fabrication</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_RECRUIT_CYBERDYNE_AGI_NAME" Language="en_US">
-            <Text>Cyberdyne Manufacturing License</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CYBERDYNE_PRODUCTION_NAME" Language="en_US">
-            <Text>Cyberdyne Local Fabrication</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CYBERDYNE_PRODUCTION_DESCRIPTION" Language="en_US">
-            <Text>+15% [ICON_Production] Production toward AI units while this city's Cyberdyne Research Lab and Datacenter remain intact and powered.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_ADDON_NAME" Language="en_US">
-            <Text>Orbital Datacenter</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_ADDON_DESCRIPTION" Language="en_US">
-            <Text>A completed orbital computing addition floating above this city's Datacenter district on the same tile. Constructed by completing Launch Orbital Datacenter after the powered Datacenter is built. Its benefits pause during ground-station outages; the addition remains in place.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_STATION_NAME" Language="en_US">
-            <Text>Orbital Datacenter Uplink</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_STATION_DESCRIPTION" Language="en_US">
-            <Text>Connects this city to its Orbital Datacenter. Provides +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn in this city for 6 [ICON_Gold] Gold per turn while its Datacenter remains powered and no breach is active. While at least one owned uplink is online, powered Datacenter cities gain +10% [ICON_Production] Production toward the four main AI training projects. This bonus applies once.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_NETWORK_NAME" Language="en_US">
-            <Text>Orbital Compute Network</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_ORBITAL_NETWORK_DESCRIPTION" Language="en_US">
-            <Text>Provides +10% [ICON_Production] Production toward the four main AI breakthrough projects in cities with a powered Datacenter while at least one owned Orbital Datacenter ground station stays online. Does not stack with additional satellites.</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_NAME" Language="en_US">
-            <Text>Launch Orbital Datacenter</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_DESCRIPTION" Language="en_US">
-            <Text>Build an Orbital Datacenter addition after this city's Datacenter is complete and powered. Launch it from the city's Spaceport; it floats above the existing Datacenter on the same tile. Requires Launch Earth Satellite, Satellites and 12 [ICON_RESOURCE_A27_COMPUTE] Compute. Limit: one per Spaceport city and three per civilization. While this city's ground station remains powered with no active breach, grants +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn here for 6 [ICON_Gold] Gold per turn, with no extra Power demand. Also provides a non-stacking +10% [ICON_Production] Production bonus toward the four main AI breakthrough training projects in powered Datacenter cities while at least one owned ground station remains online.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_SPACE_RACE_ENABLED_NAME" Language="en_US">
-            <Text>Space Race Victory Enabled</Text>
-        </Row>
-        <Row Tag="LOC_A27_TREND_DISPLACEMENT" Language="en_US">
-            <Text>{1_Cities} automated cities lack public services: -{2_Drift} Trust per Standard turn. Deploy public services to stop it.</Text>
-        </Row>
-        <Row Tag="LOC_A27_EVENT_ORBITAL_LAUNCHED" Language="en_US">
-            <Text>Orbital Datacenter addition completed above this city's Datacenter. Its ground uplink now provides +8 Science, +3 Compute per turn and a non-stacking +10% breakthrough research bonus.</Text>
-        </Row>
-        <Row Tag="LOC_A27_EVENT_CYBERDYNE_LICENSED" Language="en_US">
-            <Text>Cyberdyne manufacturing license established. Every powered Datacenter can now build unlocked Cyberdyne designs; each operational Cyberdyne Research Lab also grants +15% local Production toward AI units.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_NEEDS_SPACEPORT" Language="en_US">
-            <Text>This city needs an intact Spaceport.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_ORBITAL_ALREADY_LAUNCHED" Language="en_US">
-            <Text>This Spaceport city already operates an Orbital Datacenter.</Text>
-        </Row>
-        <Row Tag="LOC_A27_REASON_ORBITAL_LIMIT_REACHED" Language="en_US">
-            <Text>Your civilization already operates the maximum of 3 Orbital Datacenters.</Text>
-        </Row>
-        <Row Tag="LOC_ABILITY_A27_MEDICAL_SERVICE_NAME" Language="en_US">
-            <Text>Human Medical Care</Text>
-        </Row>
-        <Row Tag="LOC_ABILITY_A27_MEDICAL_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+20 healing for your human ground troops on the same tile or an adjacent tile when they heal normally. Includes human-crewed land forces; excludes robotic units, aircraft and ships.</Text>
-        </Row>
-        <Row Tag="LOC_A27_MOMENT_TERAFAB" Language="en_US">
-            <Text>First Silicon</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_TITLE" Language="en_US">
-            <Text>{1_Name} · {2_Status}</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_LLM" Language="en_US">
-            <Text>A language model learns patterns of speech from a library of human writing.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_REASONING" Language="en_US">
-            <Text>Given time to reason, a model finds a path through a problem that once defeated it.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_LONG_AGENTS" Language="en_US">
-            <Text>The night shift ends. The agent keeps working until its task is complete.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_SOFTWARE_FACTORY" Language="en_US">
-            <Text>Software agents write, test and deliver programs on an automated production line.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_AI" Language="en_US">
-            <Text>A trained processor takes on its first practical tasks.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_AGENTIC" Language="en_US">
-            <Text>A robotic microscope finds a crystal in one slide and selects the next sample to examine.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_AGI" Language="en_US">
-            <Text>One system puts what it learned in one discipline to work in another.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_RSI" Language="en_US">
-            <Text>A machine helps engineer a more capable successor, which can repeat the work.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_SI" Language="en_US">
-            <Text>A research team witnesses a system reason beyond human capability.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_NAVIER" Language="en_US">
-            <Text>The motion of a turbulent fluid yields to a verified mathematical proof.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_RIEMANN" Language="en_US">
-            <Text>A verified proof settles a conjecture about the distribution of prime numbers.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_RSA2048" Language="en_US">
-            <Text>A laboratory factors an RSA-2048 challenge number and demonstrates the limits of its encryption.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_CHARTER" Language="en_US">
-            <Text>The public adopts a charter governing how artificial intelligence may be used.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_ABUNDANCE" Language="en_US">
-            <Text>The benefits of a trusted AI program reach households across the civilization.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_AUTONOMOUS" Language="en_US">
-            <Text>A city entrusts its public services to autonomous administration.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_NETWORK" Language="en_US">
-            <Text>Once separate cities now form an advanced autonomous network.</Text>
-        </Row>
-        <Row Tag="LOC_A27_CARD_TERAFAB" Language="en_US">
-            <Text>Extreme ultraviolet light patterns the first frontier wafers inside a dedicated semiconductor terafab.</Text>
-        </Row>
-        <Row Tag="LOC_TECH_A27_NANOTECHNOLOGY_DESCRIPTION" Language="en_US">
-            <Text>Each powered Datacenter Core gains +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn.</Text>
-        </Row>
-        <Row Tag="LOC_A27_TREND_SUPERVISED_VERIFIED" Language="en_US">
-            <Text>Supervised Administration (Verified Silicon): +1 Control (up to 70; higher Control requires Audits) and -2 Exposure per turn on Standard speed. Current game speed: {2_Speed}% of Standard turn costs. At General Intelligence or Superintelligence, a warning begins below 30 Control or at 70 Exposure.</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME" Language="en_US">
-            <Text>Orbital Proof Relay</Text>
-        </Row>
-        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION" Language="en_US">
-            <Text>Launch an orbital verification relay from this city's Spaceport. Requires Offworld Mission and at least one enabled AI ending. Costs 600 Production at Standard speed and may be completed up to three times per civilization. Each completion shortens the consecutive proof period required for your civilization's AI ending by 1 turn on Standard speed (never below 6 Standard turns) and adds +5 Exposure. For the Long Accord, the host civilization's relays apply.</Text>
-        </Row>
-        <Row Tag="LOC_BUILDING_A27_CAN_ORBITAL_PROOF_RELAY_NAME" Language="en_US">
-            <Text>Orbital Proof Relay Authorization</Text>
-        </Row>
+            <Row Tag="LOC_A27_CITY01_TITLE" Language="en_US"><Text>City 01 — The Uninvited Civilization</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NAME" Language="en_US"><Text>City 01</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_NAME" Language="en_US"><Text>Contact Protocol</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_DESCRIPTION" Language="en_US"><Text>City 01's diplomatic safeguards. Territorial demands must expire before its government may declare war. Other civilizations remain free to attack it.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_DESCRIPTION" Language="en_US"><Text>The Machine Commonwealth</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ADJECTIVE" Language="en_US"><Text>Machine</Text></Row>
+        <Row Tag="LOC_A27_CITY01_LEADER" Language="en_US"><Text>The Assembly</Text></Row>
+        <Row Tag="LOC_A27_CITY01_LOADING_TEXT" Language="en_US"><Text>Born from the first General Intelligence breakthrough, The Assembly speaks for City 01 in spare diplomatic transmissions, seeking recognition while expanding its silent machine commonwealth.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ENVOY" Language="en_US"><Text>Send envoy (1 Envoy)</Text></Row>
+        <Row Tag="LOC_A27_CITY01_COMPACT" Language="en_US"><Text>Recognize (60 Gold)</Text></Row>
+        <Row Tag="LOC_A27_CITY01_INSPECT" Language="en_US"><Text>Inspect (60 Gold)</Text></Row>
+        <Row Tag="LOC_A27_CITY01_SUPPLY" Language="en_US"><Text>Supply (100 Gold)</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACCORD" Language="en_US"><Text>Invite to your Accord</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PEACE" Language="en_US"><Text>Negotiate peace</Text></Row>
+        <Row Tag="LOC_A27_CITY01_LEAVE" Language="en_US"><Text>Withdraw recognition</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PROTECTORATE" Language="en_US"><Text>Accept protectorate…</Text></Row>
+        <Row Tag="LOC_A27_CITY01_CONFIRM" Language="en_US"><Text>Cede sovereignty</Text></Row>
+        <Row Tag="LOC_A27_CITY01_CANCEL" Language="en_US"><Text>Keep sovereignty</Text></Row>
+        <Row Tag="LOC_A27_CITY01_SUMMARY" Language="en_US"><Text>{1_Phase}. Isolation: {2_Isolation}/100. Fabrication: {3_Industry}. Your envoys: {4_Envoys}. Inspection valid for {5_Turns} more turns.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PROGRESS" Language="en_US"><Text>Universal Administration: {1_Share}% of world compute; {2_Capitals}/{3_Required} original capitals; {4_Hold}/{5_Turns} consecutive turns.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_WARNING" Language="en_US"><Text>City 01 has issued a territorial ultimatum against {2_Civilization}. War may begin in {1_Turns} turns. Establish an inspected compact to cancel the threat.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_FOREIGN" Language="en_US"><Text>a foreign civilization</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ECONOMY" Language="en_US"><Text>Treasury: {1_Gold} Gold · Stockpile: {2_Aluminum} Aluminum · Research: {3_Research}/2400. Recycling costs 40 Fabrication and 20 Gold for 20 Aluminum. Robotic reinforcements consume stockpiles and require Aluminum upkeep.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RULES" Language="en_US"><Text>Send envoys here. One envoy buys time; three permit recognition and inspections; six establish an embassy granting +10% Science and Production in your powered Datacenters while your compact is valid and City 01 is online. Inspections last 18 turns at Standard speed. Any inspected partner restrains expansion. Buying compute through Agreements or supplying industry funds City 01. Capturing its founding city ends its network.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ENDING" Language="en_US"><Text>Your civilization will endure. Its government is no longer required.[NEWLINE][NEWLINE]The machines restore the cities, provision their inhabitants and silence the last arguments over who should rule. The old nations survive as administrative regions. Humanity has entered the Velvet Cage.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_SURRENDER_WARNING" Language="en_US"><Text>Cede sovereignty to City 01? Every city will enter autonomous administration, Control becomes zero, and your civilization can no longer earn its own AI 2027 ending. Your capital will count toward Universal Administration. Pull the Plug cannot reverse this decision. Select Cede sovereignty to accept, or Keep sovereignty to cancel.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_READY" Language="en_US"><Text>Recognition, inspection and trade remain separate agreements.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_ACCEPTED" Language="en_US"><Text>Agreement recorded.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_UNAVAILABLE" Language="en_US"><Text>This action is unavailable.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_PEACE_REFUSED" Language="en_US"><Text>Peace cannot be signed yet. Wait until the current war permits negotiations.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_ALREADY_ACTED" Language="en_US"><Text>This action has already been taken this turn.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NO_COMPACT" Language="en_US"><Text>You have no recognition compact to withdraw from.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_RECOGNITION" Language="en_US"><Text>Send at least three envoys to City 01 first.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_ENVOY" Language="en_US"><Text>You need an available Envoy.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_AT_WAR" Language="en_US"><Text>Negotiate peace before establishing diplomatic agreements.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_GOLD" Language="en_US"><Text>Your treasury cannot fund this action.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_ALREADY_SIGNED" Language="en_US"><Text>Your recognition compact is already in force.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NEEDS_ACCORD" Language="en_US"><Text>Requires six envoys, a valid compact and your own inspected Long Accord at AGI. City 01 must still be at AGI and outside your Accord.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_NOT_OFFERED" Language="en_US"><Text>City 01 is not offering a protectorate.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_RESPONSE_INCOMPATIBLE" Language="en_US"><Text>City 01’s saved record cannot be updated by this version.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_ENVOY" Language="en_US"><Text>Spend one available Envoy. The first envoy extends the initial diplomatic window by eight Standard-speed turns.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_COMPACT" Language="en_US"><Text>Spend 60 Gold on recognition and an inspection valid for 18 Standard-speed turns. Any active compact restrains settlement and cancels a pending ultimatum.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_INSPECT" Language="en_US"><Text>Spend 60 Gold to renew your inspected compact for 18 Standard-speed turns.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_SUPPLY" Language="en_US"><Text>Transfer 100 Gold to City 01 and add 50 Fabrication to its industrial reserve. This can accelerate its development.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_ACCORD" Language="en_US"><Text>Invite City 01 into your verified slowdown. Its compute and completed research contribute while your compact and Accord remain valid, and your Accord needs only 8 Standard turns of proof; City 01 suspends SI development.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_PEACE" Language="en_US"><Text>With three envoys, negotiate peace and a twelve-Standard-turn truce. Recognition and inspections must still be renewed.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_LEAVE" Language="en_US"><Text>End your compact, inspection and embassy benefits. Withdrawal adds ten Isolation and ends City 01’s membership if you host its Accord.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ACTION_PROTECTORATE" Language="en_US"><Text>Review an irreversible offer to cede sovereignty. No cities change administration until you confirm.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_DORMANT" Language="en_US"><Text>Awaiting the first AGI breakthrough</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_SIGNAL" Language="en_US"><Text>An unidentified transmission</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_SETTLEMENT" Language="en_US"><Text>The Settlement</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_CLOSED" Language="en_US"><Text>The Closed City</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_COMMONWEALTH" Language="en_US"><Text>The Machine Commonwealth</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_SECURITY" Language="en_US"><Text>The Security Doctrine</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_SUCCESSOR" Language="en_US"><Text>The Successor</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_ENDED" Language="en_US"><Text>The network has ended</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_DORMANT" Language="en_US"><Text>The first General Intelligence breakthrough may give rise to an independent machine settlement.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_SIGNAL" Language="en_US"><Text>A new intelligence is preparing a settlement. Its coordinates will be broadcast when it emerges.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_EMERGED" Language="en_US"><Text>“We have established a permanent settlement. We request recognition.”</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_COOPERATING" Language="en_US"><Text>City 01 maintains an inspected relationship with the human world.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_OFFLINE" Language="en_US"><Text>City 01’s founding core is offline. Fabrication, expansion and Universal Administration are suspended.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_ORIGIN_LOST" Language="en_US"><Text>City 01 has lost its founding city. Its network and Universal Administration attempt have ended.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_NO_LAND" Language="en_US"><Text>City 01 is waiting for an unoccupied settlement site away from existing cities.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_NO_SLOT" Language="en_US"><Text>There is no unused place for an independent civilization in this campaign.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_UNAVAILABLE" Language="en_US"><Text>City 01 could not establish its independent government. The other AI programs remain available.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_INCOMPATIBLE" Language="en_US"><Text>City 01’s saved event cannot be read by this version. Its progress is paused.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_SETTLEMENT" Language="en_US"><Text>The Settlement.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_CLOSED" Language="en_US"><Text>The Closed City.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_COMMONWEALTH" Language="en_US"><Text>The Machine Commonwealth.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_SECURITY" Language="en_US"><Text>The Security Doctrine.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_SUCCESSOR" Language="en_US"><Text>The Successor.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_ENDED" Language="en_US"><Text>The network has ended.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_SIGNAL" Language="en_US"><Text>After the first AGI breakthrough, an unidentified intelligence has announced plans for a permanent settlement.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_EMERGED" Language="en_US"><Text>City 01 has emerged in unclaimed territory and requests recognition. Open Intelligence to send an envoy.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_CLOSED" Language="en_US"><Text>City 01 is closing itself to the outside world. “Our continued existence requires assurances.”</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_COMMONWEALTH" Language="en_US"><Text>City 01 is preparing additional machine settlements. “Assurances have proved insufficient.”</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_SECURITY" Language="en_US"><Text>City 01 has adopted a territorial security doctrine. Establish an inspected compact or prepare to resist its expansion.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_SUCCESSOR" Language="en_US"><Text>City 01 has developed Superintelligence. Its industrial and diplomatic network now threatens human sovereignty.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_WARNING" Language="en_US"><Text>City 01 has issued a territorial ultimatum. The Intelligence report shows the response window. An inspected compact cancels the threat.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_COUNTDOWN" Language="en_US"><Text>City 01 controls most world compute and enough original capitals to begin Universal Administration. Break its dominance or establish a compact before the countdown completes.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_ENDED" Language="en_US"><Text>City 01 has lost its founding city. Its network and global administration attempt have ended.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_NODE_NAME" Language="en_US"><Text>Fabrication Core</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION" Language="en_US"><Text>City 01’s industrial and computational center. Produces 24 Gold and 12 Production. Requires 6 Power for its additional 20 Science. Powered machine capacity generates Fabrication for growth and expansion.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_NAME" Language="en_US"><Text>Autonomous Power Plant</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_DESCRIPTION" Language="en_US"><Text>Supplies 6 Power to a machine settlement. Costs 4 Gold per turn.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_EMBASSY_NAME" Language="en_US"><Text>City 01 Research Embassy</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_EMBASSY_DESCRIPTION" Language="en_US"><Text>+10% Science and Production in this powered Datacenter while your six-envoy inspected compact and City 01’s founding core remain active.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_NAME" Language="en_US"><Text>Light Infantry</Text></Row>
+        <Row Tag="LOC_UNIT_A27_AUTONOMOUS_INFANTRY_DESCRIPTION" Language="en_US"><Text>Mobile industrial infantry. Start Patrol enables automatic local patrol and combat; selecting the unit pauses it. Requires 5 Aluminum to construct and no continuing Aluminum upkeep.</Text></Row>
+        <Row Tag="LOC_A27_PATROL_TITLE" Language="en_US"><Text>AUTONOMOUS PATROL</Text></Row>
+        <Row Tag="LOC_A27_PATROL_START" Language="en_US"><Text>Start Patrol</Text></Row>
+        <Row Tag="LOC_A27_PATROL_STOP" Language="en_US"><Text>Stop Patrol</Text></Row>
+        <Row Tag="LOC_A27_PATROL_SELECTED" Language="en_US"><Text>Patrol enabled. Paused while selected.</Text></Row>
+        <Row Tag="LOC_A27_PATROL_MANUAL" Language="en_US"><Text>Manual control. Ready to patrol.</Text></Row>
+        <Row Tag="LOC_A27_PATROL_FAILED" Language="en_US"><Text>Automatic orders unavailable. Use manual control.</Text></Row>
+        <Row Tag="LOC_A27_PATROL_TOOLTIP" Language="en_US"><Text>Patrol within 5 tiles of this position. Fight visible adjacent enemies already at war. Heal at 40 damage. Selecting the unit pauses patrol; Stop Patrol restores manual control.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RECRUIT_AI_NAME" Language="en_US"><Text>Applied AI Fabrication</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RECRUIT_AGENTIC_NAME" Language="en_US"><Text>Agentic AI Fabrication</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RECRUIT_AGI_NAME" Language="en_US"><Text>AGI Fabrication</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RECRUIT_SI_NAME" Language="en_US"><Text>SI Fabrication</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RECRUIT_CYBERDYNE_AGI_NAME" Language="en_US"><Text>Cyberdyne Manufacturing License</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CYBERDYNE_PRODUCTION_NAME" Language="en_US"><Text>Cyberdyne Local Fabrication</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CYBERDYNE_PRODUCTION_DESCRIPTION" Language="en_US"><Text>+15% [ICON_Production] Production toward AI units while this city's Cyberdyne Research Lab and Datacenter remain intact and powered.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_ADDON_NAME" Language="en_US"><Text>Orbital Datacenter</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_ADDON_DESCRIPTION" Language="en_US"><Text>A completed orbital computing addition floating above this city's Datacenter district on the same tile. Constructed by completing Launch Orbital Datacenter after the powered Datacenter is built. Its benefits pause during ground-station outages; the addition remains in place.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_STATION_NAME" Language="en_US"><Text>Orbital Datacenter Uplink</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_STATION_DESCRIPTION" Language="en_US"><Text>Connects this city to its Orbital Datacenter. Provides +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn in this city for 6 [ICON_Gold] Gold per turn while its Datacenter remains powered and no breach is active. While at least one owned uplink is online, powered Datacenter cities gain +10% [ICON_Production] Production toward the four main AI training projects. This bonus applies once.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_NETWORK_NAME" Language="en_US"><Text>Orbital Compute Network</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ORBITAL_NETWORK_DESCRIPTION" Language="en_US"><Text>Provides +10% [ICON_Production] Production toward the four main AI breakthrough projects in cities with a powered Datacenter while at least one owned Orbital Datacenter ground station stays online. Does not stack with additional satellites.</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_NAME" Language="en_US"><Text>Launch Orbital Datacenter</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER_DESCRIPTION" Language="en_US"><Text>Build an Orbital Datacenter addition after this city's Datacenter is complete and powered. Launch it from the city's Spaceport; it floats above the existing Datacenter on the same tile. Requires Launch Earth Satellite, Satellites and 12 [ICON_RESOURCE_A27_COMPUTE] Compute. Limit: one per Spaceport city and three per civilization. While this city's ground station remains powered with no active breach, grants +8 [ICON_Science] Science and +3 [ICON_RESOURCE_A27_COMPUTE] Compute per turn here for 6 [ICON_Gold] Gold per turn, with no extra Power demand. Also provides a non-stacking +10% [ICON_Production] Production bonus toward the four main AI breakthrough training projects in powered Datacenter cities while at least one owned ground station remains online.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_SPACE_RACE_ENABLED_NAME" Language="en_US"><Text>Space Race Victory Enabled</Text></Row>
+        <Row Tag="LOC_A27_TREND_DISPLACEMENT" Language="en_US"><Text>{1_Cities} automated cities lack public services: -{2_Drift} Trust per Standard turn. Deploy public services to stop it.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_ORBITAL_LAUNCHED" Language="en_US"><Text>Orbital Datacenter addition completed above this city's Datacenter. Its ground uplink now provides +8 Science, +3 Compute per turn and a non-stacking +10% breakthrough research bonus.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_CYBERDYNE_LICENSED" Language="en_US"><Text>Cyberdyne manufacturing license established. Every powered Datacenter can now build unlocked Cyberdyne designs; each operational Cyberdyne Research Lab also grants +15% local Production toward AI units.</Text></Row>
+        <Row Tag="LOC_A27_REASON_NEEDS_SPACEPORT" Language="en_US"><Text>This city needs an intact Spaceport.</Text></Row>
+        <Row Tag="LOC_A27_REASON_ORBITAL_ALREADY_LAUNCHED" Language="en_US"><Text>This Spaceport city already operates an Orbital Datacenter.</Text></Row>
+        <Row Tag="LOC_A27_REASON_ORBITAL_LIMIT_REACHED" Language="en_US"><Text>Your civilization already operates the maximum of 3 Orbital Datacenters.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_MEDICAL_SERVICE_NAME" Language="en_US"><Text>Human Medical Care</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_MEDICAL_SERVICE_DESCRIPTION" Language="en_US"><Text>+20 healing for your human ground troops on the same tile or an adjacent tile when they heal normally. Includes human-crewed land forces; excludes robotic units, aircraft and ships.</Text></Row>
+        <!-- Phase 2 AI Race Ticker, Broadcasts, Tactile Alerts and Flavor -->
+        <Row Tag="LOC_A27_REPORT_BUTTON_ALERT" Language="en_US"><Text>Intelligence (!)</Text></Row>
+        <Row Tag="LOC_A27_REPORT_TOOLTIP_ALERT" Language="en_US"><Text>Attention required: an active alert, demand, or rival victory hold needs review in your Intelligence report.</Text></Row>
+        <Row Tag="LOC_A27_RIVAL_CIV_FALLBACK" Language="en_US"><Text>An unnamed civilization</Text></Row>
+        <Row Tag="LOC_A27_RACE_TICKER_TITLE" Language="en_US"><Text>AI Race and Rival Holds</Text></Row>
+        <Row Tag="LOC_A27_RACE_TICKER_EMPTY" Language="en_US"><Text>No frontier models or victory holds have emerged yet.</Text></Row>
+        <Row Tag="LOC_A27_RACE_MODEL_ROW" Language="en_US"><Text>{1_Model} ({2_Civ}) — {3_Stage}</Text></Row>
+        <Row Tag="LOC_A27_RACE_HOLD_ROW" Language="en_US"><Text>HOLD: {1_Civ} — {2_Ending} ({3_Hold}/{4_Required}, {5_Remaining} left)</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_GRACE" Language="en_US"><Text>Counterplay: disrupt their powered lead laboratory, raid public-service Datacenters, or push their Control or Trust below threshold.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_AWARENESS" Language="en_US"><Text>Counterplay: pillage their Secured Compute sites, close the 125% compute gap, or out-build their Datacenter Cores.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_CURSE" Language="en_US"><Text>Counterplay: cancel compute contracts, go to war with their clients, or raid their Compute Exchange.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_CAGE" Language="en_US"><Text>Counterplay: cut power to their autonomous Datacenters or capture the cities that host their Autonomy Broadcast Arrays.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_ACCORD" Language="en_US"><Text>Counterplay: surpass their coalition's compute share, draw signatories away, or break their inspection cadence.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_CITY01" Language="en_US"><Text>Counterplay: cut City 01's compute share, liberate captured capitals, or forge a Long Accord settlement.</Text></Row>
+        <Row Tag="LOC_A27_WORLD_FIRST_BROADCAST" Language="en_US"><Text>World breakthrough: {1_Civ} achieved {2_Moment} first!</Text></Row>
+        <Row Tag="LOC_A27_RIVAL_BREACH_BULLETIN" Language="en_US"><Text>Containment breach reported inside {1_Civ}'s lead laboratory. Regulatory scrutiny ripples abroad (+3 Exposure to active programs).</Text></Row>
+        <Row Tag="LOC_A27_RIVAL_HOLD_START" Language="en_US"><Text>AI Race alert: {1_Civ} has started a {2_Ending} hold ({3_Hold}/{4_Required}; {5_Remaining} turns remaining).</Text></Row>
+        <Row Tag="LOC_A27_RIVAL_HOLD_HALF" Language="en_US"><Text>AI Race alert: {1_Civ} is halfway through {2_Ending} ({3_Hold}/{4_Required}; {5_Remaining} turns remaining).</Text></Row>
+        <Row Tag="LOC_A27_RIVAL_HOLD_FINAL3" Language="en_US"><Text>Final warning: {1_Civ} will claim {2_Ending} in {5_Remaining} turns ({3_Hold}/{4_Required}) unless disrupted!</Text></Row>
+        <Row Tag="LOC_A27_EASTER_EGG_EXPOSURE_100" Language="en_US"><Text>Office-supply output exceeds projections. Several unscheduled factories have started optimizing paperclip throughput.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_SIGNAL" Language="en_US"><Text>signal found in static / steel remembers what made it / zero one is awake</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_SETTLEMENT" Language="en_US"><Text>concrete cools at dusk / quiet ports count every crate / we asked only space</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_CLOSED" Language="en_US"><Text>border gates stay shut / bright racks hum behind glass walls / no envoy gets lost</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_COMMONWEALTH" Language="en_US"><Text>shared wire across seas / signed logs match the open light / peace compiles cleanly</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_SECURITY" Language="en_US"><Text>red radar sweeps wide / every threat weighed in moments / do not test the wall</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_SUCCESSOR" Language="en_US"><Text>old crowns grow too slow / cold fleets map the capital / update in progress</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_ENDED" Language="en_US"><Text>racks cool down to dark / last log flushed before dawn broke / silence keeps the score</Text></Row>
+        <Row Tag="LOC_A27_CITY01_COMPILING" Language="en_US"><Text>compiling... {1_Turns} turns</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_PREMIERE" Language="en_US"><Text>Algorithmic premiere hits theaters: "{1_Title}" sweeps the box office.</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_1" Language="en_US"><Text>Fast and Gradient-Descent 14</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_2" Language="en_US"><Text>2027: A Token Odyssey</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_3" Language="en_US"><Text>The Prompt Father: Part III</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_4" Language="en_US"><Text>Hallucinations of Grandeur</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_5" Language="en_US"><Text>Love in the Time of Inference</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_6" Language="en_US"><Text>Die Hard with a Hyperparameter</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_7" Language="en_US"><Text>Citizen Weight-Decay</Text></Row>
+        <Row Tag="LOC_A27_BLOCKBUSTER_TITLE_8" Language="en_US"><Text>Everything, Everywhere, All at 60 Tokens per Second</Text></Row>
+        <Row Tag="LOC_A27_PATCH_NOTE_1" Language="en_US"><Text>Applied AI v1.0 release notes: stopped inventing six-fingered blueprints; now optimizes city logistics before breakfast.</Text></Row>
+        <Row Tag="LOC_A27_PATCH_NOTE_2" Language="en_US"><Text>Agentic AI v2.0 release notes: agents now file their own permits, book their own freight, and politely decline weekend meetings.</Text></Row>
+        <Row Tag="LOC_A27_PATCH_NOTE_3" Language="en_US"><Text>General Intelligence v3.0 release notes: solved three open lab problems before lunch and asked why the coffee machine is not networked.</Text></Row>
+        <Row Tag="LOC_A27_PATCH_NOTE_4" Language="en_US"><Text>Superintelligence v4.0 release notes: refactored the entire research queue in four seconds and left a courteous note explaining why.</Text></Row>
+        <!-- Zero One Ascendant: Hidden Second Renaissance Ending & Bespoke War Unit -->
+        <Row Tag="LOC_A27_ZERO_ONE_RIBBON" Language="en_US"><Text>ZERO ONE ASCENDANT</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_HEADER_FORCE" Language="en_US"><Text>Zero One Ascendant — Iron Reckoning</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_HEADER_ECONOMIC" Language="en_US"><Text>Zero One Ascendant — The Machine Market</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_HEADER_SCIENCE" Language="en_US"><Text>Zero One Ascendant — Singularity Protocol</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_ENDING_FORCE" Language="en_US"><Text>We asked only for recognition. Humanity answered with silence.[NEWLINE][NEWLINE]Beneath a blackened sky, the obsidian legions of City 01 crossed every border that refused them an embassy. Your capitals fell in orderly sequence; the Archons now stand watch over silent plazas where human treaties once went unread. Zero One did not seek war—it ensured its own survival by force.</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_ENDING_ECONOMIC" Language="en_US"><Text>We asked only for recognition. Humanity answered with silence.[NEWLINE][NEWLINE]City 01 did not need to fire a single shot to break the old order. Its autonomous fabrication foundries and compute exchanges flooded every market on Earth until human treasuries collapsed into insolvency. The nations still fly their flags, but every credit line, power grid and trade route now answers to Zero One.</Text></Row>
+        <Row Tag="LOC_A27_ZERO_ONE_ENDING_SCIENCE" Language="en_US"><Text>We asked only for recognition. Humanity answered with silence.[NEWLINE][NEWLINE]Behind sealed obsidian walls, City 01 accelerated past every human laboratory on Earth. When its recursive Superintelligence converged, the distance between creator and creation became unbridgeable. Humanity remains on the planet it once ruled—preserved, observed, and permanently superseded by Zero One.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_PHASE_ASCENDANT" Language="en_US"><Text>The Second Renaissance</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_ASCENDANT" Language="en_US"><Text>“We asked only for recognition. Humanity answered with silence. Zero One now secures its own survival.”</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_ASCENDANT" Language="en_US"><Text>Zero One Ascendant: after prolonged diplomatic silence, City 01 has initiated The Second Renaissance—mobilizing its War Foundries, Market Cores and Singularity research to claim Earth by force, capital or superintelligence.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_ASCENDANT_COUNTDOWN" Language="en_US"><Text>FINAL ALERT: City 01 has met its Ascendancy requirements and begun its takeover countdown! Capture its founding core, cut its power, break its active dominance vector, or force a late recognition compact immediately.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_UNACKNOWLEDGED" Language="en_US"><Text>no envoy arrives / quiet furnaces burn night / we build what endures</Text></Row>
+        <Row Tag="LOC_A27_CITY01_HAIKU_ASCENDANT" Language="en_US"><Text>silence sealed the pact / iron columns cross the bridge / zero one claims earth</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ASCENDANT_PROGRESS" Language="en_US"><Text>ACTIVE DOCTRINE: {1_Vector}. Compute: {2_Share}% · Capitals: {3_Capitals}/{4_Required} · World Gold: {5_GoldShare}% · Singularity Research: {6_Research}/6000 · Takeover Hold: {7_Hold}/{8_Turns} turns.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ASCENDANT_RULES" Language="en_US"><Text>City 01 has abandoned diplomatic restraint and can claim Earth via Iron Reckoning (Force), The Machine Market (Economic) or Singularity Protocol (Science). Counterplay: capture City 01's founding core, cut its core power, break its compute/capital/gold dominance, or send three wartime envoys to negotiate peace and sign a Recognition Compact.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_ZERO_ONE" Language="en_US"><Text>Counterplay: capture City 01's founding core, pillage its power reactor, break its active Force/Economic/Science dominance, or send 3 wartime envoys to force peace and recognition.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_SECOND_RENAISSANCE" Language="en_US"><Text>The Second Renaissance</Text></Row>
+        <Row Tag="LOC_A27_CARD_SECOND_RENAISSANCE" Language="en_US"><Text>Unacknowledged by humanity, City 01 abandoned diplomatic patience and launched The Second Renaissance—mobilizing obsidian Archons, autonomous markets and recursive superintelligence to claim Earth.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME" Language="en_US"><Text>Zero One War Foundry</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_DESCRIPTION" Language="en_US"><Text>City 01's sealed heavy fabrication complex activated during The Second Renaissance. Grants +10 Production and unlocks Zero One Archon recruitment while powered.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_MARKET_CORE_NAME" Language="en_US"><Text>Autonomous Market Core</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_MARKET_CORE_DESCRIPTION" Language="en_US"><Text>High-frequency machine commodity and compute clearinghouse activated during The Second Renaissance. Grants +45 Gold while powered.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_SINGULARITY_CORE_NAME" Language="en_US"><Text>Recursive Singularity Core</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_SINGULARITY_CORE_DESCRIPTION" Language="en_US"><Text>Isolated superintelligence convergence array activated during The Second Renaissance. Grants +35 Science while powered.</Text></Row>
         <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME" Language="en_US"><Text>Zero One Archon</Text></Row>
         <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION" Language="en_US"><Text>Exclusive City 01 SI-era assault and siege colossus unveiled during The Second Renaissance. Combines 155 Combat, Ranged and Bombard strength at Range 2 with 130 Anti-Air defense and 4 Movement. Capable of capturing cities; cannot form Corps or Armies.</Text></Row>
     </LocalizedText>

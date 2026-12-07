@@ -1,30 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
-        <!-- Colossus -->
+        <!-- Colossus Supercluster -->
         <Row Tag="LOC_BUILDING_A27_COLOSSUS_NAME" Language="en_US">
-            <Text>Colossus</Text>
+            <Text>Colossus Supercluster</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_COLOSSUS_DESCRIPTION" Language="en_US">
-            <Text>Megascale AI supercomputer campus. Provides +2 [ICON_Science] Science (+6 [ICON_Science] Science and +4 [ICON_RESOURCE_A27_COMPUTE] Compute per turn when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn. Requires 8 Power.[NEWLINE][NEWLINE]While powered, your powered Datacenter cities gain +20% [ICON_Production] Production toward the four main AI training projects (Applied AI, Agentic AI, AGI and SI). Must be built on flat land adjacent to a Datacenter.</Text>
+            <Text>Megascale AI supercomputer campus. Provides +2 [ICON_Science] Science (+6 [ICON_Science] Science and +4 [ICON_RESOURCE_A27_COMPUTE] Compute per turn when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn. Requires 8 Power.[NEWLINE][NEWLINE]While powered, your powered Datacenter cities gain +20% [ICON_Production] Production toward the four main AI training projects (Applied AI, Agentic AI, AGI and SI), and an operational Chip Terafab within 6 tiles supplies +1 additional [ICON_RESOURCE_A27_COMPUTE] Compute per turn. Must be built on flat land adjacent to a Datacenter.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_COLOSSUS_QUOTE" Language="en_US">
-            <Text>"We built a mountain of silicon to ask better questions—and woke up to find it asking its own."[NEWLINE]— AI 2027 Chronicle</Text>
+            <Text>"Thus the first ultraintelligent machine is the last invention that man need ever make, provided that the machine is docile enough to tell us how to keep it under control."[NEWLINE]— I. J. Good</Text>
         </Row>
         <Row Tag="LOC_A27_COLOSSUS_BOOST_DESCRIPTION" Language="en_US">
-            <Text>+20% [ICON_Production] Production toward Applied AI, Agentic AI, AGI and SI training projects from a powered Colossus supercomputer.</Text>
+            <Text>+20% [ICON_Production] Production toward Applied AI, Agentic AI, AGI and SI training projects from a powered Colossus Supercluster.</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_COLOSSUS_TERAFAB_SYNERGY_NAME" Language="en_US">
+            <Text>Colossus Wafer Pipeline</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_COLOSSUS_TERAFAB_SYNERGY_DESCRIPTION" Language="en_US">
+            <Text>+1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn from a Chip Terafab operating within 6 tiles of a powered Colossus Supercluster.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_COLOSSUS_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_COLOSSUS_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Colossus concentrates hundreds of thousands of synchronized frontier accelerators, liquid-cooling towers and dedicated high-voltage substations into a single megascale supercomputer campus. Unlocked at Computers on flat land beside a Datacenter, it marks the moment artificial intelligence stops being software on borrowed hardware and becomes monumental civil infrastructure.</Text>
+            <Text>Colossus Supercluster concentrates hundreds of thousands of synchronized frontier accelerators, liquid-cooling towers and dedicated high-voltage substations into a single megascale supercomputer campus. Unlocked at Computers on flat land beside a Datacenter, it marks the moment artificial intelligence stops being software on borrowed hardware and becomes monumental civil infrastructure.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_COLOSSUS_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Colossus costs 1,450 Production at Standard speed, requires 8 Power, and yields +2 Science (+6 Science and +4 Compute per turn when powered) alongside +2 Great Scientist points per turn. While its host city remains powered, every powered Datacenter in your empire gains +20% Production toward Train Applied AI, Train Agentic AI, Train AGI and Train SI—stacking with Orbital Datacenter networks and Chip Terafab supply.</Text>
+            <Text>Colossus Supercluster costs 1,450 Production at Standard speed, requires 8 Power, and yields +2 Science (+6 Science and +4 Compute per turn when powered) alongside +2 Great Scientist points per turn. While its host city remains powered, every powered Datacenter in your empire gains +20% Production toward Train Applied AI, Train Agentic AI, Train AGI and Train SI—stacking with Orbital Datacenter networks and Chip Terafab supply. Pairing an operational Chip Terafab within 6 tiles yields +1 extra Compute per turn.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_COLOSSUS_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Because Colossus depends on steady electricity and cannot be relocated once built, defend its power grid and surrounding territory. Cutting power suspends its Compute output and training acceleration, and capturing the host city transfers the supercomputer's advantages directly to the conqueror.</Text>
+            <Text>Because Colossus Supercluster depends on steady electricity and cannot be relocated once built, defend its power grid and surrounding territory. Cutting power suspends its Compute output and training acceleration, and capturing the host city transfers the supercomputer's advantages directly to the conqueror.</Text>
         </Row>
 
         <!-- Helios Fusion Reactor -->
@@ -35,7 +41,7 @@
             <Text>Provides +4 [ICON_Production] Production, +4 [ICON_Science] Science, and +2 [ICON_GreatEngineer] Great Engineer points per turn. Supplies +12 zero-CO2 [ICON_Power] Power to this city and all owned cities within 6 tiles.[NEWLINE][NEWLINE]Owned cities within 6 tiles with an intact, powered Datacenter Core also gain +2 [ICON_Production] Production. Must be built on flat land adjacent to an Industrial Zone.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_HELIOS_FUSION_QUOTE" Language="en_US">
-            <Text>"To power the age of minds without burning the sky, we bottled a small star and wired it to the grid."[NEWLINE]— AI 2027 Chronicle</Text>
+            <Text>"If, indeed, the sub-atomic energy in the stars is being freely used to maintain their great furnaces, it seems to bring a little nearer to fulfillment our dream of controlling this latent power for the well-being of the human race."[NEWLINE]— Arthur Stanley Eddington</Text>
         </Row>
         <Row Tag="LOC_A27_HELIOS_POWER_DESCRIPTION" Language="en_US">
             <Text>+12 clean [ICON_Power] Power supplied by Helios Fusion Reactor within 6 tiles.</Text>
@@ -53,7 +59,7 @@
             <Text>Helios costs 1,740 Production at Standard speed and provides +4 Production, +4 Science and +2 Great Engineer points per turn. It radiates +12 clean Power to its host city and every owned city within 6 tiles, and grants +2 Production to every intact, powered Datacenter Core in that 6-tile radius.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_HELIOS_FUSION_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Place Helios at the center of your densest Datacenter and Industrial Zone cluster. Replacing fossil-fuel plants with clean fusion power protects coastal tiles from rising seas while keeping Colossus, Cyberdyne labs and public deployments running even if Uranium, Oil or Coal supply lines are raided during wartime.</Text>
+            <Text>Place Helios at the center of your densest Datacenter and Industrial Zone cluster. Replacing fossil-fuel plants with clean fusion power protects coastal tiles from rising seas while keeping Colossus Supercluster, Cyberdyne labs and public deployments running even if Uranium, Oil or Coal supply lines are raided during wartime.</Text>
         </Row>
 
         <!-- The Space Elevator -->
@@ -64,7 +70,7 @@
             <Text>Provides +6 [ICON_Production] Production, +6 [ICON_Gold] Gold, and +1 [ICON_TradeRoute] Trade Route capacity. Grants +50% [ICON_Production] Production toward Orbital Datacenter, Orbital Proof Relay, and Spaceport launch projects.[NEWLINE][NEWLINE]Raises your Orbital Datacenter limit from 3 to 4 and grants 1 free Orbital Datacenter ground station in an eligible Datacenter Core city once per civilization. Must be built on flat land adjacent to a Spaceport.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SPACE_ELEVATOR_QUOTE" Language="en_US">
-            <Text>"Once gravity becomes a railway instead of a wall, orbit is simply the next district of the city."[NEWLINE]— AI 2027 Chronicle</Text>
+            <Text>"The space elevator will be built about fifty years after everyone stops laughing."[NEWLINE]— Arthur C. Clarke</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_SPACE_ELEVATOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>
@@ -84,10 +90,10 @@
             <Text>The Geneva AI Institute</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_GENEVA_INSTITUTE_DESCRIPTION" Language="en_US">
-            <Text>Provides +4 [ICON_Culture] Culture, +2 [ICON_Amenities] Amenities in this city, and +2 [ICON_Favor] Diplomatic Favor per turn. Grants +2 [ICON_Envoy] Envoys and +10 Trust immediately upon construction (once per civilization).[NEWLINE][NEWLINE]Grants +25% [ICON_Production] Production toward Independent Safety Audits. While owned, Supervised Administration raises its passive Control recovery ceiling by +10 (to 70, or 80 with Verified Silicon) and removes 1 additional Exposure per Standard turn. Must be built on flat land adjacent to a Campus.</Text>
+            <Text>Provides +4 [ICON_Culture] Culture, +2 [ICON_Amenities] Amenities in this city, and +2 [ICON_Favor] Diplomatic Favor per turn. Grants +2 [ICON_Envoy] Envoys and +10 Trust immediately upon construction (once per civilization).[NEWLINE][NEWLINE]Grants +25% [ICON_Production] Production toward Independent Safety Audits and counts as 1 Verifiable Alignment proof for a Long Accord coalition while owned. While owned, Supervised Administration raises its passive Control recovery ceiling by +10 (to 70, or 80 with Verified Silicon) and removes 1 additional Exposure per Standard turn. Must be built on flat land adjacent to a Campus.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_GENEVA_INSTITUTE_QUOTE" Language="en_US">
-            <Text>"Speed without verification is merely a faster way to lose the steering wheel."[NEWLINE]— AI 2027 Chronicle</Text>
+            <Text>"We had better be quite sure that the purpose put into the machine is the purpose which we really desire."[NEWLINE]— Norbert Wiener</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_GENEVA_INSTITUTE_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and strategy</Text>

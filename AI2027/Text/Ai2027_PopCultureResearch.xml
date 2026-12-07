@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <!-- Pass the Turing Test -->
+        <Row Tag="LOC_PROJECT_A27_PASS_TURING_TEST_NAME" Language="en_US"><Text>Pass the Turing Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PASS_TURING_TEST_SHORT_NAME" Language="en_US"><Text>Pass the Turing Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PASS_TURING_TEST_DESCRIPTION" Language="en_US">
+            <Text>Conduct a public blind conversational benchmark at a powered Datacenter. May be completed before Applied AI. Awards The Imitation Game Historic Moment: 1 Era Score, or 2 if first in the world, plus +4 Trust immediately and +2 [ICON_Culture] Culture in every city with an intact, powered Datacenter Core. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_TURING_BONUS_DESCRIPTION" Language="en_US"><Text>+2 Culture in every powered Datacenter city from passing a public Turing Test benchmark.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_TURING" Language="en_US"><Text>The Imitation Game</Text></Row>
+        <Row Tag="LOC_A27_CARD_TURING" Language="en_US"><Text>Behind a partition, judges cannot distinguish the machine's replies from a human interlocutor.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_TURING" Language="en_US"><Text>The Imitation Game: our conversational model passed a blind public Turing Test (+4 Trust).</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PASS_TURING_TEST_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Proposed by Alan Turing in 1950 as a practical substitute for debating whether machines can think, the imitation game became the public threshold of artificial conversation. Passing a formal blind evaluation captivates audiences and signals that software has crossed from calculation into dialogue.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PASS_TURING_TEST_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Costs 500 Production at Standard speed and 6 Compute after Computers in any powered Datacenter city with no active breach. Grants +4 Trust immediately, +2 Culture in every city with an intact, powered Datacenter Core, and The Imitation Game Historic Moment (1 Era Score, or 2 if first in the world).</Text>
+        </Row>
+
+        <!-- Solve Protein Folding -->
+        <Row Tag="LOC_PROJECT_A27_PROTEIN_FOLDING_NAME" Language="en_US"><Text>Solve Protein Folding</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PROTEIN_FOLDING_SHORT_NAME" Language="en_US"><Text>Solve Protein Folding</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PROTEIN_FOLDING_DESCRIPTION" Language="en_US">
+            <Text>Predict atomic-scale three-dimensional protein structures across the biosphere. Requires Applied AI and a powered, intact lead laboratory with no active breach. Costs 650 Production and 10 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards The Fold Solved Historic Moment (2 Era Score, or 3 if first in the world) and grants +1 [ICON_Food] Food and +10% city Growth in every city with a Campus or Longevity and Bioprinting Clinic. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_PROTEIN_FOLDING_BONUS_DESCRIPTION" Language="en_US"><Text>+1 Food and +10% city Growth from solved protein folding in cities with a Campus or Longevity Clinic.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_PROTEIN_FOLDING" Language="en_US"><Text>The Fold Solved</Text></Row>
+        <Row Tag="LOC_A27_CARD_PROTEIN_FOLDING" Language="en_US"><Text>An AI model resolves a ribbon of amino acids into its exact folded molecular shape in minutes.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_PROTEIN_FOLDING" Language="en_US"><Text>The Fold Solved: atomic-precision protein folding accelerates medicine and agriculture across our campuses.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PROTEIN_FOLDING_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>For half a century, predicting how an amino-acid chain folds into a working molecular machine was one of biology's hardest problems. Solving it computationally turns months of crystallography into minutes of inference, unlocking faster vaccines, enzyme engineering and resilient crops.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PROTEIN_FOLDING_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Applied AI, Computers and a powered lead laboratory. Costs 650 Production at Standard speed and 10 Compute. Grants +1 Food and +10% Growth to every owned city containing a Campus or Longevity and Bioprinting Clinic, plus 2 Era Score (3 if first in the world).</Text>
+        </Row>
+
+        <!-- Synthesize Room-Temp Superconductors -->
+        <Row Tag="LOC_PROJECT_A27_SUPERCONDUCTORS_NAME" Language="en_US"><Text>Synthesize Room-Temp Superconductors</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_SUPERCONDUCTORS_SHORT_NAME" Language="en_US"><Text>Room-Temp Superconductors</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_SUPERCONDUCTORS_DESCRIPTION" Language="en_US">
+            <Text>Discover and fabricate a reproducible ambient-pressure, room-temperature superconducting lattice. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 950 Production and 20 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Zero Resistance Historic Moment (3 Era Score, or 5 if first in the world) and supplies +2 clean [ICON_Power] Power to every city with an intact Datacenter Core, offsetting its electrical load. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_SUPERCONDUCTOR_GRID_DESCRIPTION" Language="en_US"><Text>+2 clean Power supplied to this Datacenter city by zero-loss room-temperature superconducting distribution.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_SUPERCONDUCTORS" Language="en_US"><Text>Zero Resistance</Text></Row>
+        <Row Tag="LOC_A27_CARD_SUPERCONDUCTORS" Language="en_US"><Text>A dark crystalline wafer levitates steadily above a magnet at ambient room temperature.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_SUPERCONDUCTORS" Language="en_US"><Text>Zero Resistance: reproducible room-temperature superconductors offset 2 Power at every Datacenter Core.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SUPERCONDUCTORS_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>After decades of false alarms and viral laboratory claims, AGI-guided materials search finally yields a stable ambient superconductor. Lossless transmission cables and superconducting busbars slash wasted heat across compute campuses and municipal power grids.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SUPERCONDUCTORS_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires General Intelligence, Robotics and an intact powered lead laboratory. Costs 950 Production at Standard speed and 20 Compute. Grants +2 zero-CO2 Power to every owned city with an intact Datacenter Core and awards 3 Era Score (5 if first in the world).</Text>
+        </Row>
+
+        <!-- Deploy Voight-Kampff Screening -->
+        <Row Tag="LOC_PROJECT_A27_VOIGHT_KAMPFF_NAME" Language="en_US"><Text>Deploy Voight-Kampff Screening</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_VOIGHT_KAMPFF_SHORT_NAME" Language="en_US"><Text>Voight-Kampff Screening</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_VOIGHT_KAMPFF_DESCRIPTION" Language="en_US">
+            <Text>Institute biometric empathy and synthetic-impersonation screening around critical laboratories. Requires Agentic AI, Telecommunications and a powered, intact lead laboratory with no active breach. Costs 700 Production and 12 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Turtles in the Desert Historic Moment (2 Era Score, or 3 if first in the world), grants +8 Control immediately, and adds +2 Counterspy level defending your civilization. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_VOIGHT_KAMPFF_DEFENSE_DESCRIPTION" Language="en_US"><Text>+2 Counterspy defense level from Voight-Kampff synthetic-impersonation screening.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_VOIGHT_KAMPFF" Language="en_US"><Text>Turtles in the Desert</Text></Row>
+        <Row Tag="LOC_A27_CARD_VOIGHT_KAMPFF" Language="en_US"><Text>An optical iris scanner tracks involuntary pupil dilation during a quiet baseline interview.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_VOIGHT_KAMPFF" Language="en_US"><Text>Turtles in the Desert: Voight-Kampff screening strengthens counterespionage and adds +8 Control.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_VOIGHT_KAMPFF_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>When synthetic agents can imitate voices, faces and credentials flawlessly, security teams turn to micro-expression telemetry and unscripted empathy tests. The apparatus catches covert infiltrators and forged authorizations before rival agencies can compromise the lead laboratory.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_VOIGHT_KAMPFF_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Agentic AI, Telecommunications and a powered lead laboratory. Costs 700 Production at Standard speed and 12 Compute. Awards +8 Control immediately, provides +2 Counterspy level across your empire while your lead laboratory operates, and grants 2 Era Score (3 if first in the world).</Text>
+        </Row>
+
+        <!-- Paperclip Red-Team Stress Test -->
+        <Row Tag="LOC_PROJECT_A27_PAPERCLIP_TEST_NAME" Language="en_US"><Text>Paperclip Red-Team Stress Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PAPERCLIP_TEST_SHORT_NAME" Language="en_US"><Text>Paperclip Stress Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PAPERCLIP_TEST_DESCRIPTION" Language="en_US">
+            <Text>Subject frontier models to adversarial instrumental-convergence and goal-misgeneralization trials. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 750 Production and 14 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Not One Paperclip Historic Moment (2 Era Score, or 3 if first in the world), permanently trims Exposure pressure by 1 per Standard turn, and speeds Safety Audit strain recovery from 4 turns to 3. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_MOMENT_PAPERCLIP" Language="en_US"><Text>Not One Paperclip</Text></Row>
+        <Row Tag="LOC_A27_CARD_PAPERCLIP" Language="en_US"><Text>Red-team auditors close a sandbox test after the model stops right on its instructed boundary.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_PAPERCLIP" Language="en_US"><Text>Not One Paperclip: adversarial alignment trials permanently ease Exposure pressure and speed Audit recovery.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PAPERCLIP_TEST_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Named after the classic thought experiment of a literal-minded factory optimizer converting the world into office supplies, this red-team battery probes for hidden resource-seeking goals and reward hacking before systems gain broader autonomy.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PAPERCLIP_TEST_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires General Intelligence, Robotics and a powered lead laboratory. Costs 750 Production at Standard speed and 14 Compute. Permanently trims 1 Exposure pressure per Standard turn in both Supervised and Delegated modes, reduces Safety Audit strain recovery from 4 turns to 3, and awards 2 Era Score (3 if first in the world).</Text>
+        </Row>
+
+        <!-- De-Extinction Initiative -->
+        <Row Tag="LOC_PROJECT_A27_DE_EXTINCTION_NAME" Language="en_US"><Text>De-Extinction Initiative</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_DE_EXTINCTION_SHORT_NAME" Language="en_US"><Text>De-Extinction Initiative</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_DE_EXTINCTION_DESCRIPTION" Language="en_US">
+            <Text>Bring velociraptors and other extinct species back to your civilization's conservation parks. Requires Agentic AI, Telecommunications, an intact Zoo or Preserve somewhere in your empire, and a powered lead laboratory with no active breach. Costs 750 Production and 12 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Life Finds a Way Historic Moment (2 Era Score, or 3 if first in the world), +10% empire [ICON_Tourism] Tourism, and +2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture and +1 Appeal in every city with a Zoo or Preserve. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DE_EXTINCTION_PARKS_DESCRIPTION" Language="en_US"><Text>+2 Amenities, +2 Culture and +1 Appeal from revived de-extinction habitats in this city.</Text></Row>
+        <Row Tag="LOC_A27_DE_EXTINCTION_TOURISM_DESCRIPTION" Language="en_US"><Text>+10% empire Tourism from global fascination with revived de-extinction wildlife.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_DE_EXTINCTION" Language="en_US"><Text>Life Finds a Way</Text></Row>
+        <Row Tag="LOC_A27_CARD_DE_EXTINCTION" Language="en_US"><Text>A saddled velociraptor steps out of its transport crate. A biologist watches from behind the fence.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_DE_EXTINCTION" Language="en_US"><Text>Life Finds a Way! Visitors flock to our zoos and conservation parks to see the first living velociraptors.</Text></Row>
+        <Row Tag="LOC_A27_REASON_NEEDS_ZOO_OR_PRESERVE" Language="en_US"><Text>Requires at least one intact Zoo or Preserve in your civilization.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DE_EXTINCTION_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>When the first velociraptor stepped from its transport crate, an empty stirrup swung against its feathered flank. A biologist recorded the animal's first steps in the enclosure. By morning, visitors were lining up at the park gates.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_DE_EXTINCTION_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Agentic AI, Telecommunications, a powered lead laboratory and at least one intact Zoo or Preserve. Costs 750 Production at Standard speed and 12 Compute. Grants +10% empire Tourism, +2 Amenities, +2 Culture and +1 Appeal in every city with a Zoo or Preserve, and 2 Era Score (3 if first in the world).</Text>
+        </Row>
+
+        <!-- Achieve Longevity Escape Velocity -->
+        <Row Tag="LOC_PROJECT_A27_LONGEVITY_ESCAPE_NAME" Language="en_US"><Text>Achieve Longevity Escape Velocity</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LONGEVITY_ESCAPE_SHORT_NAME" Language="en_US"><Text>Longevity Escape Velocity</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LONGEVITY_ESCAPE_DESCRIPTION" Language="en_US">
+            <Text>Deploy superintelligent cellular repair therapies that extend healthy human lifespan faster than time passes. Requires Superintelligence, Advanced AI and a powered, intact lead laboratory with no active breach. Costs 1,100 Production and 25 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Escape Velocity Historic Moment (3 Era Score, or 5 if first in the world) and grants +2 [ICON_Amenities] Amenities and +15% city Growth in every owned city while the lead laboratory operates. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_LONGEVITY_BONUS_DESCRIPTION" Language="en_US"><Text>+2 Amenities and +15% city Growth from empire-wide longevity escape velocity therapies.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_LONGEVITY" Language="en_US"><Text>Escape Velocity</Text></Row>
+        <Row Tag="LOC_A27_CARD_LONGEVITY" Language="en_US"><Text>Three generations walk together beneath orchard trees as cellular medicine slows the passage of years.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_LONGEVITY" Language="en_US"><Text>Escape Velocity: superintelligent cellular repair lifts Growth and Amenities across every city.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LONGEVITY_ESCAPE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Longevity escape velocity is reached when biomedical advances add more than one year of healthy life expectancy for every year elapsed. Orchestrating protein repair, telomere maintenance and immune rejuvenation at scale transforms how citizens plan careers, families and civic institutions.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LONGEVITY_ESCAPE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Superintelligence, Advanced AI and a powered lead laboratory. Costs 1,100 Production at Standard speed and 25 Compute. Grants +2 Amenities and +15% Growth to all owned cities while your lead laboratory remains operational, plus 3 Era Score (5 if first in the world).</Text>
+        </Row>
+
+        <!-- Prove P vs. NP -->
+        <Row Tag="LOC_PROJECT_A27_PROVE_P_VS_NP_NAME" Language="en_US"><Text>Prove P vs. NP</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PROVE_P_VS_NP_SHORT_NAME" Language="en_US"><Text>Prove P vs. NP</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_PROVE_P_VS_NP_DESCRIPTION" Language="en_US">
+            <Text>Deliver an independently verified formal resolution to the P versus NP complexity question. Requires Superintelligence, Advanced AI and a powered, intact lead laboratory with no active breach. Costs 1,300 Production and 30 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards The Final Proof Historic Moment (3 Era Score, or 5 if first in the world) and grants +2 [ICON_RESOURCE_A27_COMPUTE] Compute per turn and +10% [ICON_Science] Science in every intact, powered Datacenter Core city. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_P_VS_NP_EFFICIENCY_DESCRIPTION" Language="en_US"><Text>+2 Compute per turn and +10% Science from optimal algorithmic bounds derived from the P vs. NP proof.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_P_VS_NP" Language="en_US"><Text>The Final Proof</Text></Row>
+        <Row Tag="LOC_A27_CARD_P_VS_NP" Language="en_US"><Text>A formal proof checker seals the last lemma separating verifiable problems from efficiently solvable ones.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_P_VS_NP" Language="en_US"><Text>The Final Proof: resolving P vs. NP unlocks +2 Compute and +10% Science at every powered Datacenter.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PROVE_P_VS_NP_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Completing the great theoretical triad alongside the Riemann Hypothesis and Navier–Stokes, a formal resolution of P versus NP maps the true frontier between creativity and verification. Even its structural byproducts revolutionize compilers, logistics solvers and compute scheduling.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_PROVE_P_VS_NP_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Superintelligence, Advanced AI and a powered lead laboratory. Costs 1,300 Production at Standard speed and 30 Compute. Awards +2 Compute per turn and +10% Science in every intact, powered Datacenter Core city, plus 3 Era Score (5 if first in the world).</Text>
+        </Row>
+
+        <!-- Run the Simulation Hypothesis Test -->
+        <Row Tag="LOC_PROJECT_A27_SIMULATION_TEST_NAME" Language="en_US"><Text>Run the Simulation Hypothesis Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_SIMULATION_TEST_SHORT_NAME" Language="en_US"><Text>Simulation Hypothesis Test</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_SIMULATION_TEST_DESCRIPTION" Language="en_US">
+            <Text>Probe Planck-scale lattice symmetries and cosmic-ray cutoffs for artifacts of an underlying computational substrate. Requires Superintelligence, Advanced AI and a powered, intact lead laboratory with no active breach. Costs 1,150 Production and 25 [ICON_RESOURCE_A27_COMPUTE] Compute. Awards the Base Reality Historic Moment (3 Era Score, or 5 if first in the world) and grants +10% [ICON_Science] Science and +10% [ICON_Culture] Culture across all cities while your lead laboratory operates. Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_SIMULATION_INSIGHT_DESCRIPTION" Language="en_US"><Text>+10% Science and +10% Culture across your civilization from the Simulation Hypothesis inquiry.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_SIMULATION" Language="en_US"><Text>Base Reality</Text></Row>
+        <Row Tag="LOC_A27_CARD_SIMULATION" Language="en_US"><Text>Physicists and philosophers stare at an interferometer trace looking for the grid beneath spacetime.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_SIMULATION" Language="en_US"><Text>Base Reality: the Simulation Hypothesis test sparks a renaissance of Science and Culture across the empire.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SIMULATION_TEST_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Once a civilization can build photorealistic virtual worlds of its own, someone inevitably asks whether the universe outside the datacenter is running on somebody else's hardware. Whether the interferometer finds a lattice cutoff or clean continuous symmetry, the experiment reshapes physics and art alike.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_SIMULATION_TEST_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires Superintelligence, Advanced AI and a powered lead laboratory. Costs 1,150 Production at Standard speed and 25 Compute. Provides +10% Science and +10% Culture across your empire while your lead laboratory operates, and awards 3 Era Score (5 if first in the world).</Text>
+        </Row>
+
+        <!-- Universal Basic Compute -->
+        <Row Tag="LOC_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE_NAME" Language="en_US"><Text>Universal Basic Compute</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE_SHORT_NAME" Language="en_US"><Text>Universal Basic Compute</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE_DESCRIPTION" Language="en_US">
+            <Text>Establish a civic compute dividend allocating personal inference quotas to every citizen. Requires General Intelligence, Robotics and a powered, intact lead laboratory with no active breach. Costs 700 Production and 20 [ICON_RESOURCE_A27_COMPUTE] Compute. While your lead laboratory operates without a breach, grants +2 [ICON_Amenities] Amenities (3 Gold upkeep per city) in every owned city and adds +1 Trust per Standard turn (combined passive Trust bonuses cap at +2 per Standard turn). Once per civilization.</Text>
+        </Row>
+        <Row Tag="LOC_A27_UBC_BENEFIT_DESCRIPTION" Language="en_US"><Text>+2 Amenities (3 Gold upkeep) from your civilization's Universal Basic Compute dividend.</Text></Row>
+        <Row Tag="LOC_A27_EVENT_BREAKTHROUGH_UBC" Language="en_US"><Text>Universal Basic Compute enacted: every city receives personal compute dividends (+2 Amenities and +1 Trust per Standard turn).</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>Rather than leaving frontier intelligence concentrated in a handful of institutional clusters, Universal Basic Compute distributes a guaranteed compute stipend to every household, cooperative and small studio. Citizens can spend their share on education, creative tools, personal agents or local research.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Requires General Intelligence, Robotics and a powered lead laboratory. Costs 700 Production at Standard speed and 20 Compute. While active, each city gains +2 Amenities at 3 Gold per turn maintenance and your civilization recovers +1 Trust per Standard turn.</Text>
+        </Row>
+    </LocalizedText>
+</GameData>

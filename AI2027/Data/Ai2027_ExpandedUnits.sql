@@ -24,7 +24,7 @@ FROM A27_ExpandedTemplates t JOIN Units u ON u.UnitType=t.BaseType;
 -- Light industrial infantry trades Guardian Humanoid armor for mobility and lower upkeep.
 UPDATE Units SET ObsoleteTech=NULL, ObsoleteCivic=NULL, MandatoryObsoleteTech=NULL, MandatoryObsoleteCivic=NULL
 WHERE UnitType IN (SELECT UnitType FROM A27_ExpandedTemplates);
-UPDATE Units SET Cost=340, Maintenance=4, Combat=74, BaseMoves=4, BaseSightRange=3,
+UPDATE Units SET Cost=380, Maintenance=4, Combat=74, BaseMoves=4, BaseSightRange=3,
     PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM'
 WHERE UnitType='UNIT_A27_AUTONOMOUS_INFANTRY';
 UPDATE Units SET Cost=450, Maintenance=5, Combat=80, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_REMOTE_ARMOR';

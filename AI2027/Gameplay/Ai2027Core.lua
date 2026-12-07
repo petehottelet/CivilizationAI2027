@@ -21,13 +21,23 @@ Core.TRAINING = {
 }
 -- Optional research milestones do not gate the main capability or victory paths.
 Core.BREAKTHROUGHS = {
-    LLM = {stage = Stage.NONE},
+    LLM = {stage = Stage.NONE, anyCity = true},
     REASONING = {stage = Stage.AI, prerequisite = "LLM"},
     LONG_AGENTS = {stage = Stage.AGENTIC, prerequisite = "REASONING"},
     SOFTWARE_FACTORY = {stage = Stage.AGENTIC, prerequisite = "LONG_AGENTS"},
     RSI = {stage = Stage.AGI, prerequisite = "SOFTWARE_FACTORY"},
     RIEMANN = {stage = Stage.AGI},
     RSA2048 = {stage = Stage.AGI},
+    TURING = {stage = Stage.NONE, anyCity = true, immediateTrust = 4},
+    PROTEIN_FOLDING = {stage = Stage.AI},
+    SUPERCONDUCTORS = {stage = Stage.AGI},
+    VOIGHT_KAMPFF = {stage = Stage.AGENTIC, immediateControl = 8},
+    PAPERCLIP = {stage = Stage.AGI},
+    DE_EXTINCTION = {stage = Stage.AGENTIC, requiresZooOrPreserve = true},
+    LONGEVITY = {stage = Stage.SI},
+    P_VS_NP = {stage = Stage.SI},
+    SIMULATION = {stage = Stage.SI},
+    UBC = {stage = Stage.AGI},
 }
 Core.DELEGATED_EXPOSURE = {[Stage.AGI] = 4, [Stage.SI] = 6}
 Core.STAGE_TECH_BOOSTS = {
@@ -46,7 +56,7 @@ Core.LIMITS = {
     cities = 3, hold = 10, minHold = 6, warning = 3,
     warningExposure = 70, warningControl = 30,
     supervisedControlCap = 60, verifiedControlCap = 70, auditDecayTurns = 4,
-    maxOrbitals = 3, maxRelays = 3,
+    maxOrbitals = 3, maxRelays = 3, maxPassiveTrust = 2,
 }
 Core.AUDIT_EXPOSURE_STEPS = {15, 10, 6, 5}
 Core.PROJECTS = {
@@ -70,6 +80,18 @@ Core.PROJECTS = {
     PROJECT_A27_SOFTWARE_FACTORY = "SOFTWARE_FACTORY",
     PROJECT_A27_RECURSIVE_IMPROVEMENT = "RSI",
     PROJECT_A27_LAUNCH_ORBITAL_DATACENTER = "ORBITAL",
+    PROJECT_A27_PASS_TURING_TEST = "TURING",
+    PROJECT_A27_PROTEIN_FOLDING = "PROTEIN_FOLDING",
+    PROJECT_A27_SUPERCONDUCTORS = "SUPERCONDUCTORS",
+    PROJECT_A27_VOIGHT_KAMPFF = "VOIGHT_KAMPFF",
+    PROJECT_A27_PAPERCLIP_TEST = "PAPERCLIP",
+    PROJECT_A27_DE_EXTINCTION = "DE_EXTINCTION",
+    PROJECT_A27_LONGEVITY_ESCAPE = "LONGEVITY",
+    PROJECT_A27_PROVE_P_VS_NP = "P_VS_NP",
+    PROJECT_A27_SIMULATION_TEST = "SIMULATION",
+    PROJECT_A27_UNIVERSAL_BASIC_COMPUTE = "UBC",
+    PROJECT_A27_THREE_LAWS = "THREE_LAWS",
+    PROJECT_A27_DEAD_INTERNET = "DEAD_INTERNET",
 }
 
 local function Clamp(value, low, high)
@@ -92,6 +114,8 @@ function Core.NewState()
         version = Core.VERSION, stage = Stage.NONE, control = 65, trust = 40,
         exposure = 0, mode = "SUPERVISED", crisis = "NONE",
         charter = false, navier = false, breakthroughs = {},
+        protocols = {threeLaws = false, deadInternet = false},
+        easterEggs = {concertAtZeroOne = false, exposure100 = false},
         cyberdyneLicensed = false, orbitals = {}, boostedTechs = {}, boostedStages = {},
         lab = nil, deployments = {}, deploymentCredits = {}, hold = 0,
         lastTurn = -1, standardBudget = 0, seenTurn = -1, seenProjects = {},
@@ -152,6 +176,16 @@ function Core.Normalize(saved)
     for key in pairs(Core.BREAKTHROUGHS) do
         if breakthroughs[key] == true then state.breakthroughs[key] = true end
     end
+    local protocols = type(state.protocols) == "table" and state.protocols or {}
+    state.protocols = {
+        threeLaws = protocols.threeLaws == true,
+        deadInternet = protocols.deadInternet == true,
+    }
+    local easterEggs = type(state.easterEggs) == "table" and state.easterEggs or {}
+    state.easterEggs = {
+        concertAtZeroOne = easterEggs.concertAtZeroOne == true or easterEggs.hypebotCity01 == true,
+        exposure100 = easterEggs.exposure100 == true,
+    }
     state.victory = state.victory == true
     state.labMissing = state.labMissing == true
     state.mode = state.mode == "DELEGATED" and "DELEGATED" or "SUPERVISED"
@@ -217,6 +251,14 @@ function Core.GrantCyberdyneLicense(saved, turn)
     return state, true, "APPLIED"
 end
 
+function Core.RecordConcertAtZeroOne(saved)
+    local state, failure = Core.Normalize(saved)
+    if not state then return nil, false, failure end
+    if state.easterEggs.concertAtZeroOne then return state, false, "ALREADY_RECORDED" end
+    state.easterEggs.concertAtZeroOne = true
+    return state, true, "APPLIED"
+end
+
 function Core.AuditExposureReduction(strain)
     local steps = Core.AUDIT_EXPOSURE_STEPS
     local index = Clamp((tonumber(strain) or 0) + 1, 1, #steps)
@@ -244,8 +286,9 @@ function Core.CanProject(state, projectType, context)
     -- Match production availability to the persisted commissioning limit. The
     -- native event has no verified gameplay completion serial; funded callbacks
     -- still pass through ApplyProject's duplicate guard below.
+    local cityKey = Core.CityKey(city)
     if context.completed ~= true and context.turn ~= nil and state.seenTurn == context.turn
-        and state.seenProjects[Core.CityKey(city) .. ":" .. projectType] then
+        and cityKey and state.seenProjects[cityKey .. ":" .. projectType] then
         return false, "PROJECT_ALREADY_COMPLETED_THIS_TURN"
     end
     if action == "ORBITAL" then
@@ -262,7 +305,7 @@ function Core.CanProject(state, projectType, context)
         end
         return true, "READY"
     end
-    if action ~= "AI" and action ~= "LLM" and state.stage == Stage.NONE then
+    if action ~= "AI" and not (breakthrough and breakthrough.anyCity) and state.stage == Stage.NONE then
         return false, "NEEDS_AI"
     end
     if breakthrough then
@@ -272,7 +315,26 @@ function Core.CanProject(state, projectType, context)
             return false, "NEEDS_BREAKTHROUGH_" .. breakthrough.prerequisite
         end
         if not fundedMilestone then
-            if action ~= "LLM" and not Core.SameCity(city, state.lab) then return false, "NEEDS_LEAD_LAB" end
+            if breakthrough.requiresZooOrPreserve and not context.hasZooOrPreserve then
+                return false, "NEEDS_ZOO_OR_PRESERVE"
+            end
+            if not breakthrough.anyCity and not Core.SameCity(city, state.lab) then return false, "NEEDS_LEAD_LAB" end
+            if state.crisis == "BREACH" then return false, "NEEDS_CONTAINMENT" end
+            if not city.powered then return false, "NEEDS_POWER" end
+        end
+    end
+    if action == "THREE_LAWS" then
+        if state.stage < Stage.AI then return false, "NEEDS_AI" end
+        if not context.completed then
+            if not Core.SameCity(city, state.lab) then return false, "NEEDS_LEAD_LAB" end
+            if state.crisis == "BREACH" then return false, "NEEDS_CONTAINMENT" end
+            if not city.powered then return false, "NEEDS_POWER" end
+        end
+    end
+    if action == "DEAD_INTERNET" then
+        if state.stage < Stage.AGENTIC then return false, "NEEDS_AGENTIC" end
+        if not context.completed then
+            if not Core.SameCity(city, state.lab) then return false, "NEEDS_LEAD_LAB" end
             if state.crisis == "BREACH" then return false, "NEEDS_CONTAINMENT" end
             if not city.powered then return false, "NEEDS_POWER" end
         end
@@ -311,7 +373,7 @@ function Core.CanProject(state, projectType, context)
             return false, "AUDIT_CURRENT"
         end
     end
-    if action == "CONTAIN" and state.crisis == "NONE" and state.exposure == 0 and not context.completed then
+    if action == "CONTAIN" and state.crisis == "NONE" and not context.completed then
         return false, "NOTHING_TO_CONTAIN"
     end
     if action == "RELOCATE" and Core.SameCity(city, state.lab) and not context.completed then
@@ -338,14 +400,27 @@ function Core.ApplyProject(saved, projectType, context)
     if state.seenTurn ~= turn then
         state.seenTurn, state.seenProjects = turn, {}
     end
-    local eventKey = Core.CityKey(context.city) .. ":" .. projectType
+    local eventKey = (Core.CityKey(context.city) or "") .. ":" .. projectType
     if state.seenProjects[eventKey] then return state, false, "DUPLICATE_EVENT" end
     state.seenProjects[eventKey] = true
     local action = Core.PROJECTS[projectType]
     local training = Core.TRAINING[Stage[action]]
     if Core.BREAKTHROUGHS[action] then
+        local spec = Core.BREAKTHROUGHS[action]
         state.breakthroughs[action] = true
+        if spec.immediateTrust then
+            state.trust = Clamp(state.trust + spec.immediateTrust, 0, 100)
+        end
+        if spec.immediateControl then
+            state.control = Clamp(state.control + spec.immediateControl, 0, 100)
+        end
         Message(state, "BREAKTHROUGH_" .. action, turn)
+    elseif action == "THREE_LAWS" then
+        state.protocols.threeLaws = not state.protocols.threeLaws
+        Message(state, state.protocols.threeLaws and "THREE_LAWS_ENABLED" or "THREE_LAWS_REPEALED", turn)
+    elseif action == "DEAD_INTERNET" then
+        state.protocols.deadInternet = not state.protocols.deadInternet
+        Message(state, state.protocols.deadInternet and "DEAD_INTERNET_ENABLED" or "DEAD_INTERNET_REPEALED", turn)
     elseif training then
         state.stage = training.stage
         state.control = Clamp(state.control + training.control, 0, 100)
@@ -393,8 +468,9 @@ function Core.ApplyProject(saved, projectType, context)
             Message(state, "LAB_HARDENED", turn)
         else
             state.lab = {id = context.city.id, x = context.city.x, y = context.city.y}
-            state.control = math.max(0, state.control - 5)
-            state.hold = 0
+            local penalty = context.svalbardVault and 2 or 5
+            state.control = math.max(0, state.control - penalty)
+            state.hold = context.svalbardVault and math.floor((state.hold or 0) / 2) or 0
             Message(state, "LAB_RELOCATED", turn)
         end
     elseif action == "DELEGATE" then
@@ -475,10 +551,22 @@ function Core.Evaluate(state, context)
     return reason == "QUALIFIED", reason, coverage, requiredCities
 end
 
+local function FootprintRetained(previous, current)
+    if previous == nil or previous == "" then return true end
+    if previous == current then return true end
+    if current == nil or current == "" then return false end
+    local present = {}
+    for token in string.gmatch(current, "[^;]+") do present[token] = true end
+    for token in string.gmatch(previous, "[^;]+") do
+        if not present[token] then return false end
+    end
+    return true
+end
+
 function Core.RefreshProof(state, context)
     local qualifies = Core.Evaluate(state, context)
     local footprint = context.footprint or ""
-    if not qualifies or (state.proofFootprint ~= "" and state.proofFootprint ~= footprint) then
+    if not qualifies or not FootprintRetained(state.proofFootprint, footprint) then
         state.hold = 0
     end
     state.proofFootprint = footprint
@@ -505,10 +593,14 @@ function Core.Tick(saved, context)
         while state.standardBudget >= speed do
             state.standardBudget = state.standardBudget - speed
             if state.crisis ~= "BREACH" and not context.ceded then
+                local paperclip = state.breakthroughs and state.breakthroughs.PAPERCLIP == true
+                local threeLaws = state.protocols and state.protocols.threeLaws == true
+                local deadInternet = state.protocols and state.protocols.deadInternet == true
                 if state.mode == "DELEGATED" and Core.DELEGATED_EXPOSURE[state.stage]
                     and context.labActive and context.labPowered then
                     state.control = math.max(0, state.control - 1)
-                    state.exposure = math.min(100, state.exposure + Core.DELEGATED_EXPOSURE[state.stage])
+                    local gain = Core.DELEGATED_EXPOSURE[state.stage] - (paperclip and 1 or 0)
+                    state.exposure = math.min(100, state.exposure + math.max(1, gain))
                 else
                     local cap = context.verifiedSilicon and Core.LIMITS.verifiedControlCap
                         or Core.LIMITS.supervisedControlCap
@@ -519,7 +611,27 @@ function Core.Tick(saved, context)
                         state.control = math.min(cap, state.control + 1)
                     end
                     local exposureDrop = 2 + (context.genevaInstitute and 1 or 0)
+                        + (paperclip and 1 or 0)
                     state.exposure = math.max(0, state.exposure - exposureDrop)
+                end
+                local neuralExposure = math.min(2, math.max(0, math.floor(tonumber(context.neuralLinkCities) or 0)))
+                if neuralExposure > 0 then
+                    state.exposure = math.min(100, state.exposure + neuralExposure)
+                end
+                local ubcActive = state.breakthroughs and state.breakthroughs.UBC == true
+                    and context.labActive and context.labPowered
+                local edenActive = context.edenBiosphere == true
+                    and (state.mode == "SUPERVISED" or context.accordActive)
+                local passiveTrust = math.min(Core.LIMITS.maxPassiveTrust,
+                    (threeLaws and 1 or 0) + (ubcActive and 1 or 0) + (edenActive and 1 or 0))
+                if passiveTrust > 0 then
+                    state.trust = math.min(100, state.trust + passiveTrust)
+                end
+                if threeLaws then
+                    state.exposure = math.max(0, state.exposure - 1)
+                end
+                if deadInternet then
+                    state.trust = math.max(0, state.trust - 1)
                 end
                 local drift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
                     context.unservedAutomatedCities)
@@ -529,7 +641,9 @@ function Core.Tick(saved, context)
             end
             if (state.auditStrain or 0) > 0 then
                 state.auditDecay = (state.auditDecay or 0) + 1
-                if state.auditDecay >= Core.LIMITS.auditDecayTurns then
+                local decayTurns = (state.breakthroughs and state.breakthroughs.PAPERCLIP == true)
+                    and 3 or Core.LIMITS.auditDecayTurns
+                if state.auditDecay >= decayTurns then
                     state.auditDecay = 0
                     state.auditStrain = math.max(0, state.auditStrain - 1)
                 end
@@ -594,11 +708,27 @@ function Core.Snapshot(state, context)
         status = state.victory and "VICTORY_EARNED" or reason,
         message = state.message, messageTurn = state.messageTurn, breachCount = state.breachCount,
         orbitals = Core.OrbitalCount(state),
+        maxOrbitals = Core.MaxOrbitals(context),
         cyberdyneLicensed = state.cyberdyneLicensed and 1 or 0,
         unservedCities = math.max(0, math.floor(tonumber(context.unservedAutomatedCities) or 0)),
         trustDrift = Core.TrustDrift(state.stage, state.crisis, context.ceded,
             context.unservedAutomatedCities),
         nextAuditExposure = Core.AuditExposureReduction(state.auditStrain),
+        threeLaws = (state.protocols and state.protocols.threeLaws) and 1 or 0,
+        deadInternet = (state.protocols and state.protocols.deadInternet) and 1 or 0,
+        neuralLinkExposure = math.min(2, math.max(0, math.floor(tonumber(context.neuralLinkCities) or 0))),
+        paperclip = (state.breakthroughs and state.breakthroughs.PAPERCLIP) and 1 or 0,
+        ubcActive = (state.breakthroughs and state.breakthroughs.UBC and context.labActive
+            and context.labPowered and state.crisis ~= "BREACH") and 1 or 0,
+        edenActive = (context.edenBiosphere and (state.mode == "SUPERVISED" or context.accordActive)
+            and state.crisis ~= "BREACH") and 1 or 0,
+        svalbardVault = context.svalbardVault and 1 or 0,
+        passiveTrust = math.min(Core.LIMITS.maxPassiveTrust,
+            ((state.protocols and state.protocols.threeLaws) and 1 or 0)
+            + ((state.breakthroughs and state.breakthroughs.UBC and context.labActive
+                and context.labPowered and state.crisis ~= "BREACH") and 1 or 0)
+            + ((context.edenBiosphere and (state.mode == "SUPERVISED" or context.accordActive)
+                and state.crisis ~= "BREACH") and 1 or 0)),
     }
 end
 

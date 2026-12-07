@@ -1,6 +1,7 @@
--- Deterministic rules for the four AI 2027 World Wonders:
--- Colossus, Helios Fusion Reactor, The Space Elevator and The Geneva AI Institute.
--- No engine reads or writes belong in this module.
+-- Deterministic rules for the eight AI 2027 World Wonders:
+-- Colossus Supercluster, Helios Fusion Reactor, The Space Elevator, The Geneva AI Institute,
+-- The Luminous Sphere, The Svalbard Digital Vault, The Neo-Pyramidal Arcology,
+-- and The Eden Biosphere. No engine reads or writes belong in this module.
 A27Wonders = {}
 local W = A27Wonders
 local Core = A27Core
@@ -11,15 +12,24 @@ W.COLOSSUS = "BUILDING_A27_COLOSSUS"
 W.HELIOS = "BUILDING_A27_HELIOS_FUSION"
 W.SPACE_ELEVATOR = "BUILDING_A27_SPACE_ELEVATOR"
 W.GENEVA = "BUILDING_A27_GENEVA_INSTITUTE"
+W.LUMINOUS_SPHERE = "BUILDING_A27_LUMINOUS_SPHERE"
+W.SVALBARD_VAULT = "BUILDING_A27_SVALBARD_VAULT"
+W.NEO_ARCOLOGY = "BUILDING_A27_NEO_ARCOLOGY"
+W.EDEN_BIOSPHERE = "BUILDING_A27_EDEN_BIOSPHERE"
 W.COLOSSUS_BOOST = "BUILDING_A27_COLOSSUS_BOOST"
+W.COLOSSUS_TERAFAB_SYNERGY = "BUILDING_A27_COLOSSUS_TERAFAB_SYNERGY"
 W.HELIOS_POWER = "BUILDING_A27_HELIOS_POWER"
 W.HELIOS_CORE_BONUS = "BUILDING_A27_HELIOS_CORE_BONUS"
+W.EDEN_DE_EXTINCTION_SYNERGY = "BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY"
 W.RULES = {
     heliosRange = 6,
+    colossusTerafabRange = 6,
     genevaTrust = 10,
     genevaControlCapBonus = 10,
     genevaExposureBonus = 1,
     spaceElevatorExtraOrbitals = 1,
+    svalbardRelocateControlPenalty = 2,
+    edenTrustBonus = 1,
 }
 
 function W.NewState()
@@ -27,6 +37,7 @@ function W.NewState()
         version = W.VERSION,
         genevaTrustGranted = false,
         spaceElevatorOrbitalGranted = false,
+        neoArcologyUpgradeGranted = false,
     }
 end
 
@@ -43,6 +54,7 @@ function W.Normalize(saved)
     local state = W.NewState()
     state.genevaTrustGranted = saved.genevaTrustGranted == true
     state.spaceElevatorOrbitalGranted = saved.spaceElevatorOrbitalGranted == true
+    state.neoArcologyUpgradeGranted = saved.neoArcologyUpgradeGranted == true
     return state
 end
 
@@ -56,19 +68,28 @@ function W.Evaluate(cities, distanceFn, isCity01)
     local dist = distanceFn or DefaultDistance
     local result = {
         colossusBoostCityKey = nil,
+        colossusTerafabCityKey = nil,
         heliosPower = {},
         heliosCoreBonus = {},
         hasSpaceElevator = false,
         spaceElevatorCityKey = nil,
         hasGeneva = false,
+        hasLuminousSphere = false,
+        hasSvalbardVault = false,
+        hasNeoArcology = false,
+        neoArcologyCityKey = nil,
+        hasEdenBiosphere = false,
+        edenBiosphereCityKey = nil,
     }
     if isCity01 then return result end
     local heliosSites = {}
+    local colossusSites = {}
     for _, city in ipairs(cities or {}) do
         local key = Core.CityKey(city)
         if key then
-            if city.colossus and city.colossusPowered and result.colossusBoostCityKey == nil then
-                result.colossusBoostCityKey = key
+            if city.colossus and city.colossusPowered then
+                if result.colossusBoostCityKey == nil then result.colossusBoostCityKey = key end
+                colossusSites[#colossusSites + 1] = {key = key, x = city.x, y = city.y}
             end
             if city.helios then
                 heliosSites[#heliosSites + 1] = {key = key, x = city.x, y = city.y}
@@ -80,7 +101,35 @@ function W.Evaluate(cities, distanceFn, isCity01)
             if city.geneva then
                 result.hasGeneva = true
             end
+            if city.luminousSphere then
+                result.hasLuminousSphere = true
+            end
+            if city.svalbardVault then
+                result.hasSvalbardVault = true
+            end
+            if city.neoArcology and not result.hasNeoArcology then
+                result.hasNeoArcology = true
+                result.neoArcologyCityKey = key
+            end
+            if city.edenBiosphere then
+                result.hasEdenBiosphere = true
+                if result.edenBiosphereCityKey == nil then result.edenBiosphereCityKey = key end
+            end
         end
+    end
+    for _, site in ipairs(colossusSites) do
+        for _, target in ipairs(cities or {}) do
+            local targetKey = Core.CityKey(target)
+            if targetKey and target.terafabIntact and target.izIntact and target.terafabPowered then
+                local tx = target.izX ~= nil and target.izX or target.x
+                local ty = target.izY ~= nil and target.izY or target.y
+                if dist(site.x, site.y, tx, ty) <= W.RULES.colossusTerafabRange then
+                    result.colossusTerafabCityKey = site.key
+                    break
+                end
+            end
+        end
+        if result.colossusTerafabCityKey ~= nil then break end
     end
     for _, site in ipairs(heliosSites) do
         for _, target in ipairs(cities or {}) do
@@ -136,6 +185,25 @@ function W.TryGrantSpaceElevatorOrbital(saved, mainSaved, cities, spaceElevatorC
     end
     state.spaceElevatorOrbitalGranted = true
     return state, main, true, "APPLIED"
+end
+
+-- Chooses the one-time free residential AI upgrade for The Neo-Pyramidal Arcology:
+-- FDVR Simulacrum first, or Domestic Robots if FDVR is already built in that city.
+function W.TryGrantNeoArcologyUpgrade(saved, cityInfo)
+    local state, failure = W.Normalize(saved)
+    if not state then return nil, nil, false, failure end
+    if state.neoArcologyUpgradeGranted then return state, nil, false, "ALREADY_GRANTED" end
+    if not cityInfo or not cityInfo.center then return state, nil, false, "NEEDS_COMPUTE_CENTER" end
+    local building = nil
+    if not cityInfo.hasSimulacrum then
+        building = "BUILDING_A27_VR_SIMULACRUM"
+    elseif not cityInfo.hasDomesticRobots then
+        building = "BUILDING_A27_DOMESTIC_ROBOTS"
+    else
+        return state, nil, false, "ALREADY_UPGRADED"
+    end
+    state.neoArcologyUpgradeGranted = true
+    return state, building, true, "APPLIED"
 end
 
 return W
