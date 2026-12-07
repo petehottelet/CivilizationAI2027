@@ -32,6 +32,12 @@ local AUTOMATION_BUILDINGS = {
     [Stage.AI] = "BUILDING_A27_AUTOMATION_AI", [Stage.AGENTIC] = "BUILDING_A27_AUTOMATION_AGENTIC",
     [Stage.AGI] = "BUILDING_A27_AUTOMATION_AGI", [Stage.SI] = "BUILDING_A27_AUTOMATION_SI",
 }
+local CINEMA = "BUILDING_A27_SYNTHETIC_CINEMA"
+local CINEMA_SERVICE = CINEMA .. "_SERVICE"
+local CINEMA_TOUR = CINEMA .. "_TOUR"
+local FESTIVAL_SERVICE = "BUILDING_A27_BLOCKBUSTER_SURGE"
+local FESTIVAL_TOUR = "BUILDING_A27_BLOCKBUSTER_TOUR"
+local FESTIVAL = "PROJECT_A27_ALGORITHMIC_BLOCKBUSTERS"
 local PUBLIC_SERVICE = "BUILDING_A27_PUBLIC_SERVICE"
 local DELEGATED = "BUILDING_A27_DELEGATED"
 local ROBOTICS_LICENSE = "BUILDING_A27_ROBOTICS_LICENSE"
@@ -548,6 +554,7 @@ local function SyncBenefits(player, state, context, autonomy)
     for _, entry in ipairs(context.cities) do
         if entry.info.center then hasAnyCenter = true; break end
     end
+    local cinemaTourismAssigned, festivalTourismAssigned = false, false
     local canBuildTerafab = fabEval ~= nil and fabEval.ownedFabCount == 0
         and (player:IsHuman() or hasAnyCenter)
     for _, entry in ipairs(context.cities) do
@@ -570,6 +577,21 @@ local function SyncBenefits(player, state, context, autonomy)
             end
         end
         local poweredCenter = info.center and info.powered
+        local cinemaOnline = poweredCenter and HasIntact(city, CINEMA)
+        if not SetBuilding(city, CINEMA_SERVICE, cinemaOnline) then allApplied = false end
+        cinemaOnline = cinemaOnline and HasIntact(city, CINEMA_SERVICE)
+        local untilTurn = city:GetProperty("A27_BLOCKBUSTER_UNTIL")
+        local festivalOnline = cinemaOnline and (tonumber(untilTurn) or -1) >= context.turn
+        if not SetBuilding(city, FESTIVAL_SERVICE, festivalOnline) then allApplied = false end
+        -- The lowest eligible city ID hosts each empire-wide modifier once.
+        if not SetBuilding(city, CINEMA_TOUR, cinemaOnline and not cinemaTourismAssigned) then
+            allApplied = false
+        end
+        if not SetBuilding(city, FESTIVAL_TOUR, festivalOnline and not festivalTourismAssigned) then
+            allApplied = false
+        end
+        cinemaTourismAssigned = cinemaTourismAssigned or HasIntact(city, CINEMA_TOUR)
+        festivalTourismAssigned = festivalTourismAssigned or HasIntact(city, FESTIVAL_TOUR)
         local active = state.stage > Stage.NONE and poweredCenter and state.crisis ~= "BREACH"
         for stage = Stage.AI, Stage.SI do
             if not SetBuilding(city, STAGE_BUILDINGS[stage], lead and state.stage >= stage) then
@@ -870,7 +892,8 @@ local function Refresh(playerID)
                 cityInfos[#cityInfos + 1] = ReadCity(city)
                 for _, marker in ipairs({Terafab.CAN_BUILD, Terafab.SUPPLY_1, Terafab.SUPPLY_2,
                     Terafab.CORE_DISCOUNT, Terafab.CAN_FRONTIER, Terafab.CAN_VERIFIED,
-                    Wonders.COLOSSUS_BOOST, Wonders.HELIOS_POWER, Wonders.HELIOS_CORE_BONUS}) do
+                    Wonders.COLOSSUS_BOOST, Wonders.HELIOS_POWER, Wonders.HELIOS_CORE_BONUS,
+                    CINEMA_SERVICE, CINEMA_TOUR, FESTIVAL_SERVICE, FESTIVAL_TOUR}) do
                     if GameInfo.Buildings[marker] then SetBuilding(city, marker, false) end
                 end
             end
@@ -911,7 +934,7 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex)
     -- never recurse into SyncBenefits.
     if row and (row.BuildingType == "BUILDING_ARMORY" or row.BuildingType == CENTER
         or row.BuildingType == "BUILDING_A27_CYBERDYNE_LAB"
-        or row.BuildingType == TRANSMITTER
+        or row.BuildingType == TRANSMITTER or row.BuildingType == CINEMA
         or row.BuildingType == Terafab.BUILDING
         or row.BuildingType == Wonders.COLOSSUS
         or row.BuildingType == Wonders.HELIOS
@@ -1096,7 +1119,7 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
     local isAutonomy = row.ProjectType == Auto.GRANT or row.ProjectType == Auto.SHUTDOWN
     local isTerafab = Terafab.PROJECTS[row.ProjectType] ~= nil
     if not Core.PROJECTS[row.ProjectType] and not isAutonomy and not Endings.PROJECTS[row.ProjectType]
-        and not isTerafab then return end
+        and not isTerafab and row.ProjectType ~= FESTIVAL then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     local city = player:GetCities():FindID(cityID)
@@ -1106,6 +1129,23 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
     local context = Capture(player, state, autonomy)
     context.city, context.completed = ReadCity(city), true
     context.playerID = playerID
+    if row.ProjectType == FESTIVAL then
+        local cityInfo = context.city
+        if not (cityInfo.center and cityInfo.powered and HasIntact(city, CINEMA)) then return end
+        local paidTurn = city:GetProperty("A27_BLOCKBUSTER_PAID_TURN")
+        if tonumber(paidTurn) == context.turn then return end
+        local speed = math.max(25, math.min(1000, context.speed))
+        local duration = math.max(2, math.ceil(5 * speed / 100))
+        city:SetProperty("A27_BLOCKBUSTER_PAID_TURN", context.turn)
+        city:SetProperty("A27_BLOCKBUSTER_UNTIL", context.turn + duration - 1)
+        local effects = {
+            gold = math.max(50, math.floor(150 * speed / 100)),
+            trust = HasIntact(city, PUBLIC_SERVICE) and 2 or 0,
+        }
+        state = ApplyEffects(player, state, autonomy, effects, context)
+        Finish(player, state, autonomy)
+        return
+    end
     if isTerafab then
         local ending = ReadEnding(player)
         if not ending or not context.terafab then return end

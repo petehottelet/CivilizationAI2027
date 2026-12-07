@@ -213,7 +213,15 @@
             </Properties>
             <File>Data/Ai2027_Civilopedia.sql</File>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_SYNTHETIC_CINEMA">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>124</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_SyntheticCinema.sql</File>
+        </UpdateDatabase>
         <UpdateText id="A27_GAMEPLAY_TEXT">
+            <File>Text/Ai2027_SyntheticCinema.xml</File>
             <File>Text/Ai2027_ProteinFarm.xml</File>
             <File>Text/Ai2027_SolarRoofs.xml</File>
             <File>Text/Ai2027_DomesticRobots.xml</File>
@@ -2179,6 +2187,8 @@
         <File>Data/Ai2027_Wonders.sql</File>
         <File>Gameplay/Ai2027Wonders.lua</File>
         <File>Text/Ai2027_Wonders.xml</File>
+        <File>Data/Ai2027_SyntheticCinema.sql</File>
+        <File>Text/Ai2027_SyntheticCinema.xml</File>
         <File>Wonders.dep</File>
         <File>ArtDefs/WonderBuildings.artdef</File>
         <File>ArtDefs/WonderLandmarks.artdef</File>
