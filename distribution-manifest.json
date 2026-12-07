@@ -522,32 +522,32 @@
     {
       "path": "AI2027/Icons/A27_Portraits_200.dds",
       "size": 5120128,
-      "sha256": "c8aa7a2098bc543411348091067f9ca2b6418782e696f9123779855e285ac508"
+      "sha256": "633704efe2ac52ee74b375b95ff94158b79742972be9dc32faa0cfc8a98bb92e"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_256.dds",
       "size": 8388736,
-      "sha256": "cc0f264e3cd77c8b8fae74a1b2b02e0192d08e2b65b6eba596b997ae365f2f95"
+      "sha256": "95e59bb26aec6af3b883f43e5a069d5fb8437f44ad4960a3b6d0b3a8bb86cdf5"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_38.dds",
       "size": 184960,
-      "sha256": "a3f4140d666399271a4379cac7a07535cbac940c70af8cb312440127bf2fd6ca"
+      "sha256": "040671f1b9704972e01134b7a0969ead4d3caebc8275e2757308e932d17aca67"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_50.dds",
       "size": 320128,
-      "sha256": "167decd1fd7fe5f2d8937a7c2209b2b9148a5d4b156b483108fdbfb976e13e4a"
+      "sha256": "73942099526374d29b47eb1b02afdb0498d3f1552e3db62d13326c3f79ecbb5d"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_70.dds",
       "size": 627328,
-      "sha256": "93525343d19686aa6a6584051acc7bf3aba096ee595d081c876430209bffb3e3"
+      "sha256": "5aecf78d985f914083b2f514e33af6b85f29b29e4703c2742a303b18dbb9fd0e"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_95.dds",
       "size": 1155328,
-      "sha256": "a3d45af7ecf82ed43bda121d47133750294cdf18a2796047626c009067b250fb"
+      "sha256": "b3e1050c0858665530cf227d4fcaa19a3513f745579f8f7d7f0e50a86e08391a"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_128.dds",
@@ -562,7 +562,7 @@
     {
       "path": "AI2027/Icons/A27_Symbols_200.dds",
       "size": 20480128,
-      "sha256": "d8600a2e728a6ad44ee1a1bcc7df1e171105f7d5a0bf07b0daec48401a1deec2"
+      "sha256": "8b1f92824ed8cee9a254a2a15f295d016587d1998bff849cae0ae05c3cb79d0f"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_22.dds",
@@ -577,7 +577,7 @@
     {
       "path": "AI2027/Icons/A27_Symbols_256.dds",
       "size": 33554560,
-      "sha256": "5ef7785690f36d9952d77f425ec8acaa5d6b3c20aa4a7ac62e7767768e847643"
+      "sha256": "a91add9847d9a09fbd2d39c9fa75cf7a06868a2694eadca5dc4b650c34179192"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_30.dds",
