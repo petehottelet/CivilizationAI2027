@@ -25,34 +25,20 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
   matching older mod to continue them. Adding or removing this mod during an
   existing game is unsupported.
 
-Gameplay systems are experimental. Full campaign balance and native gameplay
-validation remain in progress. The final roster contains **30 units**: 6 Applied AI, 6 Agentic AI, 9 AGI and
-9 SI, including three submarine generations, with original artwork and custom
-animated models. Visual checks and campaign balance remain experimental.
+Build Datacenter and Protein Farm districts, power a Datacenter Core and train
+four generations of AI. The 30 recruitable units include the Service Replicant,
+R.I. Peacekeeper Model 800, three submarine generations and the holographic
+performer 2P4C. City 01 fields its own Zero One Archon and can pursue its
+Ascendant ending.
 
-This playtest adds Datacenter and Protein Farm districts, an orbital Datacenter
-addition, Domestic Robots, Autonomous Vehicles, Solar Roofs, Encryption Broken,
-and expanded Recursive Self-Improvement bonuses. Powered Datacenter cities can
-recruit unlocked AI units; a Cyberdyne license enables Cyberdyne designs across
-the civilization. The Domestic Robots building replaces the Replicant unit.
+Quantum Computing unlocks the Quantum Datacenter. Chip Terafab opens the
+Frontier Wafers and Verified Silicon projects. City projects and protocols
+include the Turing Test, protein folding and Universal Basic Compute. The mod
+includes eight World Wonders and 32 Historic Moments.
 
-Advanced Logistics Drone provides robotic field repair at Agentic AI. SI Nanobot
-swarm replaces Wraith, DR3DD Android has sealed-visor armor, and the T-800 uses a
-three-figure infantry squad. The final portraits include the crested Vanguard and
-updated Light Infantry. Replicant and SI Vanguard are absent from recruitment.
-City 01, infrastructure and unit models include updated geometry and animations.
-Their appearance still needs fresh-game visual verification.
-
-Chip Terafab unlocks the Frontier Wafers and Verified Silicon projects. First Silicon has new Historic Moment artwork. CAT-9 has an articulated armored head with pupil-free violet lenses. 2P4C tours as a holographic performer, and ADI Swarm fills the heavy-bomber slot.
-
-This version adds Quantum Computing and the Quantum Datacenter, optional research
-breakthroughs and protocols, powered city upgrades, and four more world wonders.
-Synthetic Cinema is now one of the city upgrades. A City 01 that no human
-civilization acknowledges can turn hostile and pursue its own ending, with the Zero
-One Archon as its exclusive unit.
-
-**Known issue:** sending an Envoy to City 01 after it turns hostile stops it from
-winning until you reach a Compact or Inspection. It stays hostile in the meantime.
+An early Envoy to City 01 prevents hostile Ascendancy. Once City 01 has
+mobilized, its takeover countdown can continue after an Envoy arrives. Three
+Envoys and a Recognition Compact or Inspection can de-escalate the crisis.
 
 ## Install
 
@@ -82,9 +68,10 @@ signature of authenticity. Record the GitHub commit to identify your version.
 
 ## Begin the AI race
 
-Research **Electricity** to build a **Datacenter**, then research **Computers**.
-Build a **Campus Research Lab** and a powered **Compute Center**, then complete
-**Train Applied AI**. Open the **Intelligence**
+Research **Electricity**, build a **Datacenter** and its **Datacenter Core**,
+and supply 6 Power. After researching **Computers**, spend 800 Production and
+6 Compute on **Train Applied AI** at Standard speed. That city becomes your
+lead laboratory. Open the **Intelligence**
 report near the upper-right game controls to inspect your program and available
 choices. The AI race replaces the space race by default. You can re-enable the
 Science Victory in Advanced Setup; other victory paths remain available.

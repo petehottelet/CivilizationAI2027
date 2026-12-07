@@ -301,7 +301,7 @@ function M.AscendantProof(state, world)
         and state.capacities[Key(state.origin)].value or 2
     local anyVictory = world.anyVictoryEnabled ~= nil and world.anyVictoryEnabled or world.victoryEnabled
     local base = state.ascendant and anyVictory and not world.finished and world.online
-        and state.stage == 4 and not state.humanAcknowledged and M.Partners(state, world) == 0
+        and state.stage == 4 and M.Partners(state, world) == 0
     local humanCapitalsTotal = world.humanCapitalsTotal or 0
     local humanCapitalsHeld = world.humanCapitalsHeld or 0
     local capitalsMet = (original >= 2 and held >= required)

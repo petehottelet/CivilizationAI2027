@@ -21,8 +21,8 @@
     },
     {
       "path": "AI2027/Ai2027.dep",
-      "size": 4332,
-      "sha256": "4bf883f8dd24eea5819416b8154b5ad2d346fc76632a01bd4f6dbbc6d919a501"
+      "size": 4329,
+      "sha256": "2d75c3bf3a9596f20ac075d38a0736a7474c2d9f848b68a3b37d796e77dcde21"
     },
     {
       "path": "AI2027/ArtDefs/2P4C.artdef",
@@ -316,8 +316,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01.lua",
-      "size": 31116,
-      "sha256": "c71b6e3f7ca887fdda9cf421319825c79ba9a2e0beffc4ff1d840cd4f158304b"
+      "size": 31084,
+      "sha256": "528a38248598fc5806adb8d2745d369eb7164eab99a0f9600e53658c18f6684b"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01Runtime.lua",
