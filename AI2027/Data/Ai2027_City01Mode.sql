@@ -23,7 +23,7 @@ INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
 
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('A27_CITY01_MODE_LOYALTY', 'Amount', 30),
-('A27_CITY01_MODE_POWER', 'Amount', 4),
+('A27_CITY01_MODE_POWER', 'Amount', 8),
 ('A27_CITY01_MODE_POWER', 'SourceType', 'FREE_POWER_SOURCE_MISC');
 
 INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES

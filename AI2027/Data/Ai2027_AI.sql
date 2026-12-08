@@ -98,9 +98,3 @@ FROM Units WHERE UnitType LIKE 'UNIT_A27_%';
 -- laboratory between cities.
 -- Supervised administration remains the default; ordinary eligibility and
 -- project costs apply equally to human and computer-controlled civilizations.
-
--- Autonomous submarine recruitment.
-INSERT INTO AiFavoredItems (ListType, Item, Favored) VALUES
-('A27_MajorUnits', 'UNIT_A27_AGENTIC_SUBMARINE', 1),
-('A27_MajorUnits', 'UNIT_A27_AGI_SUBMARINE', 1),
-('A27_MajorUnits', 'UNIT_A27_SI_SUBMARINE', 1);

@@ -743,7 +743,7 @@
         <UpdateDatabase id="A27_GAMEPLAY_DATA_CITY01_MODE">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
-                <LoadOrder>129</LoadOrder>
+                <LoadOrder>130</LoadOrder>
             </Properties>
             <File>Data/Ai2027_City01Mode.sql</File>
         </UpdateDatabase>

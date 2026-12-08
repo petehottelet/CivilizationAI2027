@@ -10,5 +10,5 @@ INSERT INTO Parameters (
     'Ruleset', 'RULESET_EXPANSION_2', 'GameMode_A27_City01',
     'LOC_GAMEMODE_A27_CITY01_NAME', 'LOC_GAMEMODE_A27_CITY01_DESCRIPTION',
     'bool', 0, 'Game', 'GAMEMODE_A27_CITY01', 'GameModes', 1, 0,
-    1, 1, 1, 1, 1, 110
+    1, 0, 0, 0, 0, 110
 );

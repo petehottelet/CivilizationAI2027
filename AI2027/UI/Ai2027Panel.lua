@@ -503,7 +503,7 @@ local function City01Text(player, localID, speed)
         else
             Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_AGI", rivals, cityStates))
         end
-        return
+        return true
     end
     local M = A27City01
     local saved = Game.GetProperty and Game:GetProperty(M.PROPERTY) or nil
@@ -540,8 +540,8 @@ local function City01Text(player, localID, speed)
             lines[#lines + 1] = Text("CITY01_HAIKU_" .. state.phase)
         end
     end
-    if state.phase == "SIGNAL" and state.signalTurn and state.signalTurn >= 0 then
-        local left = math.max(0, M.Scale(M.RULES.signal, speed) - (turn - state.signalTurn))
+    if state.phase == "SIGNAL" and state.trigger and state.trigger >= 0 then
+        local left = math.max(0, M.Scale(M.RULES.delay, speed) - (turn - state.trigger))
         lines[#lines + 1] = Text("CITY01_COMPILING", left)
     end
     if state.born >= 0 then

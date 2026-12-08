@@ -25,7 +25,7 @@ M.RULES = {
     city01Population = 4,
     city01Gold = 500,
     city01Compute = 30,
-    city01Aluminum = 40,
+    city01Aluminum = 80,
     city01Oil = 20,
     city01Uranium = 20,
     rivalMinCities = 4,
@@ -35,7 +35,7 @@ M.RULES = {
     rivalGold = 1200,
     rivalCompute = 20,
     rivalAluminum = 30,
-    rivalOil = 30,
+    rivalOil = 80,
     rivalCoal = 20,
     rivalUranium = 15,
     cityStatePop = 9,
@@ -325,7 +325,7 @@ function M.BuildCity01CoreState(origin)
         SOFTWARE_FACTORY = true,
     }
     state.status = "NEEDS_SI"
-    state.message = "AGI"
+    state.message = "STAGE_3"
     return state
 end
 
@@ -343,6 +343,7 @@ function M.BuildRivalCoreState(stage, labCity)
     state.breakthroughs = clamped == Core.STAGES.AGENTIC
         and {LLM = true, REASONING = true} or {LLM = true}
     state.status = clamped == Core.STAGES.AGENTIC and "NEEDS_AGI" or "NEEDS_AGENTIC"
+    state.message = clamped == Core.STAGES.AGENTIC and "STAGE_2" or "STAGE_1"
     return state
 end
 

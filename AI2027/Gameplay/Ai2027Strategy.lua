@@ -330,7 +330,22 @@ function S.Project(main, state, autonomy, context)
     end
     -- Secondary cities with Spaceports can launch Orbital Datacenters; idle labs can
     -- compete for breakthrough projects and Historic Moments without delaying core milestones.
-    if main.stage >= 1 and city.spaceport then Want("LAUNCH_ORBITAL_DATACENTER") end
+    local coreReserve = 0
+    if main.stage == 0 then coreReserve = PROJECT_COMPUTE.PROJECT_A27_TRAIN_AI
+    elseif main.stage == 1 then coreReserve = PROJECT_COMPUTE.PROJECT_A27_TRAIN_AGENTIC
+    elseif main.stage == 2 then coreReserve = PROJECT_COMPUTE.PROJECT_A27_TRAIN_AGI
+    elseif main.stage == 3 and route ~= "ACCORD" and state.sponsor < 0 then
+        coreReserve = PROJECT_COMPUTE.PROJECT_A27_TRAIN_SI
+    end
+    local function WantOptional(name)
+        local project = "PROJECT_A27_" .. name
+        local cost = PROJECT_COMPUTE[project] or 0
+        if context.compute ~= nil and cost > 0 and (context.compute - cost) < coreReserve then
+            return
+        end
+        candidates[#candidates + 1] = project
+    end
+    if main.stage >= 1 and city.spaceport then WantOptional("LAUNCH_ORBITAL_DATACENTER") end
     local routeReady = (route == "GRACE" and main.stage >= 4 and main.charter)
         or (route == "AWARENESS" and main.stage >= 4 and state.mandate)
         or (route == "CURSE" and main.stage >= 4 and state.exchange)
@@ -342,24 +357,24 @@ function S.Project(main, state, autonomy, context)
         Want("THREE_LAWS")
     end
     if routeReady or (not lead and main.stage >= 1) then
-        Want("DEVELOP_LLM")
-        Want("PASS_TURING_TEST")
-        Want("REASONING_MODELS")
-        Want("PROTEIN_FOLDING")
-        Want("LONG_AGENTS")
-        Want("SOFTWARE_FACTORY")
-        Want("VOIGHT_KAMPFF")
-        Want("DE_EXTINCTION")
-        Want("SUPERCONDUCTORS")
-        Want("PAPERCLIP_TEST")
-        Want("UNIVERSAL_BASIC_COMPUTE")
-        Want("LONGEVITY_ESCAPE")
-        Want("RESOLVE_NAVIER")
-        Want("SOLVE_RIEMANN")
-        Want("BREAK_RSA2048")
-        Want("PROVE_P_VS_NP")
-        Want("SIMULATION_TEST")
-        if state.sponsor < 0 then Want("RECURSIVE_IMPROVEMENT") end
+        WantOptional("DEVELOP_LLM")
+        WantOptional("PASS_TURING_TEST")
+        WantOptional("REASONING_MODELS")
+        WantOptional("PROTEIN_FOLDING")
+        WantOptional("LONG_AGENTS")
+        WantOptional("SOFTWARE_FACTORY")
+        WantOptional("VOIGHT_KAMPFF")
+        WantOptional("DE_EXTINCTION")
+        WantOptional("SUPERCONDUCTORS")
+        WantOptional("PAPERCLIP_TEST")
+        WantOptional("UNIVERSAL_BASIC_COMPUTE")
+        WantOptional("LONGEVITY_ESCAPE")
+        WantOptional("RESOLVE_NAVIER")
+        WantOptional("SOLVE_RIEMANN")
+        WantOptional("BREAK_RSA2048")
+        WantOptional("PROVE_P_VS_NP")
+        WantOptional("SIMULATION_TEST")
+        if state.sponsor < 0 then WantOptional("RECURSIVE_IMPROVEMENT") end
     end
     for _, project in ipairs(candidates) do if Available(project) then return project end end
     return nil

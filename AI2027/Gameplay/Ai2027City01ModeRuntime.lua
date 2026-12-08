@@ -264,10 +264,43 @@ local function FindDistrictPlot(city, playerID, needWater)
     return best
 end
 
+local function ResolveDistrictType(playerID, districtType)
+    if not GameInfo or not GameInfo.DistrictReplaces or not GameInfo.CivilizationTraits
+        or not PlayerConfigurations or not PlayerConfigurations[playerID] then
+        return districtType
+    end
+    local cfg = PlayerConfigurations[playerID]
+    local civType = cfg and cfg.GetCivilizationTypeName and cfg:GetCivilizationTypeName() or nil
+    if not civType then return districtType end
+    local traits = {}
+    local okT = pcall(function()
+        for row in GameInfo.CivilizationTraits() do
+            if row.CivilizationType == civType and row.TraitType then
+                traits[row.TraitType] = true
+            end
+        end
+    end)
+    if not okT then return districtType end
+    local resolved = districtType
+    pcall(function()
+        for row in GameInfo.DistrictReplaces() do
+            if row.ReplacesDistrictType == districtType and row.CivUniqueDistrictType then
+                local unique = GameInfo.Districts and GameInfo.Districts[row.CivUniqueDistrictType]
+                if unique and unique.TraitType and traits[unique.TraitType] then
+                    resolved = row.CivUniqueDistrictType
+                    break
+                end
+            end
+        end
+    end)
+    return resolved
+end
+
 local function PlaceDistrict(city, playerID, districtType, needWater)
-    local row = GameInfo and GameInfo.Districts and GameInfo.Districts[districtType]
+    local resolvedType = ResolveDistrictType(playerID, districtType)
+    local row = GameInfo and GameInfo.Districts and GameInfo.Districts[resolvedType]
     if not row then return false end
-    if HasDistrict(city, districtType) then return true end
+    if HasDistrict(city, resolvedType) then return true end
     local plot = FindDistrictPlot(city, playerID, needWater)
     if not plot then return false end
     if plot:GetOwner() < 0 then ClaimPlot(plot, playerID, city:GetID()) end
@@ -277,13 +310,47 @@ local function PlaceDistrict(city, playerID, districtType, needWater)
             pcall(mgr.CreateDistrict, mgr, city, row.Index, 100, plot)
         end
     end
-    if not HasDistrict(city, districtType) then
+    if not HasDistrict(city, resolvedType) then
         local queue = city:GetBuildQueue()
         if queue and queue.CreateDistrict then
             pcall(queue.CreateDistrict, queue, row.Index, plot:GetIndex())
         end
     end
-    return HasDistrict(city, districtType)
+    return HasDistrict(city, resolvedType)
+end
+
+local function ResourceImprovement(plot)
+    if not plot or not plot.GetResourceType or not GameInfo
+        or not GameInfo.Resources or not GameInfo.Improvement_ValidResources
+        or not GameInfo.Improvements then
+        return nil
+    end
+    local resIdx = plot:GetResourceType()
+    if not resIdx or resIdx < 0 then return nil end
+    local resRow = GameInfo.Resources[resIdx]
+    if not resRow or not resRow.ResourceType then return nil end
+    local chosen = nil
+    pcall(function()
+        for row in GameInfo.Improvement_ValidResources() do
+            if row.ResourceType == resRow.ResourceType and row.ImprovementType then
+                local imp = GameInfo.Improvements[row.ImprovementType]
+                if imp and imp.TraitType == nil then
+                    chosen = imp
+                    break
+                end
+            end
+        end
+    end)
+    return chosen
+end
+
+local function FarmableTerrain(plot)
+    if not plot or not plot.GetTerrainType or not GameInfo or not GameInfo.Terrains then
+        return true
+    end
+    local tRow = GameInfo.Terrains[plot:GetTerrainType()]
+    local tName = tRow and tRow.TerrainType or nil
+    return tName == "TERRAIN_GRASS" or tName == "TERRAIN_PLAINS"
 end
 
 local function ImproveTerritory(city, playerID)
@@ -303,8 +370,15 @@ local function ImproveTerritory(city, playerID)
                 and (not plot.GetImprovementType or plot:GetImprovementType() < 0) then
                 local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
                 if dist >= 1 and dist <= 2 then
-                    local isHills = plot.IsHills and plot:IsHills()
-                    local imp = isHills and mineRow or farmRow
+                    local hasResource = plot.GetResourceCount and plot:GetResourceCount() > 0
+                    local imp = nil
+                    if hasResource then
+                        imp = ResourceImprovement(plot)
+                    elseif plot.IsHills and plot:IsHills() then
+                        imp = mineRow
+                    elseif FarmableTerrain(plot) then
+                        imp = farmRow
+                    end
                     if imp then
                         pcall(ImprovementBuilder.SetImprovementType, plot, imp.Index, playerID)
                     end
@@ -491,6 +565,7 @@ local function EquipRivalCity(city, playerID, isCapital, cityIndex)
     for _, building in ipairs({
         "BUILDING_MONUMENT", "BUILDING_GRANARY", "BUILDING_SEWER",
         "BUILDING_WALLS", "BUILDING_CASTLE", "BUILDING_STAR_FORT",
+        "BUILDING_A27_SOLAR_ROOFS",
     }) do
         SetBuilding(city, building, true)
     end
@@ -787,6 +862,11 @@ function R.Bootstrap()
     end
     local humanID = PickHumanPlayer()
     if humanID == nil then return false end
+    -- Defer bootstrap if starting units/cities have not finished spawning yet.
+    local humanPlayer = Players[humanID]
+    if #Cities(humanPlayer) == 0 and #Units(humanPlayer) == 0 then
+        return false
+    end
 
     busy = true
     if Game and Game.SetProperty then Game:SetProperty(M.ACTIVE_PROPERTY, 1) end
