@@ -45,6 +45,7 @@
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
+            <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
         </UpdateIcons>
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
             <File>Icons/A27_Symbols_16.dds</File>
@@ -89,6 +90,24 @@
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
             <File>Icons/protein-farm-portrait-16.dds</File>
+            <File>Icons/megabuilding-16.dds</File>
+            <File>Icons/megabuilding-22.dds</File>
+            <File>Icons/megabuilding-24.dds</File>
+            <File>Icons/megabuilding-30.dds</File>
+            <File>Icons/megabuilding-32.dds</File>
+            <File>Icons/megabuilding-36.dds</File>
+            <File>Icons/megabuilding-38.dds</File>
+            <File>Icons/megabuilding-40.dds</File>
+            <File>Icons/megabuilding-44.dds</File>
+            <File>Icons/megabuilding-48.dds</File>
+            <File>Icons/megabuilding-50.dds</File>
+            <File>Icons/megabuilding-64.dds</File>
+            <File>Icons/megabuilding-70.dds</File>
+            <File>Icons/megabuilding-80.dds</File>
+            <File>Icons/megabuilding-95.dds</File>
+            <File>Icons/megabuilding-128.dds</File>
+            <File>Icons/megabuilding-200.dds</File>
+            <File>Icons/megabuilding-256.dds</File>
             <File>Icons/protein-farm-portrait-22.dds</File>
             <File>Icons/protein-farm-portrait-24.dds</File>
             <File>Icons/protein-farm-portrait-30.dds</File>
@@ -234,6 +253,7 @@
         </UpdateDatabase>
         <UpdateText id="A27_GAMEPLAY_TEXT">
             <File>Text/Ai2027_ProteinFarm.xml</File>
+            <File>Text/Ai2027_MegaBuilding.xml</File>
             <File>Text/Ai2027_SolarRoofs.xml</File>
             <File>Text/Ai2027_DomesticRobots.xml</File>
             <File>Text/Ai2027_RecursiveImprovement.xml</File>
@@ -260,6 +280,7 @@
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
+            <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
         </UpdateIcons>
         <UpdateColors id="A27_CITY01_COLORS">
             <File>Data/Ai2027_City01Colors.sql</File>
@@ -381,6 +402,24 @@
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
             <File>Icons/protein-farm-portrait-16.dds</File>
+            <File>Icons/megabuilding-16.dds</File>
+            <File>Icons/megabuilding-22.dds</File>
+            <File>Icons/megabuilding-24.dds</File>
+            <File>Icons/megabuilding-30.dds</File>
+            <File>Icons/megabuilding-32.dds</File>
+            <File>Icons/megabuilding-36.dds</File>
+            <File>Icons/megabuilding-38.dds</File>
+            <File>Icons/megabuilding-40.dds</File>
+            <File>Icons/megabuilding-44.dds</File>
+            <File>Icons/megabuilding-48.dds</File>
+            <File>Icons/megabuilding-50.dds</File>
+            <File>Icons/megabuilding-64.dds</File>
+            <File>Icons/megabuilding-70.dds</File>
+            <File>Icons/megabuilding-80.dds</File>
+            <File>Icons/megabuilding-95.dds</File>
+            <File>Icons/megabuilding-128.dds</File>
+            <File>Icons/megabuilding-200.dds</File>
+            <File>Icons/megabuilding-256.dds</File>
             <File>Icons/protein-farm-portrait-22.dds</File>
             <File>Icons/protein-farm-portrait-24.dds</File>
             <File>Icons/protein-farm-portrait-30.dds</File>
@@ -683,6 +722,17 @@
             </Properties>
             <File>Data/Ai2027_Quantum.sql</File>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_MEGABUILDING_DATA">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>129</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_MegaBuilding.sql</File>
+        </UpdateDatabase>
+        <UpdateArt id="A27_MEGABUILDING_ART">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>MegaBuilding.dep</File>
+        </UpdateArt>
         <UpdateArt id="A27_ZERO_ONE_ARCHON_ART">
             <Properties>
                 <LoadOrder>1013</LoadOrder>
@@ -1791,10 +1841,30 @@
         <File>Text/Ai2027_SolarRoofs.xml</File>
         <File>Data/Ai2027_ProteinFarm.sql</File>
         <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
+        <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
         <File>Text/Ai2027_ProteinFarm.xml</File>
+        <File>Text/Ai2027_MegaBuilding.xml</File>
         <File>Gameplay/Ai2027ProteinFarm.lua</File>
         <File>Gameplay/Ai2027ProteinFarmRuntime.lua</File>
         <File>Icons/protein-farm-portrait-16.dds</File>
+        <File>Icons/megabuilding-16.dds</File>
+        <File>Icons/megabuilding-22.dds</File>
+        <File>Icons/megabuilding-24.dds</File>
+        <File>Icons/megabuilding-30.dds</File>
+        <File>Icons/megabuilding-32.dds</File>
+        <File>Icons/megabuilding-36.dds</File>
+        <File>Icons/megabuilding-38.dds</File>
+        <File>Icons/megabuilding-40.dds</File>
+        <File>Icons/megabuilding-44.dds</File>
+        <File>Icons/megabuilding-48.dds</File>
+        <File>Icons/megabuilding-50.dds</File>
+        <File>Icons/megabuilding-64.dds</File>
+        <File>Icons/megabuilding-70.dds</File>
+        <File>Icons/megabuilding-80.dds</File>
+        <File>Icons/megabuilding-95.dds</File>
+        <File>Icons/megabuilding-128.dds</File>
+        <File>Icons/megabuilding-200.dds</File>
+        <File>Icons/megabuilding-256.dds</File>
         <File>Icons/protein-farm-portrait-22.dds</File>
         <File>Icons/protein-farm-portrait-24.dds</File>
         <File>Icons/protein-farm-portrait-30.dds</File>
@@ -2599,5 +2669,28 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_red_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_coordination_frame_material_0_glow_yellow_Emissive</File>
         <File>Platforms/Windows/BLPs/a27_glow_coordination_frame.blp</File>
+        <File>Data/Ai2027_MegaBuilding.sql</File>
+        <File>MegaBuilding.dep</File>
+        <File>ArtDefs/MegaBuildingDistricts.artdef</File>
+        <File>ArtDefs/MegaBuildingLandmarks.artdef</File>
+        <File>ArtDefs/MegaBuildingStrategicView.artdef</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_Deck_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/a27_megabuilding.blp</File>
+        <File>Platforms/Windows/BLPs/a27_megabuilding_sprites.blp</File>
     </Files>
 </Mod>

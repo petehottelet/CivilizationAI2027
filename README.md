@@ -25,8 +25,9 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
   matching older mod to continue them. Adding or removing this mod during an
   existing game is unsupported.
 
-Build Datacenter and Protein Farm districts, power a Datacenter Core and train
-four generations of AI. The 30 recruitable units include the Service Replicant,
+Build Datacenter, Protein Farm and MegaBuilding districts, power a Datacenter
+Core and train four generations of AI. Enable City 01: Awakening under Game Modes
+to play as City 01. The 30 recruitable units include the Service Replicant,
 R.I. Peacekeeper Model 800, three submarine generations and the holographic
 performer 2P4C. City 01 fields its own Zero One Archon and can pursue its
 Ascendant ending.

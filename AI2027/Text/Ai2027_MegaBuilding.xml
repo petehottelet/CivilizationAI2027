@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_DISTRICT_A27_MEGABUILDING_NAME" Language="en_US">
+      <Text>MegaBuilding</Text>
+    </Row>
+    <Row Tag="LOC_DISTRICT_A27_MEGABUILDING_DESCRIPTION" Language="en_US">
+      <Text>Provides +10 [ICON_Housing] Housing on any valid land tile. Crowding costs the host city 2 [ICON_Amenities] Amenities. Requires 4 [ICON_Gold] Gold per turn. Limited to one per city and exempt from the population limit on districts.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_MEGABUILDING_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>From the street, each band of apartment windows looks like a single floor. Inside, lifts stop at transfer decks where residents change cars for the final climb home. Shops and clinics share the podium, and the building has an address for each entrance. At the evening rush, a stalled lift can put half a neighborhood in the same queue.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

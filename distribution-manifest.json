@@ -16,8 +16,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 209410,
-      "sha256": "87c394fd883fc20f2272aba66d0e885bb46de38b4c697bb0303531ba3c653959"
+      "size": 214740,
+      "sha256": "49b0efc4bfa0ed2970f1665242b63487c75b760d73edf3b2c38eff275dd41ed8"
     },
     {
       "path": "AI2027/Ai2027.dep",
@@ -73,6 +73,21 @@
       "path": "AI2027/ArtDefs/LogisticsDrone.artdef",
       "size": 14311,
       "sha256": "4636753c2cac52f3ac786a72bdb6ccf9338c5fea84c95a5577bbd2754b1b466f"
+    },
+    {
+      "path": "AI2027/ArtDefs/MegaBuildingDistricts.artdef",
+      "size": 5695,
+      "sha256": "aa7c6f98b54d837cf9a14d274808ebe618ce39e3184586060b749f2a94e0d366"
+    },
+    {
+      "path": "AI2027/ArtDefs/MegaBuildingLandmarks.artdef",
+      "size": 5560,
+      "sha256": "ecef9a4b0589f3bf1dffb91a9baf186cf35763f122e5c22b6fd14a360853298d"
+    },
+    {
+      "path": "AI2027/ArtDefs/MegaBuildingStrategicView.artdef",
+      "size": 16381,
+      "sha256": "fd5befd99cafb409789c09c9b07613d52fef401390009be98350d6969d67bf6d"
     },
     {
       "path": "AI2027/ArtDefs/Panther.artdef",
@@ -228,6 +243,16 @@
       "path": "AI2027/Data/Ai2027_Medical.sql",
       "size": 2454,
       "sha256": "71733f4c0feda0a6619dbc4452153490e368429194154eb2ac85f247f57ebad9"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_MegaBuilding.sql",
+      "size": 753,
+      "sha256": "9442c7bf5591e9ddb558020534b06fb1ec386f2340904146a14872cacaa507c7"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_MegaBuilding_Icons.sql",
+      "size": 1491,
+      "sha256": "f62927772d2ed34b912e3b449eaefc48abd6582dc9b3c41afa674bb98e5e4852"
     },
     {
       "path": "AI2027/Data/Ai2027_MomentCards.sql",
@@ -665,6 +690,96 @@
       "sha256": "e4fcc6a42339a6cf2fe0928811e73bf3f3f54c5d94434136ced0f8a9b917a611"
     },
     {
+      "path": "AI2027/Icons/megabuilding-128.dds",
+      "size": 131200,
+      "sha256": "9b3535dcb266fe15c0d7dfd58d281d344798dc9d578e182f94a6017ecae6da36"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-16.dds",
+      "size": 2176,
+      "sha256": "00969b8a348fe69e3299279e767158a877f97e44ae6232479c5871294cf6dd2f"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-200.dds",
+      "size": 320128,
+      "sha256": "5e41800d85a69d0c077ed9ca9e789d02b51f6cdf31c12e301dc88e586486f7e7"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-22.dds",
+      "size": 4000,
+      "sha256": "01b3c0023b3d8012d6fbaf285ff16fff8b21be805c8c00133eae4f54844eee5e"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-24.dds",
+      "size": 4736,
+      "sha256": "c5c9f1a3a890403f59c7d2c5d6ab575d46686ad7be4c7775aad720325067bd9d"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-256.dds",
+      "size": 524416,
+      "sha256": "ff03dd683a675170e0d93fcdd6069881e5d8f93342f5c14055d7055aaa8c701c"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-30.dds",
+      "size": 7328,
+      "sha256": "2757324911faa3659d312e53b42496c7bae303b45ab678ed99171d8c7410d132"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-32.dds",
+      "size": 8320,
+      "sha256": "8d3dbb5c708629180b85deab68967ff9a6dc4bd671f7a17f997313ecfa4699d3"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-36.dds",
+      "size": 10496,
+      "sha256": "d91c5bb703ef1d0eb462543f45ebe126b662ca13ff589a6610cfa0e24bd8152d"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-38.dds",
+      "size": 11680,
+      "sha256": "9baa51f667822eb8f995af0872d1d75a1e503b2fc7d1a05085fa5e6c742a950b"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-40.dds",
+      "size": 12928,
+      "sha256": "fdf8d9f35a5ed6dfaeb043138c2eb627a6530b02fbe149efa0b2d0f976de4eee"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-44.dds",
+      "size": 15616,
+      "sha256": "858782d1687f211a84982eb13c2ee85f5adb4b23e0026c049834551016a2298b"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-48.dds",
+      "size": 18560,
+      "sha256": "fc11b2ce6b75c3968b6f720c2f5731f74748bfea418202b75b60d61fc32ca245"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-50.dds",
+      "size": 20128,
+      "sha256": "4675fcde26fe8403a4ad2e8e94b41e4b502571e22a88707fdc76d26df007f22c"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-64.dds",
+      "size": 32896,
+      "sha256": "0f36fdce3d832a23022f20169baa5d7cbd36a448e34a839eed101667fb271847"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-70.dds",
+      "size": 39328,
+      "sha256": "cadc5c81bf70f932b31073e43d4dcab0188b8a5a86415ba70ceb52779b8671b7"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-80.dds",
+      "size": 51328,
+      "sha256": "ac4417f917c462883920dab6f03efdf74c009b148d4867e2a9381ff92136ae20"
+    },
+    {
+      "path": "AI2027/Icons/megabuilding-95.dds",
+      "size": 72328,
+      "sha256": "62e4f6db2bbc1738cb447b0acae93f4eff315cc4008f908a7cf3458eaf73475f"
+    },
+    {
       "path": "AI2027/Icons/protein-farm-portrait-128.dds",
       "size": 131200,
       "sha256": "9f807709b63bc8796d088ae950eebea399849453d17ffa323945fc8471f2e68e"
@@ -858,6 +973,11 @@
       "path": "AI2027/LogisticsDrone.dep",
       "size": 1202,
       "sha256": "2eb743a7a33ca965c77521a68561c9c47ed8cd1795c7490c3e45421a2d619463"
+    },
+    {
+      "path": "AI2027/MegaBuilding.dep",
+      "size": 2407,
+      "sha256": "a891026938e095339d375ce4ee97a217b99452a6373a793e2403cf49cbfc4aea"
     },
     {
       "path": "AI2027/Moments/A27_Moment_ABUNDANCE.dds",
@@ -3160,6 +3280,71 @@
       "sha256": "24881b0faab34fb16be9a6318d09a15c0c7264c600019bf6ced9dfb55919eb5d"
     },
     {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_AO",
+      "size": 512,
+      "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Burned_Gloss",
+      "size": 512,
+      "sha256": "56176922f7902a3ec9733dfe55d4f0b063eb1270a2bd82d643471d4ebd5f865e"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_AO",
+      "size": 512,
+      "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Gloss",
+      "size": 512,
+      "sha256": "8f15c523963f372ecdc79dcd2e988a17b1f58f0e5f59761d18ddf2f53972827c"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Metalness",
+      "size": 512,
+      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Normal0",
+      "size": 512,
+      "sha256": "d8aebaa23cff2015ed13b218908d8590e07d19a5dbbaa3421e680c3fdc8e3028"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Normal1",
+      "size": 512,
+      "sha256": "4733c4bb262196f6928c3609135c332cdf0e95622efe9b96449d96423ee3c71c"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Emissive",
+      "size": 512,
+      "sha256": "86d77e7b76021c46f080d9a5c5ae1961eaa5eae2da6c1513d7f8ed917f3e0500"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Gloss",
+      "size": 699392,
+      "sha256": "4520fb00dacbb5907ed2e3557775ebc425cd7a17e84e831db5979ab97babe123"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Metalness",
+      "size": 699392,
+      "sha256": "6e267c060a39e9cc530cc8918c50dc2bd79071b503314bd1e2da2f3794bdf8e7"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Normal0",
+      "size": 1398272,
+      "sha256": "cb1e12e7e35700f0c9200d4f362731b5c2a2a884ad67bbf8ca481390f4846ea4"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Normal1",
+      "size": 175104,
+      "sha256": "28bb9357c5a83de545ae4f82fdcbcd08e2f9e4bdc39f9391250af6761e7446c6"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Opacity",
+      "size": 512,
+      "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_colossus_AO",
       "size": 512,
       "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
@@ -3438,6 +3623,21 @@
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_svalbard_vault_Opacity",
       "size": 512,
       "sha256": "8dc536180310ccf5ffdfdca0b16c01d8cbfc31212f6a93ddfcf5f2c8796ff37d"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_BaseColor_null",
+      "size": 699392,
+      "sha256": "f4a0079de3393b8fe666d67d4a79455c2cef21bf6e29fe48e978fe7795a9bd34"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_Burned_BaseColor_null",
+      "size": 699392,
+      "sha256": "6f50229fb65a072c851c749392a0c9c21ac0e97f4ea3401381265efdc7cd881f"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_Deck_BaseColor_null",
+      "size": 512,
+      "sha256": "0b50f99c54ee71e950ef7b5affb138709fbfaa37412c7ed1a1dc92a95224476d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_colossus_BaseColor_null",
@@ -9115,6 +9315,16 @@
       "sha256": "a9d6df9975d942c0c7ff9172047a9c8b46e7e980b489e8ce01f3173b7114e2c1"
     },
     {
+      "path": "AI2027/Platforms/Windows/BLPs/a27_megabuilding.blp",
+      "size": 2418688,
+      "sha256": "108eb2268df3653d3a525637562819075d8231dcaf7880b428a787d8aa72cbd0"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/a27_megabuilding_sprites.blp",
+      "size": 170496,
+      "sha256": "6f140ccf4688356ea08d24af82dc752fdaecf64ddb3f27e6aa234a6eae8bfe0c"
+    },
+    {
       "path": "AI2027/Platforms/Windows/BLPs/a27_pathfinder_scout.blp",
       "size": 654848,
       "sha256": "9b4774ae5e364666feb549e7794685af7dad41b59ccb0d0f05ed7d8e29c1492f"
@@ -9268,6 +9478,11 @@
       "path": "AI2027/Text/Ai2027_Logistics.xml",
       "size": 1007,
       "sha256": "2b4479d571b46b707a0ea79c25c2240a401a84258eae670d84473eadbe5a4c44"
+    },
+    {
+      "path": "AI2027/Text/Ai2027_MegaBuilding.xml",
+      "size": 1020,
+      "sha256": "a93d950c14d59e618740338c8e792b800e5cd31d4062da426485f8cc7912677d"
     },
     {
       "path": "AI2027/Text/Ai2027_PopCultureProtocols.xml",
