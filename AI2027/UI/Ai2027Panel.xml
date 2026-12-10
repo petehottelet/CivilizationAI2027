@@ -1,41 +1,172 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027Panel">
-    <!-- Anchored beside the top-left LaunchBar to stay clear of the Leader Ribbon at 1280x720+. -->
-    <GridButton ID="OpenButton" Anchor="L,T" Offset="390,38" Size="168,32"
-                Style="TabButton" FontSize="15" String="LOC_A27_REPORT_BUTTON"/>
+    <!-- Docked into top-right PartialScreenHooks beside World Rankings; falls back cleanly to top-right if absent. -->
+    <Container ID="OpenButtonDock" Anchor="R,T" Offset="196,33" Size="47,40">
+        <Stack ID="OpenButtonStack" StackGrowth="Right" StackPadding="-2">
+            <Image ID="OpenButtonPip" Anchor="L,C" Size="7,7" Texture="LaunchBar_TrackPip.dds"
+                   Color="255,255,255,200" Offset="0,-2"/>
+            <Button ID="OpenButton" Anchor="L,C" Size="40,40"
+                    Texture="LaunchBar_Hook_ButtonSmall.dds" Style="ButtonNormalText"
+                    ToolTip="LOC_A27_REPORT_TOOLTIP">
+                <Image ID="OpenButtonIcon" Texture="A27_Hook_Intelligence.dds"
+                       Size="26,26" Anchor="C,C" Offset="0,-1"/>
+                <Label ID="OpenButtonAlert" Anchor="R,T" Offset="-2,-2" Hidden="1"/>
+            </Button>
+        </Stack>
+    </Container>
     <Grid ID="ReportPanel" Anchor="C,C" Size="840,564" Style="EventPopupFrame"
           ConsumeMouse="1" Hidden="1">
-        <Label ID="Title" Anchor="C,T" Offset="0,16" Style="FontFlair20"
+        <Label ID="Title" Anchor="C,T" Offset="0,14" Style="FontFlair20"
                String="LOC_A27_REPORT_TITLE"/>
         <GridButton ID="CloseButton" Anchor="R,T" Offset="18,12" Size="84,32"
                     Style="TabButton" String="LOC_A27_CLOSE"/>
 
-        <!-- Pinned operational header: stage, lead lab camera jump, and crisis banner always visible. -->
-        <Stack ID="PinnedHeader" Anchor="L,T" Offset="28,54" Size="784,0" StackGrowth="Bottom" Padding="6">
+        <!-- Pinned operational header: stage, lead lab camera/city shortcut, pinned target, and crisis banner. -->
+        <Stack ID="PinnedHeader" Anchor="L,T" Offset="28,46" Size="784,0" StackGrowth="Bottom" Padding="3">
             <Stack ID="ProgramRow" StackGrowth="Right" Padding="12">
-                <Label ID="Program" Anchor="L,C" Style="FontFlair18" WrapWidth="612"/>
-                <GridButton ID="FocusLabButton" Anchor="L,C" Size="148,28" Style="TabButton"
+                <Label ID="Program" Anchor="L,C" Style="FontFlair18" WrapWidth="604"/>
+                <GridButton ID="FocusLabButton" Anchor="L,C" Size="156,28" Style="TabButton"
                             String="LOC_A27_FOCUS_LAB" Hidden="1"/>
             </Stack>
+            <Label ID="TargetSummary" Style="FontNormal14" Color="235,204,120,255" WrapWidth="772" Hidden="1"/>
             <Label ID="Status" Style="FontNormal15" WrapWidth="772"/>
         </Stack>
 
-        <!-- 5-tab navigation bar (Firaxis partial-screen chrome). -->
-        <Stack ID="TabBar" Anchor="L,T" Offset="28,126" StackGrowth="Right" Padding="6">
-            <GridButton ID="TabOverviewButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_OVERVIEW"/>
-            <GridButton ID="TabEndingsButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_ENDINGS"/>
+        <!-- 5-tab navigation bar (opens directly to AI Victories). -->
+        <Stack ID="TabBar" Anchor="L,T" Offset="28,128" StackGrowth="Right" Padding="6">
+            <GridButton ID="TabEndingsButton" Size="156,30" Style="TabButton" String="LOC_A27_TAB_ENDINGS"/>
+            <GridButton ID="TabOverviewButton" Size="140,30" Style="TabButton" String="LOC_A27_TAB_OVERVIEW"/>
             <GridButton ID="TabNetworkButton" Size="148,30" Style="TabButton" String="LOC_A27_TAB_NETWORK"/>
             <GridButton ID="TabCity01Button" Size="148,30" Style="TabButton" String="LOC_A27_TAB_CITY01"/>
             <GridButton ID="TabRaceButton" Size="168,30" Style="TabButton" String="LOC_A27_TAB_RACE"/>
         </Stack>
 
-        <ScrollPanel ID="ReportScroll" Anchor="L,T" Offset="28,164" Size="784,360"
+        <ScrollPanel ID="ReportScroll" Anchor="L,T" Offset="28,166" Size="784,358"
                      Vertical="1" AutoScrollBar="1">
             <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="I,I"/>
-            <Stack ID="ReportStack" Anchor="L,T" Size="752,0" StackGrowth="Bottom" Padding="14">
+            <Stack ID="ReportStack" Anchor="L,T" Size="752,0" StackGrowth="Bottom" Padding="12">
 
-                <!-- TAB 1: OVERVIEW (Live Telemetry + Tufte Threshold Gauges + Collapsible Reference) -->
-                <Stack ID="TabOverview" Size="752,0" StackGrowth="Bottom" Padding="12">
+                <!-- TAB 1 (DEFAULT): AI VICTORIES (Countdown Banner + Clickable Medallion Strip + Checklist + Agreements) -->
+                <Stack ID="TabEndings" Size="752,0" StackGrowth="Bottom" Padding="12">
+                    <!-- Active Hold Countdown & Counterplay Banner -->
+                    <Box ID="VictoryAlertBanner" Size="752,68" Color="62,24,28,230" Hidden="1">
+                        <Image ID="VictoryAlertIcon" Anchor="L,C" Offset="10,0" Size="48,48"/>
+                        <Stack Anchor="L,C" Offset="68,0" Size="526,0" StackGrowth="Bottom" Padding="2">
+                            <Label ID="VictoryAlertTitle" Style="FontFlair14" Color="255,214,132,255" WrapWidth="526"/>
+                            <Label ID="VictoryAlertCounterplay" Style="FontNormal13" Color="238,228,220,255" WrapWidth="526"/>
+                        </Stack>
+                        <GridButton ID="JumpToThreatButton" Anchor="R,C" Offset="10,0" Size="136,30"
+                                    Style="TabButton" String="LOC_A27_JUMP_THREAT" Hidden="1"/>
+                    </Box>
+
+                    <!-- Clickable 5-6 Victory Medallion Strip -->
+                    <Stack ID="EndingNavigation" Size="752,0" StackGrowth="Right" Padding="6">
+                        <GridButton ID="VictoryCard_GRACE" Size="120,116" Style="TabButton">
+                            <Box ID="VictoryCardSelect_GRACE" Anchor="C,C" Size="114,110" Color="225,185,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_GRACE" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_GRACE" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_GRACE"/>
+                            <Box ID="VictoryCardBarTrack_GRACE" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_GRACE" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_GRACE" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                        <GridButton ID="VictoryCard_CAGE" Size="120,116" Style="TabButton">
+                            <Box ID="VictoryCardSelect_CAGE" Anchor="C,C" Size="114,110" Color="225,185,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_CAGE" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_CAGE" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_CAGE"/>
+                            <Box ID="VictoryCardBarTrack_CAGE" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_CAGE" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_CAGE" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                        <GridButton ID="VictoryCard_AWARENESS" Size="120,116" Style="TabButton">
+                            <Box ID="VictoryCardSelect_AWARENESS" Anchor="C,C" Size="114,110" Color="225,185,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_AWARENESS" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_AWARENESS" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_AWARENESS"/>
+                            <Box ID="VictoryCardBarTrack_AWARENESS" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_AWARENESS" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_AWARENESS" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                        <GridButton ID="VictoryCard_CURSE" Size="120,116" Style="TabButton">
+                            <Box ID="VictoryCardSelect_CURSE" Anchor="C,C" Size="114,110" Color="225,185,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_CURSE" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_CURSE" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_CURSE"/>
+                            <Box ID="VictoryCardBarTrack_CURSE" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_CURSE" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_CURSE" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                        <GridButton ID="VictoryCard_ACCORD" Size="120,116" Style="TabButton">
+                            <Box ID="VictoryCardSelect_ACCORD" Anchor="C,C" Size="114,110" Color="225,185,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_ACCORD" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_ACCORD" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_ACCORD"/>
+                            <Box ID="VictoryCardBarTrack_ACCORD" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_ACCORD" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_ACCORD" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                        <GridButton ID="VictoryCard_ZERO_ONE" Size="120,116" Style="TabButton" Hidden="1">
+                            <Box ID="VictoryCardSelect_ZERO_ONE" Anchor="C,C" Size="114,110" Color="225,78,78,55" Hidden="1"/>
+                            <Image ID="VictoryCardIcon_ZERO_ONE" Anchor="C,T" Offset="0,6" Size="60,60"/>
+                            <Label ID="VictoryCardName_ZERO_ONE" Anchor="C,T" Offset="0,68" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112" String="LOC_A27_CARD_SHORT_ZERO_ONE"/>
+                            <Box ID="VictoryCardBarTrack_ZERO_ONE" Anchor="C,T" Offset="0,86" Size="98,6" Color="20,28,38,220">
+                                <Box ID="VictoryCardBarFill_ZERO_ONE" Anchor="L,C" Size="0,6" Color="215,72,64,255"/>
+                            </Box>
+                            <Label ID="VictoryCardStat_ZERO_ONE" Anchor="C,T" Offset="0,95" Style="FontNormal12"
+                                   Align="Center" WrapWidth="112"/>
+                        </GridButton>
+                    </Stack>
+
+                    <!-- Selected Victory Medallion, Live Checklist, Pin Toggle & Prev/Next -->
+                    <Stack ID="EndingHeaderRow" Size="752,0" StackGrowth="Right" Padding="12">
+                        <Image ID="EndingSelectedIcon" Anchor="L,T" Size="64,64"/>
+                        <Stack Size="492,0" StackGrowth="Bottom" Padding="4">
+                            <Label ID="EndingTitle" Style="FontFlair20" WrapWidth="492"/>
+                            <Label ID="EndingChecklist" Style="FontNormal14" WrapWidth="492"/>
+                        </Stack>
+                        <Stack Size="168,0" StackGrowth="Bottom" Padding="6">
+                            <GridButton ID="PinEndingButton" Size="168,30" Style="TabButton" String="LOC_A27_PIN_TARGET"/>
+                            <Stack StackGrowth="Right" Padding="6">
+                                <GridButton ID="PreviousEnding" Size="81,26" Style="TabButton" String="LOC_A27_ENDING_PREV_SHORT"/>
+                                <GridButton ID="NextEnding" Size="81,26" Style="TabButton" String="LOC_A27_ENDING_NEXT_SHORT"/>
+                            </Stack>
+                        </Stack>
+                    </Stack>
+
+                    <Label ID="EndingProgress" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="Proof" Style="FontNormal15" WrapWidth="744"/>
+                    <Label ID="EndingGuide" Style="FontNormal14" WrapWidth="744"/>
+                    <Label ID="AgreementsTitle" Style="FontFlair18" String="LOC_A27_AGREEMENTS_TITLE"/>
+                    <Stack ID="PartnerRow" StackGrowth="Right" Padding="8">
+                        <GridButton ID="PreviousPartnerButton" Size="42,32" Style="TabButton" String="LOC_A27_PARTNER_PREV"/>
+                        <GridButton ID="PartnerButton" Size="460,32" Style="TabButton"/>
+                    </Stack>
+                    <Label ID="Agreements" Style="FontNormal15" WrapWidth="744"/>
+                    <Stack ID="AgreementButtons" StackGrowth="Right" Padding="12">
+                        <GridButton ID="ContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_SIGN"/>
+                        <GridButton ID="AccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_JOIN"/>
+                    </Stack>
+                    <Stack ID="WithdrawalButtons" StackGrowth="Right" Padding="12">
+                        <GridButton ID="EndContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_END"/>
+                        <GridButton ID="LeaveAccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_LEAVE"/>
+                    </Stack>
+                    <Label ID="AgreementResponse" Style="FontNormal15" WrapWidth="744"/>
+                </Stack>
+
+                <!-- TAB 2: OVERVIEW (Live Telemetry + Tufte Threshold Gauges + Collapsible Reference) -->
+                <Stack ID="TabOverview" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
                     <Stack ID="GaugeRow" StackGrowth="Right" Padding="16">
                         <Stack Size="234,0" StackGrowth="Bottom" Padding="4">
                             <Label ID="ControlGaugeLabel" Style="FontNormal14" WrapWidth="234"/>
@@ -67,33 +198,6 @@
                         <Label ID="Economy" Style="FontNormal14" WrapWidth="744"/>
                         <Label ID="Roster" Style="FontNormal14" WrapWidth="744"/>
                     </Stack>
-                </Stack>
-
-                <!-- TAB 2: ENDINGS & AGREEMENTS -->
-                <Stack ID="TabEndings" Size="752,0" StackGrowth="Bottom" Padding="12" Hidden="1">
-                    <Stack ID="EndingNavigation" StackGrowth="Right" Padding="12">
-                        <GridButton ID="PreviousEnding" Size="170,32" Style="TabButton" String="LOC_A27_ENDING_PREVIOUS"/>
-                        <GridButton ID="NextEnding" Size="170,32" Style="TabButton" String="LOC_A27_ENDING_NEXT"/>
-                    </Stack>
-                    <Label ID="EndingTitle" Style="FontFlair20" WrapWidth="744"/>
-                    <Label ID="EndingProgress" Style="FontNormal16" WrapWidth="744"/>
-                    <Label ID="Proof" Style="FontNormal15" WrapWidth="744"/>
-                    <Label ID="EndingGuide" Style="FontNormal14" WrapWidth="744"/>
-                    <Label ID="AgreementsTitle" Style="FontFlair18" String="LOC_A27_AGREEMENTS_TITLE"/>
-                    <Stack ID="PartnerRow" StackGrowth="Right" Padding="8">
-                        <GridButton ID="PreviousPartnerButton" Size="42,32" Style="TabButton" String="LOC_A27_PARTNER_PREV"/>
-                        <GridButton ID="PartnerButton" Size="460,32" Style="TabButton"/>
-                    </Stack>
-                    <Label ID="Agreements" Style="FontNormal15" WrapWidth="744"/>
-                    <Stack ID="AgreementButtons" StackGrowth="Right" Padding="12">
-                        <GridButton ID="ContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_SIGN"/>
-                        <GridButton ID="AccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_JOIN"/>
-                    </Stack>
-                    <Stack ID="WithdrawalButtons" StackGrowth="Right" Padding="12">
-                        <GridButton ID="EndContractButton" Size="330,32" Style="TabButton" String="LOC_A27_CONTRACT_END"/>
-                        <GridButton ID="LeaveAccordButton" Size="330,32" Style="TabButton" String="LOC_A27_ACCORD_LEAVE"/>
-                    </Stack>
-                    <Label ID="AgreementResponse" Style="FontNormal15" WrapWidth="744"/>
                 </Stack>
 
                 <!-- TAB 3: AI NETWORK & AUTONOMY -->

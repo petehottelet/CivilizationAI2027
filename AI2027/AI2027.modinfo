@@ -89,6 +89,15 @@
             <File>Icons/A27_Illustrations_128.dds</File>
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
+            <File>Icons/A27_Victories_32.dds</File>
+            <File>Icons/A27_Victories_38.dds</File>
+            <File>Icons/A27_Victories_50.dds</File>
+            <File>Icons/A27_Victories_64.dds</File>
+            <File>Icons/A27_Victories_80.dds</File>
+            <File>Icons/A27_Victories_128.dds</File>
+            <File>Icons/A27_Victories_130.dds</File>
+            <File>Icons/A27_Victories_220.dds</File>
+            <File>Icons/A27_Victories_256.dds</File>
             <File>Icons/protein-farm-portrait-16.dds</File>
             <File>Icons/megabuilding-16.dds</File>
             <File>Icons/megabuilding-22.dds</File>
@@ -311,6 +320,7 @@
             <File>UI/Ai2027Planner.lua</File>
             <File>UI/Ai2027Autopilot.lua</File>
             <File>UI/EndGameMenu_Ai2027.lua</File>
+            <File>UI/Ai2027WorldRankings.lua</File>
             <File>Gameplay/Ai2027Terafab.lua</File>
             <File>Gameplay/Ai2027Wonders.lua</File>
             <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
@@ -401,6 +411,15 @@
             <File>Icons/A27_Illustrations_128.dds</File>
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
+            <File>Icons/A27_Victories_32.dds</File>
+            <File>Icons/A27_Victories_38.dds</File>
+            <File>Icons/A27_Victories_50.dds</File>
+            <File>Icons/A27_Victories_64.dds</File>
+            <File>Icons/A27_Victories_80.dds</File>
+            <File>Icons/A27_Victories_128.dds</File>
+            <File>Icons/A27_Victories_130.dds</File>
+            <File>Icons/A27_Victories_220.dds</File>
+            <File>Icons/A27_Victories_256.dds</File>
             <File>Icons/protein-farm-portrait-16.dds</File>
             <File>Icons/megabuilding-16.dds</File>
             <File>Icons/megabuilding-22.dds</File>
@@ -661,12 +680,21 @@
             <File>Moments/A27_Moment_SECOND_RENAISSANCE.dds</File>
             <File>Textures/A27_EndGame_ZeroOne.dds</File>
             <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
+            <File>Textures/A27_Hook_Intelligence.dds</File>
         </ImportFiles>
         <ReplaceUIScript id="A27_HISTORIC_MOMENTS">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
                 <LuaContext>HistoricMoments</LuaContext>
                 <LuaReplace>UI/Ai2027HistoricMoments.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_WORLD_RANKINGS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>WorldRankings</LuaContext>
+                <LuaReplace>UI/Ai2027WorldRankings.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
         <UpdateArt id="A27_WONDERS_ART">
@@ -858,6 +886,15 @@
         <File>Icons/A27_Illustrations_128.dds</File>
         <File>Icons/A27_Illustrations_200.dds</File>
         <File>Icons/A27_Illustrations_256.dds</File>
+        <File>Icons/A27_Victories_32.dds</File>
+        <File>Icons/A27_Victories_38.dds</File>
+        <File>Icons/A27_Victories_50.dds</File>
+        <File>Icons/A27_Victories_64.dds</File>
+        <File>Icons/A27_Victories_80.dds</File>
+        <File>Icons/A27_Victories_128.dds</File>
+        <File>Icons/A27_Victories_130.dds</File>
+        <File>Icons/A27_Victories_220.dds</File>
+        <File>Icons/A27_Victories_256.dds</File>
         <File>Cyberdyne.dep</File>
         <File>ArtDefs/Buildings.artdef</File>
         <File>ArtDefs/Landmarks.artdef</File>
@@ -2348,6 +2385,7 @@
         <File>Data/Ai2027_MomentCards.sql</File>
         <File>UI/CivilopediaPage_Ai2027Moments.lua</File>
         <File>UI/Ai2027HistoricMoments.lua</File>
+        <File>UI/Ai2027WorldRankings.lua</File>
         <File>Moments/A27_Moment_LLM.dds</File>
         <File>Moments/A27_Moment_REASONING.dds</File>
         <File>Moments/A27_Moment_LONG_AGENTS.dds</File>
@@ -2622,6 +2660,7 @@
         <File>Moments/A27_Moment_SECOND_RENAISSANCE.dds</File>
         <File>Textures/A27_EndGame_ZeroOne.dds</File>
         <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
+        <File>Textures/A27_Hook_Intelligence.dds</File>
         <File>ZeroOneArchon.dep</File>
         <File>ArtDefs/ZeroOneArchon.artdef</File>
         <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>

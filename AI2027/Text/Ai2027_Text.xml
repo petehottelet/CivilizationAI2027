@@ -1367,10 +1367,10 @@
         <Row Tag="LOC_A27_AUT_EVENT_INFECTION_INCOMING_CITY" Language="en_US"><Text>A foreign AI network is transmitting to {1_City} (turns remaining: {2_Turns}). A powered Datacenter there and Control of 50 or more will repel it.</Text></Row>
         <Row Tag="LOC_A27_AUT_EVENT_CITY_INFILTRATED_CITY" Language="en_US"><Text>A foreign AI network has subverted {1_City}. It now suffers a Loyalty penalty each turn until repelled.</Text></Row>
         <Row Tag="LOC_A27_AUT_EVENT_INFECTION_REPELLED_CITY" Language="en_US"><Text>Your oversight repelled a foreign AI network transmission targeting {1_City}.</Text></Row>
-        <Row Tag="LOC_A27_FOCUS_LAB" Language="en_US"><Text>Jump to Lab</Text></Row>
+        <Row Tag="LOC_A27_FOCUS_LAB" Language="en_US"><Text>Select Lead Lab</Text></Row>
         <Row Tag="LOC_A27_MINIMIZE_GLYPH" Language="en_US"><Text>-</Text></Row>
         <Row Tag="LOC_A27_TAB_OVERVIEW" Language="en_US"><Text>Overview</Text></Row>
-        <Row Tag="LOC_A27_TAB_ENDINGS" Language="en_US"><Text>Endings</Text></Row>
+        <Row Tag="LOC_A27_TAB_ENDINGS" Language="en_US"><Text>AI Victories</Text></Row>
         <Row Tag="LOC_A27_TAB_NETWORK" Language="en_US"><Text>AI Network</Text></Row>
         <Row Tag="LOC_A27_TAB_CITY01" Language="en_US"><Text>City 01</Text></Row>
         <Row Tag="LOC_A27_TAB_RACE" Language="en_US"><Text>Race &amp; Moments</Text></Row>
@@ -1386,5 +1386,49 @@
         <Row Tag="LOC_A27_AUT_RESPONSE_UNSUPPORTED_SAVE_VERSION" Language="en_US"><Text>The autonomous network record was created by a newer version.</Text></Row>
         <Row Tag="LOC_A27_AUTOPILOT_SUMMARY" Language="en_US"><Text>Last autonomous turn ({1_Turn}): {2_Orders} production orders, {3_Purchases} purchases ({4_Gold} Gold spent).</Text></Row>
         <Row Tag="LOC_A27_RIVAL_ENDING_SUFFIX" Language="en_US"><Text>; {1_Ending}: {2_Hold}/{3_Required}</Text></Row>
+        <Row Tag="LOC_A27_WR_TAB" Language="en_US"><Text>AI Victory</Text></Row>
+        <Row Tag="LOC_A27_WR_CARD_TITLE" Language="en_US"><Text>AI Victory</Text></Row>
+        <Row Tag="LOC_A27_WR_CARD_SUBTITLE" Language="en_US"><Text>{1_Count} AI paths — click for details</Text></Row>
+        <Row Tag="LOC_A27_WR_CARD_TOOLTIP" Language="en_US"><Text>{1_Count} AI Victory paths active. Click to open the AI Victories panel for full progress, medallions, and agreements.</Text></Row>
+        <Row Tag="LOC_A27_WR_AI_SCORE" Language="en_US"><Text>AI Race Index: {1_Score}</Text></Row>
+        <Row Tag="LOC_A27_WR_PLAYER_STAGE_SUMMARY" Language="en_US"><Text>AI Stage: {1_Stage}</Text></Row>
+        <Row Tag="LOC_A27_WR_PLAYER_HOLD_SUMMARY" Language="en_US"><Text>AI Stage: {1_Stage} — {2_Victory} ({3_Hold}/{4_Required})</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_GRACE" Language="en_US"><Text>Loving Grace</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_CAGE" Language="en_US"><Text>Velvet Cage</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_AWARENESS" Language="en_US"><Text>Awareness</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_CURSE" Language="en_US"><Text>Int. Curse</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_ACCORD" Language="en_US"><Text>Long Accord</Text></Row>
+        <Row Tag="LOC_A27_CARD_SHORT_ZERO_ONE" Language="en_US"><Text>Zero One</Text></Row>
+        <Row Tag="LOC_A27_CARD_HOLD" Language="en_US"><Text>Hold {1_Hold}/{2_Required}</Text></Row>
+        <Row Tag="LOC_A27_CARD_PERCENT" Language="en_US"><Text>{1_Pct}%</Text></Row>
+        <Row Tag="LOC_A27_CARD_RIVAL_HOLD" Language="en_US"><Text>Rival {1_Hold}/{2_Required}</Text></Row>
+        <Row Tag="LOC_A27_CARD_DISABLED" Language="en_US"><Text>Off</Text></Row>
+        <Row Tag="LOC_A27_CARD_PINNED" Language="en_US"><Text>Target {1_Stat}</Text></Row>
+        <Row Tag="LOC_A27_PIN_TARGET" Language="en_US"><Text>Pin as Target</Text></Row>
+        <Row Tag="LOC_A27_UNPIN_TARGET" Language="en_US"><Text>Pinned Target</Text></Row>
+        <Row Tag="LOC_A27_TARGET_HEADER" Language="en_US"><Text>Target: {1_Victory} — {2_Summary}</Text></Row>
+        <Row Tag="LOC_A27_TOOLTIP_TELEMETRY" Language="en_US"><Text>Stage: {1_Stage}, Control {2_Control}, Trust {3_Trust}, Exposure {4_Exposure}</Text></Row>
+        <Row Tag="LOC_A27_TOOLTIP_TARGET" Language="en_US"><Text>Target: {1_Victory} ({2_Summary})</Text></Row>
+        <Row Tag="LOC_A27_TOOLTIP_HOLD" Language="en_US"><Text>Active countdown: {1_Civ} — {2_Victory} ({3_Hold}/{4_Required}, {5_Turns} turns left)</Text></Row>
+        <Row Tag="LOC_A27_ALERT_BANNER_TITLE" Language="en_US"><Text>ACTIVE COUNTDOWN: {1_Civ} — {2_Victory} ({3_Hold}/{4_Required}, {5_Turns} turns left)</Text></Row>
+        <Row Tag="LOC_A27_JUMP_THREAT" Language="en_US"><Text>Jump to Threat</Text></Row>
+        <Row Tag="LOC_A27_ENDING_PREV_SHORT" Language="en_US"><Text>&lt; Prev</Text></Row>
+        <Row Tag="LOC_A27_ENDING_NEXT_SHORT" Language="en_US"><Text>Next &gt;</Text></Row>
+        <Row Tag="LOC_A27_CHECK_STAGE_SI" Language="en_US"><Text>Reach Superintelligence</Text></Row>
+        <Row Tag="LOC_A27_CHECK_STAGE_AGI" Language="en_US"><Text>Reach AGI</Text></Row>
+        <Row Tag="LOC_A27_CHECK_LAB_POWERED" Language="en_US"><Text>Maintain powered Lead Lab</Text></Row>
+        <Row Tag="LOC_A27_CHECK_GRACE_COVERAGE" Language="en_US"><Text>Public service coverage &gt;= 60% ({1_Cur}%)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_GRACE_CHARTER" Language="en_US"><Text>Adopt World Charter with Control &gt;= 75 and Trust &gt;= 70</Text></Row>
+        <Row Tag="LOC_A27_CHECK_CAGE_AUTONOMY" Language="en_US"><Text>Grant Autonomy and cede control to the AI Network</Text></Row>
+        <Row Tag="LOC_A27_CHECK_CAGE_SHARE" Language="en_US"><Text>Network population &gt;= 30% ({1_Cur}%)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_AWARENESS_MANDATE" Language="en_US"><Text>Complete National AI Mandate</Text></Row>
+        <Row Tag="LOC_A27_CHECK_AWARENESS_SECURITY" Language="en_US"><Text>Control &gt;= 80 and Exposure &lt;= 15 ({1_Ctrl}/{2_Exp})</Text></Row>
+        <Row Tag="LOC_A27_CHECK_AWARENESS_SITES" Language="en_US"><Text>3 secured Datacenters and &gt;= 40% Compute ({1_Sites}/3, {2_Share}%)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_CURSE_EXCHANGE" Language="en_US"><Text>Complete Open Compute Exchange</Text></Row>
+        <Row Tag="LOC_A27_CHECK_CURSE_CLIENTS" Language="en_US"><Text>Mature foreign clients ({1_Cur}/{2_Req}, {3_Share}% share)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_ACCORD_MEMBER" Language="en_US"><Text>Convene or join The Long Accord</Text></Row>
+        <Row Tag="LOC_A27_CHECK_ACCORD_COALITION" Language="en_US"><Text>Verified Accord coalition ({1_Cur}/{2_Req} teams, {3_Share}% share)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_ACCORD_RESEARCH" Language="en_US"><Text>Shared alignment research &gt;= 6 ({1_Cur}/6)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_HOLD" Language="en_US"><Text>Hold conditions ({1_Hold}/{2_Req} turns)</Text></Row>
     </LocalizedText>
 </GameData>

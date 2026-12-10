@@ -230,12 +230,178 @@ end
 
 local shuttingDown = false
 local selectedEnding, selectedPartner = 1, nil
+local pinnedEnding, activeThreatPlot = nil, nil
 local surrenderArmed, cedeArmed = false, false
-local activeTab, referenceExpanded = "OVERVIEW", false
+local activeTab, referenceExpanded = "ENDINGS", false
 local centeredCity01Mode = false
 local lastRefreshSig = nil
 local lastSeenStage, lastSeenCrisis, lastSeenDemand = nil, nil, nil
+local dockedInPartialHooks, resizingPartialHooks = false, false
+local HOOK_MIN_BG_SIZE = 226
+local HOOK_BG_PADDING = 116
+local HOOK_BG_TILE_PADDING = 20
+local HOOK_BG_OFFSCREEN_OFFSET = -126
 local E = A27Endings
+
+local VICTORY_ICONS = {
+    GRACE = "ICON_VICTORY_A27_INTELLIGENCE",
+    CAGE = "ICON_VICTORY_A27_AUTOPIA",
+    AWARENESS = "ICON_VICTORY_A27_AWARENESS",
+    CURSE = "ICON_VICTORY_A27_CURSE",
+    ACCORD = "ICON_VICTORY_A27_ACCORD",
+    ZERO_ONE = "ICON_VICTORY_A27_ZERO_ONE",
+    CITY01 = "ICON_VICTORY_A27_ZERO_ONE",
+}
+
+local function SetIconSafe(control, iconName, size)
+    if not control or not iconName or not IconManager or not IconManager.FindIconAtlas then return end
+    local x, y, sheet = IconManager:FindIconAtlas(iconName, size or 64)
+    if sheet and sheet ~= "" and control.SetTexture then
+        control:SetTexture(x, y, sheet)
+    end
+end
+
+local function SetCardBar(barControl, pct, r, g, b)
+    if not barControl then return end
+    local clamped = math.max(0, math.min(100, math.floor(tonumber(pct) or 0)))
+    if barControl.SetSizeX then barControl:SetSizeX(math.floor(clamped * 98 / 100)) end
+    if barControl.SetColor and UI and UI.GetColorValue then
+        barControl:SetColor(UI.GetColorValue(r, g, b, 1))
+    end
+end
+
+local function ChecklistRow(met, text)
+    return (met and "[ICON_CheckmarkBlue] " or "[ICON_Bolt]") .. text
+end
+
+local function RouteProgress(player, state, route, speed)
+    local stage = Property(player, "STAGE", 0)
+    local labReady = Property(player, "LAB_ACTIVE", 0) == 1 and Property(player, "LAB_POWERED", 0) == 1
+    local control = Property(player, "CONTROL", 65)
+    local trust = Property(player, "TRUST", 40)
+    local exposure = Property(player, "EXPOSURE", 0)
+    local enabled = IsVictoryEnabled(E.VICTORIES[route])
+    local m = state and state.metrics or {}
+    local checks, hold, required = {}, 0, 10
+    if route == "GRACE" then
+        local coverage = Property(player, "COVERAGE", 0)
+        local charter = Property(player, "CHARTER", 0) == 1
+        hold = Property(player, "HOLD", 0)
+        required = math.max(1, Property(player, "HOLD_REQUIRED", 10))
+        checks = {
+            {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
+            {labReady, Text("CHECK_LAB_POWERED")},
+            {coverage >= 60, Text("CHECK_GRACE_COVERAGE", coverage)},
+            {charter and control >= 75 and trust >= 70, Text("CHECK_GRACE_CHARTER")},
+            {hold >= required, Text("CHECK_HOLD", hold, required)},
+        }
+    elseif route == "CAGE" then
+        local phase = Property(player, "AUT_PHASE", "NONE")
+        local share = Property(player, "AUT_SHARE", 0)
+        hold = Property(player, "AUT_HOLD", 0)
+        required = math.max(1, Property(player, "AUT_HOLD_REQUIRED", 10))
+        checks = {
+            {phase == "CEDED", Text("CHECK_CAGE_AUTONOMY")},
+            {share >= 30, Text("CHECK_CAGE_SHARE", share)},
+            {labReady, Text("CHECK_LAB_POWERED")},
+            {hold >= required, Text("CHECK_HOLD", hold, required)},
+        }
+    elseif route == "AWARENESS" then
+        local sites = m.secureCities or 0
+        local share = m.computeShare or 0
+        hold = state and state.holds and (tonumber(state.holds.AWARENESS) or 0) or 0
+        required = math.max(1, m.holdRequired or E.RequiredHold(E.RULES.hold, state and state.relays or 0, speed))
+        checks = {
+            {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
+            {state and state.mandate == true, Text("CHECK_AWARENESS_MANDATE")},
+            {control >= 80 and exposure <= 15, Text("CHECK_AWARENESS_SECURITY", control, exposure)},
+            {sites >= 3 and share >= 40, Text("CHECK_AWARENESS_SITES", sites, share)},
+            {hold >= required, Text("CHECK_HOLD", hold, required)},
+        }
+    elseif route == "CURSE" then
+        local clients = m.clients or 0
+        local clientsReq = m.clientsRequired or 2
+        local clientShare = m.clientShare or 0
+        hold = state and state.holds and (tonumber(state.holds.CURSE) or 0) or 0
+        required = math.max(1, m.holdRequired or E.RequiredHold(E.RULES.hold, state and state.relays or 0, speed))
+        checks = {
+            {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
+            {state and state.exchange == true, Text("CHECK_CURSE_EXCHANGE")},
+            {clients >= clientsReq and clientShare >= 40, Text("CHECK_CURSE_CLIENTS", clients, clientsReq, clientShare)},
+            {hold >= required, Text("CHECK_HOLD", hold, required)},
+        }
+    else
+        local teams = m.coalitionTeams or 0
+        local membersReq = m.membersRequired or 3
+        local accordShare = m.accordShare or 0
+        local research = m.research or 0
+        hold = state and state.holds and (tonumber(state.holds.ACCORD) or 0) or 0
+        required = math.max(1, m.accordHold or E.RequiredHold(E.RULES.hold, state and state.relays or 0, speed))
+        checks = {
+            {stage >= AGI_STAGE, Text("CHECK_STAGE_AGI")},
+            {state and ((state.secretariat == true) or ((state.sponsor or -1) >= 0)), Text("CHECK_ACCORD_MEMBER")},
+            {teams >= membersReq and accordShare >= 60, Text("CHECK_ACCORD_COALITION", teams, membersReq, accordShare)},
+            {research >= 6, Text("CHECK_ACCORD_RESEARCH", research)},
+            {hold >= required, Text("CHECK_HOLD", hold, required)},
+        }
+    end
+    local preCount = math.max(1, #checks - 1)
+    local preMet = 0
+    local lines = {}
+    for idx, item in ipairs(checks) do
+        lines[#lines + 1] = ChecklistRow(item[1], item[2])
+        if idx < #checks and item[1] then preMet = preMet + 1 end
+    end
+    local pct
+    if hold > 0 then
+        pct = math.min(100, math.floor(60 + (hold / required) * 40))
+    else
+        pct = math.floor((preMet / preCount) * 60)
+    end
+    local statText
+    if not enabled then
+        statText = Text("CARD_DISABLED")
+    elseif hold > 0 then
+        statText = Text("CARD_HOLD", hold, required)
+    else
+        statText = Text("CARD_PERCENT", pct)
+    end
+    return {
+        pct = pct, hold = hold, required = required, enabled = enabled,
+        stat = statText, checklist = table.concat(lines, "[NEWLINE]"),
+        icon = VICTORY_ICONS[route] or "ICON_VICTORY_A27_INTELLIGENCE",
+    }
+end
+
+local function FindThreatPlot(holdEntry, localID)
+    if not holdEntry then return nil end
+    local visibility = PlayersVisibility and PlayersVisibility[localID]
+    if holdEntry.playerID ~= nil and holdEntry.playerID >= 0 then
+        local target = Players and Players[holdEntry.playerID]
+        if not target then return nil end
+        local lx, ly = Property(target, "LAB_X", -1), Property(target, "LAB_Y", -1)
+        if lx < 0 or ly < 0 then return nil end
+        if holdEntry.playerID == localID or (visibility and visibility.IsRevealed and visibility:IsRevealed(lx, ly)) then
+            return {x = lx, y = ly}
+        end
+        return nil
+    end
+    local savedMachine = Game and Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
+    local machine = savedMachine and A27City01.Normalize(savedMachine)
+    if machine and machine.actor and machine.actor >= 0 and Players and Players[machine.actor] then
+        local actor = Players[machine.actor]
+        local cities = actor.GetCities and actor:GetCities()
+        if cities and cities.Members then
+            for _, city in cities:Members() do
+                local cx, cy = city:GetX(), city:GetY()
+                if not visibility or not visibility.IsRevealed or visibility:IsRevealed(cx, cy) then
+                    return {x = cx, y = cy}
+                end
+            end
+        end
+    end
+    return nil
+end
 
 local TAB_PANELS = {
     OVERVIEW = "TabOverview",
@@ -253,7 +419,7 @@ local TAB_BUTTONS = {
 }
 
 local function ApplyTabVisibility(city01Visible)
-    if activeTab == "CITY01" and not city01Visible then activeTab = "OVERVIEW" end
+    if activeTab == "CITY01" and not city01Visible then activeTab = "ENDINGS" end
     if Controls.TabCity01Button and Controls.TabCity01Button.SetHide then
         Controls.TabCity01Button:SetHide(not city01Visible)
     end
@@ -443,10 +609,127 @@ local function HasAlertCondition(player, localID)
     return false
 end
 
-local function UpdateOpenButtonAlert(player, localID)
+local function UpdateOpenButtonAlert(player, localID, speed)
     local alert = HasAlertCondition(player, localID)
-    Controls.OpenButton:SetText(Text(alert and "REPORT_BUTTON_ALERT" or "REPORT_BUTTON"))
-    Controls.OpenButton:SetToolTipString(Text(alert and "REPORT_TOOLTIP_ALERT" or "REPORT_TOOLTIP"))
+    local title = Text(alert and "REPORT_BUTTON_ALERT" or "REPORT_BUTTON")
+    local detail = Text(alert and "REPORT_TOOLTIP_ALERT" or "REPORT_TOOLTIP")
+    local lines = {title}
+    local stage = Property(player, "STAGE", 0)
+    lines[#lines + 1] = Text("TOOLTIP_TELEMETRY", Text("STAGE_" .. stage),
+        Property(player, "CONTROL", 65), Property(player, "TRUST", 40), Property(player, "EXPOSURE", 0))
+    local holds = CollectActiveHolds(localID, player, speed or 100)
+    if pinnedEnding and E.VICTORIES[pinnedEnding] then
+        local saved = player:GetProperty(E.PROPERTY)
+        local state = saved and E.Normalize(saved) or nil
+        local info = RouteProgress(player, state, pinnedEnding, speed or 100)
+        lines[#lines + 1] = Text("TOOLTIP_TARGET", Lookup("LOC_" .. E.VICTORIES[pinnedEnding] .. "_NAME"), info.stat)
+    elseif #holds > 0 then
+        local h = holds[1]
+        lines[#lines + 1] = Text("TOOLTIP_HOLD", h.civ, h.label, h.hold, h.required, h.remaining)
+    end
+    lines[#lines + 1] = ""
+    lines[#lines + 1] = detail
+    Controls.OpenButton:SetToolTipString(table.concat(lines, "[NEWLINE]"))
+    if Controls.OpenButtonAlert then
+        if Controls.OpenButtonAlert.SetText then
+            Controls.OpenButtonAlert:SetText("[ICON_New]")
+        end
+        if Controls.OpenButtonAlert.SetHide then
+            Controls.OpenButtonAlert:SetHide(not alert)
+        end
+    end
+end
+
+local function ResizePartialScreenHooks()
+    if not dockedInPartialHooks or resizingPartialHooks then return end
+    if not ContextPtr or not ContextPtr.LookUpControl then return end
+    local buttonStack = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/ButtonStack")
+    if not buttonStack then return end
+    local rootContainer = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/RootContainer")
+    local backing = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/LaunchBacking")
+    local shadow = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/LaunchBackingDropShadow")
+    local tile = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/LaunchBackingTile")
+    if Controls and Controls.OpenButtonStack and Controls.OpenButtonStack.IsHidden
+        and not Controls.OpenButtonStack:IsHidden()
+        and rootContainer and rootContainer.SetHide then
+        rootContainer:SetHide(false)
+    end
+    if Controls and Controls.OpenButtonStack and Controls.OpenButtonStack.CalculateSize then
+        Controls.OpenButtonStack:CalculateSize()
+    end
+    if buttonStack.CalculateSize then buttonStack:CalculateSize() end
+    if buttonStack.ReprocessAnchoring then buttonStack:ReprocessAnchoring() end
+    local width = buttonStack.GetSizeX and buttonStack:GetSizeX() or 0
+    if backing then
+        if HOOK_MIN_BG_SIZE > width + HOOK_BG_PADDING then
+            if backing.SetSizeX then backing:SetSizeX(HOOK_MIN_BG_SIZE) end
+            if backing.SetOffsetX then
+                backing:SetOffsetX(HOOK_BG_OFFSCREEN_OFFSET + width + HOOK_BG_TILE_PADDING)
+            end
+        else
+            if backing.SetOffsetX then backing:SetOffsetX(2) end
+            if backing.SetSizeX then backing:SetSizeX(width + HOOK_BG_PADDING) end
+        end
+    end
+    if shadow and shadow.SetSizeX then shadow:SetSizeX(width + HOOK_BG_TILE_PADDING) end
+    if tile and tile.SetSizeX then tile:SetSizeX(math.max(0, width - HOOK_BG_TILE_PADDING)) end
+    if LuaEvents and LuaEvents.PartialScreenHooks_Realize then
+        resizingPartialHooks = true
+        pcall(LuaEvents.PartialScreenHooks_Realize)
+        resizingPartialHooks = false
+    end
+end
+
+local function AttachToPartialScreenHooks()
+    if dockedInPartialHooks then return true end
+    if not ContextPtr or not ContextPtr.LookUpControl then return false end
+    local stack = Controls and Controls.OpenButtonStack
+    if not stack or not stack.ChangeParent then return false end
+    local buttonStack = ContextPtr:LookUpControl("/InGame/PartialScreenHooks/ButtonStack")
+    if not buttonStack then return false end
+    local existing = buttonStack.GetChildren and buttonStack:GetChildren() or nil
+    stack:ChangeParent(buttonStack)
+    if stack.SetOffsetVal then stack:SetOffsetVal(0, 0) end
+    if existing then
+        for _, child in ipairs(existing) do
+            if child ~= stack and (not stack.CData or child.CData ~= stack.CData)
+                and child.ChangeParent then
+                child:ChangeParent(buttonStack)
+            end
+        end
+    elseif buttonStack.AddChildAtIndex then
+        buttonStack:AddChildAtIndex(stack, 0)
+    end
+    dockedInPartialHooks = true
+    ResizePartialScreenHooks()
+    return true
+end
+
+local function DetachFromPartialScreenHooks()
+    if not dockedInPartialHooks then return end
+    dockedInPartialHooks = false
+    local stack = Controls and Controls.OpenButtonStack
+    local dock = Controls and Controls.OpenButtonDock
+    if stack and dock and stack.ChangeParent then
+        stack:ChangeParent(dock)
+    end
+end
+
+local function SetOpenButtonHidden(hidden)
+    local wasHidden = Controls.OpenButton and Controls.OpenButton.IsHidden
+        and Controls.OpenButton:IsHidden()
+    if Controls.OpenButton and Controls.OpenButton.SetHide then
+        Controls.OpenButton:SetHide(hidden)
+    end
+    if Controls.OpenButtonStack and Controls.OpenButtonStack.SetHide then
+        Controls.OpenButtonStack:SetHide(hidden)
+    end
+    if Controls.OpenButtonDock and Controls.OpenButtonDock.SetHide then
+        Controls.OpenButtonDock:SetHide(hidden)
+    end
+    if dockedInPartialHooks and wasHidden ~= hidden then
+        ResizePartialScreenHooks()
+    end
 end
 
 local function DirtySignature(localID, player)
@@ -456,7 +739,8 @@ local function DirtySignature(localID, player)
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
     return table.concat({
         tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
-        tostring(surrenderArmed), tostring(cedeArmed), tostring(activeTab), tostring(referenceExpanded),
+        tostring(pinnedEnding), tostring(surrenderArmed), tostring(cedeArmed),
+        tostring(activeTab), tostring(referenceExpanded),
         tostring(Property(player, "STAGE", 0)),
         tostring(Property(player, "STATUS", "")), tostring(Property(player, "HOLD", 0)),
         tostring(Property(player, "CONTROL", 0)), tostring(Property(player, "TRUST", 0)),
@@ -631,17 +915,125 @@ local function Partners(player, localID)
     return partners
 end
 
-local function EndingText(player, localID, speed)
+local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
+    local rivalHoldByRoute = {}
+    for _, h in ipairs(holds or {}) do
+        if h.playerID ~= localID and h.route and not rivalHoldByRoute[h.route] then
+            rivalHoldByRoute[h.route] = h
+        end
+    end
+    local selectedRoute = E.ORDER[selectedEnding]
+    for _, route in ipairs(E.ORDER) do
+        local info = RouteProgress(player, state, route, speed)
+        SetIconSafe(Controls["VictoryCardIcon_" .. route], info.icon, 64)
+        local rival = rivalHoldByRoute[route]
+        local barR, barG, barB = 0.35, 0.70, 0.86
+        local stat = info.stat
+        if not info.enabled then
+            barR, barG, barB = 0.35, 0.38, 0.42
+        elseif rival then
+            barR, barG, barB = 0.86, 0.30, 0.28
+            stat = Text("CARD_RIVAL_HOLD", rival.hold, rival.required)
+        elseif info.hold > 0 then
+            barR, barG, barB = 0.90, 0.74, 0.28
+        end
+        if pinnedEnding == route and not rival then
+            stat = Text("CARD_PINNED", stat)
+        end
+        SetCardBar(Controls["VictoryCardBarFill_" .. route], info.pct, barR, barG, barB)
+        if Controls["VictoryCardStat_" .. route] and Controls["VictoryCardStat_" .. route].SetText then
+            Controls["VictoryCardStat_" .. route]:SetText(stat)
+        end
+        if Controls["VictoryCardSelect_" .. route] and Controls["VictoryCardSelect_" .. route].SetHide then
+            Controls["VictoryCardSelect_" .. route]:SetHide(selectedRoute ~= route)
+        end
+        if Controls["VictoryCard_" .. route] and Controls["VictoryCard_" .. route].SetToolTipString then
+            Controls["VictoryCard_" .. route]:SetToolTipString(
+                Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME") .. "[NEWLINE]" .. info.stat)
+        end
+    end
+    local savedMachine = Game and Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
+    local machine = savedMachine and A27City01.Normalize(savedMachine)
+    local showZeroOne = machine and (machine.born >= 0 or (machine.phase and machine.phase ~= "DORMANT")) and not machine.won
+    if Controls.VictoryCard_ZERO_ONE and Controls.VictoryCard_ZERO_ONE.SetHide then
+        Controls.VictoryCard_ZERO_ONE:SetHide(not showZeroOne)
+    end
+    if showZeroOne then
+        SetIconSafe(Controls.VictoryCardIcon_ZERO_ONE, VICTORY_ICONS.ZERO_ONE, 64)
+        local zHold = machine.ascendant and (machine.ascendantHold or 0) or (machine.hold or 0)
+        local zVec = machine.ascendantVector ~= "NONE" and machine.ascendantVector or "FORCE"
+        local zReq = math.max(1, machine.ascendant
+            and A27City01.Scale(A27City01.VectorHoldRule(zVec), speed)
+            or A27City01.Scale(A27City01.RULES.hold, speed))
+        local zPct = zHold > 0 and math.min(100, math.floor(zHold * 100 / zReq)) or math.min(60, math.floor(machine.computeShare or 0))
+        SetCardBar(Controls.VictoryCardBarFill_ZERO_ONE, zPct, 0.85, 0.28, 0.25)
+        if Controls.VictoryCardStat_ZERO_ONE and Controls.VictoryCardStat_ZERO_ONE.SetText then
+            Controls.VictoryCardStat_ZERO_ONE:SetText(
+                zHold > 0 and Text("CARD_HOLD", zHold, zReq) or Text("CARD_PERCENT", zPct))
+        end
+    end
+    if Controls.VictoryAlertBanner and Controls.VictoryAlertBanner.SetHide then
+        if holds and #holds > 0 then
+            local top = holds[1]
+            Controls.VictoryAlertBanner:SetHide(false)
+            SetIconSafe(Controls.VictoryAlertIcon, VICTORY_ICONS[top.route] or VICTORY_ICONS.GRACE, 64)
+            if Controls.VictoryAlertTitle and Controls.VictoryAlertTitle.SetText then
+                Controls.VictoryAlertTitle:SetText(Text("ALERT_BANNER_TITLE",
+                    top.civ, top.label, top.hold, top.required, top.remaining))
+            end
+            if Controls.VictoryAlertCounterplay and Controls.VictoryAlertCounterplay.SetText then
+                Controls.VictoryAlertCounterplay:SetText(Text("HOLD_COUNTERPLAY_" .. top.route))
+            end
+            activeThreatPlot = FindThreatPlot(top, localID)
+            if Controls.JumpToThreatButton and Controls.JumpToThreatButton.SetHide then
+                Controls.JumpToThreatButton:SetHide(activeThreatPlot == nil)
+            end
+        else
+            activeThreatPlot = nil
+            Controls.VictoryAlertBanner:SetHide(true)
+            if Controls.JumpToThreatButton and Controls.JumpToThreatButton.SetHide then
+                Controls.JumpToThreatButton:SetHide(true)
+            end
+        end
+    end
+    if Controls.TargetSummary and Controls.TargetSummary.SetHide then
+        if pinnedEnding and E.VICTORIES[pinnedEnding] then
+            local pinInfo = RouteProgress(player, state, pinnedEnding, speed)
+            Controls.TargetSummary:SetText(Text("TARGET_HEADER",
+                Lookup("LOC_" .. E.VICTORIES[pinnedEnding] .. "_NAME"), pinInfo.stat))
+            Controls.TargetSummary:SetHide(false)
+        else
+            Controls.TargetSummary:SetHide(true)
+        end
+    end
+end
+
+local function EndingText(player, localID, speed, holds)
     local state = E.Normalize(player:GetProperty(E.PROPERTY))
     if not state then
         Controls.EndingProgress:SetText(Text("SAVE_NEW_CAMPAIGN"))
-        for _, name in ipairs({"EndingNavigation", "EndingTitle", "EndingGuide", "Proof",
+        for _, name in ipairs({"VictoryAlertBanner", "TargetSummary", "EndingNavigation",
+            "EndingHeaderRow", "EndingTitle", "EndingChecklist", "EndingGuide", "Proof",
             "AgreementsTitle", "PartnerButton", "Agreements", "AgreementButtons",
-            "WithdrawalButtons", "AgreementResponse"}) do Controls[name]:SetHide(true) end
+            "WithdrawalButtons", "AgreementResponse"}) do
+            if Controls[name] and Controls[name].SetHide then Controls[name]:SetHide(true) end
+        end
         return
     end
     Controls.EndingNavigation:SetHide(false)
+    if Controls.EndingHeaderRow and Controls.EndingHeaderRow.SetHide then
+        Controls.EndingHeaderRow:SetHide(false)
+    end
+    UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
     local route = E.ORDER[selectedEnding]
+    local info = RouteProgress(player, state, route, speed)
+    SetIconSafe(Controls.EndingSelectedIcon, info.icon, 64)
+    if Controls.EndingChecklist and Controls.EndingChecklist.SetText then
+        Controls.EndingChecklist:SetText(info.checklist)
+    end
+    if Controls.PinEndingButton and Controls.PinEndingButton.SetText then
+        Controls.PinEndingButton:SetText(Text(pinnedEnding == route and "UNPIN_TARGET" or "PIN_TARGET"))
+    end
     local m = state.metrics
     Controls.EndingTitle:SetText(Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME"))
     Controls.EndingGuide:SetText(Text("ENDING_GUIDE_" .. route))
@@ -719,12 +1111,13 @@ local function Refresh(force)
         lastRefreshSig = nil
         ContextPtr:SetHide(true)
         Controls.ReportPanel:SetHide(true)
-        Controls.OpenButton:SetHide(true)
+        SetOpenButtonHidden(true)
         return
     end
     -- InGame loads additional UI contexts hidden, independently of their controls.
     ContextPtr:SetHide(false)
-    Controls.OpenButton:SetHide(false)
+    AttachToPartialScreenHooks()
+    SetOpenButtonHidden(false)
     if not centeredCity01Mode and Game and Game.GetProperty
         and Game:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
         local savedMode = Game:GetProperty("A27_CITY01_MODE_V1")
@@ -737,7 +1130,9 @@ local function Refresh(force)
             end
         end
     end
-    UpdateOpenButtonAlert(player, localID)
+    local speedRow = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
+    local speed = speedRow and speedRow.CostMultiplier or 100
+    UpdateOpenButtonAlert(player, localID, speed)
     local stageNow = Property(player, "STAGE", 0)
     local crisisNow = Property(player, "CRISIS", "NONE")
     local demandNow = Property(player, "AUT_DEMAND", "")
@@ -768,9 +1163,12 @@ local function Refresh(force)
             "City01Sovereignty", "City01Response"}) do Controls[name]:SetHide(true) end
         for _, name in ipairs({"AutonomyTitle", "RivalsTitle", "ComplyButton", "RefuseButton",
             "DirectiveButton", "MomentsTitle"}) do Controls[name]:SetHide(true) end
-        for _, name in ipairs({"EndingNavigation", "EndingTitle", "EndingProgress", "EndingGuide",
+        for _, name in ipairs({"VictoryAlertBanner", "TargetSummary", "EndingNavigation", "EndingHeaderRow",
+            "EndingTitle", "EndingChecklist", "EndingProgress", "EndingGuide",
             "AgreementsTitle", "PartnerButton", "Agreements", "AgreementButtons", "WithdrawalButtons",
-            "AgreementResponse"}) do Controls[name]:SetHide(true) end
+            "AgreementResponse"}) do
+            if Controls[name] and Controls[name].SetHide then Controls[name]:SetHide(true) end
+        end
         Controls.ReportStack:CalculateSize()
         Controls.ReportScroll:CalculateInternalSize()
         return
@@ -806,12 +1204,11 @@ local function Refresh(force)
     UpdateGauges(controlVal, trustVal, exposureVal)
     Controls.Meters:SetText(Text("METERS", controlVal, trustVal, exposureVal,
         Text("MODE_" .. Property(player, "MODE", "SUPERVISED"))))
-    local speedRow = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
-    local speed = speedRow and speedRow.CostMultiplier or 100
+    local holds = CollectActiveHolds(localID, player, speed)
     Controls.RaceTicker:SetText(RaceTickerText(localID, player, speed))
     local city01Visible = City01Text(player, localID, speed)
     ApplyTabVisibility(city01Visible)
-    EndingText(player, localID, speed)
+    EndingText(player, localID, speed, holds)
     local mode = Property(player, "MODE", "SUPERVISED")
     local crisis = Property(player, "CRISIS", "NONE")
     local trend = Property(player, "TERAFAB_VERIFIED", 0) == 1
@@ -932,6 +1329,9 @@ local function Toggle()
     local opening = Controls.ReportPanel:IsHidden()
     Controls.ReportPanel:SetHide(not opening)
     if opening then
+        if LuaEvents and LuaEvents.PartialScreenHooks_CloseAllExcept then
+            pcall(LuaEvents.PartialScreenHooks_CloseAllExcept, "Ai2027Panel")
+        end
         local localID = Game and Game.GetLocalPlayer() or -1
         local player = Players and Players[localID]
         if player and Property(player, "AUT_DEMAND", "") ~= "" then
@@ -973,7 +1373,12 @@ local function CycleDirective()
         Directive = NextDirective(Property(player, "AUT_DIRECTIVE", "BALANCED"))})
 end
 
-Controls.OpenButton:SetToolTipString(Text("REPORT_TOOLTIP"))
+Controls.OpenButton:SetToolTipString(Text("REPORT_BUTTON") .. "[NEWLINE][NEWLINE]" .. Text("REPORT_TOOLTIP"))
+if Mouse and Mouse.eMouseEnter then
+    Controls.OpenButton:RegisterCallback(Mouse.eMouseEnter, function()
+        PlayUiSound("Main_Menu_Mouse_Over")
+    end)
+end
 Controls.OpenButton:RegisterCallback(Mouse.eLClick, Toggle)
 Controls.CloseButton:RegisterCallback(Mouse.eLClick, Close)
 Controls.ComplyButton:RegisterCallback(Mouse.eLClick, function()
@@ -1008,7 +1413,52 @@ if Controls.FocusLabButton and Controls.FocusLabButton.RegisterCallback then
         if lx >= 0 and ly >= 0 and UI and UI.LookAtPlot then
             PlayUiSound("Play_UI_Click")
             pcall(UI.LookAtPlot, lx, ly)
+            local cityID = Property(player, "LAB_ID", -1)
+            local cities = cityID >= 0 and player.GetCities and player:GetCities() or nil
+            local city = cities and cities.FindID and cities:FindID(cityID) or nil
+            if city and UI.SelectCity then
+                pcall(UI.SelectCity, city)
+            end
         end
+    end)
+end
+if Controls.JumpToThreatButton and Controls.JumpToThreatButton.RegisterCallback then
+    Controls.JumpToThreatButton:RegisterCallback(Mouse.eLClick, function()
+        if activeThreatPlot and UI and UI.LookAtPlot then
+            PlayUiSound("Play_UI_Click")
+            pcall(UI.LookAtPlot, activeThreatPlot.x, activeThreatPlot.y)
+        end
+    end)
+end
+if Controls.PinEndingButton and Controls.PinEndingButton.RegisterCallback then
+    Controls.PinEndingButton:RegisterCallback(Mouse.eLClick, function()
+        local route = E.ORDER[selectedEnding]
+        if pinnedEnding == route then
+            pinnedEnding = nil
+        else
+            pinnedEnding = route
+        end
+        PlayUiSound("Play_UI_Click")
+        Refresh(true)
+    end)
+end
+for idx, route in ipairs(E.ORDER) do
+    local chosenIndex = idx
+    local card = Controls["VictoryCard_" .. route]
+    if card and card.RegisterCallback then
+        card:RegisterCallback(Mouse.eLClick, function()
+            selectedEnding = chosenIndex
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+        end)
+    end
+end
+if Controls.VictoryCard_ZERO_ONE and Controls.VictoryCard_ZERO_ONE.RegisterCallback then
+    Controls.VictoryCard_ZERO_ONE:RegisterCallback(Mouse.eLClick, function()
+        activeTab = "CITY01"
+        PlayUiSound("Play_UI_Click")
+        Controls.ReportScroll:SetScrollValue(0)
+        Refresh(true)
     end)
 end
 if Controls.ReferenceToggle and Controls.ReferenceToggle.RegisterCallback then
@@ -1085,17 +1535,73 @@ Controls.City01Cancel:RegisterCallback(Mouse.eLClick, function()
 end)
 local function ForceRefresh() Refresh(true) end
 local function ThrottledRefresh() Refresh(false) end
+local function OnPartialScreenHooksRealize()
+    if shuttingDown then return end
+    if not dockedInPartialHooks then
+        AttachToPartialScreenHooks()
+    end
+end
+local function OnCloseAllPartialScreensExcept(screenName)
+    if shuttingDown or screenName == "Ai2027Panel" then return end
+    if Controls and Controls.ReportPanel and not Controls.ReportPanel:IsHidden() then
+        Close()
+    end
+end
+local function OnOpenAiVictories()
+    if shuttingDown then return end
+    surrenderArmed = false
+    cedeArmed = false
+    activeTab = "ENDINGS"
+    if LuaEvents and LuaEvents.PartialScreenHooks_CloseAllExcept then
+        pcall(LuaEvents.PartialScreenHooks_CloseAllExcept, "Ai2027Panel")
+    end
+    Controls.ReportPanel:SetHide(false)
+    if Controls.ReportScroll and Controls.ReportScroll.SetScrollValue then
+        Controls.ReportScroll:SetScrollValue(0)
+    end
+    PlayUiSound("Play_UI_Click")
+    Refresh(true)
+end
 ContextPtr:SetInputHandler(OnInput, true)
 Events.LocalPlayerTurnBegin.Add(ForceRefresh)
 Events.CityProjectCompleted.Add(ForceRefresh)
 Events.GameCoreEventPublishComplete.Add(ThrottledRefresh)
 Events.LocalPlayerChanged.Add(Close)
+if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+    Events.LoadGameViewStateDone.Add(ForceRefresh)
+end
+if LuaEvents then
+    if LuaEvents.PartialScreenHooks_Realize and LuaEvents.PartialScreenHooks_Realize.Add then
+        LuaEvents.PartialScreenHooks_Realize.Add(OnPartialScreenHooksRealize)
+    end
+    if LuaEvents.PartialScreenHooks_CloseAllExcept and LuaEvents.PartialScreenHooks_CloseAllExcept.Add then
+        LuaEvents.PartialScreenHooks_CloseAllExcept.Add(OnCloseAllPartialScreensExcept)
+    end
+    if LuaEvents.Ai2027_OpenVictories and LuaEvents.Ai2027_OpenVictories.Add then
+        LuaEvents.Ai2027_OpenVictories.Add(OnOpenAiVictories)
+    end
+end
 ContextPtr:SetInitHandler(ForceRefresh)
 ContextPtr:SetShutdown(function()
     shuttingDown = true
+    DetachFromPartialScreenHooks()
     Events.LocalPlayerTurnBegin.Remove(ForceRefresh)
     Events.CityProjectCompleted.Remove(ForceRefresh)
     Events.GameCoreEventPublishComplete.Remove(ThrottledRefresh)
     Events.LocalPlayerChanged.Remove(Close)
+    if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Remove then
+        Events.LoadGameViewStateDone.Remove(ForceRefresh)
+    end
+    if LuaEvents then
+        if LuaEvents.PartialScreenHooks_Realize and LuaEvents.PartialScreenHooks_Realize.Remove then
+            LuaEvents.PartialScreenHooks_Realize.Remove(OnPartialScreenHooksRealize)
+        end
+        if LuaEvents.PartialScreenHooks_CloseAllExcept and LuaEvents.PartialScreenHooks_CloseAllExcept.Remove then
+            LuaEvents.PartialScreenHooks_CloseAllExcept.Remove(OnCloseAllPartialScreensExcept)
+        end
+        if LuaEvents.Ai2027_OpenVictories and LuaEvents.Ai2027_OpenVictories.Remove then
+            LuaEvents.Ai2027_OpenVictories.Remove(OnOpenAiVictories)
+        end
+    end
     if A27Autopilot and A27Autopilot.Shutdown then A27Autopilot.Shutdown() end
 end)

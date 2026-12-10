@@ -21,8 +21,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 214740,
-      "sha256": "c15d40c185776372f8a2b15592de4b508370730f8004b89ce7f1bf8607a56e09"
+      "size": 216683,
+      "sha256": "63a5d74585b764387a342ccb8a2748a3666b9fbdc207f25044212e662060a78d"
     },
     {
       "path": "AI2027/ArtDefs/2P4C.artdef",
@@ -146,8 +146,8 @@
     },
     {
       "path": "AI2027/Config/Ai2027_Config.sql",
-      "size": 1208,
-      "sha256": "12d0d60c25b638a4d3aa9f083a2ccb2643b1ee6fe52c5bf27afe8250a8504569"
+      "size": 1959,
+      "sha256": "ab12a2246fdd04ad549bb4d3418386777dbe3f4309f585686f0c83bafcc2a7ee"
     },
     {
       "path": "AI2027/Cyberdyne.dep",
@@ -231,8 +231,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_Icons.sql",
-      "size": 42274,
-      "sha256": "426cf90cff2130a76754b08a43182ec7877e9331faeaf5e97cdd0909b69b2b16"
+      "size": 42863,
+      "sha256": "f06a4706ffc8c965467001edabfbfde7e5debaee59bd631ed2d8e528bc540ce3"
     },
     {
       "path": "AI2027/Data/Ai2027_Logistics.sql",
@@ -688,6 +688,51 @@
       "path": "AI2027/Icons/A27_Symbols_80.dds",
       "size": 3276928,
       "sha256": "e4fcc6a42339a6cf2fe0928811e73bf3f3f54c5d94434136ced0f8a9b917a611"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_128.dds",
+      "size": 524416,
+      "sha256": "e57efec579af08fd4d51e72640c3c70734f35b196c56478da04dedc123290bf3"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_130.dds",
+      "size": 540928,
+      "sha256": "9c7c3d5f1f56f400aa2d74a4fae2b376545b575a645eec3a5baba8aae8a14bb2"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_220.dds",
+      "size": 1548928,
+      "sha256": "4449f9b4e66e59cb983793d5f959f8d673991dcd4bd98cbfbc06d28daacd3169"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_256.dds",
+      "size": 2097280,
+      "sha256": "6f3e4af9396fd6dfd1695f40849d9234ee208ab5e1a23ad2a1cc0825b42b6894"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_32.dds",
+      "size": 32896,
+      "sha256": "cd47f049c1df9fab809faa8131027ee74a5af024e6b1749a567aa87940e7d6cc"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_38.dds",
+      "size": 46336,
+      "sha256": "11032f931e242a03c1d977af94a197e679d422c9bc73a6f204e39ed9e676969d"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_50.dds",
+      "size": 80128,
+      "sha256": "188fbae8ed86491359a8715ac687f3bea6861ea2f9e485b115e719da19ff07c3"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_64.dds",
+      "size": 131200,
+      "sha256": "d6ac1564b38f44eb6c9135dd36446df34255ef89e33f11c9805ab2db1ad36d08"
+    },
+    {
+      "path": "AI2027/Icons/A27_Victories_80.dds",
+      "size": 204928,
+      "sha256": "98f9b33fb007e22df3faf3f32686ad19f69156282e1cb4296e0eec063b3cc117"
     },
     {
       "path": "AI2027/Icons/megabuilding-128.dds",
@@ -9546,8 +9591,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 145860,
-      "sha256": "8fdf0111c73dc79be1573363f45ce6683ee89f5ecd215e698948fc47d180ebff"
+      "size": 150909,
+      "sha256": "13900d6201c912ef3d7257b9cebef46a8e740723c9b4caa86a876df0e68d23b9"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
@@ -9568,6 +9613,11 @@
       "path": "AI2027/Textures/A27_EndGame_ZeroOne.dds",
       "size": 8294528,
       "sha256": "1a5d454c2602dd9e1537a18544441b6e82dcb2b7e8ac08f0130ffb6d42004e54"
+    },
+    {
+      "path": "AI2027/Textures/A27_Hook_Intelligence.dds",
+      "size": 16512,
+      "sha256": "ce2c3c8e0d5b01a47e597d158955812861b6f97893c0eb5f55f3965a579384f9"
     },
     {
       "path": "AI2027/Textures/A27_ZeroOne_Hostile_Portrait.dds",
@@ -9611,13 +9661,13 @@
     },
     {
       "path": "AI2027/UI/Ai2027Panel.lua",
-      "size": 55683,
-      "sha256": "1128c22671e8283f289ecc769fc7e64778204830913e8fdedf60c109f38315d9"
+      "size": 79475,
+      "sha256": "8ce3ddf33867cf799995e893e18b3305f389a0ae058a426e0d65ee2640e0f78b"
     },
     {
       "path": "AI2027/UI/Ai2027Panel.xml",
-      "size": 11081,
-      "sha256": "cf74ed20630d8fe7b65225ac63ea10ee46932ed0fe3964fde5233e62b80d0dc6"
+      "size": 19981,
+      "sha256": "1499fd9ef413dd2cfc2d17743ce7b1b85a0b7cdee14ffcace744ea82caa63c1e"
     },
     {
       "path": "AI2027/UI/Ai2027PatrolPanel.lua",
@@ -9638,6 +9688,11 @@
       "path": "AI2027/UI/Ai2027Planner.lua",
       "size": 7017,
       "sha256": "c7aa0e543d1ed819da6520b236d0c9ffde83b39a9316e6a13b0fc16997eddf5e"
+    },
+    {
+      "path": "AI2027/UI/Ai2027WorldRankings.lua",
+      "size": 11181,
+      "sha256": "3d53f034083a3c50487195630c08d787dd1a3277c92a9c565a2e84aefb0b02d1"
     },
     {
       "path": "AI2027/UI/CivilopediaPage_Ai2027Moments.lua",
