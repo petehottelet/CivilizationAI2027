@@ -740,8 +740,35 @@ local function AnyMetRivalHolding(player)
     return false
 end
 
+-- Native removals may supply only the plot. Each hidden eligibility change
+-- can send another event after synchronization. Recheck that city's inputs
+-- and applied markers before rebuilding the whole player's program.
+local syncedCities = {}
+local function CityStillSynced(playerID, city)
+    if not city or not city.GetOwner or city:GetOwner() ~= playerID then return false end
+    local entries = syncedCities[playerID]
+    local previous = entries and entries[city:GetID()]
+    if not previous or previous.turn ~= Game.GetCurrentGameTurn()
+        or previous.armory ~= HasIntact(city, "BUILDING_ARMORY")
+        or previous.cinema ~= HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)
+        or previous.compute ~= ComputeStockpile(Players[playerID]) then return false end
+    local current = ReadCity(city)
+    for name, value in pairs(current) do
+        if previous.info[name] ~= value then return false end
+    end
+    for name in pairs(previous.info) do
+        if current[name] == nil then return false end
+    end
+    for _, buildingType in ipairs(previous.markers) do
+        if not HasIntact(city, buildingType) then return false end
+    end
+    return true
+end
+
 local function SyncBenefits(player, state, context, autonomy)
     local criticalApplied, optionalApplied = true, true
+    local pending, markers = {}, {}
+    syncedCities[player:GetID()] = nil
     local function ApplyMarker(city, buildingType, desired)
         if not SetBuilding(city, buildingType, desired) then
             if VICTORY_CRITICAL_MARKERS[buildingType] then
@@ -751,6 +778,7 @@ local function SyncBenefits(player, state, context, autonomy)
             end
             return false
         end
+        if desired then markers[#markers + 1] = buildingType end
         return true
     end
     local ending = ReadEnding(player)
@@ -784,6 +812,10 @@ local function SyncBenefits(player, state, context, autonomy)
     for _, entry in ipairs(context.cities) do
         local city, info = entry.object, entry.info
         local key = Core.CityKey(info)
+        markers = {}
+        pending[info.id] = {turn = context.turn, info = info, compute = computeStockpile,
+            markers = markers, armory = HasIntact(city, "BUILDING_ARMORY"),
+            cinema = HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)}
         local lead = Core.SameCity(info, state.lab)
         local projectContext = {
             city = info, turn = context.turn, speed = context.speed,
@@ -799,6 +831,7 @@ local function SyncBenefits(player, state, context, autonomy)
             rivalHolding = rivalHolding,
         }
         local desired = not player:IsHuman() and Strategy.Project(state, ending, autonomy, projectContext) or nil
+        local training = desired and Strategy.TrainingAlongsideAudit(state, ending, projectContext, desired)
         local queuedProject = not player:IsHuman() and CurrentQueuedProjectType(city) or nil
         if GameInfo.Buildings[SPACE_RACE_ENABLED] then
             ApplyMarker(city, SPACE_RACE_ENABLED, spaceRaceEnabled and info.spaceport)
@@ -864,7 +897,8 @@ local function SyncBenefits(player, state, context, autonomy)
                 if ending.sponsor >= 0 and (marker[2] == "PROJECT_A27_TRAIN_SI"
                     or marker[2] == "PROJECT_A27_RECURSIVE_IMPROVEMENT") then allowed = false end
                 if not player:IsHuman() then
-                    allowed = allowed and (desired == marker[2] or queuedProject == marker[2])
+                    allowed = allowed and (desired == marker[2] or queuedProject == marker[2]
+                        or training == marker[2])
                 end
                 ApplyMarker(city, marker[1], allowed)
             end
@@ -990,6 +1024,7 @@ local function SyncBenefits(player, state, context, autonomy)
         end
     end
     player:SetProperty("A27_OPTIONAL_SYNC_WARNING", optionalApplied and "" or "OPTIONAL_MARKER_SKIPPED")
+    if criticalApplied and optionalApplied then syncedCities[player:GetID()] = pending end
     context.runtimeReady = criticalApplied
     return criticalApplied
 end
@@ -1668,7 +1703,8 @@ local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
         local plot = Map.GetPlot(x, y)
         local owner = plot and plot.GetOwner and plot:GetOwner()
         if owner ~= nil and owner >= 0 then
-            OnCityChanged(owner)
+            local city = Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+            if not CityStillSynced(owner, city) then OnCityChanged(owner) end
             return
         end
     end
@@ -1697,6 +1733,11 @@ OnCityChanged = function(playerID, preserveHold)
     local ok, err = pcall(Refresh, playerID, preserveHold == true)
     refreshingCities = false
     if not ok then print("A27_CITY_REFRESH_ERROR: " .. tostring(err)) end
+end
+
+local function OnPowerChanged(playerID, cityID)
+    local city = cityID ~= nil and FindCity(playerID, cityID)
+    if not CityStillSynced(playerID, city) then OnCityChanged(playerID) end
 end
 
 local function OnLoadBulkChanged(playerID)
@@ -2232,7 +2273,7 @@ local function Initialize()
     Events.CityAddedToMap.Add(Compatible(OnLoadBulkChanged))
     Events.CityRemovedFromMap.Add(Compatible(OnCityChanged))
     Events.CityTransfered.Add(Compatible(function() RefreshAll() end))
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(Compatible(OnCityChanged)) end
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(Compatible(OnPowerChanged)) end
     if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(Compatible(OnLoadBulkChanged)) end
     if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(Compatible(OnDistrictChanged)) end
     if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(Compatible(OnDistrictBuildProgressChanged)) end

@@ -107,7 +107,7 @@ local function BestPlayerHold(player)
             end
         end
     end
-    return bestHold, bestReq, bestRoute
+    return math.min(bestHold, bestReq), bestReq, bestRoute
 end
 
 local function PlayerAiScore(player)

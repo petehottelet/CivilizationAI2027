@@ -41,6 +41,7 @@ VALUES
 ('ICON_ATLAS_A27_ILLUSTRATIONS', 80, 'A27_Illustrations_80.dds', 4, 32),
 ('ICON_ATLAS_A27_ILLUSTRATIONS', 95, 'A27_Illustrations_95.dds', 4, 32),
 ('ICON_ATLAS_A27_ILLUSTRATIONS', 128, 'A27_Illustrations_128.dds', 4, 32),
+('ICON_ATLAS_A27_ILLUSTRATIONS', 160, 'A27_Illustrations_160.dds', 4, 32),
 ('ICON_ATLAS_A27_ILLUSTRATIONS', 200, 'A27_Illustrations_200.dds', 4, 32),
 ('ICON_ATLAS_A27_ILLUSTRATIONS', 256, 'A27_Illustrations_256.dds', 4, 32),
 ('ICON_ATLAS_A27_VICTORIES', 32, 'A27_Victories_32.dds', 4, 2),

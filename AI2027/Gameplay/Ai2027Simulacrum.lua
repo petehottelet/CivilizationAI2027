@@ -79,9 +79,12 @@ function S.SyncCity(city)
         end
     end
     local applied = Applied(city)
-    city:SetProperty("A27_VR_HOUSING", applied.housing)
-    city:SetProperty("A27_VR_AMENITIES", applied.amenities)
-    city:SetProperty("A27_VR_READY", ready and 1 or 0)
+    local function publish(key, value)
+        if city:GetProperty(key) ~= value then city:SetProperty(key, value) end
+    end
+    publish("A27_VR_HOUSING", applied.housing)
+    publish("A27_VR_AMENITIES", applied.amenities)
+    publish("A27_VR_READY", ready and 1 or 0)
     return ready
 end
 

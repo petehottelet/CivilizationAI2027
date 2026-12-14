@@ -3,14 +3,16 @@ include("Ai2027Simulacrum")
 local S = A27Simulacrum
 local syncing = false
 
-local function RefreshPlayer(playerID)
+local function RefreshPlayer(playerID, cityID)
     if syncing then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
     local ok = pcall(function()
         local cities = {}
-        for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
+        for _, city in player:GetCities():Members() do
+            if cityID == nil or city:GetID() == cityID then cities[#cities + 1] = city end
+        end
         table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
         for _, city in ipairs(cities) do S.SyncCity(city) end
     end)
@@ -31,27 +33,35 @@ local function IsRelevantBuilding(row)
     return (tonumber(row.Housing) or 0) ~= 0 or (tonumber(row.Entertainment) or 0) ~= 0
 end
 
-local function OnPrerequisiteChanged(playerID, _, buildingIndex)
+local function OnPrerequisiteChanged(playerID, cityID, buildingIndex)
     local row = GameInfo.Buildings[buildingIndex]
     -- Ignore our own markers and unrelated zero-housing/zero-amenity marker churn.
-    if IsRelevantBuilding(row) then RefreshPlayer(playerID) end
+    if IsRelevantBuilding(row) then RefreshPlayer(playerID, cityID) end
 end
 
-local function OnBuildingChanged(_, _, buildingIndex, playerID)
-    OnPrerequisiteChanged(playerID, nil, buildingIndex)
-end
-
-local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
-    if playerID ~= nil then
-        OnPrerequisiteChanged(playerID, nil, buildingIndex)
-        return
-    end
+-- Map events can arrive for every hidden marker on the board. Resolve the
+-- affected city once. BuildingAddedToMap passes progress as its fifth field.
+local function OnMapBuilding(x, y, buildingIndex, playerID)
+    local row = buildingIndex ~= nil and GameInfo.Buildings[buildingIndex]
+    if row and not IsRelevantBuilding(row) then return end
     if x ~= nil and y ~= nil and Map and Map.GetPlot then
         local plot = Map.GetPlot(x, y)
-        local owner = plot and plot.GetOwner and plot:GetOwner()
-        if owner ~= nil and owner >= 0 then RefreshPlayer(owner); return end
+        local city = plot and Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+        if city and city.GetOwner then
+            RefreshPlayer(city:GetOwner(), city:GetID())
+            return
+        end
+        playerID = playerID or (plot and plot.GetOwner and plot:GetOwner())
     end
-    RefreshAll()
+    if playerID and playerID >= 0 then RefreshPlayer(playerID) else RefreshAll() end
+end
+
+local function OnBuildingChanged(_, _, buildingIndex, playerID, cityID)
+    OnPrerequisiteChanged(playerID, cityID, buildingIndex)
+end
+
+local function OnCityEvent(playerID)
+    RefreshPlayer(playerID)
 end
 
 if GameInfo.Buildings[S.BUILDING] then
@@ -59,12 +69,12 @@ if GameInfo.Buildings[S.BUILDING] then
     GameEvents.BuildingConstructed.Add(OnPrerequisiteChanged)
     GameEvents.BuildingPillageStateChanged.Add(OnPrerequisiteChanged)
     Events.BuildingChanged.Add(OnBuildingChanged)
-    Events.BuildingAddedToMap.Add(OnBuildingChanged)
-    Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
-    Events.CityAddedToMap.Add(RefreshPlayer)
-    Events.CityRemovedFromMap.Add(RefreshPlayer)
+    Events.BuildingAddedToMap.Add(OnMapBuilding)
+    Events.BuildingRemovedFromMap.Add(OnMapBuilding)
+    Events.CityAddedToMap.Add(OnCityEvent)
+    Events.CityRemovedFromMap.Add(OnCityEvent)
     Events.CityTransfered.Add(RefreshAll)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(RefreshPlayer) end
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityEvent) end
     -- Luxury distribution, policies and improvements are re-read every turn and on load.
     RefreshAll()
 end

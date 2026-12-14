@@ -180,31 +180,31 @@ local function AllIDs()
     return ids
 end
 
-local function AnyVictoryEnabled()
-    if not Game or not Game.IsVictoryEnabled then return true end
-    for _, v in ipairs({"VICTORY_CONQUEST", "VICTORY_A27_AUTOPIA", "VICTORY_A27_CURSE",
-        "VICTORY_A27_INTELLIGENCE", "VICTORY_TECHNOLOGY", "VICTORY_A27_AWARENESS",
-        "VICTORY_A27_ACCORD", "VICTORY_SCORE"}) do
-        if GameInfo.Victories and GameInfo.Victories[v] and Game.IsVictoryEnabled(v) then
-            return true
-        end
-    end
-    return false
-end
+-- The forecast and the award must agree on which native victory slots exist.
+local ASCENDANT_FALLBACK = {
+    "VICTORY_CONQUEST", "VICTORY_A27_AUTOPIA", "VICTORY_A27_CURSE",
+    "VICTORY_A27_INTELLIGENCE", "VICTORY_TECHNOLOGY", "VICTORY_A27_AWARENESS",
+    "VICTORY_A27_ACCORD", "VICTORY_SCORE", "VICTORY_CULTURE", "VICTORY_RELIGIOUS",
+    "VICTORY_DIPLOMATIC",
+}
+local ASCENDANT_PREFERRED = {
+    ECONOMIC = {"VICTORY_A27_CURSE", "VICTORY_A27_AUTOPIA", "VICTORY_CONQUEST", "VICTORY_SCORE"},
+    SCIENCE = {"VICTORY_A27_INTELLIGENCE", "VICTORY_TECHNOLOGY", "VICTORY_A27_AUTOPIA", "VICTORY_CONQUEST"},
+    FORCE = {"VICTORY_CONQUEST", "VICTORY_A27_AUTOPIA", "VICTORY_A27_INTELLIGENCE", "VICTORY_SCORE"},
+}
 
-local function PickAscendantVictory(vector)
-    local order = vector == "ECONOMIC"
-        and {"VICTORY_A27_CURSE", "VICTORY_A27_AUTOPIA", "VICTORY_CONQUEST", "VICTORY_SCORE"}
-        or vector == "SCIENCE"
-        and {"VICTORY_A27_INTELLIGENCE", "VICTORY_TECHNOLOGY", "VICTORY_A27_AUTOPIA", "VICTORY_CONQUEST"}
-        or {"VICTORY_CONQUEST", "VICTORY_A27_AUTOPIA", "VICTORY_A27_INTELLIGENCE", "VICTORY_SCORE"}
+local function FirstEnabled(order)
     for _, name in ipairs(order) do
         local row = GameInfo.Victories and GameInfo.Victories[name]
         if row and (not Game.IsVictoryEnabled or Game.IsVictoryEnabled(name)) then
             return row
         end
     end
-    return GameInfo.Victories and GameInfo.Victories[M.VICTORY] or nil
+    return nil
+end
+
+local function PickAscendantVictory(vector)
+    return FirstEnabled(ASCENDANT_PREFERRED[vector] or {}) or FirstEnabled(ASCENDANT_FALLBACK)
 end
 
 function R.World(state)
@@ -220,7 +220,7 @@ function R.World(state)
     local world = {turn = turn, speed = Speed(), ids = {}, players = {}, cities = {}, capitals = {},
         capitalOwners = {}, hasAGI = false, originOwned = false, online = false, otherCompute = 0,
         compute = 0, fabrication = 0, science = 0, gold = 0, aluminum = 0, units = 0, archons = 0,
-        target = -1, victoryEnabled = victoryEnabled, anyVictoryEnabled = AnyVictoryEnabled(),
+        target = -1, victoryEnabled = victoryEnabled, anyVictoryEnabled = FirstEnabled(ASCENDANT_FALLBACK) ~= nil,
         hasHuman = false, totalGold = 0, humanCapitalsTotal = 0, humanCapitalsHeld = 0}
     local winner = Game.GetWinningTeam()
     world.finished = winner ~= nil and winner >= 0
@@ -377,6 +377,24 @@ local function Site(state, player, expanding)
     return M.ChooseSite(candidates, expanding, true)
 end
 
+-- The all-player limit includes slots that can accept a leader but cannot
+-- safely found a major capital. A native crash during Create bypasses pcall.
+-- Require a positive major limit, even for a slot reserved by an older save.
+local function MajorSlotLimit(manager)
+    local total = GameDefines and GameDefines.MAX_PLAYERS
+        or manager.GetMaxPlayers and manager:GetMaxPlayers()
+    local limit = GameDefines and GameDefines.MAX_MAJOR_PLAYERS
+    if MapConfiguration and MapConfiguration.GetMaxMajorPlayers then
+        local ok, count = pcall(MapConfiguration.GetMaxMajorPlayers)
+        if ok and type(count) == "number" then
+            limit = limit and math.min(limit, count) or count
+        end
+    end
+    if type(total) ~= "number" or type(limit) ~= "number" or limit < 1
+        or limit ~= math.floor(limit) or limit > total then return 0 end
+    return limit
+end
+
 -- Non-mutating capability probe so SIGNAL is never broadcast if mid-game spawning is unavailable.
 local function CanSpawnActor(state)
     if not WorldBuilder or not WorldBuilder.PlayerManager
@@ -391,11 +409,11 @@ local function CanSpawnActor(state)
         or not manager.GetPlayerConfig then
         return false, "UNAVAILABLE"
     end
-    local maxPlayers = GameDefines and GameDefines.MAX_PLAYERS
-        or manager.GetMaxPlayers and manager:GetMaxPlayers()
+    local maxPlayers = MajorSlotLimit(manager)
     local computerStatus = SlotStatus.SS_COMPUTER or SlotStatus.AI
     local closedStatus = SlotStatus.SS_CLOSED or SlotStatus.CLOSED
-    if not maxPlayers or computerStatus == nil or closedStatus == nil then return false, "UNAVAILABLE" end
+    if computerStatus == nil or closedStatus == nil then return false, "UNAVAILABLE" end
+    if maxPlayers == 0 or (state and state.actor >= maxPlayers) then return false, "NO_SLOT" end
     if state and state.actor >= 0 then
         local okCfg, config = pcall(manager.GetPlayerConfig, manager, state.actor)
         if not okCfg or not R.IsActor(state.actor) or not config or config.IsHuman
@@ -429,11 +447,11 @@ local function PrepareActor(state)
         or not manager.SetPlayerSlotStatus or not manager.InitializePlayer or not SlotStatus then
         return nil, "UNAVAILABLE"
     end
-    local maxPlayers = GameDefines and GameDefines.MAX_PLAYERS
-        or manager.GetMaxPlayers and manager:GetMaxPlayers()
+    local maxPlayers = MajorSlotLimit(manager)
     local computerStatus = SlotStatus.SS_COMPUTER or SlotStatus.AI
     local closedStatus = SlotStatus.SS_CLOSED or SlotStatus.CLOSED
-    if not maxPlayers or computerStatus == nil or closedStatus == nil then return nil, "UNAVAILABLE" end
+    if computerStatus == nil or closedStatus == nil then return nil, "UNAVAILABLE" end
+    if maxPlayers == 0 or (state and state.actor >= maxPlayers) then return nil, "NO_SLOT" end
     local ever = {}
     for _, id in ipairs(PlayerManager.GetWasEverAliveIDs()) do ever[id] = true end
     if state.actor >= 0 then
@@ -789,7 +807,9 @@ local function Tick()
         end
     end
     if state.phase == "DORMANT" and nextState.phase == "SIGNAL" then
-        if CanSpawnActor(nextState) then Broadcast("SIGNAL", nextState) end
+        local ready, reason = CanSpawnActor(nextState)
+        if ready then Broadcast("SIGNAL", nextState)
+        else nextState.status = reason end
     end
     if action == "WARNING" then Broadcast("WARNING", nextState, TargetCivName(nextState.target)) end
     if nextState.phase ~= state.phase and nextState.born >= 0 and nextState.phase ~= "SETTLEMENT" then

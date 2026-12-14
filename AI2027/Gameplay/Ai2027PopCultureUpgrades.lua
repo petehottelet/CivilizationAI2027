@@ -123,6 +123,11 @@ function U.BlockbusterDuration(speed)
     return math.max(2, math.ceil(U.RULES.blockbusterSurgeTurns * mult / 100))
 end
 
+local function SetActive(city, key, active)
+    local value = active and 1 or 0
+    if city:GetProperty(key) ~= value then city:SetProperty(key, value) end
+end
+
 function U.SyncCity(city, currentTurn, hasTourHost, hosts)
     local rawPower = city:GetProperty("A27_POWERED")
     local rawUpgradePower = city:GetProperty("A27_UPGRADE_POWERED")
@@ -132,20 +137,24 @@ function U.SyncCity(city, currentTurn, hasTourHost, hosts)
     local allOk = true
     local activeMap = {}
     for _, spec in ipairs(U.SERVICES) do
-        local isPowered = spec.needsCenter and corePowered or upgradePowered
+        local isPowered = corePowered or (not spec.needsCenter and upgradePowered)
         local online = isPowered and Intact(city, spec.building)
             and (not spec.needsCenter or centerIntact)
             and (not spec.prereq or Intact(city, spec.prereq))
         if not SetMarker(city, spec.service, online) then allOk = false end
         local active = Intact(city, spec.service)
-        city:SetProperty(spec.property, active and 1 or 0)
+        SetActive(city, spec.property, active)
         activeMap[spec.building] = active
     end
-    local hostTable = type(hosts) == "table" and hosts or {}
-    local cinemaTourHost = hostTable.cinema ~= nil and hostTable.cinema or (hasTourHost == true)
-    local sheepTourHost = hostTable.sheep ~= nil and hostTable.sheep or (hasTourHost == true)
-    local juniperoTourHost = hostTable.junipero ~= nil and hostTable.junipero or (hasTourHost == true)
-    local blockbusterTourHost = hostTable.blockbuster ~= nil and hostTable.blockbuster or (hasTourHost == true)
+    -- A prior host for one service must not inherit the cinema vacancy.
+    local function CanHost(key)
+        if type(hosts) == "table" and hosts[key] ~= nil then return hosts[key] end
+        return hasTourHost == true
+    end
+    local cinemaTourHost = CanHost("cinema")
+    local sheepTourHost = CanHost("sheep")
+    local juniperoTourHost = CanHost("junipero")
+    local blockbusterTourHost = CanHost("blockbuster")
     local tourWanted = cinemaTourHost and activeMap[U.SYNTHETIC_CINEMA] == true
     if GameInfo.Buildings[U.SYNTHETIC_CINEMA_TOUR] then
         if not SetMarker(city, U.SYNTHETIC_CINEMA_TOUR, tourWanted) then allOk = false end
@@ -172,7 +181,7 @@ function U.SyncCity(city, currentTurn, hasTourHost, hosts)
             allOk = false
         end
     end
-    city:SetProperty("A27_BLOCKBUSTER_ACTIVE", surgeOnline and 1 or 0)
+    SetActive(city, "A27_BLOCKBUSTER_ACTIVE", surgeOnline)
     activeMap[U.BLOCKBUSTER_SURGE] = surgeOnline
     return allOk, activeMap
 end

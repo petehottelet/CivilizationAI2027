@@ -3,12 +3,13 @@ include("Ai2027DomesticRobots")
 local V = A27DomesticRobots
 local syncing = false
 
-local function RefreshPlayer(playerID)
+local function RefreshPlayer(playerID, onlyCity)
     if syncing then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
     local ok = pcall(function()
+        if onlyCity then V.SyncCity(onlyCity); return end
         local cities = {}
         for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
         table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
@@ -45,7 +46,11 @@ local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
     if x ~= nil and y ~= nil and Map and Map.GetPlot then
         local plot = Map.GetPlot(x, y)
         local owner = plot and plot.GetOwner and plot:GetOwner()
-        if owner ~= nil and owner >= 0 then RefreshPlayer(owner); return end
+        if owner ~= nil and owner >= 0 then
+            local city = Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+            RefreshPlayer(owner, city and city.GetOwner and city:GetOwner() == owner and city or nil)
+            return
+        end
     end
     RefreshAll()
 end
@@ -57,9 +62,10 @@ if GameInfo.Buildings[V.BUILDING] then
     Events.BuildingChanged.Add(OnBuildingChanged)
     Events.BuildingAddedToMap.Add(OnBuildingChanged)
     Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
-    Events.CityAddedToMap.Add(RefreshPlayer)
-    Events.CityRemovedFromMap.Add(RefreshPlayer)
+    local function OnCityChanged(playerID) RefreshPlayer(playerID) end
+    Events.CityAddedToMap.Add(OnCityChanged)
+    Events.CityRemovedFromMap.Add(OnCityChanged)
     Events.CityTransfered.Add(RefreshAll)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(RefreshPlayer) end
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityChanged) end
     RefreshAll()
 end

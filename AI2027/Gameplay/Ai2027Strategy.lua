@@ -42,6 +42,23 @@ end
 local function RoutePossible(route, record, world)
     if not route or not world.enabled[route] then return false end
     if route == "GRACE" and Auto.IsActive(record.autonomy) then return false end
+    if route == "CURSE" then
+        -- A client that is at war with the provider cannot keep a contract.
+        -- Preserve the plan while there are still unknown or peaceful buyers.
+        local teams, teamCount, buyers = {}, 0, 0
+        for _, otherID in ipairs(world.ids) do
+            local other = world.players[otherID]
+            if other and not other.city01 and other.team ~= record.team then
+                if not teams[other.team] then
+                    teams[other.team], teamCount = true, teamCount + 1
+                end
+                if not (record.wars or {})[otherID] and not (other.wars or {})[record.id] then
+                    buyers = buyers + 1
+                end
+            end
+        end
+        if buyers < math.max(1, math.min(E.RULES.clients, teamCount)) then return false end
+    end
     if route == "ACCORD" then
         if record.main.stage >= 4 then return false end
         local sponsor = record.ending and record.ending.sponsor or -1
@@ -54,16 +71,19 @@ end
 local function ScoreRoutes(record, world)
     local ownCompute = E.Compute(record)
     local ownStage = record.main and record.main.stage or 0
-    local totalCompute, maxRivalCompute = 0, 0
+    local totalCompute, maxRivalCompute, teamCompute = 0, 0, {}
     local anyWar, rivals, metPeaceful, metPeacefulLower = false, 0, 0, 0
     for _, otherID in ipairs(world.ids) do
         local other = world.players[otherID]
-        if other and not other.city01 then
+        if other then
             local comp = E.Compute(other)
             totalCompute = totalCompute + comp
             if other.team ~= record.team then
+                teamCompute[other.team] = (teamCompute[other.team] or 0) + comp
+                maxRivalCompute = math.max(maxRivalCompute, teamCompute[other.team])
+            end
+            if other.team ~= record.team and not other.city01 then
                 rivals = rivals + 1
-                if comp > maxRivalCompute then maxRivalCompute = comp end
                 if record.wars and record.wars[otherID] then
                     anyWar = true
                 elseif record.met and record.met[otherID] then
@@ -92,9 +112,12 @@ local function ScoreRoutes(record, world)
     local deficitBonus = (behindLeader and maxRivalCompute > 0)
         and math.min(35, math.floor((maxRivalCompute - ownCompute) * 50 / maxRivalCompute)) or 0
     local scores = {
-        GRACE = trust * 0.55 + control * 0.35 + math.min(6, cities) * 3.5 + (anyWar and -14 or 7),
-        AWARENESS = (leadRatio >= 90 and (leadRatio - 65) * 0.85 or 0)
-            + computeShare * 1.1 + (anyWar and 26 or 12),
+        GRACE = trust * 0.55 + control * 0.35 + math.min(6, cities) * 3.5 + (anyWar and -14 or 3),
+        -- Surplus compute past the actual proof thresholds cannot buy a
+        -- shorter proof. Value control and exposure readiness at that point.
+        AWARENESS = (leadRatio >= 90 and (math.min(leadRatio, E.RULES.leadPercent) - 65) * 0.80 or 0)
+            + math.min(computeShare, E.RULES.computeShare) + (anyWar and 22 or 10)
+            - math.max(0, 80 - control) * 0.35 - math.max(0, exposure - 20) * 0.4,
         CURSE = clientShare * 66 + math.min(45, math.floor(gold / 25)) + (anyWar and -10 or 12),
         ACCORD = (not anyWar and behindLeader)
             and (28 + peaceShare * 30 + deficitBonus)
@@ -108,7 +131,8 @@ end
 
 function S.Choose(record, world)
     local state = Core.Copy(record.ending)
-    if record.autonomy.phase == "CEDED" or (record.autonomy.phase == "ACTIVE" and not state.aiChosen) then
+    if world.enabled.CAGE and (record.autonomy.phase == "CEDED"
+        or (record.autonomy.phase == "ACTIVE" and not state.aiChosen)) then
         state.route, state.aiChosen = "CAGE", true
         return state
     end
@@ -264,6 +288,25 @@ local PROJECT_COMPUTE = {
     PROJECT_A27_UNIVERSAL_BASIC_COMPUTE = 20,
 }
 
+-- A routine audit can remain available while the native AI weighs the next
+-- milestone. Waiting for an audit alone can strand supervised labs at 60 Control.
+local NEXT_TRAINING = {
+    [1] = "PROJECT_A27_TRAIN_AGENTIC", [2] = "PROJECT_A27_TRAIN_AGI",
+    [3] = "PROJECT_A27_TRAIN_SI",
+}
+function S.TrainingAlongsideAudit(main, state, context, desired)
+    if desired ~= "PROJECT_A27_AUDIT" or main.crisis ~= "NONE" or main.exposure > 20 then return nil end
+    local project = NEXT_TRAINING[main.stage]
+    if not project or not Core.SameCity(context.city, main.lab) then return nil end
+    if main.stage == 3 and (state.route == "ACCORD" or state.sponsor >= 0) then return nil end
+    if context.compute ~= nil and context.compute < PROJECT_COMPUTE[project] then return nil end
+    local step = Core.TRAINING[main.stage + 1]
+    if main.control + step.control < Core.LIMITS.warningControl
+        or main.exposure + step.exposure >= Core.LIMITS.warningExposure then return nil end
+    if Core.CanProject(main, project, context) then return project end
+    return nil
+end
+
 function S.Project(main, state, autonomy, context)
     local city, lead, route = context.city, Core.SameCity(context.city, main.lab), state.route
     local function Available(project)
@@ -280,9 +323,15 @@ function S.Project(main, state, autonomy, context)
     local function Want(name) candidates[#candidates + 1] = "PROJECT_A27_" .. name end
     if main.crisis ~= "NONE" and autonomy.phase ~= "CEDED" then Want("CONTAINMENT") end
     if main.labMissing and city.center and city.powered then Want("RELOCATE_LAB") end
-    -- Avoid trapping an active Velvet Cage AI in Audit loops before ceding control.
+    -- Supervised recovery stops at 60. Once SI is trained, do not keep
+    -- the Exchange or a safe autonomy grant behind a higher Grace target.
+    local target = route == "AWARENESS" and 85 or 78
+    if main.stage >= Core.STAGES.SI then
+        if route == "CURSE" then target = 60
+        elseif route == "CAGE" then target = Core.LIMITS.warningControl + Auto.RULES.grantControl end
+    end
     if lead and autonomy.phase ~= "CEDED" and not (route == "CAGE" and Auto.IsActive(autonomy))
-        and (main.control < (route == "AWARENESS" and 85 or 78) or main.exposure > 20) then
+        and (main.control < target or main.exposure > 20) then
         Want("AUDIT")
     end
     if route ~= "CAGE" and Auto.IsActive(autonomy) then Want("SHUTDOWN") end
@@ -317,9 +366,17 @@ function S.Project(main, state, autonomy, context)
             or (route == "AWARENESS" and main.exposure <= 20 - E.RULES.relayExposure)
             or ((route == "CURSE" or route == "ACCORD" or route == "CAGE")
                 and main.exposure < Core.LIMITS.warningExposure - E.RULES.relayExposure)
-        if activeHold and exposureRoom then Want("ORBITAL_PROOF_RELAY") end
+        if activeHold and exposureRoom and (route ~= "ACCORD" or state.secretariat) then
+            local base = E.RULES.hold
+            if route == "GRACE" then base = Core.LIMITS.hold
+            elseif route == "CAGE" then base = Auto.RULES.autopiaHold
+            elseif route == "ACCORD" and state.metrics.machineMember then base = E.RULES.machineHold end
+            if E.RequiredHold(base, state.relays + 1, context.speed)
+                < E.RequiredHold(base, state.relays, context.speed) then
+                Want("ORBITAL_PROOF_RELAY")
+            end
+        end
         if context.rivalHolding and state.sponsor < 0 then
-            if exposureRoom and activeHold then Want("ORBITAL_PROOF_RELAY") end
             Want("FAB_FRONTIER")
             Want("RECURSIVE_IMPROVEMENT")
         end

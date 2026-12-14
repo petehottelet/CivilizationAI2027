@@ -23,6 +23,8 @@ local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
 local busy = false
 
 local function IsModeEnabled()
+    if GameConfiguration and GameConfiguration.IsAnyMultiplayer
+        and GameConfiguration.IsAnyMultiplayer() then return false end
     if Game and Game.GetProperty and Game:GetProperty(M.ACTIVE_PROPERTY) == 1 then
         return true
     end
@@ -239,7 +241,13 @@ local function ExpandBorders(city, playerID, maxRing)
     end
 end
 
-local function FindDistrictPlot(city, playerID, needWater)
+local function OpenPlot(plot)
+    return not plot:IsImpassable() and not plot:IsNaturalWonder()
+        and (not plot.IsCity or not plot:IsCity())
+        and (not plot.GetDistrictType or plot:GetDistrictType() < 0)
+end
+
+local function FindDistrictPlot(city, playerID, needWater, attempted)
     if not Map or not Map.GetPlot then return nil end
     local cx, cy = city:GetX(), city:GetY()
     local best, bestDist = nil, math.huge
@@ -250,9 +258,7 @@ local function FindDistrictPlot(city, playerID, needWater)
                 local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
                 local waterMatch = needWater and plot:IsWater() or (not needWater and not plot:IsWater())
                 if dist >= 1 and dist <= 2 and waterMatch
-                    and not plot:IsImpassable() and not plot:IsNaturalWonder()
-                    and (not plot.IsCity or not plot:IsCity())
-                    and (not plot.GetDistrictType or plot:GetDistrictType() < 0)
+                    and OpenPlot(plot) and not attempted[plot:GetIndex()]
                     and (plot:GetOwner() == playerID or plot:GetOwner() < 0) then
                     if dist < bestDist then
                         best, bestDist = plot, dist
@@ -301,22 +307,28 @@ local function PlaceDistrict(city, playerID, districtType, needWater)
     local row = GameInfo and GameInfo.Districts and GameInfo.Districts[resolvedType]
     if not row then return false end
     if HasDistrict(city, resolvedType) then return true end
-    local plot = FindDistrictPlot(city, playerID, needWater)
-    if not plot then return false end
-    if plot:GetOwner() < 0 then ClaimPlot(plot, playerID, city:GetID()) end
-    if WorldBuilder and WorldBuilder.CityManager then
-        local okMgr, mgr = pcall(WorldBuilder.CityManager)
-        if okMgr and mgr and mgr.CreateDistrict then
-            pcall(mgr.CreateDistrict, mgr, city, row.Index, 100, plot)
+    -- A legal city site does not guarantee that the first nearby hex accepts
+    -- this district. Try distinct legal tiles, never a rival's land.
+    local attempted = {}
+    while true do
+        local plot = FindDistrictPlot(city, playerID, needWater, attempted)
+        if not plot then return false end
+        attempted[plot:GetIndex()] = true
+        if plot:GetOwner() == playerID or ClaimPlot(plot, playerID, city:GetID()) then
+            if WorldBuilder and WorldBuilder.CityManager then
+                local okMgr, mgr = pcall(WorldBuilder.CityManager)
+                if okMgr and mgr and mgr.CreateDistrict then
+                    pcall(mgr.CreateDistrict, mgr, city, row.Index, 100, plot)
+                end
+            end
+            if HasDistrict(city, resolvedType) then return true end
+            local queue = city:GetBuildQueue()
+            if queue and queue.CreateDistrict then
+                pcall(queue.CreateDistrict, queue, row.Index, plot:GetIndex())
+            end
+            if HasDistrict(city, resolvedType) then return true end
         end
     end
-    if not HasDistrict(city, resolvedType) then
-        local queue = city:GetBuildQueue()
-        if queue and queue.CreateDistrict then
-            pcall(queue.CreateDistrict, queue, row.Index, plot:GetIndex())
-        end
-    end
-    return HasDistrict(city, resolvedType)
 end
 
 local function ResourceImprovement(plot)
@@ -388,14 +400,25 @@ local function ImproveTerritory(city, playerID)
     end
 end
 
-local function AllCitiesOnMap()
+local function AllCitiesOnMap(excludeStart)
     local list = {}
     local ids = PlayerManager.GetAliveIDs and PlayerManager.GetAliveIDs() or PlayerManager.GetAliveMajorIDs()
     for _, id in ipairs(ids) do
         local p = Players[id]
         if p then
-            for _, city in ipairs(Cities(p)) do
+            local cities = Cities(p)
+            for _, city in ipairs(cities) do
                 list[#list + 1] = {id = city:GetID(), x = city:GetX(), y = city:GetY(), owner = id}
+            end
+            -- Protect unfounded starts while the first capitals are being placed.
+            local settler = GameInfo.Units.UNIT_SETTLER
+            if id ~= excludeStart and #cities == 0 and settler then
+                for _, unit in ipairs(Units(p)) do
+                    if unit:GetType() == settler.Index then
+                        list[#list + 1] = {x = unit:GetX(), y = unit:GetY(), owner = id}
+                        break
+                    end
+                end
             end
         end
     end
@@ -425,8 +448,7 @@ local function GatherPlotMetrics(plot, occupied, originX, originY, originArea)
             if neighbor then
                 local nd = Map.GetPlotDistance(x, y, neighbor:GetX(), neighbor:GetY())
                 if nd >= 1 and nd <= 2 then
-                    if not neighbor:IsWater() and not neighbor:IsImpassable()
-                        and not neighbor:IsNaturalWonder() then
+                    if not neighbor:IsWater() and neighbor:GetOwner() < 0 and OpenPlot(neighbor) then
                         buildable = buildable + 1
                     end
                     if nd == 1 then
@@ -511,8 +533,7 @@ local function FindBarrenCity01Plot(player, occupied)
     local plotCount = Map.GetPlotCount()
     for index = 0, plotCount - 1 do
         local plot = Map.GetPlotByIndex(index)
-        if plot and plot:GetOwner() < 0 and not plot:IsWater() and not plot:IsImpassable()
-            and not plot:IsNaturalWonder() then
+        if plot and plot:GetOwner() < 0 and not plot:IsWater() and OpenPlot(plot) then
             local metrics = GatherPlotMetrics(plot, occupied)
             if metrics then
                 metrics.legal = CheckFoundLegal(player, metrics.x, metrics.y)
@@ -627,12 +648,14 @@ local function BootstrapRivals(humanID)
     local targetCities = M.TargetRivalCities(Map.GetPlotCount(), #rivals + 1)
     local occupied = AllCitiesOnMap()
 
+    local established = 0
     for rank, id in ipairs(rivals) do
         local player = Players[id]
         GrantTechs(player, M.RIVAL_TECHS)
         GrantCivics(player, M.LATE_CIVICS)
         local capital = EnsureInitialCity(player)
         if capital then
+            established = established + 1
             occupied[#occupied + 1] = {id = capital:GetID(), x = capital:GetX(), y = capital:GetY(), owner = id}
             while #Cities(player) < targetCities do
                 local site = FindRivalExpansionPlot(player, capital, occupied)
@@ -666,7 +689,7 @@ local function BootstrapRivals(humanID)
             SyncStageMarkers(player, stage)
         end
     end
-    return #rivals
+    return established
 end
 
 local function MinorPlayerIDs()
@@ -724,13 +747,17 @@ local function BootstrapCityStates()
 end
 
 local function PickHumanPlayer()
+    local humanID
     local majorIDs = PlayerManager.GetAliveMajorIDs()
     table.sort(majorIDs)
     for _, id in ipairs(majorIDs) do
         local p = Players[id]
-        if p and p:IsAlive() and p:IsHuman() then return id end
+        if p and p:IsAlive() and p:IsHuman() then
+            if humanID ~= nil then return nil end
+            humanID = id
+        end
     end
-    return nil
+    return humanID
 end
 
 local function RevealAround(playerID, x, y, radius)
@@ -771,12 +798,12 @@ end
 
 local function CityPowered(city)
     if not city then return false end
-    local raw1 = city:GetProperty("A27_POWERED")
-    local raw2 = city:GetProperty("A27_CITY01_POWERED")
-    if (tonumber(raw1) or 0) > 0 or (tonumber(raw2) or 0) > 0 then return true end
-    if raw1 ~= nil or raw2 ~= nil then return false end
-    -- Pre-recalc fallback before native power modifiers evaluate on the founding turn.
-    return Intact(city, NODE) and (Intact(city, REACTOR) or Intact(city, MODE_CORE))
+    -- Properties disappear when a reversible power requirement fails.
+    -- Never interpret an absent modifier as free power on later turns.
+    local grid = city:GetProperty("A27_AWAKENING_POWERED")
+    local center = city:GetProperty("A27_POWERED")
+    local node = city:GetProperty("A27_CITY01_POWERED")
+    return (tonumber(grid) or 0) > 0 or (tonumber(center) or 0) > 0 or (tonumber(node) or 0) > 0
 end
 
 local function BootstrapCity01(humanID)
@@ -788,14 +815,34 @@ local function BootstrapCity01(humanID)
     local oldUnits = Units(player)
     local oldCities = Cities(player)
 
-    local occupied = AllCitiesOnMap()
+    local occupied = AllCitiesOnMap(humanID)
     local site = FindBarrenCity01Plot(player, occupied)
-    if not site then return nil end
+    if not site then return nil, "NO_SITE" end
 
     local city = player:GetCities():Create(site.x, site.y)
-    if not city then return nil end
+    if not city then return nil, "CREATE_FAILED" end
+    if city:GetX() ~= site.x or city:GetY() ~= site.y or city:GetOwner() ~= humanID then
+        return nil, "WRONG_ORIGIN"
+    end
+    city:SetName("City 01")
+    if city:GetPopulation() < M.RULES.city01Population then
+        city:ChangePopulation(M.RULES.city01Population - city:GetPopulation())
+    end
+    ExpandBorders(city, humanID, 1)
 
-    -- Safe cleanup of the default starting position now that City 01 exists.
+    GrantTechs(player, M.CITY01_TECHS)
+    GrantCivics(player, M.LATE_CIVICS)
+    if not SetBuilding(city, NODE, true) or not SetBuilding(city, REACTOR, true)
+        or not SetBuilding(city, MODE_CORE, true)
+        or not PlaceDistrict(city, humanID, DATACENTER_DISTRICT, false)
+        or not SetBuilding(city, COMPUTE_CENTER, true) then
+        return nil, "LAB_UNAVAILABLE"
+    end
+    city:SetProperty("A27_AWAKENING_ORIGIN", 1)
+    SetBuilding(city, "BUILDING_WALLS", true)
+    SetBuilding(city, "BUILDING_CASTLE", true)
+
+    -- Keep the player's original assets until the new lab actually exists.
     for _, unit in ipairs(oldUnits) do KillUnit(unit) end
     if CityManager and CityManager.DestroyCity then
         for _, oldCity in ipairs(oldCities) do
@@ -804,24 +851,6 @@ local function BootstrapCity01(humanID)
             end
         end
     end
-
-    city:SetName("City 01")
-    if city:GetPopulation() < M.RULES.city01Population then
-        city:ChangePopulation(M.RULES.city01Population - city:GetPopulation())
-    end
-    ExpandBorders(city, humanID, 1)
-
-    SetBuilding(city, NODE, true)
-    SetBuilding(city, REACTOR, true)
-    SetBuilding(city, MODE_CORE, true)
-    SetBuilding(city, "BUILDING_WALLS", true)
-    SetBuilding(city, "BUILDING_CASTLE", true)
-    if PlaceDistrict(city, humanID, DATACENTER_DISTRICT, false) then
-        SetBuilding(city, COMPUTE_CENTER, true)
-    end
-
-    GrantTechs(player, M.CITY01_TECHS)
-    GrantCivics(player, M.LATE_CIVICS)
 
     if player.GetTreasury and player:GetTreasury() then
         player:GetTreasury():ChangeGoldBalance(M.RULES.city01Gold)
@@ -860,6 +889,7 @@ function R.Bootstrap()
         if Game and Game.SetProperty then Game:SetProperty(M.ACTIVE_PROPERTY, 1) end
         return false
     end
+    if state.status ~= "PENDING" then return false end
     local humanID = PickHumanPlayer()
     if humanID == nil then return false end
     -- Defer bootstrap if starting units/cities have not finished spawning yet.
@@ -868,22 +898,77 @@ function R.Bootstrap()
         return false
     end
 
+    -- Persist the attempt before any world mutation. A rejected map, an
+    -- interrupted load or a nested callback must never replay grants.
     busy = true
-    if Game and Game.SetProperty then Game:SetProperty(M.ACTIVE_PROPERTY, 1) end
-    local rivalCount = BootstrapRivals(humanID)
-    local cityStateCount = BootstrapCityStates()
-    local origin = BootstrapCity01(humanID)
-    if not origin then
+    state.status = "STARTING"
+    Save(state)
+    local ok, nextState, recorded, reason = pcall(function()
+        local origin, failureReason = BootstrapCity01(humanID)
+        if not origin then return nil, false, failureReason end
+        local rivalCount = BootstrapRivals(humanID)
+        local cityStateCount = BootstrapCityStates()
+        return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount)
+    end)
+    if not ok or not recorded or not nextState then
+        state.status = "FAILED"
+        Save(state)
+        Game:SetProperty("A27_CITY01_MODE_ERROR", ok and reason or "START_FAILED")
+        Notify(humanID, "FAILED")
         busy = false
         return false
     end
-    local nextState, recorded = M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount)
-    if recorded and nextState then
-        Save(nextState)
-        Notify(humanID, "AWAKENED", origin.x, origin.y)
-    end
+    local origin = nextState.origin
+    Save(nextState)
+    Game:SetProperty(M.ACTIVE_PROPERTY, 1)
+    Notify(humanID, "AWAKENED", origin.x, origin.y)
     busy = false
     return recorded == true
+end
+
+-- A transfer can assign a new owner-local city ID. Require both location
+-- and provenance before rebinding. Never move a deliberately reassigned lab.
+local function FindOrigin(player, state, core)
+    local saved = state.origin
+    local city = player:GetCities():FindID(saved.id)
+    if city and city:GetOwner() == state.playerID and M.Key(Info(city)) == M.Key(saved) then
+        if city:GetProperty("A27_AWAKENING_ORIGIN") ~= 1 then
+            city:SetProperty("A27_AWAKENING_ORIGIN", 1)
+        end
+        return city
+    end
+    for _, candidate in ipairs(Cities(player)) do
+        if candidate:GetOwner() == state.playerID and M.Key(Info(candidate)) == M.Key(saved)
+            and (candidate:GetProperty("A27_AWAKENING_ORIGIN") == 1
+                or (candidate.GetOriginalOwner and candidate:GetOriginalOwner() == state.playerID
+                    and Intact(candidate, MODE_CORE))) then
+            state.origin = Info(candidate)
+            candidate:SetProperty("A27_AWAKENING_ORIGIN", 1)
+            if core.lab and Core.SameCity(core.lab, saved) then
+                core.lab = Info(candidate)
+                player:SetProperty(Core.PROPERTY, core)
+            end
+            Save(state)
+            return candidate
+        end
+    end
+    return nil
+end
+
+-- A captured marker cannot grant another civilization Archon production.
+-- Run on reload and ownership changes, not on each power event.
+local function ClearTransferredFoundries()
+    if busy or not IsModeEnabled() then return end
+    local state = Saved()
+    if not state or not state.bootstrapped then return end
+    local ids = PlayerManager.GetAliveIDs and PlayerManager.GetAliveIDs() or PlayerManager.GetAliveMajorIDs()
+    for _, id in ipairs(ids) do
+        if id ~= state.playerID then
+            for _, city in ipairs(Cities(Players[id])) do
+                SetBuilding(city, WAR_FOUNDRY, false)
+            end
+        end
+    end
 end
 
 function R.Reconcile()
@@ -901,19 +986,19 @@ function R.Reconcile()
     if not coreState then return end
 
     busy = true
-    local originCity = state.origin and player:GetCities():FindID(state.origin.id)
-    local originOwned = originCity ~= nil and M.Key(Info(originCity)) == M.Key(state.origin)
+    local originCity = FindOrigin(player, state, coreState)
+    local originOwned = originCity ~= nil
     if originOwned then
         EnsureIfMissing(originCity, NODE)
         EnsureIfMissing(originCity, REACTOR)
         EnsureIfMissing(originCity, MODE_CORE)
     end
-    local originPowered = originOwned and CityPowered(originCity)
+    local originPowered = originOwned and Intact(originCity, NODE) and Intact(originCity, REACTOR)
+        and Intact(originCity, MODE_CORE) and CityPowered(originCity)
     local foundryUnlocked = false
     for _, city in ipairs(Cities(player)) do
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
-        SetBuilding(city, WAR_FOUNDRY, allowed)
-        if allowed then foundryUnlocked = true end
+        if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
     end
     if foundryUnlocked and not state.siNotified then
         state.siNotified = true
@@ -931,12 +1016,16 @@ local function Initialize()
     if Events then
         if Events.CityProjectCompleted then Events.CityProjectCompleted.Add(R.Reconcile) end
         if Events.CityAddedToMap then Events.CityAddedToMap.Add(R.Reconcile) end
-        if Events.CityTransfered then Events.CityTransfered.Add(R.Reconcile) end
+        if Events.CityTransfered then
+            Events.CityTransfered.Add(ClearTransferredFoundries)
+            Events.CityTransfered.Add(R.Reconcile)
+        end
         if Events.CityPowerChanged then Events.CityPowerChanged.Add(R.Reconcile) end
     end
     if GameEvents and GameEvents.BuildingPillageStateChanged then
         GameEvents.BuildingPillageStateChanged.Add(R.Reconcile)
     end
+    ClearTransferredFoundries()
     R.Reconcile()
 end
 

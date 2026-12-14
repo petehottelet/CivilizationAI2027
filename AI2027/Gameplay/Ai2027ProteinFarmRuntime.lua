@@ -84,6 +84,11 @@ local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
         local plot = Map.GetPlot(x, y)
         local owner = plot and plot.GetOwner and plot:GetOwner()
         if owner ~= nil and owner >= 0 then
+            local city = Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+            if city and city.GetOwner and city:GetOwner() == owner then
+                RefreshCity(owner, city:GetID())
+                return
+            end
             RefreshPlayer(owner)
             return
         end

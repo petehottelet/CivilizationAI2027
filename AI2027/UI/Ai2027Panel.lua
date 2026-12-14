@@ -47,6 +47,10 @@ local function Property(player, name, fallback)
     if value == nil then return fallback end
     -- The native property bridge reads an empty string back as numeric zero.
     if type(fallback) == "string" and value == 0 then return fallback end
+    if name == "HOLD" or name == "AUT_HOLD" then
+        local required = player:GetProperty("A27_" .. name .. "_REQUIRED")
+        return math.min(tonumber(value) or 0, math.max(1, tonumber(required) or 10))
+    end
     return value
 end
 
@@ -204,7 +208,7 @@ local function RivalEndingText(player)
             local req = route == "ACCORD" and (metrics.accordHold or A27Endings.RULES.hold)
                 or (metrics.holdRequired or A27Endings.RULES.hold)
             local label = Lookup("LOC_" .. A27Endings.VICTORIES[route] .. "_NAME")
-            parts[#parts + 1] = Text("RIVAL_ENDING_SUFFIX", label, hold, req)
+            parts[#parts + 1] = Text("RIVAL_ENDING_SUFFIX", label, math.min(hold, req), req)
         end
     end
     return table.concat(parts, "")
@@ -230,6 +234,7 @@ end
 
 local shuttingDown = false
 local selectedEnding, selectedPartner = 1, nil
+local showMetrics = false
 local pinnedEnding, activeThreatPlot = nil, nil
 local surrenderArmed, cedeArmed = false, false
 local activeTab, referenceExpanded = "ENDINGS", false
@@ -271,12 +276,19 @@ local function SetCardBar(barControl, pct, r, g, b)
 end
 
 local function ChecklistRow(met, text)
-    return (met and "[ICON_CheckmarkBlue] " or "[ICON_Bolt]") .. text
+    return (met and "[ICON_CheckmarkBlue] " or "[ICON_Bolt] ") .. text
+end
+
+local function ProofProgress(hold, required)
+    return math.min(100, 60 + math.floor(40 * hold / math.max(1, required)))
 end
 
 local function RouteProgress(player, state, route, speed)
     local stage = Property(player, "STAGE", 0)
+    local phase = Property(player, "AUT_PHASE", "NONE")
     local labReady = Property(player, "LAB_ACTIVE", 0) == 1 and Property(player, "LAB_POWERED", 0) == 1
+        and Property(player, "CRISIS", "NONE") == "NONE" and Property(player, "RUNTIME_ERROR", "") == ""
+        and E.HumanLed({autonomy = {phase = phase}})
     local control = Property(player, "CONTROL", 65)
     local trust = Property(player, "TRUST", 40)
     local exposure = Property(player, "EXPOSURE", 0)
@@ -285,26 +297,31 @@ local function RouteProgress(player, state, route, speed)
     local checks, hold, required = {}, 0, 10
     if route == "GRACE" then
         local coverage = Property(player, "COVERAGE", 0)
+        local cities = Property(player, "DEPLOYED_CITIES", 0)
+        local needed = math.max(1, Property(player, "REQUIRED_CITIES", Core.LIMITS.cities))
         local charter = Property(player, "CHARTER", 0) == 1
         hold = Property(player, "HOLD", 0)
         required = math.max(1, Property(player, "HOLD_REQUIRED", 10))
         checks = {
             {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
             {labReady, Text("CHECK_LAB_POWERED")},
-            {coverage >= 60, Text("CHECK_GRACE_COVERAGE", coverage)},
-            {charter and control >= 75 and trust >= 70, Text("CHECK_GRACE_CHARTER")},
-            {hold >= required, Text("CHECK_HOLD", hold, required)},
+            {coverage >= Core.LIMITS.coverage and cities >= needed,
+                Text("CHECK_GRACE_COVERAGE", coverage, cities, needed)},
+            {charter, Text("CHECK_GRACE_CHARTER")},
+            {control >= Core.LIMITS.control and trust >= Core.LIMITS.trust and exposure <= Core.LIMITS.exposure,
+                Text("CHECK_GRACE_METERS")},
         }
     elseif route == "CAGE" then
-        local phase = Property(player, "AUT_PHASE", "NONE")
+        local network = player:GetProperty("A27_AUTONOMY_V1")
         local share = Property(player, "AUT_SHARE", 0)
         hold = Property(player, "AUT_HOLD", 0)
         required = math.max(1, Property(player, "AUT_HOLD_REQUIRED", 10))
         checks = {
-            {phase == "CEDED", Text("CHECK_CAGE_AUTONOMY")},
+            {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
+            {phase == "CEDED" and Property(player, "AUT_TIER", 0) >= 3, Text("CHECK_CAGE_AUTONOMY")},
+            {type(network) == "table" and network.origin ~= nil and not network.wasOffline
+                and Property(player, "CRISIS", "NONE") ~= "BREACH", Text("CHECK_CAGE_ORIGIN")},
             {share >= 30, Text("CHECK_CAGE_SHARE", share)},
-            {labReady, Text("CHECK_LAB_POWERED")},
-            {hold >= required, Text("CHECK_HOLD", hold, required)},
         }
     elseif route == "AWARENESS" then
         local sites = m.secureCities or 0
@@ -314,9 +331,11 @@ local function RouteProgress(player, state, route, speed)
         checks = {
             {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
             {state and state.mandate == true, Text("CHECK_AWARENESS_MANDATE")},
-            {control >= 80 and exposure <= 15, Text("CHECK_AWARENESS_SECURITY", control, exposure)},
-            {sites >= 3 and share >= 40, Text("CHECK_AWARENESS_SITES", sites, share)},
-            {hold >= required, Text("CHECK_HOLD", hold, required)},
+            {labReady, Text("CHECK_LAB_POWERED")},
+            {control >= 80 and exposure <= 20, Text("CHECK_AWARENESS_SECURITY", control, exposure)},
+            {sites >= E.RULES.secureCities and share >= E.RULES.computeShare,
+                Text("CHECK_AWARENESS_SITES", sites, share)},
+            {(m.lead or 0) >= E.RULES.leadPercent, Text("CHECK_AWARENESS_LEAD")},
         }
     elseif route == "CURSE" then
         local clients = m.clients or 0
@@ -327,24 +346,36 @@ local function RouteProgress(player, state, route, speed)
         checks = {
             {stage >= Stage.SI, Text("CHECK_STAGE_SI")},
             {state and state.exchange == true, Text("CHECK_CURSE_EXCHANGE")},
-            {clients >= clientsReq and clientShare >= 40, Text("CHECK_CURSE_CLIENTS", clients, clientsReq, clientShare)},
-            {hold >= required, Text("CHECK_HOLD", hold, required)},
+            {labReady, Text("CHECK_LAB_POWERED")},
+            {stage >= Stage.AI and control >= 60, Text("CHECK_CURSE_CONTROL")},
+            {clientsReq > 0 and clients >= clientsReq and clientShare >= E.RULES.clientShare,
+                Text("CHECK_CURSE_CLIENTS", clients, clientsReq, clientShare)},
         }
     else
         local teams = m.coalitionTeams or 0
         local membersReq = m.membersRequired or 3
         local accordShare = m.accordShare or 0
         local research = m.research or 0
+        local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
+        local window = E.InspectionTurns({verifiedSilicon = Property(player, "TERAFAB_VERIFIED", 0) == 1})
         hold = state and state.holds and (tonumber(state.holds.ACCORD) or 0) or 0
         required = math.max(1, m.accordHold or E.RequiredHold(E.RULES.hold, state and state.relays or 0, speed))
         checks = {
-            {stage >= AGI_STAGE, Text("CHECK_STAGE_AGI")},
-            {state and ((state.secretariat == true) or ((state.sponsor or -1) >= 0)), Text("CHECK_ACCORD_MEMBER")},
-            {teams >= membersReq and accordShare >= 60, Text("CHECK_ACCORD_COALITION", teams, membersReq, accordShare)},
-            {research >= 6, Text("CHECK_ACCORD_RESEARCH", research)},
-            {hold >= required, Text("CHECK_HOLD", hold, required)},
+            {stage == AGI_STAGE, Text("CHECK_STAGE_AGI")},
+            {state and state.secretariat and state.sponsor == player:GetID(), Text("CHECK_ACCORD_MEMBER")},
+            {labReady, Text("CHECK_LAB_POWERED")},
+            {control >= 70 and trust >= 60, Text("CHECK_ACCORD_METERS")},
+            {state and state.inspected >= 0 and turn - state.inspected <= E.Scale(window, speed),
+                Text("CHECK_ACCORD_INSPECTION")},
+            {teams >= membersReq and accordShare >= E.RULES.accordShare,
+                Text("CHECK_ACCORD_COALITION", teams, membersReq, accordShare)},
+            {research >= E.RULES.research, Text("CHECK_ACCORD_RESEARCH", research)},
         }
     end
+    -- One More Turn can continue accumulating proof after victory. Keep
+    -- the saved count for the rules and bound every displayed fraction.
+    hold = math.min(hold, required)
+    checks[#checks + 1] = {hold >= required, Text("CHECK_HOLD", hold, required)}
     local preCount = math.max(1, #checks - 1)
     local preMet = 0
     local lines = {}
@@ -354,7 +385,7 @@ local function RouteProgress(player, state, route, speed)
     end
     local pct
     if hold > 0 then
-        pct = math.min(100, math.floor(60 + (hold / required) * 40))
+        pct = ProofProgress(hold, required)
     else
         pct = math.floor((preMet / preCount) * 60)
     end
@@ -418,6 +449,9 @@ local TAB_BUTTONS = {
     RACE = "TabRaceButton",
 }
 
+-- The native ledge has 448 px between the ribbon edge and the close button.
+local TAB_WIDTHS = {ENDINGS = 102, OVERVIEW = 94, NETWORK = 94, CITY01 = 76, RACE = 74}
+
 local function ApplyTabVisibility(city01Visible)
     if activeTab == "CITY01" and not city01Visible then activeTab = "ENDINGS" end
     if Controls.TabCity01Button and Controls.TabCity01Button.SetHide then
@@ -428,7 +462,12 @@ local function ApplyTabVisibility(city01Visible)
         if panel and panel.SetHide then panel:SetHide(activeTab ~= key) end
         local btn = Controls[TAB_BUTTONS[key]]
         if btn and btn.SetDisabled then btn:SetDisabled(activeTab == key) end
+        if btn and btn.SetSizeX then
+            btn:SetSizeX(TAB_WIDTHS[key] + (city01Visible and 0 or 19))
+        end
+        Controls[panelName .. "Selected"]:SetHide(activeTab ~= key)
     end
+    Controls.TabBar:CalculateSize()
     if Controls.ReferenceSection and Controls.ReferenceSection.SetHide then
         Controls.ReferenceSection:SetHide(not referenceExpanded)
     end
@@ -440,7 +479,7 @@ end
 local function SetBarVisual(barControl, value, r, g, b)
     if not barControl then return end
     local clamped = math.max(0, math.min(100, tonumber(value) or 0))
-    if barControl.SetSizeX then barControl:SetSizeX(math.floor(clamped * 234 / 100)) end
+    if barControl.SetSizeX then barControl:SetSizeX(math.floor(clamped * 148 / 100)) end
     if barControl.SetColor and UI and UI.GetColorValue then
         barControl:SetColor(UI.GetColorValue(r, g, b, 1))
     end
@@ -531,6 +570,9 @@ local function CollectActiveHolds(localID, localPlayer, speed)
                 remaining = math.max(0, req - machine.hold)}
         end
     end
+    for i = #holds, 1, -1 do
+        if holds[i].remaining <= 0 then table.remove(holds, i) end
+    end
     table.sort(holds, function(a, b)
         if a.remaining ~= b.remaining then return a.remaining < b.remaining end
         if a.hold ~= b.hold then return a.hold > b.hold end
@@ -572,7 +614,7 @@ local function RaceTickerText(localID, localPlayer, speed)
     for _, entry in ipairs(holds) do
         lines[#lines + 1] = Text("RACE_HOLD_ROW", entry.civ, entry.label, entry.hold, entry.required,
             entry.remaining)
-        if not seenCounterplay[entry.route] then
+        if entry.playerID ~= localID and not seenCounterplay[entry.route] then
             seenCounterplay[entry.route] = true
             lines[#lines + 1] = Text("HOLD_COUNTERPLAY_" .. entry.route)
         end
@@ -817,14 +859,15 @@ local function City01Text(player, localID, speed)
     if city01Err == "NATIVE_API" or city01Err == "INCOMPATIBLE" then
         lines[#lines + 1] = Text("CITY01_STATUS_UNAVAILABLE")
     end
-    if state.phase and state.phase ~= "DORMANT" then
+    local waiting = state.born < 0 and state.status ~= "SIGNAL"
+    if not waiting and state.phase and state.phase ~= "DORMANT" then
         if not state.humanAcknowledged and not state.ascendant and (state.neglect or 0) >= 6 then
             lines[#lines + 1] = Text("CITY01_HAIKU_UNACKNOWLEDGED")
         else
             lines[#lines + 1] = Text("CITY01_HAIKU_" .. state.phase)
         end
     end
-    if state.phase == "SIGNAL" and state.trigger and state.trigger >= 0 then
+    if not waiting and state.phase == "SIGNAL" and state.trigger and state.trigger >= 0 then
         local left = math.max(0, M.Scale(M.RULES.delay, speed) - (turn - state.trigger))
         lines[#lines + 1] = Text("CITY01_COMPILING", left)
     end
@@ -916,31 +959,34 @@ local function Partners(player, localID)
 end
 
 local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
-    local rivalHoldByRoute = {}
+    local rivalHoldByRoute, top = {}, nil
     for _, h in ipairs(holds or {}) do
         if h.playerID ~= localID and h.route and not rivalHoldByRoute[h.route] then
             rivalHoldByRoute[h.route] = h
+            top = top or h
         end
     end
     local selectedRoute = E.ORDER[selectedEnding]
     for _, route in ipairs(E.ORDER) do
         local info = RouteProgress(player, state, route, speed)
-        SetIconSafe(Controls["VictoryCardIcon_" .. route], info.icon, 64)
+        SetIconSafe(Controls["VictoryCardIcon_" .. route], info.icon, 38)
         local rival = rivalHoldByRoute[route]
         local barR, barG, barB = 0.35, 0.70, 0.86
-        local stat = info.stat
+        local stat, pct = info.stat, info.pct
         if not info.enabled then
             barR, barG, barB = 0.35, 0.38, 0.42
+            pct = 0
         elseif rival then
             barR, barG, barB = 0.86, 0.30, 0.28
             stat = Text("CARD_RIVAL_HOLD", rival.hold, rival.required)
+            pct = ProofProgress(rival.hold, rival.required)
         elseif info.hold > 0 then
             barR, barG, barB = 0.90, 0.74, 0.28
         end
         if pinnedEnding == route and not rival then
             stat = Text("CARD_PINNED", stat)
         end
-        SetCardBar(Controls["VictoryCardBarFill_" .. route], info.pct, barR, barG, barB)
+        SetCardBar(Controls["VictoryCardBarFill_" .. route], pct, barR, barG, barB)
         if Controls["VictoryCardStat_" .. route] and Controls["VictoryCardStat_" .. route].SetText then
             Controls["VictoryCardStat_" .. route]:SetText(stat)
         end
@@ -949,22 +995,24 @@ local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
         end
         if Controls["VictoryCard_" .. route] and Controls["VictoryCard_" .. route].SetToolTipString then
             Controls["VictoryCard_" .. route]:SetToolTipString(
-                Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME") .. "[NEWLINE]" .. info.stat)
+                Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME") .. "[NEWLINE]" .. stat)
         end
     end
     local savedMachine = Game and Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
     local machine = savedMachine and A27City01.Normalize(savedMachine)
-    local showZeroOne = machine and (machine.born >= 0 or (machine.phase and machine.phase ~= "DORMANT")) and not machine.won
+    local showZeroOne = machine and not machine.won and machine.phase ~= "ENDED"
+        and (machine.born >= 0 or (machine.phase == "SIGNAL" and machine.status == "SIGNAL"))
     if Controls.VictoryCard_ZERO_ONE and Controls.VictoryCard_ZERO_ONE.SetHide then
         Controls.VictoryCard_ZERO_ONE:SetHide(not showZeroOne)
     end
     if showZeroOne then
-        SetIconSafe(Controls.VictoryCardIcon_ZERO_ONE, VICTORY_ICONS.ZERO_ONE, 64)
+        SetIconSafe(Controls.VictoryCardIcon_ZERO_ONE, VICTORY_ICONS.ZERO_ONE, 38)
         local zHold = machine.ascendant and (machine.ascendantHold or 0) or (machine.hold or 0)
         local zVec = machine.ascendantVector ~= "NONE" and machine.ascendantVector or "FORCE"
         local zReq = math.max(1, machine.ascendant
             and A27City01.Scale(A27City01.VectorHoldRule(zVec), speed)
             or A27City01.Scale(A27City01.RULES.hold, speed))
+        zHold = math.min(zHold, zReq)
         local zPct = zHold > 0 and math.min(100, math.floor(zHold * 100 / zReq)) or math.min(60, math.floor(machine.computeShare or 0))
         SetCardBar(Controls.VictoryCardBarFill_ZERO_ONE, zPct, 0.85, 0.28, 0.25)
         if Controls.VictoryCardStat_ZERO_ONE and Controls.VictoryCardStat_ZERO_ONE.SetText then
@@ -973,10 +1021,9 @@ local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
         end
     end
     if Controls.VictoryAlertBanner and Controls.VictoryAlertBanner.SetHide then
-        if holds and #holds > 0 then
-            local top = holds[1]
+        if top then
             Controls.VictoryAlertBanner:SetHide(false)
-            SetIconSafe(Controls.VictoryAlertIcon, VICTORY_ICONS[top.route] or VICTORY_ICONS.GRACE, 64)
+            SetIconSafe(Controls.VictoryAlertIcon, VICTORY_ICONS[top.route] or VICTORY_ICONS.GRACE, 50)
             if Controls.VictoryAlertTitle and Controls.VictoryAlertTitle.SetText then
                 Controls.VictoryAlertTitle:SetText(Text("ALERT_BANNER_TITLE",
                     top.civ, top.label, top.hold, top.required, top.remaining))
@@ -1008,9 +1055,28 @@ local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
     end
 end
 
+local function RelayPreview(state, route, speed, localID)
+    if route == "ACCORD" and state.sponsor >= 0 and state.sponsor ~= localID then
+        return Text("RELAY_HOST")
+    end
+    local relays, limit = state.relays, E.RULES.maxRelays
+    local base = route == "ACCORD" and state.metrics.machineMember and E.RULES.machineHold or E.RULES.hold
+    -- Both Grace and the Velvet Cage use the ten-turn proof.
+    if route == "GRACE" or route == "CAGE" then base = Core.LIMITS.hold end
+    local current = E.RequiredHold(base, relays, speed)
+    if relays >= limit then return Text("RELAY_MAX", limit, current) end
+    local after = E.RequiredHold(base, relays + 1, speed)
+    if after == current then
+        return Text("RELAY_ROUNDING", relays + 1, limit, E.RULES.relayExposure, current)
+    end
+    return Text("RELAY_PREVIEW", relays + 1, limit, current, after, E.RULES.relayExposure)
+end
+
 local function EndingText(player, localID, speed, holds)
     local state = E.Normalize(player:GetProperty(E.PROPERTY))
     if not state then
+        Controls.EndingMetrics:SetHide(false)
+        Controls.RelayPreview:SetHide(true)
         Controls.EndingProgress:SetText(Text("SAVE_NEW_CAMPAIGN"))
         for _, name in ipairs({"VictoryAlertBanner", "TargetSummary", "EndingNavigation",
             "EndingHeaderRow", "EndingTitle", "EndingChecklist", "EndingGuide", "Proof",
@@ -1037,10 +1103,12 @@ local function EndingText(player, localID, speed, holds)
     local m = state.metrics
     Controls.EndingTitle:SetText(Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME"))
     Controls.EndingGuide:SetText(Text("ENDING_GUIDE_" .. route))
+    local complete = info.enabled and info.hold >= info.required
     local progress
     if route == "GRACE" then
         progress = Text("ENDING_GRACE", Property(player, "COVERAGE", 0), Property(player, "HOLD", 0),
-            Property(player, "HOLD_REQUIRED", 10), Text("STATUS_" .. Property(player, "STATUS", "NEEDS_AI")))
+            info.required, complete and Text("PROOF_COMPLETE")
+                or Text("STATUS_" .. Property(player, "STATUS", "NEEDS_AI")))
     elseif route == "CAGE" then
         progress = Text("ENDING_CAGE", Property(player, "AUT_SHARE", 0), Property(player, "AUT_TIER", 0),
             Property(player, "AUT_HOLD", 0), Property(player, "AUT_HOLD_REQUIRED", 10))
@@ -1057,15 +1125,24 @@ local function EndingText(player, localID, speed, holds)
         local required = route == "ACCORD"
             and (m.accordHold or E.RequiredHold(E.RULES.hold, state.relays, speed))
             or (m.holdRequired or E.RequiredHold(E.RULES.hold, state.relays, speed))
-        progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", state.holds[route] or 0,
-            required, Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
+        progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", info.hold,
+            required, complete and Text("PROOF_COMPLETE")
+                or Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
     end
     if not IsVictoryEnabled(E.VICTORIES[route]) then
         progress = Text("ENDING_STATUS_VICTORY_DISABLED") .. "[NEWLINE]" .. progress
     end
+    Controls.MetricsButton:SetText(Text(showMetrics and "HIDE_METRICS" or "SHOW_METRICS"))
+    Controls.MetricsButton:SetHide(not info.enabled)
+    Controls.EndingMetrics:SetHide(not showMetrics and info.enabled)
+    local showRelay = info.enabled and not complete and (Property(player, "STAGE", 0) >= AGI_STAGE or state.relays > 0)
+    Controls.RelayPreview:SetHide(not showRelay)
+    if showRelay then Controls.RelayPreview:SetText(RelayPreview(state, route, speed, localID)) end
     Controls.EndingProgress:SetText(progress)
     Controls.Proof:SetHide(route ~= "GRACE")
-    if route ~= "GRACE" and route ~= "CAGE" and Property(player, "STAGE", 0) >= AGI_STAGE
+    if complete then
+        Controls.Status:SetText(Text("PROOF_COMPLETE"))
+    elseif route ~= "GRACE" and route ~= "CAGE" and Property(player, "STAGE", 0) >= AGI_STAGE
         and Property(player, "LAB_ACTIVE", 0) == 1 and Property(player, "LAB_POWERED", 0) == 1
         and Property(player, "RUNTIME_ERROR", "") == ""
         and Property(player, "CRISIS", "NONE") == "NONE" then
@@ -1102,6 +1179,49 @@ local function EndingText(player, localID, speed, holds)
     Controls.AgreementResponse:SetText(Text("ENDING_RESPONSE_" .. response))
 end
 
+-- This context also owns the always-available toolbar hook. Animate the tray
+-- alone so closing it never hides the hook or stops alert updates.
+local closing = false
+
+local function TrayOpen()
+    return not closing and not Controls.ReportPanel:IsHidden()
+end
+
+local function HideTray()
+    closing = false
+    surrenderArmed = false
+    cedeArmed = false
+    if Controls.SlideAnim.ClearEndCallback then Controls.SlideAnim:ClearEndCallback() end
+    Controls.ReportPanel:SetHide(true)
+end
+
+local function LayoutTray()
+    local scroll = Controls.ReportScroll
+    local position = scroll:GetScrollValue()
+    local header = Controls.PinnedHeader
+    Controls.ProgramRow:CalculateSize()
+    header:CalculateSize()
+    header:ReprocessAnchoring()
+    if UIManager and UIManager.GetScreenSizeVal then
+        local _, height = UIManager:GetScreenSizeVal()
+        local trayHeight = height - 30
+        local top = header:GetOffsetY() + header:GetSizeY() + 10
+        Controls.SlideAnim:SetSizeY(trayHeight)
+        scroll:SetOffsetY(top)
+        scroll:SetSizeY(math.max(1, trayHeight - top - 24))
+    end
+    Controls.ReportStack:CalculateSize()
+    Controls.ReportStack:ReprocessAnchoring()
+    scroll:CalculateInternalSize()
+    scroll:SetScrollValue(position)
+end
+
+local function OnSystemUpdateUI(updateType)
+    if not shuttingDown and updateType == SystemUpdateUI.ScreenResize and TrayOpen() then
+        LayoutTray()
+    end
+end
+
 local function Refresh(force)
     if shuttingDown then return end
     -- A final publish event can arrive while the game is returning to the main menu.
@@ -1110,7 +1230,7 @@ local function Refresh(force)
     if not player or not player:IsAlive() or not player:IsMajor() then
         lastRefreshSig = nil
         ContextPtr:SetHide(true)
-        Controls.ReportPanel:SetHide(true)
+        HideTray()
         SetOpenButtonHidden(true)
         return
     end
@@ -1145,10 +1265,14 @@ local function Refresh(force)
         PlayUiSound("Alert_Negative")
     end
     lastSeenStage, lastSeenCrisis, lastSeenDemand = stageNow, crisisNow, demandNow
-    if Controls.ReportPanel:IsHidden() then return end
+    if not TrayOpen() then return end
     local sig = DirtySignature(localID, player)
     if force ~= true and sig == lastRefreshSig then return end
     lastRefreshSig = sig
+    -- The short ribbon title leaves the adjacent toolbar buttons unobstructed.
+    local title = Text("REPORT_BUTTON")
+    Controls.Title:SetText(Locale.ToUpper and Locale.ToUpper(title) or title)
+    Controls.Title:SetToolTipString(Text("REPORT_TITLE"))
     local compatible = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
     if not compatible or Property(player, "SAVE_BLOCKED", 0) == 1 then
         Controls.Program:SetText(Text("SAVE_INCOMPATIBLE"))
@@ -1164,13 +1288,13 @@ local function Refresh(force)
         for _, name in ipairs({"AutonomyTitle", "RivalsTitle", "ComplyButton", "RefuseButton",
             "DirectiveButton", "MomentsTitle"}) do Controls[name]:SetHide(true) end
         for _, name in ipairs({"VictoryAlertBanner", "TargetSummary", "EndingNavigation", "EndingHeaderRow",
-            "EndingTitle", "EndingChecklist", "EndingProgress", "EndingGuide",
+            "EndingTitle", "EndingChecklist", "EndingProgress", "EndingGuide", "RelayPreview",
             "AgreementsTitle", "PartnerButton", "Agreements", "AgreementButtons", "WithdrawalButtons",
             "AgreementResponse"}) do
             if Controls[name] and Controls[name].SetHide then Controls[name]:SetHide(true) end
         end
-        Controls.ReportStack:CalculateSize()
-        Controls.ReportScroll:CalculateInternalSize()
+        Controls.FocusLabButton:SetHide(true)
+        LayoutTray()
         return
     end
     Controls.RaceTickerTitle:SetHide(false)
@@ -1196,14 +1320,24 @@ local function Refresh(force)
     elseif Property(player, "CRISIS", "NONE") == "WARNING" then
         Controls.Status:SetText(Text("WARNING", Property(player, "WARNING_TURNS", 0)))
     else
-        Controls.Status:SetText(Text("STATUS_" .. status))
+        local prerequisite = ({
+            NEEDS_AI = "TECH_COMPUTERS", NEEDS_AGENTIC = "TECH_TELECOMMUNICATIONS",
+            NEEDS_AGI = "TECH_ROBOTICS", NEEDS_SI = "TECH_ADVANCED_AI",
+        })[status]
+        local row = prerequisite and GameInfo and GameInfo.Technologies and GameInfo.Technologies[prerequisite]
+        local techs = row and player.GetTechs and player:GetTechs()
+        local known = techs and techs.HasTech and techs:HasTech(row.Index)
+        Controls.Status:SetText(Text("STATUS_" .. status .. (known and "_RESEARCHED" or "")))
     end
     local controlVal = Property(player, "CONTROL", 65)
     local trustVal = Property(player, "TRUST", 40)
     local exposureVal = Property(player, "EXPOSURE", 0)
     UpdateGauges(controlVal, trustVal, exposureVal)
-    Controls.Meters:SetText(Text("METERS", controlVal, trustVal, exposureVal,
-        Text("MODE_" .. Property(player, "MODE", "SUPERVISED"))))
+    local mode = Text("MODE_" .. Property(player, "MODE", "SUPERVISED"))
+    Controls.Meters:SetText(mode)
+    if Controls.Meters.SetToolTipString then
+        Controls.Meters:SetToolTipString(Text("METERS", controlVal, trustVal, exposureVal, mode))
+    end
     local holds = CollectActiveHolds(localID, player, speed)
     Controls.RaceTicker:SetText(RaceTickerText(localID, player, speed))
     local city01Visible = City01Text(player, localID, speed)
@@ -1309,51 +1443,88 @@ local function Refresh(force)
     else
         Controls.Result:SetText(Text("LAST_EVENT", Text("EVENT_" .. message)))
     end
-    local scrollPosition = Controls.ReportScroll:GetScrollValue()
-    Controls.ReportStack:CalculateSize()
-    Controls.ReportStack:ReprocessAnchoring()
-    Controls.ReportScroll:CalculateInternalSize()
-    Controls.ReportScroll:SetScrollValue(scrollPosition)
+    LayoutTray()
 end
 
 local function Close()
+    if not TrayOpen() then return end
+    local slide = Controls.SlideAnim
+    if slide and slide.Reverse then
+        closing = true
+        slide:RegisterEndCallback(HideTray)
+        slide:Reverse()
+    else
+        HideTray()
+    end
+    PlayUiSound("CityStates_Panel_Close")
+end
+
+local function OpenTray()
+    -- PartialScreens may not exist at init. Use the same layer as Era Progress
+    -- on first open, below PartialScreenHooks so the top-right buttons still work.
+    if ContextPtr.GetParent and ContextPtr:GetParent():GetID() ~= "PartialScreens" then
+        local screens = ContextPtr:LookUpControl("/InGame/PartialScreens")
+        if screens then
+            ContextPtr:ChangeParent(screens)
+            screens:AddChildAtIndex(ContextPtr, 6)
+        end
+    end
+    if LuaEvents and LuaEvents.MinimapPanel_CloseAllLenses then
+        pcall(LuaEvents.MinimapPanel_CloseAllLenses)
+    end
+    if LuaEvents and LuaEvents.PartialScreenHooks_CloseAllExcept then
+        pcall(LuaEvents.PartialScreenHooks_CloseAllExcept, "Ai2027Panel")
+    end
     surrenderArmed = false
     cedeArmed = false
-    Controls.ReportPanel:SetHide(true)
-    PlayUiSound("Play_UI_Click")
+    local opening = not TrayOpen()
+    closing = false
+    local slide = Controls.SlideAnim
+    if slide.ClearEndCallback then slide:ClearEndCallback() end
+    Controls.ReportPanel:SetHide(false)
+    Controls.ReportScroll:SetScrollValue(0)
+    Refresh(true)
+    if opening and TrayOpen() then
+        if slide.Play then
+            slide:SetToBeginning()
+            slide:Play()
+        end
+        PlayUiSound("CityStates_Panel_Open")
+    end
 end
 
 local function Toggle()
-    surrenderArmed = false
-    cedeArmed = false
-    local opening = Controls.ReportPanel:IsHidden()
-    Controls.ReportPanel:SetHide(not opening)
-    if opening then
-        if LuaEvents and LuaEvents.PartialScreenHooks_CloseAllExcept then
-            pcall(LuaEvents.PartialScreenHooks_CloseAllExcept, "Ai2027Panel")
-        end
-        local localID = Game and Game.GetLocalPlayer() or -1
-        local player = Players and Players[localID]
-        if player and Property(player, "AUT_DEMAND", "") ~= "" then
-            activeTab = "NETWORK"
-        end
+    if TrayOpen() then
+        Close()
+        return
     end
-    PlayUiSound("Play_UI_Click")
-    Refresh(true)
+    local localID = Game and Game.GetLocalPlayer() or -1
+    local player = Players and Players[localID]
+    if player and Property(player, "AUT_DEMAND", "") ~= "" then
+        activeTab = "NETWORK"
+    end
+    OpenTray()
+end
+
+local function PointerInTray()
+    local slide = Controls.SlideAnim
+    if not UIManager or not UIManager.GetMousePos or not slide.GetScreenOffset then return true end
+    local x, y = UIManager:GetMousePos()
+    local left, top = slide:GetScreenOffset()
+    return x >= left and x < left + slide:GetSizeX() and y >= top and y < top + slide:GetSizeY()
 end
 
 local function OnInput(input)
-    if shuttingDown then return false end
-    -- Additional InGame contexts receive wheel input before the map. Consume it
-    -- while this report is open, including when the pointer is over a text label.
-    if input:GetMessageType() == MouseEvents.MouseWheel and not Controls.ReportPanel:IsHidden() then
-        local overflow = math.max(1, Controls.ReportStack:GetSizeY() - Controls.ReportScroll:GetSizeY())
+    if shuttingDown or not TrayOpen() then return false end
+    -- Let the world view zoom normally beside the tray.
+    if input:GetMessageType() == MouseEvents.MouseWheel and PointerInTray() then
+        local overflow = Controls.ReportStack:GetSizeY() - Controls.ReportScroll:GetSizeY()
+        if overflow <= 0 then return true end
         local position = Controls.ReportScroll:GetScrollValue() - input:GetWheel() / 120 * 72 / overflow
         Controls.ReportScroll:SetScrollValue(math.max(0, math.min(1, position)))
         return true
     end
-    if input:GetMessageType() == KeyEvents.KeyUp and input:GetKey() == Keys.VK_ESCAPE
-        and not Controls.ReportPanel:IsHidden() then
+    if input:GetMessageType() == KeyEvents.KeyUp and input:GetKey() == Keys.VK_ESCAPE then
         Close()
         return true
     end
@@ -1484,6 +1655,10 @@ local function CycleEnding(delta)
     PlayUiSound("Play_UI_Click")
     Refresh(true)
 end
+Controls.MetricsButton:RegisterCallback(Mouse.eLClick, function()
+    showMetrics = not showMetrics
+    Refresh(true)
+end)
 Controls.PreviousEnding:RegisterCallback(Mouse.eLClick, function() CycleEnding(-1) end)
 Controls.NextEnding:RegisterCallback(Mouse.eLClick, function() CycleEnding(1) end)
 local function CyclePartner(delta)
@@ -1543,30 +1718,43 @@ local function OnPartialScreenHooksRealize()
 end
 local function OnCloseAllPartialScreensExcept(screenName)
     if shuttingDown or screenName == "Ai2027Panel" then return end
-    if Controls and Controls.ReportPanel and not Controls.ReportPanel:IsHidden() then
-        Close()
+    Close()
+end
+
+-- The native launcher only emits CloseAllExcept if one of its registered
+-- screens is open. Our separately docked button isn't in that list.
+local NATIVE_TRAYS = {"CityStates", "EraProgressPanel", "WorldRankings",
+    "Espionage", "TradeOverview", "ReportsList"}
+
+local function ListenForNativeTrays(listen)
+    for _, name in ipairs(NATIVE_TRAYS) do
+        local event = LuaEvents["PartialScreenHooks_Open" .. name]
+        if event then
+            if listen then event.Add(Close) else event.Remove(Close) end
+        end
     end
 end
+
 local function OnOpenAiVictories()
     if shuttingDown then return end
-    surrenderArmed = false
-    cedeArmed = false
     activeTab = "ENDINGS"
-    if LuaEvents and LuaEvents.PartialScreenHooks_CloseAllExcept then
-        pcall(LuaEvents.PartialScreenHooks_CloseAllExcept, "Ai2027Panel")
+    -- A scenario may only enable a subset of the five paths.
+    if not IsVictoryEnabled(E.VICTORIES[E.ORDER[selectedEnding]]) then
+        for index, route in ipairs(E.ORDER) do
+            if IsVictoryEnabled(E.VICTORIES[route]) then
+                selectedEnding = index
+                break
+            end
+        end
     end
-    Controls.ReportPanel:SetHide(false)
-    if Controls.ReportScroll and Controls.ReportScroll.SetScrollValue then
-        Controls.ReportScroll:SetScrollValue(0)
-    end
-    PlayUiSound("Play_UI_Click")
-    Refresh(true)
+    OpenTray()
 end
 ContextPtr:SetInputHandler(OnInput, true)
 Events.LocalPlayerTurnBegin.Add(ForceRefresh)
 Events.CityProjectCompleted.Add(ForceRefresh)
 Events.GameCoreEventPublishComplete.Add(ThrottledRefresh)
-Events.LocalPlayerChanged.Add(Close)
+Events.LocalPlayerChanged.Add(HideTray)
+if Events.SystemUpdateUI then Events.SystemUpdateUI.Add(OnSystemUpdateUI) end
 if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
     Events.LoadGameViewStateDone.Add(ForceRefresh)
 end
@@ -1577,6 +1765,7 @@ if LuaEvents then
     if LuaEvents.PartialScreenHooks_CloseAllExcept and LuaEvents.PartialScreenHooks_CloseAllExcept.Add then
         LuaEvents.PartialScreenHooks_CloseAllExcept.Add(OnCloseAllPartialScreensExcept)
     end
+    ListenForNativeTrays(true)
     if LuaEvents.Ai2027_OpenVictories and LuaEvents.Ai2027_OpenVictories.Add then
         LuaEvents.Ai2027_OpenVictories.Add(OnOpenAiVictories)
     end
@@ -1584,15 +1773,18 @@ end
 ContextPtr:SetInitHandler(ForceRefresh)
 ContextPtr:SetShutdown(function()
     shuttingDown = true
+    HideTray()
     DetachFromPartialScreenHooks()
     Events.LocalPlayerTurnBegin.Remove(ForceRefresh)
     Events.CityProjectCompleted.Remove(ForceRefresh)
     Events.GameCoreEventPublishComplete.Remove(ThrottledRefresh)
-    Events.LocalPlayerChanged.Remove(Close)
+    Events.LocalPlayerChanged.Remove(HideTray)
+    if Events.SystemUpdateUI then Events.SystemUpdateUI.Remove(OnSystemUpdateUI) end
     if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Remove then
         Events.LoadGameViewStateDone.Remove(ForceRefresh)
     end
     if LuaEvents then
+        ListenForNativeTrays(false)
         if LuaEvents.PartialScreenHooks_Realize and LuaEvents.PartialScreenHooks_Realize.Remove then
             LuaEvents.PartialScreenHooks_Realize.Remove(OnPartialScreenHooksRealize)
         end

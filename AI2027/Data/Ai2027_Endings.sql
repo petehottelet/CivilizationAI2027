@@ -135,6 +135,26 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_AGI', 1, 7),
 ('A27_AiRaceProjects', 'PROJECT_A27_TRAIN_SI', 1, 7);
 
+-- Treat the five defining AI victory projects like the training milestones.
+-- Native project bonuses apply equally to every civilization. Routine safety
+-- work and repeatable services retain their ordinary production costs.
+UPDATE Projects SET SpaceRace = 1 WHERE ProjectType IN (
+    'PROJECT_A27_CHARTER', 'PROJECT_A27_NATIONAL_MANDATE',
+    'PROJECT_A27_COMPUTE_EXCHANGE', 'PROJECT_A27_GRANT_AUTONOMY',
+    'PROJECT_A27_ACCORD_SECRETARIAT'
+);
+
+-- Each opponent's selected route and city eligibility still gate these choices.
+INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
+SELECT 'A27_AiRaceProjects', ProjectType, 1, 7 FROM Projects WHERE ProjectType IN (
+    'PROJECT_A27_CHARTER', 'PROJECT_A27_NATIONAL_MANDATE',
+    'PROJECT_A27_COMPUTE_EXCHANGE', 'PROJECT_A27_GRANT_AUTONOMY',
+    'PROJECT_A27_ACCORD_SECRETARIAT', 'PROJECT_A27_AUDIT',
+    'PROJECT_A27_SECURE_COMPUTE', 'PROJECT_A27_PUBLIC_DEPLOYMENT',
+    'PROJECT_A27_OPEN_INSPECTION', 'PROJECT_A27_VERIFIABLE_ALIGNMENT',
+    'PROJECT_A27_CONTAINMENT', 'PROJECT_A27_RELOCATE_LAB'
+);
+
 -- Favor native power plants when present in the loaded ruleset so AI powers its 6-Power Cores.
 INSERT INTO AiFavoredItems (ListType, Item, Favored, Value)
 SELECT 'A27_AiRaceBuildings', BuildingType, 1, 6

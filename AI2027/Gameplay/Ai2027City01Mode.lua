@@ -258,7 +258,7 @@ end
 -- Tier 1: Barren terrain (Desert/Snow/Tundra), >= 6 tiles from all cities, >= 6 buildable land neighbors.
 -- Tier 2: Barren terrain, >= 4 tiles from all cities, >= 4 buildable land neighbors.
 -- Tier 3: Any remote low-fertility land tile, >= 4 tiles from all cities, >= 4 buildable land neighbors.
--- Tier 4: Any legal unclaimed land tile >= 4 tiles from all cities.
+-- Tier 4: A cramped but legal site still needs a separate Datacenter tile.
 function M.ScoreBarrenSite(site, tier)
     if not site or not site.legal or site.owned or site.occupied or site.water
         or site.impassable or site.wonder then
@@ -266,6 +266,7 @@ function M.ScoreBarrenSite(site, tier)
     end
     local dist = site.distance or 0
     local buildable = site.buildableLand or 0
+    if buildable < 1 then return nil end
     local barrenBonus = M.BARREN_TERRAINS[site.terrain] or 0
     tier = tier or 1
     if tier == 1 then

@@ -87,6 +87,7 @@
             <File>Icons/A27_Illustrations_80.dds</File>
             <File>Icons/A27_Illustrations_95.dds</File>
             <File>Icons/A27_Illustrations_128.dds</File>
+            <File>Icons/A27_Illustrations_160.dds</File>
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
             <File>Icons/A27_Victories_32.dds</File>
@@ -321,6 +322,10 @@
             <File>UI/Ai2027Autopilot.lua</File>
             <File>UI/EndGameMenu_Ai2027.lua</File>
             <File>UI/Ai2027WorldRankings.lua</File>
+            <File>UI/Ai2027WorldTracker.lua</File>
+            <File>UI/Ai2027ResearchChooser.lua</File>
+            <File>UI/Ai2027TechTree.lua</File>
+            <File>UI/Ai2027TechPages.lua</File>
             <File>Gameplay/Ai2027Terafab.lua</File>
             <File>Gameplay/Ai2027Wonders.lua</File>
             <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
@@ -409,6 +414,7 @@
             <File>Icons/A27_Illustrations_80.dds</File>
             <File>Icons/A27_Illustrations_95.dds</File>
             <File>Icons/A27_Illustrations_128.dds</File>
+            <File>Icons/A27_Illustrations_160.dds</File>
             <File>Icons/A27_Illustrations_200.dds</File>
             <File>Icons/A27_Illustrations_256.dds</File>
             <File>Icons/A27_Victories_32.dds</File>
@@ -689,6 +695,30 @@
                 <LuaReplace>UI/Ai2027HistoricMoments.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
+        <ReplaceUIScript id="A27_WORLD_TRACKER">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>WorldTracker</LuaContext>
+                <LuaReplace>UI/Ai2027WorldTracker.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_RESEARCH_CHOOSER">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>ResearchChooser</LuaContext>
+                <LuaReplace>UI/Ai2027ResearchChooser.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_TECH_TREE">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>TechTree</LuaContext>
+                <LuaReplace>UI/Ai2027TechTree.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
         <ReplaceUIScript id="A27_WORLD_RANKINGS">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
@@ -884,6 +914,7 @@
         <File>Icons/A27_Illustrations_80.dds</File>
         <File>Icons/A27_Illustrations_95.dds</File>
         <File>Icons/A27_Illustrations_128.dds</File>
+        <File>Icons/A27_Illustrations_160.dds</File>
         <File>Icons/A27_Illustrations_200.dds</File>
         <File>Icons/A27_Illustrations_256.dds</File>
         <File>Icons/A27_Victories_32.dds</File>
@@ -2386,6 +2417,10 @@
         <File>UI/CivilopediaPage_Ai2027Moments.lua</File>
         <File>UI/Ai2027HistoricMoments.lua</File>
         <File>UI/Ai2027WorldRankings.lua</File>
+        <File>UI/Ai2027WorldTracker.lua</File>
+        <File>UI/Ai2027ResearchChooser.lua</File>
+        <File>UI/Ai2027TechTree.lua</File>
+        <File>UI/Ai2027TechPages.lua</File>
         <File>Moments/A27_Moment_LLM.dds</File>
         <File>Moments/A27_Moment_REASONING.dds</File>
         <File>Moments/A27_Moment_LONG_AGENTS.dds</File>

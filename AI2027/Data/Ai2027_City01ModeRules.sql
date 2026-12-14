@@ -23,3 +23,18 @@ WHERE PrereqProjectType IN (
 UPDATE Units
 SET TraitType = NULL
 WHERE UnitType = 'UNIT_A27_ZERO_ONE_ARCHON';
+
+-- The ordinary power property is attached to Datacenter Cores. A powered
+-- satellite without a Datacenter is also eligible in Awakening. Observe the
+-- Genesis Core owner's cities with the same reversible native requirement.
+INSERT INTO Types (Type, Kind)
+VALUES ('MODIFIER_A27_AWAKENING_CITY_POWER', 'KIND_MODIFIER');
+INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType)
+VALUES ('MODIFIER_A27_AWAKENING_CITY_POWER', 'COLLECTION_PLAYER_CITIES', 'EFFECT_ADJUST_CITY_PROPERTY');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+VALUES ('A27_AWAKENING_GRID', 'MODIFIER_A27_AWAKENING_CITY_POWER', 'A27_CITY_POWERED_REQUIREMENTS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('A27_AWAKENING_GRID', 'Key', 'A27_AWAKENING_POWERED'),
+('A27_AWAKENING_GRID', 'Amount', 1);
+INSERT INTO BuildingModifiers (BuildingType, ModifierId)
+VALUES ('BUILDING_A27_CITY01_MODE_CORE', 'A27_AWAKENING_GRID');
