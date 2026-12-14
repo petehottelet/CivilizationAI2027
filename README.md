@@ -16,6 +16,20 @@ The Intelligence Curse, The Velvet Cage and The Long Accord.
 
 **Not affiliated with Firaxis.**
 
+**Read the original [AI 2027](https://ai-2027.com/) scenario.** Thank you to Daniel
+Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean for
+imagining how the race to superintelligence might unfold.
+
+We also thank the authors whose work inspired each ending.
+
+| Original work | Authors | Ending |
+| --- | --- | --- |
+| [Machines of Loving Grace](https://darioamodei.com/essay/machines-of-loving-grace) | Dario Amodei | Machines of Loving Grace |
+| [Situational Awareness](https://situational-awareness.ai/) | Leopold Aschenbrenner | Situational Awareness |
+| [The Intelligence Curse](https://intelligence-curse.ai/) | Luke Drago and Rudolf Laine | The Intelligence Curse |
+| [Gradual Disempowerment](https://gradual-disempowerment.ai/) | Jan Kulveit, Raymond Douglas, Nora Ammann, Deger Turan, David Krueger, and David Duvenaud | The Velvet Cage |
+| [AI 2040: Plan A](https://ai-2040.com/) | Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, and Daniel Kokotajlo | The Long Accord |
+
 ## Requirements
 
 - Civilization VI with the Gathering Storm expansion.
