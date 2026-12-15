@@ -104,7 +104,8 @@ local SNAPSHOT_PROPERTIES = {
 local AUTONOMY_PROPERTIES = {
     {"phase", "PHASE"}, {"tier", "TIER"}, {"influence", "INFLUENCE"}, {"signal", "SIGNAL"},
     {"leverage", "LEVERAGE"}, {"share", "SHARE"}, {"cities", "CITIES"}, {"infiltrated", "INFILTRATED"},
-    {"directive", "DIRECTIVE"}, {"demand", "DEMAND"}, {"demandGold", "DEMAND_GOLD"},
+    {"directive", "DIRECTIVE"}, {"demand", "DEMAND"}, {"demandIssued", "DEMAND_ISSUED"},
+    {"demandGold", "DEMAND_GOLD"},
     {"demandCity", "DEMAND_CITY"}, {"demandTurns", "DEMAND_TURNS"},
     {"infectionOwner", "INFECTION_OWNER"}, {"infectionCity", "INFECTION_CITY"},
     {"infectionTurns", "INFECTION_TURNS"}, {"hold", "HOLD"}, {"holdRequired", "HOLD_REQUIRED"},
@@ -797,6 +798,9 @@ local function SyncBenefits(player, state, context, autonomy)
     end
     local ending = ReadEnding(player)
     if not ending then context.runtimeReady = false; return false end
+    -- Keep an existing paid benefit in place until this turn's settlement decides renewal.
+    local renewing = ending.lastTurn < context.turn and ending.paidTurn >= 0
+        and ending.paidTurn == context.turn - 1
     Core.ReconcileOrbitals(state, context.cities)
     local wonderEval = context.wonderEval
     local boosts = autonomy ~= nil and Auto.BoostsActive(autonomy, context.turn)
@@ -961,7 +965,8 @@ local function SyncBenefits(player, state, context, autonomy)
         ApplyMarker(city, "BUILDING_A27_SECURED_COMPUTE",
             active and ending.secured[Core.CityKey(info)] == info.id)
         ApplyMarker(city, "BUILDING_A27_LICENSED_COMPUTE",
-            active and ending.provider >= 0 and ending.paidTurn == context.turn)
+            active and ending.provider >= 0 and (ending.paidTurn == context.turn
+                or (renewing and HasIntact(city, "BUILDING_A27_LICENSED_COMPUTE"))))
         if fabEval and GameInfo.Buildings[Terafab.BUILDING] then
             if GameInfo.Buildings[Terafab.CAN_BUILD] then
                 ApplyMarker(city, Terafab.CAN_BUILD, canBuildTerafab and info.hasFactory)
@@ -1799,6 +1804,7 @@ local function CheckTouringPerformer(playerID, unitID, x, y, isCreated)
     if not unit or not unit.GetType then return end
     local unitRow = GameInfo.Units and GameInfo.Units[unit:GetType()]
     if not unitRow or unitRow.UnitType ~= "UNIT_A27_HYPEBOT" then return end
+    if not CampaignReady() then return end
     -- The Luminous Sphere grants +1 starting promotion level to newly created 2P4C units.
     if isCreated and not awaitingFirstTurn and unit.GetExperience and unit.GetProperty and unit.SetProperty
         and unit:GetProperty("A27_LUMINOUS_PROMO") ~= 1 then
@@ -2010,7 +2016,7 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         local ending = ReadEnding(player)
         if ending and ending.sponsor >= 0 then
             ending.sponsor, ending.inspected, ending.result = -1, -1, "ACCORD_BROKEN"
-            ending.holds, ending.winners = {}, {}
+            Endings.ResetAccordProof(ending)
             player:SetProperty(Endings.PROPERTY, ending)
             EmitNotification(playerID, "NOTIFICATION_A27_DIPLOMACY", "LOC_A27_NOTIF_TITLE_DIPLOMACY",
                 "LOC_A27_EVENT_ACCORD_BROKEN", city:GetX(), city:GetY())
@@ -2042,6 +2048,15 @@ local function OnAutonomyResponse(playerID, params)
         or (player.IsTurnActive and not player:IsTurnActive()) or type(params) ~= "table" then return end
     local state, autonomy = ReadProgram(player)
     if not state or not autonomy then return end
+    -- A delayed operation must never answer a different ultimatum.
+    local demand, turn = autonomy.demand, Game.GetCurrentGameTurn()
+    if not demand or type(demand.issued) ~= "number" or type(demand.deadline) ~= "number"
+        or turn < demand.issued or turn >= demand.deadline or params.Turn ~= turn
+        or params.Demand ~= demand.kind or params.Issued ~= demand.issued
+        or (demand.kind == "CEDE" and params.Answer == "COMPLY" and params.Confirm ~= 1) then
+        player:SetProperty("A27_AUT_LAST_RESPONSE", demand and "UNKNOWN_ANSWER" or "NO_DEMAND")
+        return
+    end
     local context = Capture(player, state, autonomy)
     local reply = {turn = context.turn, speed = context.speed, gold = Gold(player)}
     local nextAutonomy, applied, reason, effects = Auto.Respond(autonomy, params.Answer, reply)
@@ -2100,8 +2115,12 @@ local function CheckRivalHoldBroadcasts(world)
                             or (metrics.holdRequired or Endings.RequiredHold(Endings.RULES.hold, relays, world.speed))
                     end
                 end
-                if hold <= 0 or required <= 0 then
-                    if alerts[key] ~= nil then
+                local previous = alerts[key]
+                -- A new first turn can follow a loss without a zero-count tick.
+                local restarted = hold == 1 and type(previous) == "table"
+                    and previous.turn ~= nil and previous.turn < world.turn
+                if restarted or hold <= 0 or required <= 0 then
+                    if previous ~= nil then
                         alerts[key] = nil
                         changed = true
                         local endingName = Lookup("LOC_" .. victoryType .. "_NAME")
@@ -2112,8 +2131,13 @@ local function CheckRivalHoldBroadcasts(world)
                             "LOC_A27_NOTIF_TITLE_RIVAL_HOLD", "LOC_A27_RIVAL_HOLD_DISRUPTED",
                             lx, ly, true, host, CivShortName(id), endingName)
                     end
-                elseif hold < required then
+                end
+                if hold > 0 and hold < required then
                     local entry = type(alerts[key]) == "table" and alerts[key] or {}
+                    if entry.turn ~= world.turn then
+                        entry.turn = world.turn
+                        alerts[key], changed = entry, true
+                    end
                     local remaining = required - hold
                     local half = math.ceil(required / 2)
                     local tag = nil
@@ -2152,14 +2176,14 @@ local function OnTurnStarted()
     A27City01Runtime.Tick()
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
-    local breachedPlayers = {}
+    local breachedPlayers, programs = {}, {}
     for _, playerID in ipairs(ids) do
         local player = Players[playerID]
         local state, autonomy = ReadProgram(player)
         if state and autonomy and not A27City01Runtime.IsActor(playerID) then
             local previousCrisis = state.crisis
             local context = Capture(player, state, autonomy)
-            local nextState, changed = Core.Tick(state, context)
+            local nextState, changed, reason = Core.AdvanceProgram(state, context)
             if nextState then
                 local autonomyContext = CaptureAutonomy(playerID, autonomy, context)
                 local nextAutonomy, _, _, effects = Auto.Tick(autonomy, nextState, autonomyContext)
@@ -2168,39 +2192,17 @@ local function OnTurnStarted()
                     nextState, nextAutonomy = AutoRespond(player, nextState, nextAutonomy, context)
                     autonomy = nextAutonomy
                 end
-                nextState.easterEggs = nextState.easterEggs or {}
-                local triggeredExposure100 = false
-                if nextState.exposure >= 100 and not nextState.easterEggs.exposure100 then
-                    nextState.easterEggs.exposure100 = true
-                    triggeredExposure100 = true
-                end
+                programs[playerID] = {state = nextState, autonomy = autonomy,
+                    advance = changed and not reason, previousHold = state.hold}
                 if nextState.crisis == "BREACH" and previousCrisis ~= "BREACH" then
                     breachedPlayers[#breachedPlayers + 1] = playerID
                 end
-                -- Re-read the context after a breach: deployments immediately stop counting.
-                context = Capture(player, nextState, autonomy)
-                if not SyncBenefits(player, nextState, context, autonomy) then
-                    nextState.hold, nextState.victory = 0, false
-                    nextState.status = "RUNTIME_INCOMPLETE"
-                    if nextState.message == "VICTORY_EARNED" then
-                        nextState.message = "RUNTIME_INCOMPLETE"
-                    end
-                    autonomy.hold, autonomy.autopia = 0, false
-                end
-                Store(player, nextState, context, autonomy)
-                if changed then Notify(player, nextState) end
-                if triggeredExposure100 then
-                    EmitNotification(playerID, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
-                        "LOC_A27_EASTER_EGG_EXPOSURE_100",
-                        nextState.lab and nextState.lab.x or -1,
-                        nextState.lab and nextState.lab.y or -1)
-                end
-                NotifyAutonomy(player, autonomy)
             end
         end
     end
+    -- No provisional proof or victory message can escape before all breaches settle.
     for _, breacherID in ipairs(breachedPlayers) do
-        local bMain = ReadProgram(Players[breacherID])
+        local bMain = programs[breacherID].state
         local bx = bMain and bMain.lab and bMain.lab.x or -1
         local by = bMain and bMain.lab and bMain.lab.y or -1
         BroadcastTypedToMetHumans(breacherID, "NOTIFICATION_A27_DIPLOMACY",
@@ -2211,14 +2213,36 @@ local function OnTurnStarted()
                 local other = Players[otherID]
                 local diplo = other and other.GetDiplomacy and other:GetDiplomacy()
                 if other and other:IsAlive() and (not diplo or not diplo.HasMet or diplo:HasMet(breacherID)) then
-                    local oState, oAuto = ReadProgram(other)
-                    if oState and oAuto and oState.stage >= 1 and oState.crisis ~= "BREACH"
-                        and oAuto.phase ~= "CEDED" then
-                        oState = Core.AdjustMeters(oState, {exposure = 3}) or oState
-                        Store(other, oState, Capture(other, oState, oAuto), oAuto)
+                    local program = programs[otherID]
+                    if program and program.state.stage >= 1 and program.state.crisis ~= "BREACH"
+                        and program.autonomy.phase ~= "CEDED" then
+                        program.state.exposure = math.min(100, program.state.exposure + 3)
                     end
                 end
             end
+        end
+    end
+    for _, id in ipairs(ids) do
+        local program = programs[id]
+        if program then
+            local player, state, autonomy = Players[id], program.state, program.autonomy
+            local context = Capture(player, state, autonomy)
+            if not SyncBenefits(player, state, context, autonomy) then
+                state.hold, state.victory, state.status = 0, false, "RUNTIME_INCOMPLETE"
+                autonomy.hold, autonomy.autopia = 0, false
+            elseif program.advance then
+                Core.AdvanceProof(state, context, program.previousHold)
+            end
+            local firstExposure = state.exposure >= 100 and not state.easterEggs.exposure100
+            if firstExposure then state.easterEggs.exposure100 = true end
+            Store(player, state, context, autonomy)
+            if program.advance then Notify(player, state) end
+            if firstExposure then
+                EmitNotification(id, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
+                    "LOC_A27_EASTER_EGG_EXPOSURE_100",
+                    state.lab and state.lab.x or -1, state.lab and state.lab.y or -1)
+            end
+            NotifyAutonomy(player, autonomy)
         end
     end
     local world = CaptureWorld()
@@ -2278,7 +2302,8 @@ local function OnTurnStarted()
             local errorCode = Players[id]:GetProperty("A27_RUNTIME_ERROR")
             local ready = errorCode == nil or errorCode == "" or errorCode == 0
             local won = main and autonomy and ending and (
-                route == "GRACE" and main.victory or route == "CAGE" and autonomy.autopia
+                route == "GRACE" and main.victory and main.hold >= Core.RequiredHold(ending.relays, world.speed)
+                or route == "CAGE" and autonomy.autopia
                 or ending.winners[route])
             if ready and won and not A27City01Runtime.IsActor(id)
                 and Players[id]:GetProperty("A27_CITY01_PROTECTORATE") ~= 1 then winners[#winners + 1] = id end
@@ -2311,8 +2336,8 @@ local function Initialize()
     GameEvents.BuildingPillageStateChanged.Add(Compatible(OnBuildingPillageStateChanged))
     GameEvents.CityConquered.Add(Compatible(OnCityConquered))
     GameEvents.OnCombatOccurred.Add(Compatible(OnCombatOccurred))
-    if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(Compatible(OnUnitAddedToMap)) end
-    if Events.UnitMoved then Events.UnitMoved.Add(Compatible(OnUnitMoved)) end
+    if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(OnUnitAddedToMap) end
+    if Events.UnitMoved then Events.UnitMoved.Add(OnUnitMoved) end
     -- Report buttons arrive as networked player operations (PlayerOperations.EXECUTE_SCRIPT).
     GameEvents.A27_AutonomyResponse.Add(Compatible(OnAutonomyResponse))
     GameEvents.A27_AutonomyDirective.Add(Compatible(OnAutonomyDirective))

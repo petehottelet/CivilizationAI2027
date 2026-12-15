@@ -160,6 +160,10 @@ function E.ApplyProject(saved, main, project, context)
     return state, true, state.result, effects
 end
 
+function E.ResetAccordProof(state)
+    state.holds.ACCORD, state.footprints.ACCORD, state.winners.ACCORD = 0, nil, nil
+end
+
 -- Contracts are a standing public offer. Only the buyer can sign or cancel its
 -- own contract. Accord accession likewise binds only the requesting player.
 function E.Action(saved, action, targetID, world, playerID)
@@ -168,7 +172,8 @@ function E.Action(saved, action, targetID, world, playerID)
     local self, target = world.players[playerID], world.players[targetID]
     if not self then return state, false, "UNAVAILABLE" end
     if action == "LEAVE_CONTRACT" then
-        if targetID == "BOYCOTT" and state.provider >= 0 then
+        if state.provider < 0 then return state, false, "CONTRACT_UNAVAILABLE" end
+        if targetID == "BOYCOTT" then
             state.boycotts[tostring(state.provider)] = world.turn + E.Scale(18, world.speed)
         end
         state.provider, state.contractTurn, state.paidTurn = -1, -1, -1
@@ -182,6 +187,7 @@ function E.Action(saved, action, targetID, world, playerID)
         if state.provider == targetID then return state, false, "ALREADY_SIGNED" end
         state.provider, state.contractTurn, state.paidTurn = targetID, world.turn, -1
     elseif action == "LEAVE_ACCORD" then
+        if state.sponsor < 0 then return state, false, "ACCORD_UNAVAILABLE" end
         state.sponsor, state.inspected = -1, -1
     elseif action == "JOIN_ACCORD" then
         if not target or not target.ending.secretariat or not E.Online(target)
@@ -203,8 +209,8 @@ function E.Action(saved, action, targetID, world, playerID)
     elseif action == "ROUTE" and E.VICTORIES[targetID] and world.enabled[targetID] then
         state.route = targetID
     else return state, false, "UNKNOWN_ACTION" end
-    -- Joining/leaving a coalition or changing suppliers invalidates existing proof.
-    if action ~= "ROUTE" then state.holds, state.footprints, state.winners = {}, {}, {} end
+    -- Only the seller's client proof depends on an import. Tick evaluates that membership.
+    if action == "JOIN_ACCORD" or action == "LEAVE_ACCORD" then E.ResetAccordProof(state) end
     state.result = action
     return state, true, action
 end

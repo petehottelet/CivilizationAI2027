@@ -23,23 +23,23 @@
                 <Stack ID="TabBar" Offset="30,13" StackGrowth="Right" StackPadding="2">
                     <GridButton ID="TabEndingsButton" Size="102,34" Style="TabButton" String="LOC_A27_TAB_ENDINGS">
                         <GridButton ID="TabEndingsSelected" Size="parent,parent" Style="TabButtonSelected"
-                                    String="LOC_A27_TAB_ENDINGS" ConsumeMouseButton="0" Hidden="1"/>
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
                     <GridButton ID="TabOverviewButton" Size="94,34" Style="TabButton" String="LOC_A27_TAB_OVERVIEW">
                         <GridButton ID="TabOverviewSelected" Size="parent,parent" Style="TabButtonSelected"
-                                    String="LOC_A27_TAB_OVERVIEW" ConsumeMouseButton="0" Hidden="1"/>
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
                     <GridButton ID="TabNetworkButton" Size="94,34" Style="TabButton" String="LOC_A27_TAB_NETWORK">
                         <GridButton ID="TabNetworkSelected" Size="parent,parent" Style="TabButtonSelected"
-                                    String="LOC_A27_TAB_NETWORK" ConsumeMouseButton="0" Hidden="1"/>
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
                     <GridButton ID="TabCity01Button" Size="76,34" Style="TabButton" String="LOC_A27_TAB_CITY01">
                         <GridButton ID="TabCity01Selected" Size="parent,parent" Style="TabButtonSelected"
-                                    String="LOC_A27_TAB_CITY01" ConsumeMouseButton="0" Hidden="1"/>
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
                     <GridButton ID="TabRaceButton" Size="74,34" Style="TabButton" String="LOC_A27_TAB_RACE" ToolTip="LOC_A27_TAB_RACE_HELP">
                         <GridButton ID="TabRaceSelected" Size="parent,parent" Style="TabButtonSelected"
-                                    String="LOC_A27_TAB_RACE" ConsumeMouseButton="0" Hidden="1"/>
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
                 </Stack>
             </Grid>

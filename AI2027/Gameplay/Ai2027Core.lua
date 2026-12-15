@@ -593,14 +593,14 @@ local function ParkSafeguardsActive(state, context)
         and state.protocols and state.protocols.threeLaws == true
 end
 
-function Core.Tick(saved, context)
+-- The adapter settles cross-player breach effects before advancing Grace.
+function Core.AdvanceProgram(saved, context)
     local state, failure = Core.Normalize(saved)
     if not state then return nil, false, failure end
     local turn = context.turn or 0
     if turn <= state.lastTurn then return state, false, "DUPLICATE_TURN" end
     state.lastTurn = turn
     state.events = {}
-    local previousHold = state.hold or 0
     if state.victory then return state, true, "VICTORY_ALREADY_EARNED" end
     if state.stage > Stage.NONE then
         local speed = Clamp(context.speed or 100, 25, 1000)
@@ -695,10 +695,16 @@ function Core.Tick(saved, context)
         end
         state.labMissing = not context.labOwned
     end
+    return state, true
+end
+
+function Core.AdvanceProof(state, context, previousHold)
+    local turn = context.turn or 0
     Core.RefreshProof(state, context)
     local qualifies, reason = Core.Evaluate(state, context)
     state.status = reason
     if qualifies then state.hold = state.hold + 1 else state.hold = 0 end
+    previousHold = tonumber(previousHold) or 0
     if previousHold == 0 and state.hold == 1 and not state.victory then
         Message(state, "HOLD_STARTED", turn)
     elseif previousHold > 0 and state.hold == 0 and not state.victory
@@ -711,6 +717,12 @@ function Core.Tick(saved, context)
         Message(state, "VICTORY_EARNED", turn)
     end
     return state, true, state.status
+end
+
+function Core.Tick(saved, context)
+    local state, changed, reason = Core.AdvanceProgram(saved, context)
+    if not changed or reason then return state, changed, reason end
+    return Core.AdvanceProof(state, context, saved and saved.hold or 0)
 end
 
 function Core.Snapshot(state, context)

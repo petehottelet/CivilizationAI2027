@@ -356,8 +356,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Autonomy.lua",
-      "size": 24689,
-      "sha256": "6ab985a83c702e001f9dfe83d51365c81528167387ce467933075c61db79f87d"
+      "size": 24733,
+      "sha256": "46372105b1962a95af881db11af8ff7e78316fb8f927c63bd3a1584e1949f6ea"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01.lua",
@@ -381,8 +381,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Core.lua",
-      "size": 36334,
-      "sha256": "088699a0a48ee4e263e2089e849bcd69fa8c7482f963b511122912a77f350939"
+      "size": 36796,
+      "sha256": "3b8c91233de878d462801d31851bc926b4a7304116275af9af19c99f17df4bee"
     },
     {
       "path": "AI2027/Gameplay/Ai2027DomesticRobots.lua",
@@ -396,13 +396,13 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Endings.lua",
-      "size": 20884,
-      "sha256": "5962abfaf3ea232708841c7eb52b6023b73c24d298b57297648585e7c5f93b68"
+      "size": 21156,
+      "sha256": "8cae3a10617ce22fba0224f3c689faddf0165a5068517de7db3da1dbea0592b8"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Gameplay.lua",
-      "size": 116455,
-      "sha256": "c8ede597c4e92c3bc733ebd97f16e048ad9f11b431206adbe61074f7e0c4b3bc"
+      "size": 117943,
+      "sha256": "f9b121a6c446f36e8271dda69aeeab3a54b181fe1058ba807f657eec0d893df0"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Glow.lua",
@@ -461,8 +461,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Strategy.lua",
-      "size": 23544,
-      "sha256": "48f8599853d777f240625074b06199b21b643a46b8f293f769c21a953e9a04e1"
+      "size": 24024,
+      "sha256": "7356b3c7de1feabc52d66a425a5bcd2ef4cbccb0abc0697c2cfc9bca87a46da9"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Terafab.lua",
@@ -9986,13 +9986,13 @@
     },
     {
       "path": "AI2027/UI/Ai2027Panel.lua",
-      "size": 87965,
-      "sha256": "3c2b8d5821c6967e70180a9148d00c1b71a915b38692f3ccf6258068e86f29b0"
+      "size": 89554,
+      "sha256": "d8970262cea4be8deb2689fd41acd1f58406863e04066a4fd6876bd664314370"
     },
     {
       "path": "AI2027/UI/Ai2027Panel.xml",
-      "size": 22996,
-      "sha256": "8d38db952344d7ac2b4d46c9c3a3d7e41198c9c3ed73b689afd80f8378777853"
+      "size": 22959,
+      "sha256": "a35a79bb2b40c119fedd4f2a29a10e4a2160c85796a0acf105f93259562c7bb6"
     },
     {
       "path": "AI2027/UI/Ai2027PatrolPanel.lua",

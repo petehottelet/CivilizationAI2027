@@ -3,28 +3,25 @@
 A27Strategy = {}
 local S, E, Core, Auto = A27Strategy, A27Endings, A27Core, A27Autonomy
 
-local function AccordViable(record, world)
+local function AccordViable(record, world, committed)
     if not record or not record.main or record.main.stage >= 4 then return false end
     local totalCompute, potentialCompute = 0, 0
     local civTeams, potentialTeams = {}, {}
-    local ownCompute = E.Compute(record)
+    -- Once committed, distinguish permanent losses from temporary outages or diplomacy.
     for _, otherID in ipairs(world.ids) do
         local other = world.players[otherID]
         if other then
-            local comp = E.Compute(other)
-            totalCompute = totalCompute + comp
             if not other.city01 and other.team ~= record.team then
                 civTeams[other.team] = true
             end
-            local isSelf = other.id == record.id
-            local eligible = isSelf or (
-                E.HumanLed(other)
-                and (other.main and other.main.stage or 0) <= 3
-                and (other.city01 or E.Peace(record, other))
-            )
-            if eligible then
-                potentialCompute = potentialCompute + comp
-                potentialTeams[other.team] = true
+            local eligible = other.id == record.id or ((other.main.stage or 0) <= 3
+                and (other.city01 or (committed and other.autonomy.phase ~= "CEDED")
+                    or (E.HumanLed(other) and E.Peace(record, other))))
+            if eligible then potentialTeams[other.team] = true end
+            if not committed then
+                local comp = E.Compute(other)
+                totalCompute = totalCompute + comp
+                if eligible then potentialCompute = potentialCompute + comp end
             end
         end
     end
@@ -33,7 +30,8 @@ local function AccordViable(record, world)
     for _ in pairs(potentialTeams) do potentialTeamCount = potentialTeamCount + 1 end
     local requiredTeams = math.min(E.RULES.members, math.max(1, civTeamCount) + 1)
     if potentialTeamCount < requiredTeams then return false end
-    if totalCompute > 0 and ownCompute > 0 and (potentialCompute * 100 / totalCompute) < E.RULES.accordShare then
+    if totalCompute > 0 and E.Compute(record) > 0
+        and potentialCompute * 100 < E.RULES.accordShare * totalCompute then
         return false
     end
     return true
@@ -62,8 +60,8 @@ local function RoutePossible(route, record, world)
     if route == "ACCORD" then
         if record.main.stage >= 4 then return false end
         local sponsor = record.ending and record.ending.sponsor or -1
-        if sponsor >= 0 and not world.players[sponsor] then return false end
-        if sponsor < 0 and not AccordViable(record, world) then return false end
+        if sponsor >= 0 then return AccordViable(world.players[sponsor], world, true) end
+        return AccordViable(record, world)
     end
     return true
 end
@@ -137,8 +135,7 @@ function S.Choose(record, world)
         return state
     end
     local stage = record.main and record.main.stage or 0
-    local accordStalled = state.route == "ACCORD" and (state.sponsor or -1) < 0 and not AccordViable(record, world)
-    local committed = state.aiChosen == true and stage >= 3 and not accordStalled
+    local committed = state.aiChosen == true and stage >= 3
         and RoutePossible(state.route, record, world)
     if committed then return state end
 
@@ -214,6 +211,16 @@ function S.Diplomacy(record, world)
         end
         if best then actions[#actions + 1] = {action = "SIGN_CONTRACT", target = best} end
     end
+    -- Changing targets alone leaves frontier production locked until withdrawal.
+    if state.sponsor >= 0 and not RoutePossible("ACCORD", record, world) then
+        for _, alternative in ipairs(E.ORDER) do
+            if alternative ~= "ACCORD" and RoutePossible(alternative, record, world) then
+                actions[#actions + 1] = {action = "LEAVE_ACCORD"}
+                break
+            end
+        end
+        return actions
+    end
     -- Join an Accord host at AGI; a solo secretariat with no partners can also fold into a larger coalition.
     local soloHost = state.sponsor == record.id
     if soloHost then
@@ -241,7 +248,10 @@ function S.Diplomacy(record, world)
                 end
             end
         end
-        if best then actions[#actions + 1] = {action = "JOIN_ACCORD", target = best} end
+        if best then
+            actions[#actions + 1] = {action = "JOIN_ACCORD", target = best}
+            return actions
+        end
     end
     -- Detect whether an outside rival is actively holding a victory countdown.
     local rivalHolding = false
@@ -269,6 +279,7 @@ function S.Diplomacy(record, world)
         local graceDone = route == "GRACE" and not accordHolding
         local doomedAccord = route == "ACCORD" and waited and metrics
             and (metrics.accordShare or 0) < 50 and not accordHolding
+            and E.Verified(host, host.id, world)
         local rivalThreat = rivalHolding and not accordHolding
         if host and (graceDone or doomedAccord or rivalThreat) then
             actions[#actions + 1] = {action = "LEAVE_ACCORD"}

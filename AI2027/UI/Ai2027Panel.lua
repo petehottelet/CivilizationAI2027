@@ -458,14 +458,19 @@ local function ApplyTabVisibility(city01Visible)
         Controls.TabCity01Button:SetHide(not city01Visible)
     end
     for key, panelName in pairs(TAB_PANELS) do
+        local selected = activeTab == key
         local panel = Controls[panelName]
-        if panel and panel.SetHide then panel:SetHide(activeTab ~= key) end
+        if panel and panel.SetHide then panel:SetHide(not selected) end
         local btn = Controls[TAB_BUTTONS[key]]
-        if btn and btn.SetDisabled then btn:SetDisabled(activeTab == key) end
+        -- World Rankings colors the button label and uses the overlay only for the highlight.
+        local label = btn and btn.GetTextControl and btn:GetTextControl()
+        if label and UI and UI.GetColorValueFromHexLiteral then
+            label:SetColor(UI.GetColorValueFromHexLiteral(selected and 0xFF331D05 or 0xFFEFE7E1))
+        end
         if btn and btn.SetSizeX then
             btn:SetSizeX(TAB_WIDTHS[key] + (city01Visible and 0 or 19))
         end
-        Controls[panelName .. "Selected"]:SetHide(activeTab ~= key)
+        Controls[panelName .. "Selected"]:SetHide(not selected)
     end
     Controls.TabBar:CalculateSize()
     if Controls.ReferenceSection and Controls.ReferenceSection.SetHide then
@@ -571,7 +576,10 @@ local function CollectActiveHolds(localID, localPlayer, speed)
         end
     end
     for i = #holds, 1, -1 do
-        if holds[i].remaining <= 0 then table.remove(holds, i) end
+        local victory = E.VICTORIES[holds[i].route]
+        if holds[i].remaining <= 0 or (victory and not IsVictoryEnabled(victory)) then
+            table.remove(holds, i)
+        end
     end
     table.sort(holds, function(a, b)
         if a.remaining ~= b.remaining then return a.remaining < b.remaining end
@@ -581,7 +589,7 @@ local function CollectActiveHolds(localID, localPlayer, speed)
     return holds
 end
 
-local function RaceTickerText(localID, localPlayer, speed)
+local function RaceTickerText(localID, localPlayer, holds)
     local models = {}
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
@@ -609,7 +617,6 @@ local function RaceTickerText(localID, localPlayer, speed)
         local entry = models[index]
         lines[#lines + 1] = Text("RACE_MODEL_ROW", entry.model, entry.civ, Text("STAGE_" .. entry.stage))
     end
-    local holds = CollectActiveHolds(localID, localPlayer, speed)
     local seenCounterplay = {}
     for _, entry in ipairs(holds) do
         lines[#lines + 1] = Text("RACE_HOLD_ROW", entry.civ, entry.label, entry.hold, entry.required,
@@ -622,44 +629,28 @@ local function RaceTickerText(localID, localPlayer, speed)
     return #lines == 0 and Text("RACE_TICKER_EMPTY") or table.concat(lines, "[NEWLINE]")
 end
 
-local function HasAlertCondition(player, localID)
+local function HasAlertCondition(player, localID, holds)
     local crisis = Property(player, "CRISIS", "NONE")
     if crisis == "WARNING" or crisis == "BREACH" then return true end
     if Property(player, "AUT_DEMAND", "") ~= "" then return true end
     local savedMachine = Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
     local machine = savedMachine and A27City01.Normalize(savedMachine)
     if machine and machine.born >= 0 and not machine.won
-        and (machine.target == localID or (machine.hold or 0) > 0
-            or machine.ascendant or (machine.ascendantHold or 0) > 0) then
-        return true
-    end
-    local ids = PlayerManager and PlayerManager.GetAliveMajorIDs and PlayerManager.GetAliveMajorIDs() or {}
-    for _, playerID in ipairs(ids) do
-        local other = Players[playerID]
-        if playerID ~= localID and other and player:GetDiplomacy().HasMet
-            and player:GetDiplomacy():HasMet(playerID) then
-            if Property(other, "HOLD", 0) > 0 or Property(other, "AUT_HOLD", 0) > 0 then return true end
-            local saved = other:GetProperty(E.PROPERTY)
-            local ending = saved and E.Normalize(saved)
-            if ending and ending.holds then
-                for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
-                    if (tonumber(ending.holds[route]) or 0) > 0 then return true end
-                end
-            end
-        end
+        and (machine.target == localID or machine.ascendant) then return true end
+    for _, hold in ipairs(holds) do
+        if hold.playerID ~= localID then return true end
     end
     return false
 end
 
-local function UpdateOpenButtonAlert(player, localID, speed)
-    local alert = HasAlertCondition(player, localID)
+local function UpdateOpenButtonAlert(player, localID, speed, holds)
+    local alert = HasAlertCondition(player, localID, holds)
     local title = Text(alert and "REPORT_BUTTON_ALERT" or "REPORT_BUTTON")
     local detail = Text(alert and "REPORT_TOOLTIP_ALERT" or "REPORT_TOOLTIP")
     local lines = {title}
     local stage = Property(player, "STAGE", 0)
     lines[#lines + 1] = Text("TOOLTIP_TELEMETRY", Text("STAGE_" .. stage),
         Property(player, "CONTROL", 65), Property(player, "TRUST", 40), Property(player, "EXPOSURE", 0))
-    local holds = CollectActiveHolds(localID, player, speed or 100)
     if pinnedEnding and E.VICTORIES[pinnedEnding] then
         local saved = player:GetProperty(E.PROPERTY)
         local state = saved and E.Normalize(saved) or nil
@@ -774,7 +765,17 @@ local function SetOpenButtonHidden(hidden)
     end
 end
 
-local function DirtySignature(localID, player)
+local displayedConsent
+local function ConsentKey(localID, player)
+    return table.concat({localID, activeTab, Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0,
+        Property(player, "AUT_DEMAND", ""), Property(player, "AUT_DEMAND_ISSUED", -1)}, ":")
+end
+
+local function DirtySignature(localID, player, holds)
+    local timers = {}
+    for _, hold in ipairs(holds) do
+        timers[#timers + 1] = table.concat({hold.playerID, hold.route, hold.hold, hold.required}, ":")
+    end
     local savedMachine = Game.GetProperty and Game:GetProperty(A27City01.PROPERTY) or nil
     local machine = savedMachine and A27City01.Normalize(savedMachine)
     local modeActive = Game.GetProperty and Game:GetProperty("A27_CITY01_MODE_ACTIVE") or 0
@@ -782,7 +783,14 @@ local function DirtySignature(localID, player)
     return table.concat({
         tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
         tostring(pinnedEnding), tostring(surrenderArmed), tostring(cedeArmed),
-        tostring(activeTab), tostring(referenceExpanded),
+        tostring(activeTab), tostring(referenceExpanded), displayedConsent, table.concat(timers, ","),
+        tostring(Property(player, "COVERAGE", 0)), tostring(Property(player, "DEPLOYED_CITIES", 0)),
+        tostring(Property(player, "REQUIRED_CITIES", 0)), tostring(Property(player, "CHARTER", 0)),
+        tostring(Property(player, "LAB_ID", -1)), tostring(Property(player, "LAB_ACTIVE", 0)),
+        tostring(Property(player, "LAB_POWERED", 0)), tostring(Property(player, "HOLD_REQUIRED", 0)),
+        tostring(Property(player, "AUT_SHARE", 0)), tostring(Property(player, "AUT_TIER", 0)),
+        tostring(Property(player, "AUT_HOLD_REQUIRED", 0)), tostring(Property(player, "TRUST_DRIFT", 0)),
+        tostring(Property(player, "UNSERVED_CITIES", 0)), tostring(Property(player, "MODE", "")),
         tostring(Property(player, "STAGE", 0)),
         tostring(Property(player, "STATUS", "")), tostring(Property(player, "HOLD", 0)),
         tostring(Property(player, "CONTROL", 0)), tostring(Property(player, "TRUST", 0)),
@@ -1252,7 +1260,8 @@ local function Refresh(force)
     end
     local speedRow = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
     local speed = speedRow and speedRow.CostMultiplier or 100
-    UpdateOpenButtonAlert(player, localID, speed)
+    local holds = CollectActiveHolds(localID, player, speed)
+    UpdateOpenButtonAlert(player, localID, speed, holds)
     local stageNow = Property(player, "STAGE", 0)
     local crisisNow = Property(player, "CRISIS", "NONE")
     local demandNow = Property(player, "AUT_DEMAND", "")
@@ -1266,7 +1275,11 @@ local function Refresh(force)
     end
     lastSeenStage, lastSeenCrisis, lastSeenDemand = stageNow, crisisNow, demandNow
     if not TrayOpen() then return end
-    local sig = DirtySignature(localID, player)
+    local key = ConsentKey(localID, player)
+    if key ~= displayedConsent then
+        cedeArmed, surrenderArmed, displayedConsent = false, false, key
+    end
+    local sig = DirtySignature(localID, player, holds)
     if force ~= true and sig == lastRefreshSig then return end
     lastRefreshSig = sig
     -- The short ribbon title leaves the adjacent toolbar buttons unobstructed.
@@ -1275,6 +1288,7 @@ local function Refresh(force)
     Controls.Title:SetToolTipString(Text("REPORT_TITLE"))
     local compatible = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
     if not compatible or Property(player, "SAVE_BLOCKED", 0) == 1 then
+        cedeArmed, surrenderArmed, displayedConsent = false, false, nil
         Controls.Program:SetText(Text("SAVE_INCOMPATIBLE"))
         Controls.Status:SetText(Text("SAVE_NEW_CAMPAIGN"))
         for _, name in ipairs({"RaceTicker", "Meters", "Trend", "Infrastructure", "Proof", "Projects", "Economy",
@@ -1338,8 +1352,7 @@ local function Refresh(force)
     if Controls.Meters.SetToolTipString then
         Controls.Meters:SetToolTipString(Text("METERS", controlVal, trustVal, exposureVal, mode))
     end
-    local holds = CollectActiveHolds(localID, player, speed)
-    Controls.RaceTicker:SetText(RaceTickerText(localID, player, speed))
+    Controls.RaceTicker:SetText(RaceTickerText(localID, player, holds))
     local city01Visible = City01Text(player, localID, speed)
     ApplyTabVisibility(city01Visible)
     EndingText(player, localID, speed, holds)
@@ -1531,9 +1544,34 @@ local function OnInput(input)
     return false
 end
 
+local function ConsentCurrent()
+    local id = Game.GetLocalPlayer()
+    local player = Players[id]
+    if not TrayOpen() or not player then return false end
+    if displayedConsent ~= ConsentKey(id, player) then
+        Refresh(true)
+        return false
+    end
+    return true
+end
+
 local function Respond(answer)
+    if not ConsentCurrent() then return end
+    local player = Players[Game.GetLocalPlayer()]
+    local demand = Property(player, "AUT_DEMAND", "")
+    if demand == "" then return end
     PlayUiSound("Play_UI_Click")
-    SendOperation({OnStart = "A27_AutonomyResponse", Answer = answer})
+    local cede = demand == "CEDE" and answer == "COMPLY"
+    if cede and not cedeArmed then
+        cedeArmed = true
+    else
+        cedeArmed = false
+        SendOperation({OnStart = "A27_AutonomyResponse", Answer = answer, Demand = demand,
+            Issued = Property(player, "AUT_DEMAND_ISSUED", -1),
+            Turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0,
+            Confirm = cede and 1 or 0})
+    end
+    Refresh(true)
 end
 
 local function CycleDirective()
@@ -1552,18 +1590,7 @@ if Mouse and Mouse.eMouseEnter then
 end
 Controls.OpenButton:RegisterCallback(Mouse.eLClick, Toggle)
 Controls.CloseButton:RegisterCallback(Mouse.eLClick, Close)
-Controls.ComplyButton:RegisterCallback(Mouse.eLClick, function()
-    local player = Players and Players[Game.GetLocalPlayer()]
-    local demand = player and Property(player, "AUT_DEMAND", "") or ""
-    if demand == "CEDE" and not cedeArmed then
-        cedeArmed = true
-        PlayUiSound("Play_UI_Click")
-        Refresh(true)
-        return
-    end
-    cedeArmed = false
-    Respond("COMPLY")
-end)
+Controls.ComplyButton:RegisterCallback(Mouse.eLClick, function() Respond("COMPLY") end)
 if Controls.CancelCedeButton and Controls.CancelCedeButton.RegisterCallback then
     Controls.CancelCedeButton:RegisterCallback(Mouse.eLClick, function()
         cedeArmed = false
@@ -1643,6 +1670,7 @@ for tabKey, btnName in pairs(TAB_BUTTONS) do
     local chosenTab = tabKey
     if Controls[btnName] and Controls[btnName].RegisterCallback then
         Controls[btnName]:RegisterCallback(Mouse.eLClick, function()
+            if activeTab == chosenTab then return end
             activeTab = chosenTab
             PlayUiSound("Play_UI_Click")
             Controls.ReportScroll:SetScrollValue(0)
@@ -1696,6 +1724,7 @@ for control, action in pairs({City01Envoy = "ENVOY", City01Compact = "COMPACT", 
     end)
 end
 Controls.City01Protectorate:RegisterCallback(Mouse.eLClick, function()
+    if not ConsentCurrent() then return end
     PlayUiSound("Play_UI_Click")
     if surrenderArmed then
         surrenderArmed = false
