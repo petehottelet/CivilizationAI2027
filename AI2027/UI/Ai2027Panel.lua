@@ -516,8 +516,42 @@ local function UpdateGauges(control, trust, exposure)
     SetBarVisual(Controls.ExposureBarFill, exposure, er, eg, eb)
 end
 
-local function CollectActiveHolds(localID, localPlayer, speed)
-    local holds = {}
+-- Build the open tray's change key in the same pass that checks contact.
+-- A supplier can open an Exchange without sending the viewer a response.
+local function ReportDetails(playerID, player, localID, localPlayer, ending)
+    local fields = {playerID, Property(player, "STAGE", 0), Property(player, "LAB_ID", -1),
+        Property(player, "AUT_PHASE", ""), Property(player, "AUT_TIER", 0)}
+    local function append(value) fields[#fields + 1] = tostring(value) end
+    if playerID == selectedPartner then
+        local diplomacy = localPlayer:GetDiplomacy()
+        append(diplomacy.IsAtWarWith and diplomacy:IsAtWarWith(playerID))
+    end
+    if ending and (playerID == localID or playerID == selectedPartner) then
+        append(ending.exchange)
+        append(ending.secretariat)
+        append(ending.sponsor)
+    end
+    if ending and playerID == localID then
+        append(ending.provider)
+        append(ending.contractTurn)
+        append(ending.inspected)
+        append(ending.mandate)
+        append(ending.relays)
+        for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+            append(ending.statuses[route])
+            append(ending.holds[route])
+        end
+        for _, key in ipairs({"secureCities", "computeShare", "lead", "clients", "clientsRequired",
+            "clientShare", "coalitionTeams", "membersRequired", "accordShare", "research",
+            "holdRequired", "accordHold", "machineMember"}) do
+            append(ending.metrics[key])
+        end
+    end
+    return table.concat(fields, ":")
+end
+
+local function CollectActiveHolds(localID, localPlayer, speed, trayOpen)
+    local holds, details = {}, trayOpen and {} or nil
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
     for _, playerID in ipairs(ids) do
@@ -544,6 +578,9 @@ local function CollectActiveHolds(localID, localPlayer, speed)
             end
             local saved = player:GetProperty(E.PROPERTY)
             local ending = saved and E.Normalize(saved)
+            if details then
+                details[#details + 1] = ReportDetails(playerID, player, localID, localPlayer, ending)
+            end
             if ending and ending.holds then
                 local metrics = ending.metrics or {}
                 for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
@@ -586,7 +623,7 @@ local function CollectActiveHolds(localID, localPlayer, speed)
         if a.hold ~= b.hold then return a.hold > b.hold end
         return a.playerID < b.playerID
     end)
-    return holds
+    return holds, details and table.concat(details, ",") or ""
 end
 
 local function RaceTickerText(localID, localPlayer, holds)
@@ -771,7 +808,7 @@ local function ConsentKey(localID, player)
         Property(player, "AUT_DEMAND", ""), Property(player, "AUT_DEMAND_ISSUED", -1)}, ":")
 end
 
-local function DirtySignature(localID, player, holds)
+local function DirtySignature(localID, player, holds, details)
     local timers = {}
     for _, hold in ipairs(holds) do
         timers[#timers + 1] = table.concat({hold.playerID, hold.route, hold.hold, hold.required}, ":")
@@ -783,7 +820,8 @@ local function DirtySignature(localID, player, holds)
     return table.concat({
         tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
         tostring(pinnedEnding), tostring(surrenderArmed), tostring(cedeArmed),
-        tostring(activeTab), tostring(referenceExpanded), displayedConsent, table.concat(timers, ","),
+        tostring(activeTab), tostring(referenceExpanded), displayedConsent, details, table.concat(timers, ","),
+        tostring(Property(player, "TERAFAB_VERIFIED", 0)),
         tostring(Property(player, "COVERAGE", 0)), tostring(Property(player, "DEPLOYED_CITIES", 0)),
         tostring(Property(player, "REQUIRED_CITIES", 0)), tostring(Property(player, "CHARTER", 0)),
         tostring(Property(player, "LAB_ID", -1)), tostring(Property(player, "LAB_ACTIVE", 0)),
@@ -1260,7 +1298,7 @@ local function Refresh(force)
     end
     local speedRow = GameInfo.GameSpeeds[GameConfiguration.GetGameSpeedType()]
     local speed = speedRow and speedRow.CostMultiplier or 100
-    local holds = CollectActiveHolds(localID, player, speed)
+    local holds, details = CollectActiveHolds(localID, player, speed, TrayOpen())
     UpdateOpenButtonAlert(player, localID, speed, holds)
     local stageNow = Property(player, "STAGE", 0)
     local crisisNow = Property(player, "CRISIS", "NONE")
@@ -1279,7 +1317,7 @@ local function Refresh(force)
     if key ~= displayedConsent then
         cedeArmed, surrenderArmed, displayedConsent = false, false, key
     end
-    local sig = DirtySignature(localID, player, holds)
+    local sig = DirtySignature(localID, player, holds, details)
     if force ~= true and sig == lastRefreshSig then return end
     lastRefreshSig = sig
     -- The short ribbon title leaves the adjacent toolbar buttons unobstructed.
