@@ -24,20 +24,20 @@ FROM A27_ExpandedTemplates t JOIN Units u ON u.UnitType=t.BaseType;
 -- Light industrial infantry trades Guardian Humanoid armor for mobility and lower upkeep.
 UPDATE Units SET ObsoleteTech=NULL, ObsoleteCivic=NULL, MandatoryObsoleteTech=NULL, MandatoryObsoleteCivic=NULL
 WHERE UnitType IN (SELECT UnitType FROM A27_ExpandedTemplates);
-UPDATE Units SET Cost=380, Maintenance=4, Combat=74, BaseMoves=4, BaseSightRange=3,
+UPDATE Units SET Cost=560, Maintenance=6, Combat=96, BaseMoves=4, BaseSightRange=3,
     PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM'
 WHERE UnitType='UNIT_A27_AUTONOMOUS_INFANTRY';
-UPDATE Units SET Cost=450, Maintenance=5, Combat=80, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_REMOTE_ARMOR';
-UPDATE Units SET Cost=560, Maintenance=7, Combat=84, BaseMoves=3, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_FRAME';
-UPDATE Units SET Cost=640, Maintenance=8, Combat=92, BaseMoves=4, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_ARMOR';
-UPDATE Units SET Cost=620, Maintenance=7, Range=15, CanCapture=0, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_PRECISION_DRONE';
+UPDATE Units SET Cost=620, Maintenance=7, Combat=97, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_COMPUTERS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_REMOTE_ARMOR';
+UPDATE Units SET Cost=700, Maintenance=8, Combat=100, BaseMoves=3, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_FRAME';
+UPDATE Units SET Cost=740, Maintenance=9, Combat=102, BaseMoves=4, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_ARMOR';
+UPDATE Units SET Cost=740, Maintenance=8, Combat=95, Bombard=125, Range=15, CanCapture=0, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_PRECISION_DRONE';
 UPDATE Units SET Cost=715, Maintenance=10, Combat=115, RangedCombat=115, Range=7, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_INTERCEPTOR';
 UPDATE Units SET Cost=400, Maintenance=4, BaseMoves=6, BaseSightRange=4, BuildCharges=8, PrereqTech='TECH_ADVANCED_AI', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_COORDINATION_FRAME';
 UPDATE Units SET Cost=1200, Maintenance=14, Combat=110, Bombard=140, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_SI_DRAGON';
 -- Cyberdyne vehicles become available with Robotics (AGI) once the civilization holds a Cyberdyne license.
 -- The gunship retains Helicopter hover/light-cavalry rules, not airbase missions.
-UPDATE Units SET Cost=780, Maintenance=9, Combat=96, BaseMoves=5, BaseSightRange=4, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_AERIAL_HUNTER_KILLER';
-UPDATE Units SET Cost=900, Maintenance=10, Combat=100, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_KILLER_TANK';
+UPDATE Units SET Cost=780, Maintenance=9, Combat=104, BaseMoves=5, BaseSightRange=4, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_AERIAL_HUNTER_KILLER';
+UPDATE Units SET Cost=900, Maintenance=10, Combat=110, BaseMoves=5, BaseSightRange=3, PrereqTech='TECH_ROBOTICS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_KILLER_TANK';
 
 INSERT INTO Units_XP2 (UnitType, TourismBomb, CanEarnExperience, TourismBombPossible, CanFormMilitaryFormation, MajorCivOnly, CanCauseDisasters, CanSacrificeUnits)
 SELECT t.UnitType, COALESCE(u.TourismBomb, 0), COALESCE(u.CanEarnExperience, 1), COALESCE(u.TourismBombPossible, 0), COALESCE(u.CanFormMilitaryFormation, 1), COALESCE(u.MajorCivOnly, 0), COALESCE(u.CanCauseDisasters, 0), COALESCE(u.CanSacrificeUnits, 0)

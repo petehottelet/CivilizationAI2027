@@ -316,6 +316,7 @@
             <File>Gameplay/Ai2027Strategy.lua</File>
             <File>Gameplay/Ai2027Text.lua</File>
             <File>UI/Ai2027Panel.lua</File>
+            <File>UI/Ai2027WonderReveal.lua</File>
             <File>UI/Ai2027PatrolPanel.lua</File>
             <File>UI/Ai2027PatrolPlanner.lua</File>
             <File>UI/Ai2027Planner.lua</File>
@@ -340,6 +341,13 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027Panel.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_WONDER_REVEAL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027WonderReveal.xml</File>
         </AddUserInterfaces>
         <AddGameplayScripts id="A27_PATROL_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -648,6 +656,73 @@
             </Properties>
             <File>Data/Ai2027_Wonders.sql</File>
         </UpdateDatabase>
+        <ImportFiles id="A27_WONDER_FRAMES">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Textures/Wonders/A27_Reveal_1_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_7.dds</File>
+        </ImportFiles>
         <ImportFiles id="A27_MOMENT_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>UI/CivilopediaPage_Ai2027Moments.lua</File>
@@ -866,6 +941,8 @@
         <File>UI/Ai2027Planner.lua</File>
         <File>UI/Ai2027Autopilot.lua</File>
         <File>UI/Ai2027Panel.xml</File>
+        <File>UI/Ai2027WonderReveal.lua</File>
+        <File>UI/Ai2027WonderReveal.xml</File>
         <File>UI/EndGameMenu_Ai2027.lua</File>
         <File>Text/Ai2027_Text.xml</File>
         <File>Text/Ai2027_Simulacrum.xml</File>
@@ -2766,5 +2843,69 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MegaBuilding_Deck_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/a27_megabuilding.blp</File>
         <File>Platforms/Windows/BLPs/a27_megabuilding_sprites.blp</File>
+        <File>Textures/Wonders/A27_Reveal_1_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_7.dds</File>
     </Files>
 </Mod>

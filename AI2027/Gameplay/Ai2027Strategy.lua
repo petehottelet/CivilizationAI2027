@@ -183,7 +183,7 @@ function S.Diplomacy(record, world)
     -- Sovereignty-minded rivals with domestic compute capacity (>= 2 powered Cores)
     -- boycott a near-winning exporter (at 2/3 hold) with a cooldown; single-center
     -- dependent clients stay locked in, giving Intelligence Curse a real winnable window.
-    local _, _, ownSites = E.Compute(record)
+    local ownCompute, _, ownSites = E.Compute(record)
     local boycottThreshold = E.Scale(math.ceil(E.RULES.hold * 2 / 3), world.speed)
     local boycott = provider and route ~= "CAGE" and route ~= "CURSE" and ownSites >= 2
         and (provider.ending.holds.CURSE or 0) >= boycottThreshold
@@ -198,10 +198,17 @@ function S.Diplomacy(record, world)
             local cooling = (boycotts[tostring(otherID)] or -1) > world.turn
             local stageAdvantage = other.main.stage > record.main.stage
                 and (route ~= "AWARENESS" or other.main.stage >= record.main.stage + 2)
+            -- Once both labs reach SI there is no further stage advantage.
+            -- A commercial AI can still import from an independent Exchange
+            -- with a clear capacity lead. Do not create a reciprocal deal.
+            local capacityLead = route == "CURSE" and record.main.stage == Core.STAGES.SI
+                and other.main.stage == Core.STAGES.SI and other.ending.provider == -1
+                and ownCompute > 0 and E.Compute(other) * 100 >= ownCompute * E.RULES.leadPercent
             if E.ContractValid(record, other) and not cooling
                 and (route == "CAGE" or route == "CURSE" or not threatened)
-                and (stageAdvantage or (route == "CAGE" and other.main.stage >= 3)) then
-                local score = other.main.stage * 100 + math.min(99, E.Compute(other))
+                and (stageAdvantage or capacityLead or (route == "CAGE" and other.main.stage >= 3)) then
+                local score = capacityLead and E.Compute(other)
+                    or other.main.stage * 100 + math.min(99, E.Compute(other))
                 if score > bestScore then best, bestScore = otherID, score end
             end
         end

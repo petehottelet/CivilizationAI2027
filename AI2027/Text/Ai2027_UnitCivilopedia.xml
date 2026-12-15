@@ -14,7 +14,7 @@
             <Text>Strategy[NEWLINE]Keep it on or beside your wounded human ground troops for +20 healing when they heal normally. Human-crewed land forces qualify; robotic units, aircraft and ships do not. Its medical support does not provide an instant heal, extra movement or an attack. Escort it behind the front line to keep recovering soldiers protected.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SERVICE_HUMANOID_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. Aluminum is required to construct the chassis, but there is no continuing Aluminum upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI. Aluminum is required to construct the chassis, but there is no continuing Aluminum upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_SUBTITLE" Language="en_US">
             <Text>Applied AI: Builder</Text>
@@ -29,7 +29,7 @@
             <Text>Strategy[NEWLINE]Use its 8 build charges on concentrated improvement work. It receives Builder bonuses from policies, the Pyramids, and Liang's Guildmaster promotion. Later copies cost more Production. It is a civilian unit and can be captured, so escort it near hostile territory.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUMANOID_WORKER_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. It requires Aluminum to construct and Gold to maintain; ordinary Builder technology and improvement restrictions still apply.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI. It requires Aluminum to construct and Gold to maintain; ordinary Builder technology and improvement restrictions still apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_GUARDIAN_SUBTITLE" Language="en_US">
             <Text>Applied AI: Defensive melee</Text>
@@ -44,7 +44,7 @@
             <Text>Strategy[NEWLINE]An economical melee unit for protecting laboratories, cities and support units. It can occupy and capture ground. Faster cavalry can outmaneuver it, and later-generation melee units win a direct contest; use terrain, fortification and combined arms instead of relying on its armor alone.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_GUARDIAN_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. Requires Aluminum for construction and continuing military upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI. Requires Aluminum for construction and continuing military upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_INFANTRY_SUBTITLE" Language="en_US">
             <Text>Applied AI: Automatic patrol infantry</Text>
@@ -59,7 +59,7 @@
             <Text>Strategy[NEWLINE]Select Start Patrol to patrol automatically within five tiles of the starting position. It attacks visible adjacent enemies already at war when the strength comparison is favorable, and stops to heal at 40 damage. Selecting the unit pauses automatic movement; Stop Patrol restores manual control. Normal movement, terrain and combat rules apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_INFANTRY_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI and Computers. Costs 380 Production, 4 Gold per turn and 5 Aluminum for construction, with no continuing Aluminum consumption. It has 74 Combat Strength, 4 Movement and 3 Sight.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI and Computers. Costs 560 Production, 6 Gold per turn and 5 Aluminum for construction, with no continuing Aluminum consumption. It has 96 Combat Strength, 4 Movement and 3 Sight.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REMOTE_ARMOR_SUBTITLE" Language="en_US">
             <Text>Applied AI: Light cavalry</Text>
@@ -74,7 +74,7 @@
             <Text>Strategy[NEWLINE]Raid, flank and exploit gaps rather than trade blows with heavy armor. It has the light-cavalry promotion class and can capture cities, but it does not inherit the Helicopter's terrain abilities. Anti-cavalry units remain an effective counter.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_REMOTE_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SENTINEL_DRONE_SUBTITLE" Language="en_US">
             <Text>Applied AI: Siege reconnaissance support</Text>
@@ -89,7 +89,7 @@
             <Text>Strategy[NEWLINE]Keep it within one tile of Siege-class units to extend their range and improve their bombardment. Despite its aircraft appearance, it moves with your ground forces. It cannot fly air missions, intercept aircraft or fight independently. Protect it with a combat escort.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SENTINEL_DRONE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Applied AI. No Aerodrome or aircraft slot is required. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Applied AI. No Aerodrome or aircraft slot is required. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_FRAME_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Anti-armor</Text>
@@ -104,7 +104,7 @@
             <Text>Strategy[NEWLINE]Screen valuable units against light and heavy cavalry. Its anti-cavalry bonus makes it an answer to tanks and robotic armor, but the specialist role leaves it less effective against melee infantry. It is not a ranged unit despite carrying a launcher.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_FRAME_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Agentic AI. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Agentic AI. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_ARMOR_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Heavy cavalry</Text>
@@ -116,10 +116,10 @@
             <Text>Agentic AI: Heavy cavalry[NEWLINE][NEWLINE]The white shell of Advanced Armor conceals a conservative idea: a protected weapon should be able to cross difficult ground and survive long enough to use it. Its unmanned hull gives more space to armor and machinery, while the turret preserves a clearly readable direction of fire.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_ARMOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use it for breakthroughs and rapid occupation. It reaches the robotic heavy-cavalry role before AGI, trading some strength against Modern Armor for a different resource economy. Anti-cavalry screens and concentrated fire can stop it; accompany it with infantry or ranged support.</Text>
+            <Text>Strategy[NEWLINE]Use it for breakthroughs and rapid occupation. It reaches the robotic heavy-cavalry role before AGI, surpassing Modern Armor in combat strength at higher Production cost while using Aluminum instead of Oil. Anti-cavalry screens and concentrated fire can stop it; accompany it with infantry or ranged support.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Agentic AI. Uses Aluminum instead of Oil for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Agentic AI. Uses Aluminum instead of Oil for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Long-range air strike</Text>
@@ -131,10 +131,10 @@
             <Text>Agentic AI: Long-range air strike[NEWLINE][NEWLINE]The Advanced Drone has twin tail fins and a long tapered nose. A blue light crosses the dark canopy ahead of the shoulder inlets. It can hover between missions, but still depends on airbases, maintenance crews and targeting information.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Strike units and city defenses from distant bases. It combines the Bomber's attack role with extended reach; it cannot capture cities or provide fighter interception. Enemy fighters and anti-air defenses remain relevant. Coordinate with a ground force that can occupy what it attacks.</Text>
+            <Text>Strategy[NEWLINE]Strike units and city defenses from distant bases with 95 defensive strength and 125 Bombard Strength, outperforming both Bombers and Jet Bombers at extended reach. It cannot capture cities or provide fighter interception. Enemy fighters and anti-air defenses remain relevant. Coordinate with a ground force that can occupy what it attacks.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PRECISION_DRONE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires Agentic AI, Advanced Flight and an Aerodrome at the lead laboratory or any city with a powered Datacenter. It uses aircraft bases, air slots and rebasing, with Aluminum construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires Agentic AI, Advanced Flight and an Aerodrome; train in any city with an Aerodrome while at least one of your Datacenters is powered. Costs 740 Production and 8 Gold per turn, and uses aircraft bases, air slots and rebasing with Aluminum construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PATHFINDER_SCOUT_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Autonomous reconnaissance</Text>
@@ -149,7 +149,7 @@
             <Text>Strategy[NEWLINE]Expand secondary unit actions (+) and choose Automate Exploration to explore the map autonomously. Nearby tribal villages can pause exploration; visit the village or move away before restarting. Use Stop Automation or issue a manual order to take control again. Its speed and sight suit reconnaissance and finding unsettled land, but its light defensive chassis is vulnerable to modern armies. Auto Explore follows normal movement, borders and visibility rules and does not guarantee safe routes.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_PATHFINDER_SCOUT_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after Agentic AI. Requires a small Aluminum construction investment and Gold upkeep, with no Aluminum consumed per turn. It is a land reconnaissance unit, not a civilian Builder or aircraft.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Agentic AI. Requires a small Aluminum construction investment and Gold upkeep, with no Aluminum consumed per turn. It is a land reconnaissance unit, not a civilian Builder or aircraft.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Stealth naval raider</Text>
@@ -164,7 +164,7 @@
             <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding, and naval-raider promotions. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGENTIC_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after Agentic AI and Telecommunications, with a legal naval deployment tile at the city or its Harbor. Costs 650 Production, 7 Gold per turn and 15 Aluminum initially, plus 1 Aluminum per turn. Strength is 70 defensive and 80 ranged, with 5 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
+            <Text>Recruitment[NEWLINE]Train or purchase in any coastal or Harbor city while at least one of your Datacenters is powered after Agentic AI and Telecommunications, with a legal naval deployment tile at the city or its Harbor. Costs 720 Production, 8 Gold per turn and 15 Aluminum initially, plus 1 Aluminum per turn. Strength is 84 defensive and 90 ranged, with 5 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_LOGISTICS_DRONE_SUBTITLE" Language="en_US">
             <Text>Agentic AI: Robotic field repair</Text>
@@ -179,7 +179,7 @@
             <Text>Strategy[NEWLINE]Keep this unarmed support vehicle beside damaged robotic land combat units. It adds 20 normal healing on the same or an adjacent tile while normal recovery rules apply. Protect it from capture; it cannot attack or capture cities. Human troops, civilian units, aircraft and naval units do not receive its repair benefit.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADVANCED_LOGISTICS_DRONE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or in a city with a powered Datacenter after Agentic AI and Telecommunications. Costs 360 Production, 10 Aluminum and 3 Gold maintenance; it uses no Aluminum per turn. Moves four tiles before terrain costs.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after Agentic AI and Telecommunications. Costs 360 Production, 10 Aluminum and 3 Gold maintenance; it uses no Aluminum per turn. Moves four tiles before terrain costs.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_SUBTITLE" Language="en_US">
             <Text>AGI: Holographic concert performer</Text>
@@ -194,7 +194,7 @@
             <Text>Strategy[NEWLINE]Tour other civilizations and perform at valid Rock Band venues to generate Tourism toward a Culture Victory. Choose promotions that suit your route, inspect album sales, and use Show Concert Venues to find legal stages. Performances can increase fame and album sales or end the tour through retirement. A venue cannot be used twice by the same performer. Five movement helps it travel between shows. Music Censorship blocks entry; Hallyu and Flower Power apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HYPEBOT_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Purchase with Faith at the lead laboratory or any city with a powered Datacenter after AGI, Robotics and Cold War. The first costs as much as a fifth Rock Band, and each copy raises the price of the next. It has 5 movement, no strategic resource requirement and no Gold upkeep. It retains Rock Band promotions, concert outcomes, foreign-territory entry and retreat behavior.</Text>
+            <Text>Recruitment[NEWLINE]Purchase with Faith in any city while at least one of your Datacenters is powered after AGI, Robotics and Cold War. The first costs as much as a fifth Rock Band, and each copy raises the price of the next. It has 5 movement, no strategic resource requirement and no Gold upkeep. It retains Rock Band promotions, concert outcomes, foreign-territory entry and retreat behavior.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_VANGUARD_SUBTITLE" Language="en_US">
             <Text>AGI: Front-line melee</Text>
@@ -209,7 +209,7 @@
             <Text>Strategy[NEWLINE]Use it to hold contested tiles and capture damaged cities. It is stronger than the Guardian Humanoid but more expensive to build and sustain. Pair it with Suppressors or siege units; it has no ranged attack and gains no vehicle movement merely because of its technological origin.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_VANGUARD_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after AGI. Requires Aluminum for construction and upkeep. Earlier generations remain available.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after AGI. Requires Aluminum for construction and upkeep. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SUPPRESSOR_SUBTITLE" Language="en_US">
             <Text>AGI: Ranged fire support</Text>
@@ -224,7 +224,7 @@
             <Text>Strategy[NEWLINE]Attack enemy units from behind a melee screen. Its defensive strength is lower than its ranged strength, and it cannot capture a city. It is less efficient against fortifications than a dedicated Siege-class battery. Do not confuse supporting fire with a permanent suppression effect.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SUPPRESSOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after AGI. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after AGI. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_ARMOR_SUBTITLE" Language="en_US">
             <Text>AGI: Mobile heavy cavalry</Text>
@@ -239,7 +239,7 @@
             <Text>Strategy[NEWLINE]Exploit mobility to reinforce a front, flank defenders and occupy exposed objectives. It succeeds Advanced Armor in the heavy-cavalry role without converting existing units. Its walker appearance grants no mountain crossing or special immunity; anti-cavalry bonuses still apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after AGI. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Train in any city while at least one of your Datacenters is powered after AGI. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_INTERCEPTOR_SUBTITLE" Language="en_US">
             <Text>AGI: Air superiority</Text>
@@ -254,37 +254,37 @@
             <Text>Strategy[NEWLINE]Use fighter deployment and interception to protect your airspace and support bomber operations. It is a premium fighter with greater reach and strength than a Jet Fighter, balanced by higher construction and maintenance costs. It does not replace the heavy bomber's siege role.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires AGI, Lasers and an Aerodrome at the lead laboratory or any city with a powered Datacenter. Uses aircraft slots and rebasing, with Aluminum construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires AGI, Lasers and an Aerodrome; train in any city with an Aerodrome while at least one of your Datacenters is powered. Uses aircraft slots and rebasing, with Aluminum construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_SUBTITLE" Language="en_US">
-            <Text>AGI: Cyberdyne elite melee</Text>
+            <Text>AGI: Cyberdyne elite anti-human melee</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>AGI: Cyberdyne elite melee[NEWLINE][NEWLINE]The R.I. Peacekeeper Model 800 dispenses with the reassuring shell of a service machine. Its exposed endoskeleton makes every load path and actuator visible, presenting a human-sized figure with an unmistakably mechanical purpose. Such concentrated capability carries concentrated expense.</Text>
+            <Text>AGI: Cyberdyne elite anti-human melee[NEWLINE][NEWLINE]The R.I. Peacekeeper Model 800 dispenses with the reassuring shell of a service machine. Its exposed endoskeleton makes every load path and actuator visible, presenting a human-sized figure with an unmistakably mechanical purpose. Such concentrated capability carries concentrated expense.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]The strongest attacking humanoid is an expensive specialist, not a Giant Death Robot. Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump, or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
+            <Text>Strategy[NEWLINE]The strongest attacking humanoid is an expensive specialist built to hunt human forces, gaining +10 Combat Strength when attacking or defending against biological human land units (excluding robots, aircraft, ships and Giant Death Robots). Use it where a powerful melee unit can decide a fight or capture an objective. It has no bombardment, jump, or ranged attack, and its resource and Gold burden discourages replacing an entire army with it.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_T800_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, a civilization-wide Cyberdyne manufacturing license (granted upon completing your first Cyberdyne Research Lab), and a powered Datacenter in the producing city. Additional intact, powered Cyberdyne Research Labs grant +15% local Production toward AI units. Requires Aluminum for construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, and a civilization-wide Cyberdyne manufacturing license (granted upon completing your first Cyberdyne Research Lab). Train in any city while at least one of your Datacenters is powered. Additional intact, powered Cyberdyne Research Labs grant +15% local Production toward AI units. Requires Aluminum for construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
-            <Text>AGI: Cyberdyne hovering raider</Text>
+            <Text>AGI: Cyberdyne hovering hunter</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>AGI: Cyberdyne hovering raider[NEWLINE][NEWLINE]The Aerial Hunter/Killer uses lift turbines to carry an unmanned weapons platform close to the ground. Its silhouette is an aircraft, but its task is that of a mobile raider: cross terrain, find an exposed position and bring direct pressure to bear before the enemy can concentrate.</Text>
+            <Text>AGI: Cyberdyne hovering hunter[NEWLINE][NEWLINE]The Aerial Hunter/Killer uses lift turbines to carry an unmanned weapons platform close to the ground. Its silhouette is an aircraft, but its task is that of a mobile raider: cross terrain, find an exposed position and bring direct pressure to bear before the enemy can concentrate.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]A stronger Helicopter-based light-cavalry unit with improved mobility and sight. It moves tile by tile and can capture cities; it does not use fighter air missions, interception or Aerodrome slots. Preserve its advantage with reconnaissance and flanking, and avoid anti-cavalry screens. The higher Aluminum upkeep makes prolonged deployment costly.</Text>
+            <Text>Strategy[NEWLINE]A hovering light-cavalry gunship built to hunt human forces, gaining +10 Combat Strength when attacking or defending against biological human land units (excluding robots, aircraft, ships and Giant Death Robots). It moves tile by tile like a Helicopter with improved mobility and sight and can capture cities; it does not use fighter air missions, interception or Aerodrome slots. Preserve its advantage with reconnaissance and flanking, avoid anti-cavalry screens, and budget for its Aluminum upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, a civilization-wide Cyberdyne manufacturing license and a powered Datacenter in the producing city. Uses Aluminum for construction and continuing upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, and a civilization-wide Cyberdyne manufacturing license. Train in any city while at least one of your Datacenters is powered. Uses Aluminum for construction and continuing upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_KILLER_TANK_SUBTITLE" Language="en_US">
             <Text>AGI: Cyberdyne assault armor</Text>
@@ -299,7 +299,7 @@
             <Text>Strategy[NEWLINE]Stronger, faster and more observant than a conventional Tank, this heavy-cavalry unit is suited to expensive breakthrough attacks. It pays for its extra strength over AGI Armor with greater Production, Gold and Aluminum costs. Support it against anti-cavalry units and remember that its weapons do not grant multiple attacks.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, a civilization-wide Cyberdyne manufacturing license and a powered Datacenter in the producing city. Uses Aluminum for construction and continuing upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires Robotics, AGI, and a civilization-wide Cyberdyne manufacturing license. Train in any city while at least one of your Datacenters is powered. Uses Aluminum for construction and continuing upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_SUBTITLE" Language="en_US">
             <Text>AGI: Stealth naval raider</Text>
@@ -314,7 +314,7 @@
             <Text>Strategy[NEWLINE]Use concealment and ranged attacks to threaten shipping and coastal targets. It uses stealth, submarine detection, coastal raiding, and naval-raider promotions. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_AGI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after AGI and Robotics, with a legal naval deployment tile at the city or its Harbor. Costs 800 Production, 9 Gold per turn and 20 Aluminum initially, plus 1 Aluminum per turn. Strength is 80 defensive and 90 ranged, with 6 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
+            <Text>Recruitment[NEWLINE]Train or purchase in any coastal or Harbor city while at least one of your Datacenters is powered after AGI and Robotics, with a legal naval deployment tile at the city or its Harbor. Costs 800 Production, 9 Gold per turn and 20 Aluminum initially, plus 1 Aluminum per turn. Strength is 90 defensive and 98 ranged, with 6 Movement and 3 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_SUBTITLE" Language="en_US">
             <Text>SI: Military engineering</Text>
@@ -329,22 +329,22 @@
             <Text>Strategy[NEWLINE]Use six movement, four sight and eight construction charges to build infrastructure much faster than a conventional Military Engineer. It follows Military Engineer construction and district or Flood Barrier acceleration rules and is neither a Builder nor a Medic. It cannot attack, so escort it while building near a front.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires SI and an intact Armory at the lead laboratory or any city with a powered Datacenter. Requires Aluminum to construct, but consumes none per turn.</Text>
+            <Text>Recruitment[NEWLINE]Requires SI and an intact Armory; train in a city with a powered Datacenter and an intact Armory. Requires Aluminum to construct, but consumes none per turn.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_SUBTITLE" Language="en_US">
-            <Text>SI: Laser siege bombardment</Text>
+            <Text>SI: Anti-GDR laser siege</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Laser siege bombardment[NEWLINE][NEWLINE]The R3X Siege Battery wears the outline of an ancient predator around a thoroughly artificial purpose. A long armored tail counters the mass of a vast dorsal laser cannon, while head-mounted emitters sit within a black-metal skull. The machine's planted stance makes its role unmistakable: bring a siege weapon to the firing line and hold it there.</Text>
+            <Text>SI: Anti-GDR laser siege[NEWLINE][NEWLINE]The R3X Siege Battery wears the outline of an ancient predator around a thoroughly artificial purpose. A long armored tail counters the mass of a vast dorsal laser cannon, while head-mounted emitters sit within a black-metal skull. The machine's planted stance makes its role unmistakable: bring a siege weapon to the firing line and hold it there.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Break endgame armor and city defenses with 140 Bombard Strength and 100 melee defense. Its dorsal cannon and head lasers fire together in one bombardment, outperforming Rocket Artillery while remaining contestable in late-game battles. It cannot form Corps or Armies and cannot capture cities; use a screen against rival SI assault units. A Sentinel Drone provides normal Siege-class support.</Text>
+            <Text>Strategy[NEWLINE]Built to destroy Giant Death Robots and shatter late-game fortifications, with 140 Bombard Strength, 100 melee defense, and +57 Combat Strength when attacking or defending against Giant Death Robots (overcoming the siege penalty against units). Its dorsal cannon and head lasers fire together in one bombardment, capable of destroying even a promoted Giant Death Robot while shrugging off its counterattack. It cannot form Corps or Armies and cannot capture cities; use a screen against rival SI assault units. A Sentinel Drone provides normal Siege-class support.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train at the lead laboratory or any city with a powered Datacenter after SI. Requires substantial Aluminum for construction and continuing upkeep. It is a ground siege unit and requires no aircraft slot.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter after SI. Requires substantial Aluminum for construction and continuing upkeep. It is a ground siege unit and requires no aircraft slot.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_SUBTITLE" Language="en_US">
             <Text>SI: Heavy air strike</Text>
@@ -359,7 +359,7 @@
             <Text>Strategy[NEWLINE]A heavy bomber with 140 Bombard Strength and 110 defensive strength, built to outperform Jet Bombers against endgame troops and city defenses at long range. It cannot intercept aircraft; interception and anti-air defenses still apply. Use fighter cover against rival SI aircraft and ground units to capture objectives. High resource and Gold upkeep limits how many an empire can sustain.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_DRAGON_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires SI, Stealth Technology and an Aerodrome at the lead laboratory or any city with a powered Datacenter. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
+            <Text>Recruitment[NEWLINE]Requires SI, Stealth Technology and an Aerodrome; train in a city with a powered Datacenter and an Aerodrome. Uses aircraft slots and rebasing, with substantial Aluminum construction and upkeep.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_SUBTITLE" Language="en_US">
             <Text>SI: Ranged fire support</Text>
@@ -374,22 +374,22 @@
             <Text>Strategy[NEWLINE]Provides 140 Ranged Strength and 120 melee defense, giving a decisive ranged edge over conventional and endgame troops from two tiles away. Movement remains three. Cannot form Corps or Armies. Protect it against rival SI assault units; it cannot capture cities and remains less effective against walls than siege weapons.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUPPRESSOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory or any city with a powered Datacenter after SI. Requires Advanced AI. Costs 1,250 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter after SI. Requires Advanced AI. Costs 1,250 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_SUBTITLE" Language="en_US">
-            <Text>SI: Mobile heavy cavalry</Text>
+            <Text>SI: City-breaking heavy cavalry</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Mobile heavy cavalry[NEWLINE][NEWLINE]CAT-9 takes the form of a mechanical panther. Its forepaws reach ahead as the powerful hind legs push off, and a long segmented tail balances the leap. Round shoulder pivots sit high on the chest. A violet optic glows behind the open metal jaws, and a compact dorsal weapon follows the spine.</Text>
+            <Text>SI: City-breaking heavy cavalry[NEWLINE][NEWLINE]CAT-9 takes the form of a mechanical panther. Its forepaws reach ahead as the powerful hind legs push off, and a long segmented tail balances the leap. Round shoulder pivots sit high on the chest. A violet optic glows behind the open metal jaws, and a compact dorsal weapon follows the spine.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Heavy cavalry with 148 Combat Strength instead of 97, built to break endgame armored lines and capture cities. Five movement and two sight remain unchanged. Cannot form Corps or Armies. Anti-cavalry bonuses still apply, especially in battles against rival SI forces. It receives no extra attack or terrain immunity.</Text>
+            <Text>Strategy[NEWLINE]City-breaking heavy cavalry with 148 Combat Strength instead of 107, +10 Combat Strength when attacking districts, full damage against city walls, 4 Movement and 2 Sight. Built to take over the Giant Death Robot's city-assault role and capture fortified cities. Cannot form Corps or Armies. Anti-cavalry bonuses still apply, especially in battles against rival SI forces. It receives no extra attack or terrain immunity.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AUTONOMOUS_ARMOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory or any city with a powered Datacenter after SI. Requires Advanced AI. Costs 1,350 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter after SI. Requires Advanced AI. Costs 1,350 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_SUBTITLE" Language="en_US">
             <Text>SI: Air superiority</Text>
@@ -404,37 +404,37 @@
             <Text>Strategy[NEWLINE]A predatory air-superiority fighter with 130 Combat and Ranged Strength, above the AGI model's 115, and air range increased from seven to eight. It commands the skies over Jet Fighters and pressures even Giant Death Robots. It retains aircraft slots, basing, deployment and interception missions. It cannot capture cities or replace a bomber; interception and anti-air defenses still apply.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_INTERCEPTOR_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit at the lead laboratory or any city with a powered Datacenter after SI. Requires Lasers and an Aerodrome. Costs 1,200 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter and an Aerodrome after SI. Requires Lasers. Costs 1,200 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_SUBTITLE" Language="en_US">
-            <Text>SI: Cyberdyne hovering raider</Text>
+            <Text>SI: Anti-air gunship and human hunter</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Cyberdyne hovering raider[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter/Killer's established twin-turbine chassis to an SI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
+            <Text>SI: Anti-air gunship and human hunter[NEWLINE][NEWLINE]Cyberdyne adapts the Hunter/Killer's established twin-turbine chassis to an SI controller. More precise flight stabilization and targeting improve the same hovering raider, retaining the distinctive silhouette and the logistical demands of its earlier version.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Hovering light cavalry with 136 Combat Strength instead of 96, able to contest endgame troops and capture cities. Five movement and four sight remain unchanged. Cannot form Corps or Armies. It moves tile by tile and keeps Helicopter hovering. Anti-cavalry bonuses still apply; it does not fly fighter missions.</Text>
+            <Text>Strategy[NEWLINE]Anti-air hovering light cavalry with 136 Combat Strength instead of 104, 130 Anti-Air Strength, and +10 Combat Strength when attacking or defending against biological human land units. Five movement and four sight remain unchanged. Cannot form Corps or Armies. Moves tile by tile with Helicopter hovering and can capture cities. Anti-cavalry bonuses still apply; it does not fly fighter missions.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_AERIAL_HUNTER_KILLER_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit in any city with a powered Datacenter after your civilization holds a Cyberdyne manufacturing license, completes SI and researches Advanced AI. Costs 1,300 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter after your civilization holds a Cyberdyne manufacturing license, completes SI and researches Advanced AI. Costs 1,300 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_SUBTITLE" Language="en_US">
-            <Text>SI: Cyberdyne assault armor</Text>
+            <Text>SI: Field-combat assault armor</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Cyberdyne assault armor[NEWLINE][NEWLINE]The SI Hunter/Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
+            <Text>SI: Field-combat assault armor[NEWLINE][NEWLINE]The SI Hunter/Killer Tank uses its familiar tracked base and elevated weapon torso more efficiently. A refined controller coordinates traction, observation and fire, while faceted black armor and violet sensors reveal the upgrade without changing its heavy-cavalry purpose.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Heavy cavalry with 150 Combat Strength, built to challenge Giant Death Robots and lead assaults on cities. Cannot form Corps or Armies. Retains 5 Movement and 3 Sight. Anti-cavalry bonuses still apply; rival SI forces and concentrated attacks pose the greatest threat.</Text>
+            <Text>Strategy[NEWLINE]Field-combat heavy cavalry with 150 Combat Strength, built to destroy enemy armies and rival Giant Death Robots in open battle, but penalized by -10 Combat Strength when attacking districts and cities. Cannot form Corps or Armies. Retains 5 Movement and 3 Sight. Pair it with CAT-9 or siege units against walled capitals; anti-cavalry bonuses and concentrated SI attacks pose the greatest threat.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_HUNTER_KILLER_TANK_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Recruit in any city with a powered Datacenter after your civilization holds a Cyberdyne manufacturing license, completes SI and researches Advanced AI. Costs 1,450 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
+            <Text>Recruitment[NEWLINE]Train in a city with a powered Datacenter after your civilization holds a Cyberdyne manufacturing license, completes SI and researches Advanced AI. Costs 1,450 Production, one more Gold per turn and five more Aluminum to construct than its AGI counterpart. Aluminum upkeep is unchanged. Earlier versions remain available; existing units are not automatically converted.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_SUBTITLE" Language="en_US">
             <Text>SI: Stealth naval raider</Text>
@@ -449,7 +449,7 @@
             <Text>Strategy[NEWLINE]Use 110 Ranged Strength and concealment to contest enemy armadas and threaten coastal targets. Its 100 defensive strength, stealth, submarine detection, coastal raiding, and naval-raider promotions support sustained operations. Cannot form Fleets or Armadas. Destroyers and nearby detectors can expose it. Range is two tiles, and it cannot launch nuclear weapons. Use a melee navy to capture cities.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_SI_SUBMARINE_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Train or purchase at the lead laboratory or any city with a powered Datacenter after SI and Advanced AI, with a legal naval deployment tile at the city or its Harbor. Costs 1,300 Production, 11 Gold per turn and 30 Aluminum initially, plus 2 Aluminum per turn. Strength is 100 defensive and 110 ranged, with 6 Movement and 4 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
+            <Text>Recruitment[NEWLINE]Train or purchase in a coastal or Harbor city with a powered Datacenter after SI and Advanced AI, with a legal naval deployment tile at the city or its Harbor. Costs 1,300 Production, 11 Gold per turn and 30 Aluminum initially, plus 2 Aluminum per turn. Strength is 100 defensive and 110 ranged, with 6 Movement and 4 Sight. Earlier tiers remain available; research does not convert existing units.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_SUBTITLE" Language="en_US">
             <Text>SI: City 01 apex siege colossus</Text>

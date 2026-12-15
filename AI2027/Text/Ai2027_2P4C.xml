@@ -2,7 +2,7 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_UNIT_A27_HYPEBOT_NAME" Language="en_US"><Text>2P4C</Text></Row>
-        <Row Tag="LOC_UNIT_A27_HYPEBOT_DESCRIPTION" Language="en_US"><Text>Holographic concert performer unlocked by General Intelligence, Robotics, and Cold War. Purchase with [ICON_Faith] Faith at the lead laboratory or any city with a powered Datacenter. Performs concerts at valid foreign venues for [ICON_Tourism] Tourism using Rock Band rules and promotions; cannot perform on the same tile twice. Music Censorship blocks entry. Cannot attack.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_HYPEBOT_DESCRIPTION" Language="en_US"><Text>Holographic concert performer unlocked by General Intelligence, Robotics, and Cold War. Purchase with [ICON_Faith] Faith in any city while at least one of your Datacenters is powered. Performs concerts at valid foreign venues for [ICON_Tourism] Tourism using Rock Band rules and promotions; cannot perform on the same tile twice. Music Censorship blocks entry. Cannot attack.</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_TITLE" Language="en_US"><Text>2P4C World Tour</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_STATS" Language="en_US"><Text>Tour Level: {1_Num}[NEWLINE]Album Sales: {2_Num}</Text></Row>
         <Row Tag="LOC_A27_2P4C_TOUR_UNAVAILABLE" Language="en_US"><Text>Tour details are unavailable.</Text></Row>

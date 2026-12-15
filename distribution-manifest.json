@@ -21,8 +21,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 218263,
-      "sha256": "77ea380b737385f781ce4394a611a3064250b273f7335c5950d96d09257a1239"
+      "size": 226358,
+      "sha256": "6f63268efeb9e1c35c683e83bb819b022ca6589b40b7c704369339732bb66d29"
     },
     {
       "path": "AI2027/ArtDefs/2P4C.artdef",
@@ -156,8 +156,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027.sql",
-      "size": 35356,
-      "sha256": "ba75674c114673da4537facb722876a4e2ccc8ea9819b3cea8d4787f71a9205b"
+      "size": 35695,
+      "sha256": "046efc61a1df0f0883ff854514624c4393daaa42bc268d5dec5447250cb02347"
     },
     {
       "path": "AI2027/Data/Ai2027_2P4C.sql",
@@ -221,8 +221,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_ExpandedUnits.sql",
-      "size": 9821,
-      "sha256": "eba2be0d6c1b51f6d576c72d944a791b4fe56f03e005f6b4e3b1bc97130213b4"
+      "size": 9848,
+      "sha256": "8dece2c0563b6c4c2b09b97a6442835e18d798532f5d668677ab2fd96d15088e"
     },
     {
       "path": "AI2027/Data/Ai2027_Glow.sql",
@@ -231,8 +231,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_Icons.sql",
-      "size": 42938,
-      "sha256": "98dc368c7d5237a607a854441bb4e147fedbd3dab647ca99631564a5d74ce09c"
+      "size": 43216,
+      "sha256": "6712d088b8c696dbe58770aee76b62f2af2065f2fcfe8d08ffd0f98b72a965ee"
     },
     {
       "path": "AI2027/Data/Ai2027_Logistics.sql",
@@ -241,8 +241,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_Medical.sql",
-      "size": 2454,
-      "sha256": "71733f4c0feda0a6619dbc4452153490e368429194154eb2ac85f247f57ebad9"
+      "size": 4297,
+      "sha256": "40d294044918037245c64bb39d15109b3e9d0afdbeaa4a7ecb3fe167f8fa3c1f"
     },
     {
       "path": "AI2027/Data/Ai2027_MegaBuilding.sql",
@@ -271,8 +271,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_PopCultureUpgrades.sql",
-      "size": 14559,
-      "sha256": "a3b767e68dd918c7e901aede0865f738a4b27a53d91e2959d3ff19b843666dc5"
+      "size": 14555,
+      "sha256": "be73d420b8fa8414d596231baf50bec18d231b7b327cd436e40f880b5a5fe3ff"
     },
     {
       "path": "AI2027/Data/Ai2027_PopCultureWonders.sql",
@@ -306,8 +306,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_SIUnits.sql",
-      "size": 5213,
-      "sha256": "b8d637ff45103d3821e23de5b264792269105550335e0ea6932d611bd98fae63"
+      "size": 10546,
+      "sha256": "3f735d78205f81f7b5e66bb475d79d4fa33854c06d3fca2ecc3931e43dc1a9f0"
     },
     {
       "path": "AI2027/Data/Ai2027_SolarRoofs.sql",
@@ -317,7 +317,7 @@
     {
       "path": "AI2027/Data/Ai2027_Submarines.sql",
       "size": 5153,
-      "sha256": "fd12b3627d089a8da4e1f6afeb0559d9e0154aefbb192d135c7e0304126a8653"
+      "sha256": "fa241e33623e0b8bc2f7efb11513b0967e95e98924fce1ea35f63b98e3596c37"
     },
     {
       "path": "AI2027/Data/Ai2027_Terafab.sql",
@@ -326,8 +326,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_Units.sql",
-      "size": 6491,
-      "sha256": "4d91597d3f8364c8289d5b758f2ff4ceb39b3c749364807c221c6529d76e7e67"
+      "size": 6493,
+      "sha256": "459470b7788082012c21e1397f6ef053edff7d6d724e58d1e6d5e5dc0aeb435e"
     },
     {
       "path": "AI2027/Data/Ai2027_Wonders.sql",
@@ -371,13 +371,13 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01ModeRuntime.lua",
-      "size": 41034,
-      "sha256": "46e202680a5cb6994a43d9dd643506039f1aa9780a4b9c894ab04553409f85d7"
+      "size": 41303,
+      "sha256": "c7eee8c76aebcb40c0ea4e7a3cc4eb7809573b65ff1a1c37f84827de30c89eba"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01Runtime.lua",
-      "size": 47953,
-      "sha256": "34342d7bb00672e2da19e1976d65be2407d580319c744a01a185ebb53a3b528a"
+      "size": 48300,
+      "sha256": "3efbaa6e236efaff2e2889421ad0e70f1117b35ef74a26031927a4c2cfed0447"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Core.lua",
@@ -401,8 +401,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Gameplay.lua",
-      "size": 115150,
-      "sha256": "6943113872857da4689ac596734c916da160dc90a58b7393128e883ca0f8d7ee"
+      "size": 116455,
+      "sha256": "c8ede597c4e92c3bc733ebd97f16e048ad9f11b431206adbe61074f7e0c4b3bc"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Glow.lua",
@@ -461,8 +461,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Strategy.lua",
-      "size": 22958,
-      "sha256": "ae1e11b6dd4c40498fc6ee52a3fdb2c6f601990f5baf349f83f03004af595436"
+      "size": 23544,
+      "sha256": "48f8599853d777f240625074b06199b21b643a46b8f293f769c21a953e9a04e1"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Terafab.lua",
@@ -9496,8 +9496,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_2P4C.xml",
-      "size": 2116,
-      "sha256": "65bb48b65a5d915cba488138ae70f07401f9cf3ec9440bcc467ca9169ed5754b"
+      "size": 2117,
+      "sha256": "f92909a522b6327dd6353aee543f7275e80bd67003a7583d8cfdbcdab2bcbf34"
     },
     {
       "path": "AI2027/Text/Ai2027_AutonomousVehicles.xml",
@@ -9521,13 +9521,13 @@
     },
     {
       "path": "AI2027/Text/Ai2027_InfrastructureCivilopedia.xml",
-      "size": 37469,
-      "sha256": "5acc785adbb8c66f93a192cd04efbf5af273ae5b5e9c8ebb9ddd6df868525a5d"
+      "size": 37772,
+      "sha256": "0e6f1c006f0954ec8df40793d89aa48df0cae7e31d1f5aa9582bd1195d6e46e8"
     },
     {
       "path": "AI2027/Text/Ai2027_Logistics.xml",
-      "size": 1007,
-      "sha256": "2b4479d571b46b707a0ea79c25c2240a401a84258eae670d84473eadbe5a4c44"
+      "size": 1008,
+      "sha256": "79e97d2539a22ada67e488eaa691c8d03d3444e2da24df3077968ca83b7de580"
     },
     {
       "path": "AI2027/Text/Ai2027_MegaBuilding.xml",
@@ -9546,8 +9546,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_PopCultureUpgrades.xml",
-      "size": 19321,
-      "sha256": "7d4fba3fae8454f794f13e1964cfbef5020502ca04c22d467c8fb95c6f9589b7"
+      "size": 19356,
+      "sha256": "018fa63a8ec3c8231d4966d6073cfaeb4b115c1fadcdff9e0d047bb40a168eb9"
     },
     {
       "path": "AI2027/Text/Ai2027_PopCultureWonders.xml",
@@ -9576,8 +9576,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_SIUnits.xml",
-      "size": 2607,
-      "sha256": "b5474bbe49ce09b3c85b792cd3fd0ea4c916e70b73d07d92a59017ac8dfbcc7d"
+      "size": 4418,
+      "sha256": "569cb1a475982cee2b5db4d504f178f8614713504c2a685ac7077ae822f4e4ba"
     },
     {
       "path": "AI2027/Text/Ai2027_SolarRoofs.xml",
@@ -9586,8 +9586,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Submarines.xml",
-      "size": 1393,
-      "sha256": "27a10ac629c7bd7d4c671af3ce089f74bb0e6790c3a7813a054648bc98c5b0df"
+      "size": 1379,
+      "sha256": "f54eb6d491fb717eedac5153151f83d7e9cb64fa7b76d028341603cf68c23c2d"
     },
     {
       "path": "AI2027/Text/Ai2027_Terafab.xml",
@@ -9596,18 +9596,18 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 153766,
-      "sha256": "b2e5b71ef67d98e68c4a0136e77177ca8a931bcea3e825fe7b87442a6f735d51"
+      "size": 156192,
+      "sha256": "fec486a16014a53d985d60a00130f7ac7c334ea6ebff4f85fb36749b0960d063"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
-      "size": 53118,
-      "sha256": "2dd8127c88f9180660259e511cb7c2ffe07c7d09f81514a26116a5c776180377"
+      "size": 54156,
+      "sha256": "2b1022c5d05136c7803f8a184be94e5d5a36cf68bae034dd6b9b4af622fd925c"
     },
     {
       "path": "AI2027/Text/Ai2027_VictoryCivilopedia.xml",
-      "size": 29352,
-      "sha256": "0f2508850f4094087c60ac96b50a301f3a7a7df026515e247567f6f52adb567e"
+      "size": 29428,
+      "sha256": "0af424a8cf0c92c19952fac92fb7f69862bfba38916f8f2953e4ebc6451adfd5"
     },
     {
       "path": "AI2027/Text/Ai2027_Wonders.xml",
@@ -9628,6 +9628,326 @@
       "path": "AI2027/Textures/A27_ZeroOne_Hostile_Portrait.dds",
       "size": 1048704,
       "sha256": "37c92d72bb49b242e51daf9b12d65aa850d1e9dc6d092b75b4a92bcd13c7dbaf"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_0.dds",
+      "size": 3893888,
+      "sha256": "2e1b87f3bfa6b65c653718333e94c2306a52b79a81bb7404b4b8c8bdbaca7180"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_1.dds",
+      "size": 3893888,
+      "sha256": "897de8fc82593393870bedb7f4fdd1e1d75aed0bb0321bb1c78ca3ef6bd59270"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_2.dds",
+      "size": 3893888,
+      "sha256": "d62f11cfee7a81b18b93fa44030d3945beae88971f56ecd2183b04ac5000f70a"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_3.dds",
+      "size": 3893888,
+      "sha256": "ce2ea5eb6e56b70a016d2f5365fd1fe1d43906ec5201dce9e955d50929b538be"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_4.dds",
+      "size": 3893888,
+      "sha256": "a82d4504065457b6aeea333358903ed3f6aa16e645f6ea87227c8ca0d71eeb78"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_5.dds",
+      "size": 3893888,
+      "sha256": "bdf1f873e70061c4ca8cce259ca2a4f612c60683bf49a4737f4c39d8c47597a7"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_6.dds",
+      "size": 3893888,
+      "sha256": "bc8b72c419d378e37495caded7f0bcf13d9a0a0346521c121e8bffb60c581514"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_1_7.dds",
+      "size": 3893888,
+      "sha256": "d74b7f8f3bd7d1c1ca2717abd80af90be73c86b48f5f15f92c8b5a17af325f75"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_0.dds",
+      "size": 3893888,
+      "sha256": "4e1655042058fd580d8d6c320ae9a86114d6309a50a9085a20e848c26ea15cf0"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_1.dds",
+      "size": 3893888,
+      "sha256": "f78c806d5f2110b1c559156da1ce66f1be3aae5ed751835636700119118860ee"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_2.dds",
+      "size": 3893888,
+      "sha256": "a60af42fa4b24523658291afa38e002ab3f761fb21c7ec070b660d73e8612317"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_3.dds",
+      "size": 3893888,
+      "sha256": "a3be4fa99e1bc07a9116209692c38c7ca7ceb74c567f2ae3c884924668d1b2b7"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_4.dds",
+      "size": 3893888,
+      "sha256": "91a0efbb0c5a9dec8ada622b9619a68dd0272ef6cf522767eb23e9d748df6915"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_5.dds",
+      "size": 3893888,
+      "sha256": "2849eea0d8f8be0f3e215044966e2d9958476f4974db2a4e03595386ea14b2dd"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_6.dds",
+      "size": 3893888,
+      "sha256": "c2de7876096b6c8a2b6267b75d99c252361e0e6a4ff246f8b4d9ba5436ba2b93"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_2_7.dds",
+      "size": 3893888,
+      "sha256": "23f03dd04aaa519f7a3d4617e3f01a6ec14804fc3b0b3650123ba3eab2795a25"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_0.dds",
+      "size": 3893888,
+      "sha256": "8259c307e332faaf93687964c974ca555405a27cb8ca23bcb8509843a0f5b196"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_1.dds",
+      "size": 3893888,
+      "sha256": "70b17c491e25e11cfc49716a9396793c3ba677ba55b5f0052636977990080a6b"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_2.dds",
+      "size": 3893888,
+      "sha256": "21b2505f372d2920218a76055bb753a5e57ccd08403d2ddd239b28e1de28171f"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_3.dds",
+      "size": 3893888,
+      "sha256": "c053f7ee97755952e7cde0d4faf3ece87d2fb338ba369d4841b122ae46448b3e"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_4.dds",
+      "size": 3893888,
+      "sha256": "99460b15bca2db93267581d3b0df37afa38ef90263cc91dbc59be908174ca050"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_5.dds",
+      "size": 3893888,
+      "sha256": "925afe08700d21c2886957761e052d228c3bc19d1b38470611b64c9ff4103a6e"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_6.dds",
+      "size": 3893888,
+      "sha256": "a9d142d79acf5700fb74b94797cb55138ba321d8ebd6fbd8ea2a34e51bada981"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_3_7.dds",
+      "size": 3893888,
+      "sha256": "6790168f2acb652d3669ffcb373df3dafbe0ff8aa9b71fb8bc66bd4a783d898d"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_0.dds",
+      "size": 3893888,
+      "sha256": "de9bcc2ba282f26982b1975a7253b2d65521e542c176cb521bb48b816042919d"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_1.dds",
+      "size": 3893888,
+      "sha256": "6266a99ad0bbfe605e2a6a7835326268b53e0b8b54545787a9a8020cb1552d99"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_2.dds",
+      "size": 3893888,
+      "sha256": "9f2bb8d87266ac8433b76f5594265f9efbee04388977423aa21a2737e419336b"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_3.dds",
+      "size": 3893888,
+      "sha256": "e578b26236a3fc1c0f0e1098bf71b7828bce7bd963b60e938a17d6e60eee6cbe"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_4.dds",
+      "size": 3893888,
+      "sha256": "8957da5dd447dfe9ea224d4589a22230a36f36ff792ac8dfc18f87d51f2eac96"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_5.dds",
+      "size": 3893888,
+      "sha256": "d39e33c44a9eb77d6fbeb7f209238e8ed0baf75f1d6c38f9f788aef678ebbd33"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_6.dds",
+      "size": 3893888,
+      "sha256": "dc02ba437e11e78766a383393cf6535503073e31714b9e75d890bd565e0ec768"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_4_7.dds",
+      "size": 3893888,
+      "sha256": "6fd5ac7afddb3b3426cab2670b17bfc2230ea0eb2063dc9b3b8a5fbc15d9d0ab"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_0.dds",
+      "size": 3893888,
+      "sha256": "ea9f1e5b03b4834d6c7b4c3759f8789ba532a2e9fea4b22f8171976f4892f113"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_1.dds",
+      "size": 3893888,
+      "sha256": "d1c7a4738434aeb284a798c97fa1f6dca6e86166e0d46cb17519164e4321338f"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_2.dds",
+      "size": 3893888,
+      "sha256": "d6d5ab9d4cd20747010fb10650f2a41e05410765df8e89bce4c341e6637b8496"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_3.dds",
+      "size": 3893888,
+      "sha256": "db63cc0bd05b113ef599a7aca661acb2641f14bc0499b97dee6045bf73a65e67"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_4.dds",
+      "size": 3893888,
+      "sha256": "c29b552cad2c6f092825a4dc48dda118604c5105a96f4d3e4698a51cb6899529"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_5.dds",
+      "size": 3893888,
+      "sha256": "7a78f7eaba0c846884af1181b77ee5d9ff980f76844d17ffcc0370822d20150d"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_6.dds",
+      "size": 3893888,
+      "sha256": "60abd7c471d64da5d9947ac21c6b6978a51e635e4e44d0c8ba17fe8ab197f7dd"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_5_7.dds",
+      "size": 3893888,
+      "sha256": "d0d457b2c920f4571cc5f21dc646b14833ffaaeb21570acb034a826fb2bff768"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_0.dds",
+      "size": 3893888,
+      "sha256": "0e4d860ba761e0551e76ae229a9b1cf8ddefb01d6cf281d8ad04ab1541407155"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_1.dds",
+      "size": 3893888,
+      "sha256": "b6164dc10509a96f85d1c78564afecdd14ef0a52cb5358f0fec9d074372af48b"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_2.dds",
+      "size": 3893888,
+      "sha256": "81648e8d3c852aa380f3736601dcbc0aca4ab10f5c44a0b91c808f6cb2301cb7"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_3.dds",
+      "size": 3893888,
+      "sha256": "d66875df24e48f35d28c12edc78e6b12442e0046738b79aa3fa1f1a825ce064c"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_4.dds",
+      "size": 3893888,
+      "sha256": "97b241d455b7c8055cc61946705185807c1d6d96137c15ba0d9d256252f99d05"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_5.dds",
+      "size": 3893888,
+      "sha256": "e05ece66cc63bb0e0a0148599079be0ff50d234bb0b785b3b7b5253edb87657e"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_6.dds",
+      "size": 3893888,
+      "sha256": "176fcf81b96a8aa78d13e4f741f5f4f3d8a6910ac9ecfa4efe4e5239486217d2"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_6_7.dds",
+      "size": 3893888,
+      "sha256": "c391f235d8a73f64672432f6fadc57a5fa8fb4e436333a97cf73f462489725cf"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_0.dds",
+      "size": 3893888,
+      "sha256": "4d49eefb3c9f50d9d839ff96bf63e14ba8f4e8db22f265b3ee22bf6624960223"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_1.dds",
+      "size": 3893888,
+      "sha256": "0e6c9812b94e05b874c082a7889047ddf1ba982326836470f83bb3bd0f1527fc"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_2.dds",
+      "size": 3893888,
+      "sha256": "feeff8d009e02e642e93127ba3940b1c54179de19e61edd382d23d8d523342fc"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_3.dds",
+      "size": 3893888,
+      "sha256": "82fbb6e0eb5552162eaa786ed55365cb243615b40a1e49f065d9840c9d231dbb"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_4.dds",
+      "size": 3893888,
+      "sha256": "21821dcfa87670d6ddd07fd97106c430118818478ce25ebb3261a6e4da1a27e0"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_5.dds",
+      "size": 3893888,
+      "sha256": "a46347d64a1f7417e046516a7a9777ec3d6af8c42e35cc8195dba32b56ba2bf6"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_6.dds",
+      "size": 3893888,
+      "sha256": "9ace3bafab1903eae2ad695ddbd4bb068682148fd9614c50ea49c83d896c4c89"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_7_7.dds",
+      "size": 3893888,
+      "sha256": "abea9e8a95dc4b8bb1c4e75e565900867762a68301a1d67df587ae8d47ffd7fc"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_0.dds",
+      "size": 3893888,
+      "sha256": "f2ec09599f634017209a36b6f2b59ba4468825c33e79fbc9285381310f5d26e2"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_1.dds",
+      "size": 3893888,
+      "sha256": "1ca99254b6dabc98896258b7bbcfb867d7ff39c43e8bf9075505b697cb1f4928"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_2.dds",
+      "size": 3893888,
+      "sha256": "0c4877f0313390a56d11165685c86ec8963da8c9c0c3e2cb26a76fca4d0806ee"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_3.dds",
+      "size": 3893888,
+      "sha256": "13d150083f718f85947ea498f4a99f378dd163e7523a3f965fa923a952fdce66"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_4.dds",
+      "size": 3893888,
+      "sha256": "d4761c8ab64c2f09174b2ddff08ebfc20929ca778ab77583ccc6bd64c5c14726"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_5.dds",
+      "size": 3893888,
+      "sha256": "a88129da9c529f0b471fa9ff4bf298de0542538d2e520a545e58e2204ff2eba4"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_6.dds",
+      "size": 3893888,
+      "sha256": "b25f221ae9b4aa895ae604c90a78dfe21ac824d521af703322ca512de8bba64e"
+    },
+    {
+      "path": "AI2027/Textures/Wonders/A27_Reveal_8_7.dds",
+      "size": 3893888,
+      "sha256": "b8362e9885afcd8984e0318214b22cf87f1a3c39f6f24452e34aa0ed34dee34a"
     },
     {
       "path": "AI2027/UI/Ai2027_2P4CPanel.lua",
@@ -9708,6 +10028,16 @@
       "path": "AI2027/UI/Ai2027TechTree.lua",
       "size": 79,
       "sha256": "0c27b2c43f8fa6682cbe128c86f9c419d57bfbf468a2c90351cce2a2d9588e3e"
+    },
+    {
+      "path": "AI2027/UI/Ai2027WonderReveal.lua",
+      "size": 3427,
+      "sha256": "a41a68dbf9b6b368f66258559bdb20271a1192b6209231ca086f44056eafe4ea"
+    },
+    {
+      "path": "AI2027/UI/Ai2027WonderReveal.xml",
+      "size": 637,
+      "sha256": "6d67f853dc51a9d454fcbf9d83446a40dc4b53b060933a507edc8b39947b62d0"
     },
     {
       "path": "AI2027/UI/Ai2027WorldRankings.lua",

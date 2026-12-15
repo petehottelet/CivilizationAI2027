@@ -8,7 +8,7 @@
             <Text>A Datacenter turns electricity, cooling and specialized processors into a foundation for machine intelligence. Charcoal computing halls, cyan service lights and utility yards make the district an industrial neighbor to the Campus. The district provides a site for the Datacenter Core and later AI services; the Core supplies the computing infrastructure those services require.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_DATACENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Plan its location around Campuses, Industrial Zones and Rivers to benefit from adjacency. Electricity unlocks the district and Core before Computers unlocks the first AI training project. Provide sufficient Power before expanding into household services, vehicle automation or Cyberdyne manufacturing. A second powered Datacenter can recruit already-unlocked robotic units without moving the lead laboratory.</Text>
+            <Text>Plan its location around Campuses, Industrial Zones and Rivers to benefit from adjacency. Electricity unlocks the district and Core before Computers unlocks the first AI training project. Provide sufficient Power before expanding into household services, vehicle automation or Cyberdyne manufacturing. Keeping at least one powered Datacenter online lets any city train unlocked AI through AGI robotic units; SI robotic units require a powered Datacenter in the training city.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_COMPUTE_CENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -26,7 +26,7 @@
             <Text>Behind its reflective blue glass and pale concrete frontage, Cyberdyne develops specialized robotic weapons and the industrial processes needed to reproduce them. Constructing the first Cyberdyne Research Lab grants a lasting civilization-wide manufacturing license for its designs. Capturing someone else's laboratory does not grant that license.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CYBERDYNE_LAB_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>After acquiring the license, recruit unlocked Cyberdyne units in any city with a powered Datacenter. Additional laboratories improve local AI-unit production while operational, but are not required in every recruiting city. Budget for the laboratory's additional Power, Compute and Gold upkeep, and retain any Aerodrome or other requirement belonging to the unit itself.</Text>
+            <Text>After acquiring the license, recruit Cyberdyne AGI units in any city while at least one of your Datacenters is powered; Cyberdyne SI variants still require a powered Datacenter in the training city. Additional laboratories improve local AI-unit production while operational, but are not required in every recruiting city. Budget for the laboratory's additional Power, Compute and Gold upkeep, and retain any Aerodrome or other requirement belonging to the unit itself.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -56,7 +56,7 @@
             <Text>Applied AI turns specialized machine intelligence into a working national program. Completing this project establishes the lead laboratory and opens the first generation of robotic recruitment. Choose a city with infrastructure and enough Production to support the more demanding research that follows.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AI_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Build and power a Datacenter Core, research Computers, then select Train Applied AI. Later robotic units can be recruited in other powered Datacenter cities, but the next capability breakthroughs depend on the lead laboratory. Restore Control after training and keep a reserve of Power available for new services.</Text>
+            <Text>Build and power a Datacenter Core, research Computers, then select Train Applied AI. Unlocked AI through AGI robotic units can be trained in any city while at least one Datacenter is powered (SI units still require a local powered Datacenter), while the next capability breakthroughs depend on the lead laboratory. Restore Control after training and keep a reserve of Power available for new services.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_TRAIN_AGENTIC_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -209,7 +209,7 @@
             <Text>Reconstituting the lead laboratory moves the center of the AI program to another Datacenter without discarding the civilization's research. It provides a route to recovery when the former laboratory is captured or destroyed.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RELOCATE_LAB_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Choose a defensible city with reliable Power and enough Production for later research. Relocation costs Control and restarts the Machines of Loving Grace proof period. Ordinary robotic recruitment already works in other powered Datacenter cities, so moving the lead laboratory is not necessary merely to train units elsewhere.</Text>
+            <Text>Choose a defensible city with reliable Power and enough Production for later research. Relocation costs Control and restarts the Machines of Loving Grace proof period. Robotic recruitment already works across your empire for AI through AGI units (and in any powered Datacenter city for SI units), so moving the lead laboratory is not necessary merely to train units elsewhere.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CHARTER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>

@@ -62,7 +62,7 @@
             <Text>Synthetic Cinema</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SYNTHETIC_CINEMA_DESCRIPTION" Language="en_US">
-            <Text>While intact with a powered local Datacenter Core, provides +4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity. Unlocks Algorithmic Blockbusters here, and while at least one is powered, grants a non-stacking +5% empire [ICON_Tourism] Tourism and +10% concert [ICON_Tourism] Tourism for 2P4C. Requires Applied AI, Computers, 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 3 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
+            <Text>While intact with a powered local Datacenter Core, provides +4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity. Unlocks Algorithmic Blockbusters here, and while at least one is powered, grants a non-stacking +5% empire [ICON_Tourism] Tourism and +10% concert [ICON_Tourism] Tourism for 2P4C. Requires Applied AI, Computers, a powered Datacenter in this city, 6 [ICON_RESOURCE_A27_COMPUTE] Compute, 3 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_SYNTHETIC_CINEMA_SERVICE_DESCRIPTION" Language="en_US">
             <Text>+4 [ICON_Culture] Culture and +1 [ICON_Amenities] Amenity supplied by this city's powered Synthetic Cinema.</Text>

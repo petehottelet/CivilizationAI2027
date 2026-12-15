@@ -743,6 +743,19 @@ end
 -- Native removals may supply only the plot. Each hidden eligibility change
 -- can send another event after synchronization. Recheck that city's inputs
 -- and applied markers before rebuilding the whole player's program.
+local function PlayerHasPoweredCore(player)
+    if not player or not player.GetCities then return false end
+    local cities = player:GetCities()
+    if not cities or not cities.Members then return false end
+    for _, other in cities:Members() do
+        local machine = A27City01Runtime.IsNode(other)
+        local powered = (tonumber(other:GetProperty("A27_POWERED")) or 0) > 0
+        if machine then powered = A27City01Runtime.Powered(other) end
+        if (machine or HasIntact(other, CENTER)) and powered then return true end
+    end
+    return false
+end
+
 local syncedCities = {}
 local function CityStillSynced(playerID, city)
     if not city or not city.GetOwner or city:GetOwner() ~= playerID then return false end
@@ -751,7 +764,8 @@ local function CityStillSynced(playerID, city)
     if not previous or previous.turn ~= Game.GetCurrentGameTurn()
         or previous.armory ~= HasIntact(city, "BUILDING_ARMORY")
         or previous.cinema ~= HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)
-        or previous.compute ~= ComputeStockpile(Players[playerID]) then return false end
+        or previous.compute ~= ComputeStockpile(Players[playerID])
+        or previous.civPoweredCore ~= PlayerHasPoweredCore(Players[playerID]) then return false end
     local current = ReadCity(city)
     for name, value in pairs(current) do
         if previous.info[name] ~= value then return false end
@@ -807,6 +821,10 @@ local function SyncBenefits(player, state, context, autonomy)
     for _, entry in ipairs(context.cities) do
         if entry.info.center then hasAnyCenter = true; break end
     end
+    local civPoweredCore = false
+    for _, entry in ipairs(context.cities) do
+        if entry.info.center and entry.info.powered then civPoweredCore = true; break end
+    end
     local canBuildTerafab = fabEval ~= nil and fabEval.ownedFabCount == 0
         and (player:IsHuman() or hasAnyCenter)
     for _, entry in ipairs(context.cities) do
@@ -814,6 +832,7 @@ local function SyncBenefits(player, state, context, autonomy)
         local key = Core.CityKey(info)
         markers = {}
         pending[info.id] = {turn = context.turn, info = info, compute = computeStockpile,
+            civPoweredCore = civPoweredCore,
             markers = markers, armory = HasIntact(city, "BUILDING_ARMORY"),
             cinema = HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)}
         local lead = Core.SameCity(info, state.lab)
@@ -839,10 +858,15 @@ local function SyncBenefits(player, state, context, autonomy)
         local poweredCenter = info.center and info.powered
         local active = state.stage > Stage.NONE and poweredCenter and state.crisis ~= "BREACH"
         for stage = Stage.AI, Stage.SI do
+            local recruitOnline = civPoweredCore
+            if stage == Stage.SI then recruitOnline = poweredCenter end
             ApplyMarker(city, STAGE_BUILDINGS[stage], lead and state.stage >= stage)
-            ApplyMarker(city, RECRUIT_BUILDINGS[stage], poweredCenter and state.stage >= stage)
+            ApplyMarker(city, RECRUIT_BUILDINGS[stage], recruitOnline and state.stage >= stage)
             ApplyMarker(city, AUTOMATION_BUILDINGS[stage], active and state.stage == stage)
         end
+        -- Cinema and Clinic construction still needs a Core in this city.
+        ApplyMarker(city, "BUILDING_A27_LOCAL_AI", poweredCenter and state.stage >= Stage.AI)
+        ApplyMarker(city, "BUILDING_A27_LOCAL_AGI", poweredCenter and state.stage >= Stage.AGI)
         local recursiveOnline = poweredCenter and state.stage >= Stage.AGI
             and state.breakthroughs.RSI == true and state.crisis ~= "BREACH"
             and context.labActive and context.labPowered and ending.sponsor < 0
@@ -874,7 +898,7 @@ local function SyncBenefits(player, state, context, autonomy)
         ApplyMarker(city, ROBOTICS_LICENSE, active and state.stage >= Stage.AGI)
         local engineer = poweredCenter and state.stage >= Stage.SI and HasIntact(city, "BUILDING_ARMORY")
         ApplyMarker(city, "BUILDING_A27_CAN_TRAIN_COORDINATION", engineer)
-        local cyberdyneAgi = poweredCenter and state.stage >= Stage.AGI and state.cyberdyneLicensed == true
+        local cyberdyneAgi = civPoweredCore and state.stage >= Stage.AGI and state.cyberdyneLicensed == true
         ApplyMarker(city, RECRUIT_CYBERDYNE_AGI, cyberdyneAgi)
         local cyberdyneSi = poweredCenter and state.stage >= Stage.SI and state.cyberdyneLicensed == true
         ApplyMarker(city, "BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE", cyberdyneSi)
@@ -1373,6 +1397,7 @@ end
 local NON_MAJOR_STRIP_MARKERS = {
     "BUILDING_A27_STAGE_AI", "BUILDING_A27_STAGE_AGENTIC",
     "BUILDING_A27_STAGE_AGI", "BUILDING_A27_STAGE_SI",
+    "BUILDING_A27_LOCAL_AI", "BUILDING_A27_LOCAL_AGI",
     "BUILDING_A27_RECRUIT_AI", "BUILDING_A27_RECRUIT_AGENTIC",
     "BUILDING_A27_RECRUIT_AGI", "BUILDING_A27_RECRUIT_SI",
     "BUILDING_A27_ROBOTICS_LICENSE", "BUILDING_A27_CAN_TRAIN_COORDINATION",

@@ -2,16 +2,28 @@
 <GameData>
     <LocalizedText>
         <Row Tag="LOC_UNIT_A27_SI_SUPPRESSOR_NAME" Language="en_US"><Text>DR3DD Android</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_SUPPRESSOR_DESCRIPTION" Language="en_US"><Text>Ranged android unlocked by Superintelligence and Advanced AI. Delivers overwhelming endgame ranged fire; cannot form Corps or Armies or capture cities. Train at the lead laboratory or any city with a powered Datacenter.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_SUPPRESSOR_DESCRIPTION" Language="en_US"><Text>Ranged android unlocked by Superintelligence and Advanced AI. Delivers overwhelming endgame ranged fire; cannot form Corps or Armies or capture cities. Train in a city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_UNIT_A27_SI_AUTONOMOUS_ARMOR_NAME" Language="en_US"><Text>CAT-9</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_AUTONOMOUS_ARMOR_DESCRIPTION" Language="en_US"><Text>Heavy cavalry unlocked by Superintelligence and Advanced AI. Built to break endgame armored lines and capture cities; cannot form Corps or Armies. Train at the lead laboratory or any city with a powered Datacenter.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_AUTONOMOUS_ARMOR_DESCRIPTION" Language="en_US"><Text>City-breaking heavy cavalry unlocked by Superintelligence and Advanced AI. Gains +10 [ICON_Strength] Combat Strength against districts and deals full damage against walls; cannot form Corps or Armies. Train in a city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_UNIT_A27_SI_HUNTER_INTERCEPTOR_NAME" Language="en_US"><Text>SI Raider</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_HUNTER_INTERCEPTOR_DESCRIPTION" Language="en_US"><Text>Air-superiority fighter unlocked by Superintelligence and Lasers. Extended operational range for contesting endgame skies; cannot capture cities. Train at the lead laboratory or any city with a powered Datacenter and an Aerodrome.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_HUNTER_INTERCEPTOR_DESCRIPTION" Language="en_US"><Text>Air-superiority fighter unlocked by Superintelligence and Lasers. Extended operational range for contesting endgame skies; cannot capture cities. Train in a city with a powered Datacenter and an Aerodrome.</Text></Row>
         <Row Tag="LOC_UNIT_A27_SI_AERIAL_HUNTER_KILLER_NAME" Language="en_US"><Text>SI Aerial Hunter/Killer</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_AERIAL_HUNTER_KILLER_DESCRIPTION" Language="en_US"><Text>Hovering light cavalry unlocked by Superintelligence, Advanced AI, and a Cyberdyne manufacturing license. Moves like a Helicopter and can capture cities; cannot form Corps or Armies. Train in any city with a powered Datacenter.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_AERIAL_HUNTER_KILLER_DESCRIPTION" Language="en_US"><Text>Anti-air hovering gunship unlocked by Superintelligence, Advanced AI, and a Cyberdyne license. Hunts human land forces (+10 [ICON_Strength] Combat Strength) with 130 Anti-Air Strength; moves like a Helicopter and cannot form Corps or Armies. Train in a city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_UNIT_A27_SI_HUNTER_KILLER_TANK_NAME" Language="en_US"><Text>SI Hunter/Killer Tank</Text></Row>
-        <Row Tag="LOC_UNIT_A27_SI_HUNTER_KILLER_TANK_DESCRIPTION" Language="en_US"><Text>Heavy cavalry unlocked by Superintelligence, Advanced AI, and a Cyberdyne manufacturing license. Built to challenge Giant Death Robots and capture cities; cannot form Corps or Armies. Train in any city with a powered Datacenter.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_SI_HUNTER_KILLER_TANK_DESCRIPTION" Language="en_US"><Text>Field-combat heavy cavalry unlocked by Superintelligence, Advanced AI, and a Cyberdyne license. Built to destroy enemy armies and capture cities, but takes -10 [ICON_Strength] Combat Strength attacking districts; cannot form Corps or Armies. Train in a city with a powered Datacenter.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE_NAME" Language="en_US"><Text>SI Cyberdyne Production</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CAN_TRAIN_SI_CYBERDYNE_DESCRIPTION" Language="en_US"><Text>Requires completed SI research, a Cyberdyne manufacturing license and a powered Datacenter in this city.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_HK_TANK_DISTRICT_PENALTY_NAME" Language="en_US"><Text>Field Combat Specialist</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_HK_TANK_DISTRICT_PENALTY_DESCRIPTION" Language="en_US"><Text>-10 [ICON_Strength] Combat Strength when attacking districts, including cities.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_HK_TANK_DISTRICT_PENALTY_PREVIEW" Language="en_US"><Text>-10 Attacking Districts</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_ARMOR_CITY_BREAKER_NAME" Language="en_US"><Text>City Breaker</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_ARMOR_CITY_BREAKER_DESCRIPTION" Language="en_US"><Text>+10 [ICON_Strength] Combat Strength when attacking districts and deals full damage against city walls.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_SI_ARMOR_CITY_BREAKER_PREVIEW" Language="en_US"><Text>+10 Attacking Districts</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_TREX_ANTI_GDR_NAME" Language="en_US"><Text>Titan Killer</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_TREX_ANTI_GDR_DESCRIPTION" Language="en_US"><Text>+57 [ICON_Strength] Combat Strength when attacking or defending against Giant Death Robots.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_TREX_ANTI_GDR_PREVIEW" Language="en_US"><Text>+57 vs. Giant Death Robots</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_BIO_HUNTER_NAME" Language="en_US"><Text>Biological Targeter</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_BIO_HUNTER_DESCRIPTION" Language="en_US"><Text>+10 [ICON_Strength] Combat Strength when attacking or defending against biological human land units.</Text></Row>
+        <Row Tag="LOC_ABILITY_A27_BIO_HUNTER_PREVIEW" Language="en_US"><Text>+10 vs. Human Forces</Text></Row>
     </LocalizedText>
 </GameData>

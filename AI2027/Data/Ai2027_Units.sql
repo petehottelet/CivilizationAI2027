@@ -33,7 +33,7 @@ FROM A27_UnitTemplates t JOIN Units u ON u.UnitType = t.BaseType;
 UPDATE Units SET Cost = 420, Maintenance = 5, BaseMoves = 4,
                  PrereqTech = 'TECH_COMPUTERS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_SENTINEL_DRONE';
-UPDATE Units SET Cost = 760, Maintenance = 9, Combat = 97, BaseMoves = 5,
+UPDATE Units SET Cost = 820, Maintenance = 9, Combat = 107, BaseMoves = 5,
                  PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_AUTONOMOUS_ARMOR';
 -- 140 bombard sits +40 above Rocket Artillery and contests cities and GDRs without one-hit kills.
@@ -53,16 +53,16 @@ UPDATE Units SET Cost = 360, Maintenance = 3, BaseMoves = 4, Combat = 0,
                  RangedCombat = 0, Bombard = 0, Range = 0, CanCapture = 0,
                  PrereqTech = 'TECH_TELECOMMUNICATIONS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_ADVANCED_LOGISTICS_DRONE';
-UPDATE Units SET Cost = 480, Maintenance = 6, Combat = 82, BaseMoves = 3,
+UPDATE Units SET Cost = 660, Maintenance = 8, Combat = 98, BaseMoves = 3,
                  PrereqTech = 'TECH_COMPUTERS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_GUARDIAN';
-UPDATE Units SET Cost = 680, Maintenance = 8, Combat = 92, BaseMoves = 3,
+UPDATE Units SET Cost = 780, Maintenance = 9, Combat = 105, BaseMoves = 3,
                  PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_VANGUARD';
 UPDATE Units SET Cost = 720, Maintenance = 8, Combat = 72, RangedCombat = 86, Range = 2,
                  BaseMoves = 3, PrereqTech = 'TECH_ROBOTICS', StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_SUPPRESSOR';
-UPDATE Units SET Cost = 1050, Maintenance = 12, Combat = 105, RangedCombat = 0, Bombard = 0,
+UPDATE Units SET Cost = 1050, Maintenance = 12, Combat = 112, RangedCombat = 0, Bombard = 0,
                  Range = 0, BaseMoves = 3, PrereqTech = 'TECH_ROBOTICS',
                  StrategicResource = 'RESOURCE_ALUMINUM'
 WHERE UnitType = 'UNIT_A27_T800';
