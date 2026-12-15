@@ -5,8 +5,7 @@ include("Ai2027Planner")
 if not A27Core then include("Ai2027Core") end
 
 local P = A27Planner
-A27Autopilot = {planned = {}, failures = 0, budgetTurn = -1, spentThisTurn = 0,
-    ordersThisTurn = 0, purchasesThisTurn = 0, lastTreasury = nil, lastSummary = nil}
+A27Autopilot = {planned = {}, failures = 0, budgets = {}, revision = 0}
 local Autopilot = A27Autopilot
 local YIELD_KEYS = {
     YIELD_FOOD = "FOOD", YIELD_PRODUCTION = "PRODUCTION", YIELD_GOLD = "GOLD",
@@ -286,14 +285,14 @@ local function CurrentName(queue)
     return nil
 end
 
-local function Order(city, item, current)
+local function Order(city, item, current, budget)
     local parameters = BuildParams(item, current)
     if CityManager.CanStartOperation
         and not CityManager.CanStartOperation(city, CityOperationTypes.BUILD, parameters) then
         return false
     end
     CityManager.RequestOperation(city, CityOperationTypes.BUILD, parameters)
-    Autopilot.ordersThisTurn = (Autopilot.ordersThisTurn or 0) + 1
+    budget.orders = budget.orders + 1
     return true
 end
 
@@ -311,13 +310,13 @@ local function Purchase(player, city, item, budget)
         cost = city:GetGold():GetPurchaseCost(goldIndex, item.hash, MilitaryFormationTypes.STANDARD_MILITARY_FORMATION)
     end
     local availableGold = budget and budget.gold or player:GetTreasury():GetGoldBalance()
-    if P.ShouldPurchase(cost, availableGold)
+    if P.ShouldPurchase(cost, availableGold) and cost <= budget.limit - budget.spent
         and CityManager.CanStartCommand(city, CityCommandTypes.PURCHASE, parameters) then
         CityManager.RequestCommand(city, CityCommandTypes.PURCHASE, parameters)
         if budget and cost and cost > 0 then
             budget.gold = math.max(0, budget.gold - cost)
-            Autopilot.spentThisTurn = Autopilot.spentThisTurn + cost
-            Autopilot.purchasesThisTurn = (Autopilot.purchasesThisTurn or 0) + 1
+            budget.spent = budget.spent + cost
+            budget.purchases = budget.purchases + 1
         end
         return true
     end
@@ -349,15 +348,15 @@ local function BuyTile(player, city, budget)
     end
     local availableGold = budget and budget.gold or player:GetTreasury():GetGoldBalance()
     local choice = P.ChoosePlot(options, availableGold)
-    if not choice then return end
+    if not choice or choice.cost > budget.limit - budget.spent then return end
     parameters[CityCommandTypes.PARAM_X] = choice.plot:GetX()
     parameters[CityCommandTypes.PARAM_Y] = choice.plot:GetY()
     if CityManager.CanStartCommand(city, CityCommandTypes.PURCHASE, parameters) then
         CityManager.RequestCommand(city, CityCommandTypes.PURCHASE, parameters)
         if budget and choice.cost and choice.cost > 0 then
             budget.gold = math.max(0, budget.gold - choice.cost)
-            Autopilot.spentThisTurn = Autopilot.spentThisTurn + choice.cost
-            Autopilot.purchasesThisTurn = (Autopilot.purchasesThisTurn or 0) + 1
+            budget.spent = budget.spent + choice.cost
+            budget.purchases = budget.purchases + 1
         end
     end
 end
@@ -366,24 +365,41 @@ local function RunCity(player, city, transmitters, budget)
     local queue = city:GetBuildQueue()
     local current = CurrentName(queue)
     local key = tostring(player:GetID()) .. ":" .. tostring(city:GetID())
+    if P.PROTECTED[current] then
+        budget.protected = budget.protected + 1
+        return
+    end
     if P.KeepCurrent(current, Autopilot.planned[key]) then return end
     local needs = Needs(player, city, transmitters)
     local choice = P.Choose(Candidates(player, city, needs), needs, Autopilot.directive)
     if not choice then return end
-    Autopilot.planned[key] = choice.name
-    if choice.kind == "UNIT" then
-        -- Purchasing a unit spawns it immediately; skip queuing a duplicate copy.
-        if not Purchase(player, city, choice, budget) and current ~= choice.name then
-            Order(city, choice, current)
-        end
-    else
-        if current ~= choice.name then Order(city, choice, current) end
-        Purchase(player, city, choice, budget)
+    -- Requests are asynchronous. A completion can arrive before either the queue
+    -- or treasury reflects a previous request, including from a different city.
+    local last = budget.requests[key]
+    if last and last.current == current and last.name == choice.name then return end
+    local before, orders = budget.spent, budget.orders
+    local bought = false
+    if choice.kind == "UNIT" and not budget.bought[key] then
+        bought = Purchase(player, city, choice, budget)
     end
-    BuyTile(player, city, budget)
+    if not bought and current ~= choice.name then Order(city, choice, current, budget) end
+    if not budget.bought[key] then
+        if choice.kind ~= "UNIT" then Purchase(player, city, choice, budget) end
+        BuyTile(player, city, budget)
+    end
+    if budget.spent > before then budget.bought[key] = true end
+    if budget.orders == orders and budget.spent == before then return end
+    Autopilot.planned[key] = choice.name
+    budget.requests[key] = {current = current, name = choice.name}
+    local reason = P.NetworkBonus(choice, needs) > 0 and "NETWORK" or Autopilot.directive
+    local recent = budget.recent
+    recent[#recent + 1] = {city = city:GetID(), name = choice.name,
+        cost = budget.spent - before, reason = reason}
+    if #recent > 3 then table.remove(recent, 1) end
 end
 
 function Autopilot.Run()
+    if Autopilot.running then return end
     local playerID = Game.GetLocalPlayer()
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() or not player:IsTurnActive() then return end
@@ -400,33 +416,35 @@ function Autopilot.Run()
     Autopilot.directive = (type(rawDirective) == "string" and rawDirective ~= "") and rawDirective or "BALANCED"
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or -1
     local treasury = player.GetTreasury and player:GetTreasury():GetGoldBalance() or 0
-    if turn ~= Autopilot.budgetTurn or treasury ~= Autopilot.lastTreasury then
-        Autopilot.budgetTurn = turn
-        Autopilot.spentThisTurn = 0
-        Autopilot.ordersThisTurn = 0
-        Autopilot.purchasesThisTurn = 0
-        Autopilot.lastTreasury = treasury
+    local budget = Autopilot.budgets[playerID]
+    if not budget or budget.turn ~= turn then
+        budget = {playerID = playerID, turn = turn, opening = treasury,
+            limit = P.PurchaseBudget(treasury), reserve = P.Reserve(treasury),
+            orders = 0, purchases = 0, spent = 0, bought = {}, requests = {}, recent = {}}
+        Autopilot.budgets[playerID] = budget
     end
-    local budget = {gold = math.max(0, treasury - Autopilot.spentThisTurn)}
+    budget.gold = math.max(0, math.min(treasury, budget.opening - budget.spent))
+    local previous = budget.orders + budget.purchases
+    local protected = budget.protected
+    budget.protected = 0
     local found, transmitters = pcall(Transmitters, player)
     if not found then transmitters = {} end
     for _, city in player:GetCities():Members() do
         local autonomous = city:GetProperty("A27_AUTONOMOUS")
         if (tonumber(autonomous) or 0) == 1 then
+            Autopilot.running = true
             local ok, failure = pcall(RunCity, player, city, transmitters, budget)
+            Autopilot.running = false
             if not ok and Autopilot.failures < 5 then
                 Autopilot.failures = Autopilot.failures + 1
                 print("AI 2027 autopilot: " .. tostring(failure))
             end
         end
     end
-    if Autopilot.ordersThisTurn > 0 or Autopilot.purchasesThisTurn > 0 or Autopilot.spentThisTurn > 0 then
-        Autopilot.lastSummary = {
-            turn = turn,
-            spent = Autopilot.spentThisTurn,
-            orders = Autopilot.ordersThisTurn,
-            purchases = Autopilot.purchasesThisTurn,
-        }
+    if previous ~= budget.orders + budget.purchases or protected ~= budget.protected
+        or Autopilot.lastSummary ~= budget then
+        Autopilot.revision = Autopilot.revision + 1
+        Autopilot.lastSummary = budget
     end
 end
 

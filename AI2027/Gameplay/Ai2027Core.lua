@@ -698,6 +698,33 @@ function Core.AdvanceProgram(saved, context)
     return state, true
 end
 
+-- Compare one hypothetical completion now with the next local program tick.
+-- Native construction time, diplomacy, network actions and rival breaches are
+-- intentionally outside this projection. ApplyProject and AdvanceProgram copy state.
+function Core.Forecast(saved, context, project, site)
+    if not saved or saved.victory or context.ceded then return nil end
+    local state = saved
+    local nextContext = Core.Copy(context)
+    if project then
+        local changed
+        state, changed = Core.ApplyProject(saved, project, {city = site, turn = context.turn})
+        if not changed then return nil end
+        if project == "PROJECT_A27_PUBLIC_DEPLOYMENT" and site.powered and state.stage >= Stage.AGENTIC then
+            nextContext.unservedAutomatedCities = math.max(0,
+                (context.unservedAutomatedCities or 0) - (site.companion and 2 or 1))
+        elseif project == "PROJECT_A27_TRAIN_AGENTIC" then
+            nextContext.unservedAutomatedCities = context.potentialUnserved or 0
+        elseif project == "PROJECT_A27_TRAIN_AI" then
+            nextContext.labOwned, nextContext.labActive, nextContext.labPowered = true, true, true
+        end
+    end
+    nextContext.turn = context.turn + 1
+    local result, advanced = Core.AdvanceProgram(state, nextContext)
+    if not advanced then return nil end
+    return {control = result.control, trust = result.trust, exposure = result.exposure,
+        crisis = result.crisis}
+end
+
 function Core.AdvanceProof(state, context, previousHold)
     local turn = context.turn or 0
     Core.RefreshProof(state, context)

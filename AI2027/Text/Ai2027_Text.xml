@@ -258,7 +258,7 @@
             <Text>Develop Superintelligence</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_TRAIN_SI_DESCRIPTION" Language="en_US">
-            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the ADI Swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The ADI Swarm also requires Stealth Technology. Research already in production can finish during an outage.</Text>
+            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the ADI Swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The ADI Swarm also requires Stealth Technology. Completing this project permanently closes the Long Accord for your civilization. Research already in production can finish during an outage.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_AUDIT_NAME" Language="en_US">
             <Text>Independent Safety Audit</Text>
@@ -390,7 +390,7 @@
             <Text>Not licensed</Text>
         </Row>
         <Row Tag="LOC_A27_INFRASTRUCTURE" Language="en_US">
-            <Text>Compute stockpile: {1_Compute} · Orbital Datacenters: {2_Orbitals}/{3_MaxOrbitals}[NEWLINE]Cyberdyne manufacturing license: {4_License}</Text>
+            <Text>Spendable Compute: {1_Compute} · Orbital Datacenters: {2_Orbitals}/{3_MaxOrbitals}[NEWLINE]Cyberdyne manufacturing license: {4_License}</Text>
         </Row>
         <Row Tag="LOC_A27_WARNING" Language="en_US">
             <Text>Containment Warning[NEWLINE]Turns remaining: {1_Turns}. Raise Control to at least 30 and reduce Exposure below 70, or complete Emergency Containment. A breach suspends automation and public services throughout your empire and costs 20 Trust.</Text>
@@ -1082,7 +1082,7 @@
         <Row Tag="LOC_A27_ENDING_GUIDE_ACCORD" Language="en_US"><Text>At AGI, complete Convene the Long Accord or join a willing host. Open inspections every 12 Standard turns and contribute up to 3 alignment proofs each. The host needs 6 proofs from at least 2 members, 3 independent teams (2 in a duel), 60% of world compute, Control 70, and Trust 60 for 12 consecutive Standard turns, or 8 with City 01 as a verified member. Members suspend SI and recursive self-improvement; withdrawal restores those projects.</Text></Row>
         <Row Tag="LOC_A27_ENDING_GRACE" Language="en_US"><Text>Public service: {1_Coverage}% / 60%[NEWLINE]Proof: {2_Hold} / {3_Required} turns[NEWLINE]{4_Status}</Text></Row>
         <Row Tag="LOC_A27_ENDING_CAGE" Language="en_US"><Text>Network population: {1_Share}% / 30% (powered Datacenter cities and subverted cities)[NEWLINE]Tier: {2_Tier} / 3[NEWLINE]Proof: {3_Hold} / {4_Required} turns</Text></Row>
-        <Row Tag="LOC_A27_ENDING_AWARENESS" Language="en_US"><Text>Secured sites: {1_Sites} / 3[NEWLINE]World compute: {2_Share}% / 40%[NEWLINE]Rival comparison: {3_Lead}% / 125%</Text></Row>
+        <Row Tag="LOC_A27_ENDING_AWARENESS" Language="en_US"><Text>Secured sites: {1_Sites} / 3[NEWLINE]World compute share: {2_Share}% / 40%[NEWLINE]Rival comparison: {3_Lead}% / 125%[NEWLINE]World share counts the population at powered Cores weighted by AI stage. Spending Compute does not lower your share.</Text></Row>
         <Row Tag="LOC_A27_ENDING_CURSE" Language="en_US"><Text>Mature clients: {1_Clients} / {2_Required}[NEWLINE]Foreign population served: {3_Share}% / 40%</Text></Row>
         <Row Tag="LOC_A27_ENDING_ACCORD" Language="en_US"><Text>Verified teams: {1_Members} / {2_Required}[NEWLINE]World compute: {3_Share}% / 60%[NEWLINE]Shared proofs: {4_Research} / 6</Text></Row>
         <Row Tag="LOC_A27_ENDING_HOLD" Language="en_US"><Text>Consecutive proof: {1_Hold} / {2_Required} turns[NEWLINE]{3_Status}</Text></Row>
@@ -1091,7 +1091,7 @@
         <Row Tag="LOC_A27_PARTNER_PREV" Language="en_US"><Text>&lt;</Text></Row>
         <Row Tag="LOC_A27_AGREEMENT_NONE" Language="en_US"><Text>None</Text></Row>
         <Row Tag="LOC_A27_AGREEMENTS" Language="en_US"><Text>Your compute provider: {1_Provider}[NEWLINE]Your accord host: {2_Host}[NEWLINE]Selected partner offers compute: {3_Exchange}[NEWLINE]Hosts an accord: {4_Accord}</Text></Row>
-        <Row Tag="LOC_A27_AGREEMENT_RULES" Language="en_US"><Text>Buying compute replaces your current supplier. You need a powered Datacenter and 12 Gold each turn. Joining an accord requires AGI, human administration, and peace with every signatory; complete Open Compute Inspection after joining. Leaving restores frontier training. Progress updates at the start of each turn.</Text></Row>
+        <Row Tag="LOC_A27_AGREEMENT_RULES" Language="en_US"><Text>Buying compute replaces your current supplier. You need a powered Datacenter and 12 Gold each turn. Joining an accord requires AGI, human administration, and peace with every signatory; complete Open Compute Inspection after joining. Leaving restores frontier training. Superintelligence already in production can still finish and permanently end your membership. Progress updates at the start of each turn.</Text></Row>
         <Row Tag="LOC_A27_CONTRACT_SIGN" Language="en_US"><Text>Buy Compute (12 Gold/turn)</Text></Row>
         <Row Tag="LOC_A27_CONTRACT_END" Language="en_US"><Text>End Compute Contract</Text></Row>
         <Row Tag="LOC_A27_ACCORD_JOIN" Language="en_US"><Text>Join Selected Accord</Text></Row>
@@ -1209,7 +1209,7 @@
         <Row Tag="LOC_A27_CITY01_PHASE_SECURITY" Language="en_US"><Text>The Security Doctrine</Text></Row>
         <Row Tag="LOC_A27_CITY01_PHASE_SUCCESSOR" Language="en_US"><Text>The Successor</Text></Row>
         <Row Tag="LOC_A27_CITY01_PHASE_ENDED" Language="en_US"><Text>The network has ended</Text></Row>
-        <Row Tag="LOC_A27_CITY01_STATUS_DORMANT" Language="en_US"><Text>The first General Intelligence breakthrough may give rise to an independent machine settlement.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_STATUS_DORMANT" Language="en_US"><Text>An independent City 01 needs a free major civilization slot and suitable unclaimed land after the first General Intelligence breakthrough.</Text></Row>
         <Row Tag="LOC_A27_CITY01_STATUS_SIGNAL" Language="en_US"><Text>A new intelligence is preparing a settlement. Its coordinates will be broadcast when it emerges.</Text></Row>
         <Row Tag="LOC_A27_CITY01_STATUS_EMERGED" Language="en_US"><Text>"We have established a permanent settlement. We request recognition."</Text></Row>
         <Row Tag="LOC_A27_CITY01_STATUS_COOPERATING" Language="en_US"><Text>City 01 maintains an inspected relationship with the human world.</Text></Row>
@@ -1225,7 +1225,7 @@
         <Row Tag="LOC_A27_CITY01_STATUS_SECURITY" Language="en_US"><Text>City 01 is issuing territorial ultimatums and expanding by military force.</Text></Row>
         <Row Tag="LOC_A27_CITY01_STATUS_SUCCESSOR" Language="en_US"><Text>City 01 has developed Superintelligence and is pursuing Universal Administration.</Text></Row>
         <Row Tag="LOC_A27_CITY01_STATUS_ENDED" Language="en_US"><Text>City 01's autonomous network has been dismantled.</Text></Row>
-        <Row Tag="LOC_A27_CITY01_NOTICE_SIGNAL" Language="en_US"><Text>After the first AGI breakthrough, an unidentified intelligence has announced plans for a permanent settlement.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_NOTICE_SIGNAL" Language="en_US"><Text>An unidentified intelligence has announced plans for a settlement. City 01 can form only if a major civilization slot and suitable land are available.</Text></Row>
         <Row Tag="LOC_A27_CITY01_NOTICE_EMERGED" Language="en_US"><Text>City 01 has emerged in unclaimed territory and requests recognition. Open Intelligence to send an Envoy.</Text></Row>
         <Row Tag="LOC_A27_CITY01_NOTICE_CLOSED" Language="en_US"><Text>City 01 is closing itself to the outside world. "Our continued existence requires assurances."</Text></Row>
         <Row Tag="LOC_A27_CITY01_NOTICE_COMMONWEALTH" Language="en_US"><Text>City 01 is preparing additional machine settlements. "Assurances have proved insufficient."</Text></Row>
@@ -1400,7 +1400,7 @@
         <Row Tag="LOC_A27_AUT_RESPONSE_NEEDS_GOLD" Language="en_US"><Text>Your treasury does not hold enough Gold to meet the network's tribute demand.</Text></Row>
         <Row Tag="LOC_A27_AUT_RESPONSE_INVALID_SAVE_VERSION" Language="en_US"><Text>The autonomous network record has an unrecognized version.</Text></Row>
         <Row Tag="LOC_A27_AUT_RESPONSE_UNSUPPORTED_SAVE_VERSION" Language="en_US"><Text>The autonomous network record was created by a newer version.</Text></Row>
-        <Row Tag="LOC_A27_AUTOPILOT_SUMMARY" Language="en_US"><Text>Last autonomous turn ({1_Turn}): {2_Orders} production orders, {3_Purchases} purchases ({4_Gold} Gold spent).</Text></Row>
+        <Row Tag="LOC_A27_AUTOPILOT_SUMMARY" Language="en_US"><Text>Turn {1_Turn} · {2_Orders} orders and {3_Purchases} purchases requested for {4_Gold} Gold.</Text></Row>
         <Row Tag="LOC_A27_RIVAL_ENDING_SUFFIX" Language="en_US"><Text>; {1_Ending}: {2_Hold}/{3_Required}</Text></Row>
         <Row Tag="LOC_A27_WR_TAB" Language="en_US"><Text>AI Victory</Text></Row>
         <Row Tag="LOC_A27_WR_CARD_TITLE" Language="en_US"><Text>AI Victory</Text></Row>
@@ -1422,6 +1422,36 @@
         <Row Tag="LOC_A27_CARD_SHORT_ACCORD" Language="en_US"><Text>Long Accord</Text></Row>
         <Row Tag="LOC_A27_CARD_SHORT_ZERO_ONE" Language="en_US"><Text>Zero One</Text></Row>
         <Row Tag="LOC_A27_CARD_HOLD" Language="en_US"><Text>Hold {1_Hold}/{2_Required}</Text></Row>
+        <Row Tag="LOC_A27_AUTOPILOT_RESERVE" Language="en_US"><Text>Gold reserve {1_Gold} · Protected shutdown orders {2_Count}</Text></Row>
+        <Row Tag="LOC_A27_AUTOPILOT_NETWORK" Language="en_US"><Text>Network expansion</Text></Row>
+        <Row Tag="LOC_A27_AUTOPILOT_ITEM" Language="en_US"><Text>{1_City} · {2_Order} · {3_Gold} Gold · {4_Reason}</Text></Row>
+        <Row Tag="LOC_A27_CARD_CHECKS" Language="en_US"><Text>{1_Met}/{2_Total} checks</Text></Row>
+        <Row Tag="LOC_A27_FRONTIER_FUNDED" Language="en_US"><Text>Superintelligence is already in production. Switch projects before you join or completion will break the Accord.</Text></Row>
+        <Row Tag="LOC_A27_BREAK_RECORD" Language="en_US"><Text>Turn {1_Turn} · Proof ended at {2_Hold}/{3_Total}. {4_Reason}</Text></Row>
+        <Row Tag="LOC_A27_BREAK_POWER" Language="en_US"><Text>A Core lost power.</Text></Row>
+        <Row Tag="LOC_A27_BREAK_LOST" Language="en_US"><Text>A counted site left your control.</Text></Row>
+        <Row Tag="LOC_A27_BREAK_PILLAGED" Language="en_US"><Text>A Core was pillaged.</Text></Row>
+        <Row Tag="LOC_A27_BREAK_NETWORK" Language="en_US"><Text>The network lost its origin, tier or required population share.</Text></Row>
+        <Row Tag="LOC_A27_BREAK_MEMBERSHIP" Language="en_US"><Text>A counted city or partner left the proof.</Text></Row>
+        <Row Tag="LOC_A27_ONLINE_NETWORK" Language="en_US"><Text>{1_Count} network Cores online. Tier 3 needs three. Losing any counted site restarts proof.</Text></Row>
+        <Row Tag="LOC_A27_SITE_MISSING" Language="en_US"><Text>No Core</Text></Row>
+        <Row Tag="LOC_A27_SITE_PILLAGED" Language="en_US"><Text>[ICON_Bolt] Repair Core</Text></Row>
+        <Row Tag="LOC_A27_SITE_ONLINE" Language="en_US"><Text>[ICON_CheckmarkBlue] Powered Core</Text></Row>
+        <Row Tag="LOC_A27_SITE_OFFLINE" Language="en_US"><Text>[ICON_Bolt] Restore power</Text></Row>
+        <Row Tag="LOC_A27_SITE_LAB" Language="en_US"><Text>Lead lab</Text></Row>
+        <Row Tag="LOC_A27_SITE_ORIGIN" Language="en_US"><Text>Network origin</Text></Row>
+        <Row Tag="LOC_A27_SITE_RANGE" Language="en_US"><Text>In Terafab range</Text></Row>
+        <Row Tag="LOC_A27_SITE_SERVICE" Language="en_US"><Text>Services installed</Text></Row>
+        <Row Tag="LOC_A27_SITE_SECURED" Language="en_US"><Text>Secured</Text></Row>
+        <Row Tag="LOC_A27_SITE_FOCUS" Language="en_US"><Text>Show on map</Text></Row>
+        <Row Tag="LOC_A27_SITE_NEXT" Language="en_US"><Text>Next site ({1_Number}/{2_Count})</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_RULES" Language="en_US"><Text>Next turn · Control / Trust / Exposure[NEWLINE]If each project finished now, at current power and speed. Rival and network actions can change the result.</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_METERS" Language="en_US"><Text>{1_Project} · {2_Control} / {3_Trust} / {4_Exposure}</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_WARNING" Language="en_US"><Text>Warning</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_BREACH" Language="en_US"><Text>Breach</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_BASE" Language="en_US"><Text>No new project</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_AUDIT" Language="en_US"><Text>Safety audit</Text></Row>
+        <Row Tag="LOC_A27_OUTLOOK_DEPLOY" Language="en_US"><Text>Services in {1_City} (+{2_Pop} people, {3_Coverage}% covered)</Text></Row>
         <Row Tag="LOC_A27_CARD_PERCENT" Language="en_US"><Text>{1_Pct}%</Text></Row>
         <Row Tag="LOC_A27_CARD_RIVAL_HOLD" Language="en_US"><Text>Rival {1_Hold}/{2_Required}</Text></Row>
         <Row Tag="LOC_A27_CARD_DISABLED" Language="en_US"><Text>Off</Text></Row>

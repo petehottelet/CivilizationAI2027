@@ -269,7 +269,7 @@ end
 local function SetCardBar(barControl, pct, r, g, b)
     if not barControl then return end
     local clamped = math.max(0, math.min(100, math.floor(tonumber(pct) or 0)))
-    if barControl.SetSizeX then barControl:SetSizeX(math.floor(clamped * 98 / 100)) end
+    if barControl.SetSizeX then barControl:SetSizeX(math.floor(clamped * 98 / 100 + 0.5)) end
     if barControl.SetColor and UI and UI.GetColorValue then
         barControl:SetColor(UI.GetColorValue(r, g, b, 1))
     end
@@ -280,7 +280,7 @@ local function ChecklistRow(met, text)
 end
 
 local function ProofProgress(hold, required)
-    return math.min(100, 60 + math.floor(40 * hold / math.max(1, required)))
+    return math.min(100, math.floor(100 * hold / math.max(1, required)))
 end
 
 local function RouteProgress(player, state, route, speed)
@@ -387,7 +387,7 @@ local function RouteProgress(player, state, route, speed)
     if hold > 0 then
         pct = ProofProgress(hold, required)
     else
-        pct = math.floor((preMet / preCount) * 60)
+        pct = math.floor(100 * preMet / preCount)
     end
     local statText
     if not enabled then
@@ -395,7 +395,7 @@ local function RouteProgress(player, state, route, speed)
     elseif hold > 0 then
         statText = Text("CARD_HOLD", hold, required)
     else
-        statText = Text("CARD_PERCENT", pct)
+        statText = Text("CARD_CHECKS", preMet, preCount)
     end
     return {
         pct = pct, hold = hold, required = required, enabled = enabled,
@@ -808,6 +808,19 @@ local function ConsentKey(localID, player)
         Property(player, "AUT_DEMAND", ""), Property(player, "AUT_DEMAND_ISSUED", -1)}, ":")
 end
 
+local function FrontierFunded(player)
+    if Property(player, "STAGE", 0) ~= AGI_STAGE then return false end
+    local cities = player:GetCities()
+    if not cities.Members or not GameInfo.Projects then return false end
+    for _, city in cities:Members() do
+        local queue = city.GetBuildQueue and city:GetBuildQueue()
+        local hash = queue and queue.GetCurrentProductionTypeHash and queue:GetCurrentProductionTypeHash()
+        local row = hash and GameInfo.Projects[hash]
+        if row and row.ProjectType == "PROJECT_A27_TRAIN_SI" then return true end
+    end
+    return false
+end
+
 local function DirtySignature(localID, player, holds, details)
     local timers = {}
     for _, hold in ipairs(holds) do
@@ -819,6 +832,9 @@ local function DirtySignature(localID, player, holds, details)
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
     return table.concat({
         tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
+        tostring(A27Autopilot and A27Autopilot.revision or 0),
+        tostring(Property(player, "SITE_REVISION", "")), tostring(Property(player, "BREAK_TURN", -1)),
+        tostring(FrontierFunded(player)),
         tostring(pinnedEnding), tostring(surrenderArmed), tostring(cedeArmed),
         tostring(activeTab), tostring(referenceExpanded), displayedConsent, details, table.concat(timers, ","),
         tostring(Property(player, "TERAFAB_VERIFIED", 0)),
@@ -1059,7 +1075,7 @@ local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
             and A27City01.Scale(A27City01.VectorHoldRule(zVec), speed)
             or A27City01.Scale(A27City01.RULES.hold, speed))
         zHold = math.min(zHold, zReq)
-        local zPct = zHold > 0 and math.min(100, math.floor(zHold * 100 / zReq)) or math.min(60, math.floor(machine.computeShare or 0))
+        local zPct = zHold > 0 and math.min(100, math.floor(zHold * 100 / zReq)) or math.min(100, math.floor(machine.computeShare or 0))
         SetCardBar(Controls.VictoryCardBarFill_ZERO_ONE, zPct, 0.85, 0.28, 0.25)
         if Controls.VictoryCardStat_ZERO_ONE and Controls.VictoryCardStat_ZERO_ONE.SetText then
             Controls.VictoryCardStat_ZERO_ONE:SetText(
@@ -1118,10 +1134,130 @@ local function RelayPreview(state, route, speed, localID)
     return Text("RELAY_PREVIEW", relays + 1, limit, current, after, E.RULES.relayExposure)
 end
 
+local focusSite, siteIndex, siteRevision, siteOwner, siteRoute = nil, 1
+
+local function OwnSite(player, site)
+    local city = player:GetCities():FindID(site.id)
+    if city and city:GetX() == site.x and city:GetY() == site.y then return city end
+end
+
+local function SiteReport(player, route, speed, ending)
+    local report = player:GetProperty("A27_SITE_REPORT")
+    local state = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
+    local localID = player:GetID()
+    focusSite = nil
+    Controls.SiteFocus:SetHide(true)
+    Controls.SiteNext:SetHide(true)
+    Controls.SiteInfo:SetHide(true)
+    Controls.ProjectOutlook:SetHide(true)
+    if type(report) ~= "table" or not state then return end
+    local revision = Property(player, "SITE_REVISION", "")
+    if revision ~= siteRevision or siteOwner ~= localID or siteRoute ~= route then
+        siteRevision, siteOwner, siteRoute, siteIndex = revision, localID, route, 1
+    end
+    local lab, best, online, unserved, sites = nil, nil, 0, 0, {}
+    for _, site in ipairs(report.sites) do
+        if site.lead then lab = site end
+        local live = site.center and site.powered
+        if live and site.member then online = online + 1 end
+        if live and not site.deployed then
+            unserved = unserved + (site.companion and 2 or 1)
+            if not best or site.population > best.population then best = site end
+        end
+        sites[#sites + 1] = site
+    end
+    local function rank(site)
+        if not site.center or not site.powered then
+            if route == "CAGE" and site.origin or route ~= "CAGE" and site.lead then return 1 end
+            if route == "GRACE" and site.deployed or route == "CAGE" and site.member
+                or route == "AWARENESS" and ending.secured[Core.CityKey(site)] == site.id then return 2 end
+            if site.pillaged or site.center then return 4 end
+        end
+        if route == "GRACE" and site == best then return 3 end
+        return 5
+    end
+    table.sort(sites, function(a, b)
+        if rank(a) ~= rank(b) then return rank(a) < rank(b) end
+        return a.id < b.id
+    end)
+    local lines = {}
+    local last = player:GetProperty("A27_BREAK_" .. route)
+    if type(last) == "table" then
+        local reason = last.reason
+        local cause
+        if reason == "POWER" or reason == "LOST" or reason == "PILLAGED"
+            or reason == "NETWORK" or reason == "MEMBERSHIP" then
+            cause = Text("BREAK_" .. reason)
+        else
+            cause = Text((route == "GRACE" and "STATUS_" or "ENDING_STATUS_") .. reason)
+        end
+        if last.site and OwnSite(player, last.site) then
+            cause = CityName(localID, last.site.id, localID) .. " · " .. cause
+        end
+        lines[#lines + 1] = Text("BREAK_RECORD", last.turn, last.hold, last.required, cause)
+    end
+    if route == "CAGE" and Property(player, "AUT_PHASE", "NONE") == "CEDED" then
+        lines[#lines + 1] = Text("ONLINE_NETWORK", online)
+    end
+    local site = sites[siteIndex]
+    if site and OwnSite(player, site) then
+        focusSite = site
+        local tags = {CityName(localID, site.id, localID)}
+        local condition = site.pillaged and "PILLAGED" or not site.center and "MISSING"
+            or site.powered and "ONLINE" or "OFFLINE"
+        tags[#tags + 1] = Text("SITE_" .. condition)
+        if site.lead then tags[#tags + 1] = Text("SITE_LAB") end
+        if site.origin then tags[#tags + 1] = Text("SITE_ORIGIN") end
+        if site.inRange then tags[#tags + 1] = Text("SITE_RANGE") end
+        if site.deployed then tags[#tags + 1] = Text("SITE_SERVICE") end
+        if ending.secured[Core.CityKey(site)] == site.id then tags[#tags + 1] = Text("SITE_SECURED") end
+        lines[#lines + 1] = table.concat(tags, " · ")
+        Controls.SiteFocus:SetHide(false)
+        Controls.SiteNext:SetHide(#sites < 2)
+        Controls.SiteNext:SetText(Text("SITE_NEXT", siteIndex, #sites))
+    end
+    Controls.SiteInfo:SetHide(#lines == 0)
+    Controls.SiteInfo:SetText(table.concat(lines, "[NEWLINE]"))
+    if state.stage == Stage.NONE or state.victory or Property(player, "AUT_PHASE", "") == "CEDED" then return end
+    local context = {turn = report.turn, speed = speed, labOwned = lab ~= nil,
+        labActive = lab and lab.center, labPowered = lab and lab.powered,
+        genevaInstitute = report.geneva, replicantPark = report.park,
+        neuralLinkCities = report.neural, verifiedSilicon = Property(player, "TERAFAB_VERIFIED", 0) == 1,
+        unservedAutomatedCities = report.unserved, potentialUnserved = unserved}
+    local forecast = {Text("OUTLOOK_RULES")}
+    local function add(label, project, city)
+        local result = Core.Forecast(state, context, project, city)
+        if not result then return end
+        local row = Text("OUTLOOK_METERS", label, result.control, result.trust, result.exposure)
+        if result.crisis ~= "NONE" then row = row .. " · " .. Text("OUTLOOK_" .. result.crisis) end
+        forecast[#forecast + 1] = row
+    end
+    add(Text("OUTLOOK_BASE"))
+    if lab then
+        add(Text("OUTLOOK_AUDIT"), "PROJECT_A27_AUDIT", lab)
+        local nextStage = state.stage + 1
+        local training = ({"AI", "AGENTIC", "AGI", "SI"})[nextStage]
+        if training and (nextStage ~= Stage.SI or ending.sponsor < 0) then
+            add(Text("STAGE_" .. nextStage), "PROJECT_A27_TRAIN_" .. training, lab)
+        end
+    end
+    if best and report.total > 0 and state.crisis ~= "BREACH" and OwnSite(player, best) then
+        local coverage = math.floor(100 * (report.served + best.population) / report.total)
+        add(Text("OUTLOOK_DEPLOY", CityName(localID, best.id, localID), best.population, coverage),
+            "PROJECT_A27_PUBLIC_DEPLOYMENT", best)
+    end
+    Controls.ProjectOutlook:SetText(table.concat(forecast, "[NEWLINE]"))
+    Controls.ProjectOutlook:SetHide(#forecast == 1)
+end
+
 local function EndingText(player, localID, speed, holds)
     local state = E.Normalize(player:GetProperty(E.PROPERTY))
     if not state then
         Controls.EndingMetrics:SetHide(false)
+        Controls.SiteFocus:SetHide(true)
+        Controls.SiteNext:SetHide(true)
+        Controls.SiteInfo:SetHide(true)
+        Controls.ProjectOutlook:SetHide(true)
         Controls.RelayPreview:SetHide(true)
         Controls.EndingProgress:SetText(Text("SAVE_NEW_CAMPAIGN"))
         for _, name in ipairs({"VictoryAlertBanner", "TargetSummary", "EndingNavigation",
@@ -1149,6 +1285,7 @@ local function EndingText(player, localID, speed, holds)
     local m = state.metrics
     Controls.EndingTitle:SetText(Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME"))
     Controls.EndingGuide:SetText(Text("ENDING_GUIDE_" .. route))
+    SiteReport(player, route, speed, state)
     local complete = info.enabled and info.hold >= info.required
     local progress
     if route == "GRACE" then
@@ -1209,7 +1346,8 @@ local function EndingText(player, localID, speed, holds)
         partner.exchange and Text("BOOL_YES") or Text("BOOL_NO"),
         partner.secretariat and partner.sponsor == selectedPartner and Text("BOOL_YES") or Text("BOOL_NO"))
         .. "[NEWLINE]" .. Text("AGREEMENT_TIMING", inspection, maturity)
-        .. "[NEWLINE]" .. Text("AGREEMENT_RULES"))
+        .. "[NEWLINE]" .. Text("AGREEMENT_RULES")
+        .. (route == "ACCORD" and FrontierFunded(player) and "[NEWLINE]" .. Text("FRONTIER_FUNDED") or ""))
     local atWar = player:GetDiplomacy().IsAtWarWith and player:GetDiplomacy():IsAtWarWith(selectedPartner)
     Controls.ContractButton:SetDisabled(selectedPartner == localID or not partner.exchange or atWar)
     Controls.AccordButton:SetDisabled(not partner.secretariat or atWar or Property(player, "STAGE", 0) ~= 3)
@@ -1345,6 +1483,10 @@ local function Refresh(force)
             "AgreementResponse"}) do
             if Controls[name] and Controls[name].SetHide then Controls[name]:SetHide(true) end
         end
+        Controls.SiteFocus:SetHide(true)
+        Controls.SiteNext:SetHide(true)
+        Controls.SiteInfo:SetHide(true)
+        Controls.ProjectOutlook:SetHide(true)
         Controls.FocusLabButton:SetHide(true)
         LayoutTray()
         return
@@ -1473,10 +1615,17 @@ local function Refresh(force)
     end
     if Controls.AutopilotSummary and Controls.AutopilotSummary.SetHide then
         local summary = A27Autopilot and A27Autopilot.lastSummary
-        if summary and (Property(player, "AUT_PHASE", "NONE") == "ACTIVE"
+        if summary and summary.playerID == localID and (Property(player, "AUT_PHASE", "NONE") == "ACTIVE"
             or Property(player, "AUT_PHASE", "NONE") == "CEDED") then
-            Controls.AutopilotSummary:SetText(Text("AUTOPILOT_SUMMARY",
-                summary.turn or 0, summary.orders or 0, summary.purchases or 0, summary.spent or 0))
+            local lines = {Text("AUTOPILOT_SUMMARY", summary.turn, summary.orders,
+                summary.purchases, summary.spent), Text("AUTOPILOT_RESERVE", summary.reserve, summary.protected)}
+            for _, item in ipairs(summary.recent) do
+                local reason = item.reason == "NETWORK" and Text("AUTOPILOT_NETWORK")
+                    or Text("AUT_DIRECTIVE_" .. item.reason)
+                lines[#lines + 1] = Text("AUTOPILOT_ITEM", CityName(localID, item.city, localID),
+                    Lookup("LOC_" .. item.name .. "_NAME"), item.cost, reason)
+            end
+            Controls.AutopilotSummary:SetText(table.concat(lines, "[NEWLINE]"))
             Controls.AutopilotSummary:SetHide(false)
         else
             Controls.AutopilotSummary:SetHide(true)
@@ -1641,6 +1790,21 @@ Controls.RefuseButton:RegisterCallback(Mouse.eLClick, function()
     Respond("REFUSE")
 end)
 Controls.DirectiveButton:RegisterCallback(Mouse.eLClick, CycleDirective)
+Controls.SiteFocus:RegisterCallback(Mouse.eLClick, function()
+    local player = Players[Game.GetLocalPlayer()]
+    if player and siteOwner == player:GetID() and focusSite and OwnSite(player, focusSite)
+        and UI and UI.LookAtPlot then
+        pcall(UI.LookAtPlot, focusSite.x, focusSite.y)
+    end
+end)
+Controls.SiteNext:RegisterCallback(Mouse.eLClick, function()
+    local player = Players[Game.GetLocalPlayer()]
+    local report = player and player:GetProperty("A27_SITE_REPORT")
+    if type(report) == "table" and #report.sites > 0 then
+        siteIndex = siteIndex % #report.sites + 1
+        Refresh(true)
+    end
+end)
 if Controls.FocusLabButton and Controls.FocusLabButton.RegisterCallback then
     Controls.FocusLabButton:RegisterCallback(Mouse.eLClick, function()
         local player = Players and Players[Game.GetLocalPlayer()]

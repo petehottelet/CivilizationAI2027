@@ -120,9 +120,13 @@ function P.Choose(items, needs, directive)
 end
 
 -- Spend at most half of the gold above a reserve of 150 or a quarter of the treasury.
+function P.Reserve(gold)
+    return math.max(P.RESERVE_FLOOR, math.floor((gold or 0) * 0.25))
+end
+
 function P.PurchaseBudget(gold)
     gold = gold or 0
-    local reserve = math.max(P.RESERVE_FLOOR, math.floor(gold * 0.25))
+    local reserve = P.Reserve(gold)
     return math.max(0, math.floor((gold - reserve) * 0.5))
 end
 

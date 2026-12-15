@@ -149,6 +149,11 @@
                             </Stack>
                         </Stack>
 
+                        <Label ID="SiteInfo" Style="FontNormal15" WrapWidth="464" Hidden="1"/>
+                        <Stack StackGrowth="Right" StackPadding="12">
+                            <GridButton ID="SiteFocus" Size="226,32" Style="ButtonControlBrown" String="LOC_A27_SITE_FOCUS" Hidden="1"/>
+                            <GridButton ID="SiteNext" Size="226,32" Style="ButtonControlBrown" Hidden="1"/>
+                        </Stack>
                         <Label ID="RelayPreview" Style="FontNormal15" WrapWidth="464" Hidden="1"/>
                         <Stack ID="EndingMetrics" Size="464,0" StackGrowth="Bottom" StackPadding="6">
                             <Label ID="EndingProgress" Style="FontNormal15" WrapWidth="464"/>
@@ -196,6 +201,7 @@
                         </Stack>
                         <Label ID="Meters" Style="FontNormal16" WrapWidth="464"/>
                         <Label ID="Trend" Style="FontNormal15" WrapWidth="464"/>
+                        <Label ID="ProjectOutlook" Style="FontNormal14" WrapWidth="464" Hidden="1"/>
                         <Label ID="Infrastructure" Style="FontNormal15" WrapWidth="464"/>
                         <Label ID="Result" Style="FontNormal15" WrapWidth="464"/>
                         <GridButton ID="ReferenceToggle" Size="240,30" Style="ButtonControlBrown"

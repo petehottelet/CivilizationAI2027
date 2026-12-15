@@ -306,6 +306,7 @@ local function ReadCity(city)
     local izIntact, izX, izY = IndustrialZoneInfo(city)
     return {
         id = city:GetID(), x = city:GetX(), y = city:GetY(),
+        coreBuilt = not machine and HasBuildingAny(city, CENTER),
         population = city:GetPopulation(), center = machine or HasIntact(city, CENTER), powered = powered,
         transmitter = HasIntact(city, TRANSMITTER),
         quantumDatacenter = HasIntact(city, QUANTUM_DATACENTER),
@@ -643,6 +644,9 @@ local function SetBuilding(city, buildingType, desired)
     if not row then return false end
     local buildings = city:GetBuildings()
     local current = buildings:HasBuilding(row.Index)
+    if current == desired and (not current or not buildings:IsPillaged(row.Index)) then
+        return true
+    end
     if desired and current and buildings:IsPillaged(row.Index) then
         buildings:RemoveBuilding(row.Index)
         current = false
@@ -878,24 +882,13 @@ local function SyncBenefits(player, state, context, autonomy)
             and state.breakthroughs.RSI == true and state.crisis ~= "BREACH"
             and context.labActive and context.labPowered and ending.sponsor < 0
         -- A pillaged internal marker must be rebuilt before it can supply yields.
-        local recursiveRow = GameInfo.Buildings["BUILDING_A27_RECURSIVE_ACCELERATION"]
-        if recursiveRow and city:GetBuildings():HasBuilding(recursiveRow.Index)
-            and city:GetBuildings():IsPillaged(recursiveRow.Index) then
-            city:GetBuildings():RemoveBuilding(recursiveRow.Index)
-        end
-        ApplyMarker(city, "BUILDING_A27_RECURSIVE_ACCELERATION", recursiveOnline)
-        city:SetProperty("A27_RECURSIVE_ACCELERATION_ACTIVE", recursiveOnline
-            and HasIntact(city, "BUILDING_A27_RECURSIVE_ACCELERATION") and 1 or 0)
+        local recursiveReady = ApplyMarker(city, "BUILDING_A27_RECURSIVE_ACCELERATION", recursiveOnline)
+        city:SetProperty("A27_RECURSIVE_ACCELERATION_ACTIVE", recursiveOnline and recursiveReady and 1 or 0)
         local quantumOnline = poweredCenter and info.quantumDatacenter and state.crisis ~= "BREACH"
         local quantumRow = GameInfo.Buildings[QUANTUM_OPERATING]
-        if quantumRow and city:GetBuildings():HasBuilding(quantumRow.Index)
-            and city:GetBuildings():IsPillaged(quantumRow.Index) then
-            city:GetBuildings():RemoveBuilding(quantumRow.Index)
-        end
         if quantumRow then
-            ApplyMarker(city, QUANTUM_OPERATING, quantumOnline)
-            city:SetProperty("A27_QUANTUM_DATACENTER_ACTIVE", quantumOnline
-                and HasIntact(city, QUANTUM_OPERATING) and 1 or 0)
+            local quantumReady = ApplyMarker(city, QUANTUM_OPERATING, quantumOnline)
+            city:SetProperty("A27_QUANTUM_DATACENTER_ACTIVE", quantumOnline and quantumReady and 1 or 0)
         end
         local deployed = active and state.deployments[key] == info.id
         ApplyMarker(city, PUBLIC_SERVICE, deployed)
@@ -1248,9 +1241,48 @@ local function SyncMoments(player, state, context, autonomy)
     end
 end
 
+-- Retain only local, visible facts. Never serialize city objects or rival sites.
+-- The report can compare projects without re-querying the map on every UI event.
+local function StoreSites(player, state, context, autonomy)
+    if not player:IsHuman() then return end
+    local sites = {}
+    local signature = {tostring(context.turn), tostring(context.genevaInstitute),
+        tostring(context.replicantPark), tostring(state.standardBudget), tostring(state.auditStrain),
+        tostring(context.neuralLinkCities), tostring(context.totalPopulation),
+        tostring(context.unservedAutomatedCities), tostring(context.deployedPopulation)}
+    for _, entry in ipairs(context.cities) do
+        local info = entry.info
+        local key = Core.CityKey(info)
+        local lead = Core.SameCity(info, state.lab)
+        local origin = autonomy and Auto.IsOrigin(autonomy, info) or false
+        local inRange = context.terafabEval and context.terafabEval.discount[key] or false
+        local deployed = state.deployments[key] == info.id
+        if info.center or info.coreBuilt or lead or origin or deployed or inRange then
+            local site = {id = info.id, x = info.x, y = info.y, population = info.population,
+                center = info.center, powered = info.powered, pillaged = info.coreBuilt and not info.center,
+                deployed = deployed, lead = lead, origin = origin, inRange = inRange,
+                companion = info.hasHoloCompanion == true,
+                member = autonomy and Auto.IsAutonomous(autonomy, info) or false}
+            sites[#sites + 1] = site
+            signature[#signature + 1] = table.concat({key, info.id, info.population,
+                site.center and 1 or 0, site.powered and 1 or 0, site.pillaged and 1 or 0,
+                deployed and 1 or 0, lead and 1 or 0, origin and 1 or 0, inRange and 1 or 0,
+                site.companion and 1 or 0, site.member and 1 or 0}, ":")
+        end
+    end
+    local revision = table.concat(signature, ";")
+    if revision == player:GetProperty("A27_SITE_REVISION") then return end
+    player:SetProperty("A27_SITE_REPORT", {sites = sites, turn = context.turn,
+        total = context.totalPopulation, served = context.deployedPopulation,
+        unserved = context.unservedAutomatedCities, neural = context.neuralLinkCities,
+        geneva = context.genevaInstitute, park = context.replicantPark})
+    player:SetProperty("A27_SITE_REVISION", revision)
+end
+
 local function Store(player, state, context, autonomy)
     -- Tables returned by the engine are copied before modification; avoid aliasing a saved value.
     player:SetProperty(Core.PROPERTY, Core.Copy(state))
+    StoreSites(player, state, context, autonomy)
     local snapshot = Core.Snapshot(state, context)
     for _, mapping in ipairs(SNAPSHOT_PROPERTIES) do
         player:SetProperty("A27_" .. mapping[2], snapshot[mapping[1]])
@@ -2124,6 +2156,34 @@ local function CheckRivalHoldBroadcasts(world)
                     and previous.turn ~= nil and previous.turn < world.turn
                 if restarted or hold <= 0 or required <= 0 then
                     if previous ~= nil then
+                        local owner = Players[id]
+                        if owner:IsHuman() and previous.hold then
+                            local reason, site = "MEMBERSHIP", nil
+                            local report = owner:GetProperty("A27_SITE_REPORT")
+                            if route == "CAGE" or route == "GRACE" or route == "AWARENESS" then
+                                local live = {}
+                                for _, item in ipairs(report and report.sites or {}) do
+                                    live[Core.CityKey(item) .. ":" .. item.id] = item
+                                end
+                                for token in string.gmatch(previous.sites or "", "[^;]+") do
+                                    local item = live[token]
+                                    if not item then reason = "LOST"; break end
+                                    if not item.center or not item.powered then
+                                        reason = item.pillaged and "PILLAGED" or "POWER"
+                                        site = {id = item.id, x = item.x, y = item.y}
+                                        break
+                                    end
+                                end
+                            end
+                            if reason == "MEMBERSHIP" and hold == 0 then
+                                if route == "GRACE" then reason = record.main.status
+                                elseif route == "CAGE" then reason = "NETWORK"
+                                else reason = record.ending.statuses[route] end
+                            end
+                            owner:SetProperty("A27_BREAK_" .. route, {turn = world.turn, hold = previous.hold,
+                                required = previous.required, reason = reason or "MEMBERSHIP", site = site})
+                            owner:SetProperty("A27_BREAK_TURN", world.turn)
+                        end
                         alerts[key] = nil
                         changed = true
                         local endingName = Lookup("LOC_" .. victoryType .. "_NAME")
@@ -2138,7 +2198,21 @@ local function CheckRivalHoldBroadcasts(world)
                 if hold > 0 and hold < required then
                     local entry = type(alerts[key]) == "table" and alerts[key] or {}
                     if entry.turn ~= world.turn then
-                        entry.turn = world.turn
+                        entry.turn, entry.hold, entry.required = world.turn, hold, required
+                        if Players[id]:IsHuman() then
+                            local report = Players[id]:GetProperty("A27_SITE_REPORT")
+                            local sites = {}
+                            for _, item in ipairs(report and report.sites or {}) do
+                                if item.center and item.powered and
+                                    ((route == "GRACE" and (item.deployed or item.lead))
+                                    or (route == "CAGE" and item.member)
+                                    or (route == "AWARENESS" and (item.lead
+                                        or record.ending.secured[Core.CityKey(item)] == item.id))) then
+                                    sites[#sites + 1] = Core.CityKey(item) .. ":" .. item.id
+                                end
+                            end
+                            entry.sites = table.concat(sites, ";")
+                        end
                         alerts[key], changed = entry, true
                     end
                     local remaining = required - hold
