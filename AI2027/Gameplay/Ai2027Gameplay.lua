@@ -441,7 +441,15 @@ local function Distance(x1, y1, x2, y2)
     return math.max(math.abs(x1 - x2), math.abs(y1 - y2))
 end
 
-local function Capture(player, state, autonomy)
+local function ReadCities(player)
+    local entries = {}
+    for _, city in ipairs(CityList(player)) do
+        entries[#entries + 1] = {object = city, info = ReadCity(city)}
+    end
+    return entries
+end
+
+local function Capture(player, state, autonomy, entries)
     local ending = ReadEnding(player)
     local context = {
         turn = Game.GetCurrentGameTurn(), speed = SpeedMultiplier(),
@@ -451,7 +459,7 @@ local function Capture(player, state, autonomy)
         victoryEnabled = IsVictoryEnabled(Core.VICTORY),
         anyEndingEnabled = AnyAIEndingEnabled(),
         relays = ending and ending.relays or 0,
-        cities = {},
+        cities = entries or ReadCities(player),
         autonomyActive = autonomy ~= nil and Auto.IsActive(autonomy),
         ceded = autonomy ~= nil and autonomy.phase == "CEDED",
         verifiedSilicon = false,
@@ -470,9 +478,8 @@ local function Capture(player, state, autonomy)
     }
     local footprint = {}
     local cityInfos = {}
-    for _, city in ipairs(CityList(player)) do
-        local item = ReadCity(city)
-        context.cities[#context.cities + 1] = {object = city, info = item}
+    for _, entry in ipairs(context.cities) do
+        local item = entry.info
         cityInfos[#cityInfos + 1] = item
         footprint[#footprint + 1] = Core.CityKey(item) .. ":" .. tostring(item.id)
         context.cityCount = context.cityCount + 1
@@ -534,7 +541,7 @@ local function FindCity(ownerID, cityID)
 end
 
 -- The network's view of the world: its own cities, reachable targets and subverted cities.
-local function CaptureAutonomy(playerID, autonomy, context)
+local function CaptureAutonomy(playerID, autonomy, context, opening)
     local result = {
         turn = context.turn, speed = context.speed, cities = {}, candidates = {},
         totalPopulation = context.totalPopulation, worldPopulation = 0, hasTransmitter = false,
@@ -551,35 +558,31 @@ local function CaptureAutonomy(playerID, autonomy, context)
         end
     end
     result.hasTransmitter = #sources > 0
-    local ids = PlayerManager.GetAliveMajorIDs()
-    table.sort(ids)
-    for _, ownerID in ipairs(ids) do
-        local owner = Players[ownerID]
-        local ownerState = ownerID ~= playerID and Core.Read(owner:GetProperty(Core.PROPERTY),
-            owner:GetProperty(Core.LEGACY_PROPERTY)) or nil
-        for _, city in ipairs(CityList(owner)) do
-            local info = ownerID == playerID and nil or ReadCity(city)
-            local population = city:GetPopulation()
-            result.worldPopulation = result.worldPopulation + population
-            local key = Auto.Key({x = city:GetX(), y = city:GetY()})
+    result.worldPopulation = opening.population
+    if not result.hasTransmitter and not next(autonomy.infiltrated) then return result end
+    for _, ownerID in ipairs(opening.ids) do
+        local owner = opening.players[ownerID]
+        local own = ownerID == playerID
+        local control = not own and owner.state and owner.state.control or 100
+        for _, entry in ipairs(owner.cities) do
+            local info = entry.info
+            local key = Auto.Key(info)
             if autonomy.infiltrated[key] then
-                result.infiltratedCities[key] = {owner = ownerID, id = city:GetID(), population = population,
-                    defended = info and info.center and info.powered
-                        and ((ownerState and ownerState.control >= Auto.RULES.resistControl)
-                            or info.hasBaselineBureau == true)}
+                result.infiltratedCities[key] = {owner = ownerID, id = info.id, population = info.population,
+                    defended = info.center and info.powered
+                        and ((not own and control >= Auto.RULES.resistControl) or info.hasBaselineBureau == true)}
             end
-            if #sources > 0 then
+            if result.hasTransmitter then
                 local distance = nil
                 for _, source in ipairs(sources) do
-                    local value = Distance(source.x, source.y, city:GetX(), city:GetY())
+                    local value = Distance(source.x, source.y, info.x, info.y)
                     if distance == nil or value < distance then distance = value end
                 end
                 result.candidates[#result.candidates + 1] = {
-                    id = city:GetID(), x = city:GetX(), y = city:GetY(), owner = ownerID,
-                    own = ownerID == playerID, distance = distance, population = population,
-                    center = info and info.center or false, powered = info and info.powered or false,
-                    ownerControl = ownerState and ownerState.control or 100,
-                    baselineBureau = info and info.hasBaselineBureau == true or false,
+                    id = info.id, x = info.x, y = info.y, owner = ownerID,
+                    own = own, distance = distance, population = info.population,
+                    center = info.center, powered = info.powered, ownerControl = control,
+                    baselineBureau = info.hasBaselineBureau == true,
                 }
             end
         end
@@ -2176,18 +2179,31 @@ local function OnTurnStarted()
     A27City01Runtime.Tick()
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
-    local breachedPlayers, programs = {}, {}
-    for _, playerID in ipairs(ids) do
-        local player = Players[playerID]
+    -- All networks see the same sorted cities and control values, even if an
+    -- earlier network affects loyalty. Never reuse these facts across turns.
+    local opening = {ids = ids, players = {}, population = 0}
+    for _, id in ipairs(ids) do
+        local player = Players[id]
         local state, autonomy = ReadProgram(player)
+        local cities = ReadCities(player)
+        opening.players[id] = {state = state, autonomy = autonomy, cities = cities}
+        for _, entry in ipairs(cities) do
+            opening.population = opening.population + entry.info.population
+        end
+    end
+    local breachedPlayers, programs, loyaltyChanged = {}, {}, false
+    for _, playerID in ipairs(ids) do
+        local player, initial = Players[playerID], opening.players[playerID]
+        local state, autonomy = initial.state, initial.autonomy
         if state and autonomy and not A27City01Runtime.IsActor(playerID) then
             local previousCrisis = state.crisis
-            local context = Capture(player, state, autonomy)
+            local context = Capture(player, state, autonomy, initial.cities)
             local nextState, changed, reason = Core.AdvanceProgram(state, context)
             if nextState then
-                local autonomyContext = CaptureAutonomy(playerID, autonomy, context)
+                local autonomyContext = CaptureAutonomy(playerID, autonomy, context, opening)
                 local nextAutonomy, _, _, effects = Auto.Tick(autonomy, nextState, autonomyContext)
                 if nextAutonomy then
+                    if effects and next(effects.loyalty or {}) then loyaltyChanged = true end
                     nextState = ApplyEffects(player, nextState, nextAutonomy, effects, context)
                     nextState, nextAutonomy = AutoRespond(player, nextState, nextAutonomy, context)
                     autonomy = nextAutonomy
@@ -2226,7 +2242,9 @@ local function OnTurnStarted()
         local program = programs[id]
         if program then
             local player, state, autonomy = Players[id], program.state, program.autonomy
-            local context = Capture(player, state, autonomy)
+            -- Recompute program-dependent values. Loyalty effects can also change ownership.
+            local cities = not loyaltyChanged and opening.players[id].cities or nil
+            local context = Capture(player, state, autonomy, cities)
             if not SyncBenefits(player, state, context, autonomy) then
                 state.hold, state.victory, state.status = 0, false, "RUNTIME_INCOMPLETE"
                 autonomy.hold, autonomy.autopia = 0, false
@@ -2245,14 +2263,20 @@ local function OnTurnStarted()
             NotifyAutonomy(player, autonomy)
         end
     end
-    local world = CaptureWorld()
+    -- Choices are simultaneous. Diplomacy then updates only agreement records
+    -- in slot order. Neither phase changes physical cities or pays fees.
+    local world, choices = CaptureWorld(), {}
     for _, id in ipairs(world.ids) do
         if not Players[id]:IsHuman() and not A27City01Runtime.IsActor(id) then
-            local ending = Strategy.Choose(world.players[id], world)
-            Players[id]:SetProperty(Endings.PROPERTY, ending)
+            choices[id] = Strategy.Choose(world.players[id], world)
         end
     end
-    world = CaptureWorld()
+    for _, id in ipairs(world.ids) do
+        if choices[id] then
+            world.players[id].ending = choices[id]
+            Players[id]:SetProperty(Endings.PROPERTY, choices[id])
+        end
+    end
     for _, id in ipairs(world.ids) do
         local record = world.players[id]
         if record and not Players[id]:IsHuman() and not A27City01Runtime.IsActor(id) and record.ending.lastTurn < world.turn then
@@ -2270,7 +2294,6 @@ local function OnTurnStarted()
             end
         end
     end
-    world = CaptureWorld()
     local deltas = {}
     for _, id in ipairs(world.ids) do
         local record = world.players[id]
@@ -2289,7 +2312,14 @@ local function OnTurnStarted()
         if deltas[id] then Players[id]:GetTreasury():ChangeGoldBalance(deltas[id]) end
     end
     RefreshAll()
-    CheckRivalHoldBroadcasts(CaptureWorld())
+    -- Read the settled proofs once for both alerts and awards. No city scan
+    -- is needed after the final refresh.
+    for _, id in ipairs(world.ids) do
+        local record, player = world.players[id], Players[id]
+        record.main, record.autonomy = ReadProgram(player)
+        record.ending = ReadEnding(player)
+    end
+    CheckRivalHoldBroadcasts(world)
     local winningTeam = Game.GetWinningTeam()
     if winningTeam ~= nil and winningTeam >= 0 then return end
     -- All programs settle before declaration. Fixed route order, then player slot,
@@ -2297,8 +2327,8 @@ local function OnTurnStarted()
     for _, route in ipairs(Endings.ORDER) do
         local winners = {}
         for _, id in ipairs(world.ids) do
-            local main, autonomy = ReadProgram(Players[id])
-            local ending = ReadEnding(Players[id])
+            local record = world.players[id]
+            local main, autonomy, ending = record.main, record.autonomy, record.ending
             local errorCode = Players[id]:GetProperty("A27_RUNTIME_ERROR")
             local ready = errorCode == nil or errorCode == "" or errorCode == 0
             local won = main and autonomy and ending and (

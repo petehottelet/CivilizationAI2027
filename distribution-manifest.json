@@ -401,8 +401,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Gameplay.lua",
-      "size": 117943,
-      "sha256": "f9b121a6c446f36e8271dda69aeeab3a54b181fe1058ba807f657eec0d893df0"
+      "size": 119359,
+      "sha256": "a3cd88d94df601746207caffef65128b05dcf76e8021df66c7805e6a618e7e53"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Glow.lua",
