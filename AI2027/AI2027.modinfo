@@ -1913,30 +1913,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_0_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_1_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_2_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_3_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_agi_submarine_material_4_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_submarine_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_submarine_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_submarine_material_0_Gloss</File>
@@ -1945,10 +1921,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_submarine_material_0_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agentic_submarine_material_0_BaseColor_a27_agentic_submarine_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agi_submarine_material_0_BaseColor_a27_agi_submarine_material_0_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agi_submarine_material_1_BaseColor_a27_agi_submarine_material_1_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agi_submarine_material_2_BaseColor_a27_agi_submarine_material_2_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agi_submarine_material_3_BaseColor_a27_agi_submarine_material_3_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_agi_submarine_material_4_BaseColor_a27_agi_submarine_material_4_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_submarine_material_0_BaseColor_a27_si_submarine_material_0_TintMask</File>
         <File>Submarines.dep</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_precision_drone_material_3_BaseColor_a27_precision_drone_material_3_TintMask</File>
@@ -2826,6 +2798,7 @@
         <File>ArtDefs/MegaBuildingLandmarks.artdef</File>
         <File>ArtDefs/MegaBuildingStrategicView.artdef</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Burned_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Burned_Gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MegaBuilding_Deck_Gloss</File>
