@@ -304,6 +304,7 @@ function E.Evaluate(record, world)
         lead = largest == 0 and (compute > 0 and 999 or 0) or Percent(compute, largest),
         clients = clients, clientsRequired = math.min(E.RULES.clients, civTeamCount),
         clientShare = Percent(clientPop, foreignPop), members = members, coalitionTeams = coalitionTeams,
+        researchMembers = researchMembers,
         -- With no civilization partner left, a verified City 01 can still complete the pair.
         membersRequired = math.min(E.RULES.members, math.max(1, civTeamCount) + 1), research = research,
         accordShare = Percent(memberCompute, total), machineMember = machineMember,

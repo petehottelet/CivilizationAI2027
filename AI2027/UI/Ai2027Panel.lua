@@ -1,6 +1,7 @@
 -- Native UI context: reads persistent properties. Game-state changes travel as networked
 -- player operations (PlayerOperations.EXECUTE_SCRIPT) handled by the gameplay script.
 if include then
+    include("InstanceManager")
     include("Ai2027Core")
     include("Ai2027Moments")
     include("Ai2027Endings")
@@ -369,7 +370,8 @@ local function RouteProgress(player, state, route, speed)
                 Text("CHECK_ACCORD_INSPECTION")},
             {teams >= membersReq and accordShare >= E.RULES.accordShare,
                 Text("CHECK_ACCORD_COALITION", teams, membersReq, accordShare)},
-            {research >= E.RULES.research, Text("CHECK_ACCORD_RESEARCH", research)},
+            {research >= E.RULES.research and (m.researchMembers or 0) >= 2,
+                Text("CHECK_ACCORD_RESEARCH", research, m.researchMembers or 0)},
         }
     end
     -- One More Turn can continue accumulating proof after victory. Keep
@@ -531,6 +533,18 @@ local function ReportDetails(playerID, player, localID, localPlayer, ending)
         append(ending.secretariat)
         append(ending.sponsor)
     end
+    if ending then
+        append(ending.sponsor == localID)
+        append(ending.provider == localID)
+        if ending.provider == localID or ending.sponsor == localID then
+            append(ending.inspected)
+            append(ending.research)
+            append(ending.contractTurn)
+            append(ending.paidTurn)
+            append(Property(player, "TERAFAB_VERIFIED", 0))
+            append(Property(player, "TOTAL_POPULATION", 0))
+        end
+    end
     if ending and playerID == localID then
         append(ending.provider)
         append(ending.contractTurn)
@@ -542,7 +556,7 @@ local function ReportDetails(playerID, player, localID, localPlayer, ending)
             append(ending.holds[route])
         end
         for _, key in ipairs({"secureCities", "computeShare", "lead", "clients", "clientsRequired",
-            "clientShare", "coalitionTeams", "membersRequired", "accordShare", "research",
+            "clientShare", "coalitionTeams", "membersRequired", "accordShare", "research", "researchMembers",
             "holdRequired", "accordHold", "machineMember"}) do
             append(ending.metrics[key])
         end
@@ -822,6 +836,7 @@ local function FrontierFunded(player)
 end
 
 local function DirtySignature(localID, player, holds, details)
+    local reserve = player:GetProperty("A27_BACKUP_LAB")
     local timers = {}
     for _, hold in ipairs(holds) do
         timers[#timers + 1] = table.concat({hold.playerID, hold.route, hold.hold, hold.required}, ":")
@@ -832,6 +847,7 @@ local function DirtySignature(localID, player, holds, details)
     local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
     return table.concat({
         tostring(localID), tostring(turn), tostring(selectedEnding), tostring(selectedPartner),
+        tostring(reserve and reserve.id), tostring(reserve and reserve.used),
         tostring(A27Autopilot and A27Autopilot.revision or 0),
         tostring(Property(player, "SITE_REVISION", "")), tostring(Property(player, "BREAK_TURN", -1)),
         tostring(FrontierFunded(player)),
@@ -1020,6 +1036,36 @@ local function Partners(player, localID)
     return partners
 end
 
+-- Only list agreements involving the viewer and a known civilization.
+local function AgreementCalendar(options, localID, state, turn, speed)
+    local lines, inspections = {}, {}
+    if state.provider >= 0 then lines[#lines + 1] = Text("EXIT_COST") end
+    if state.sponsor >= 0 then lines[#lines + 1] = Text("ACCORD_HOST") end
+    for _, id in ipairs(options) do
+        local other = Players[id]
+        local record = E.Normalize(other:GetProperty(E.PROPERTY))
+        if record and record.sponsor == localID and state.sponsor == localID then
+            local window = E.InspectionTurns({verifiedSilicon = Property(other, "TERAFAB_VERIFIED", 0) == 1})
+            local deadline = record.inspected < 0 and -1 or record.inspected + E.Scale(window, speed)
+            inspections[#inspections + 1] = {id = id, deadline = deadline, research = record.research}
+        end
+        if record and record.provider == localID and id ~= localID then
+            local remaining = math.max(0, E.Scale(E.RULES.dependency, speed) - (turn - record.contractTurn))
+            lines[#lines + 1] = Text("CLIENT_ROW", CivName(id), Property(other, "TOTAL_POPULATION", 0),
+                remaining, Text(record.paidTurn == turn and "PAID" or "DUE"))
+        end
+    end
+    table.sort(inspections, function(a, b)
+        if a.deadline == b.deadline then return a.id < b.id end
+        return a.deadline < b.deadline
+    end)
+    for _, row in ipairs(inspections) do
+        lines[#lines + 1] = row.deadline < turn and Text("NO_INSPECTION", CivName(row.id))
+            or Text("EXPIRY", CivName(row.id), row.deadline, row.research)
+    end
+    return #lines > 0 and "[NEWLINE]" .. table.concat(lines, "[NEWLINE]") or ""
+end
+
 local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
     local rivalHoldByRoute, top = {}, nil
     for _, h in ipairs(holds or {}) do
@@ -1141,6 +1187,56 @@ local function OwnSite(player, site)
     if city and city:GetX() == site.x and city:GetY() == site.y then return city end
 end
 
+local siteMarkers, mapOpen
+local function ClearMap()
+    if siteMarkers then siteMarkers:ResetInstances() end
+    Controls.SiteLayerButton:SetHide(true)
+    Controls.ReserveButton:SetHide(true)
+end
+
+local function DrawMap(player, sites, lines)
+    if activeTab ~= "ENDINGS" or not InstanceManager or not UI or not UI.GridToWorld then return end
+    Controls.SiteLayerButton:SetHide(#sites == 0)
+    Controls.SiteLayerButton:SetText(Text(mapOpen and "MAP_OFF" or "MAP_ON"))
+    if not mapOpen then return end
+    siteMarkers = siteMarkers or InstanceManager:new("SiteMarker", "Anchor", Controls.SiteLayer)
+    for _, site in ipairs(sites) do
+        if OwnSite(player, site) then
+            local symbols = {site.center and site.powered and "[ICON_CheckmarkBlue]" or "[ICON_Bolt]"}
+            if site.lead then symbols[#symbols + 1] = "[ICON_Science]" end
+            if site.origin then symbols[#symbols + 1] = "[ICON_Capital]" end
+            if site.deployed then symbols[#symbols + 1] = "[ICON_Citizen]" end
+            if site.inRange then symbols[#symbols + 1] = "[ICON_Production]" end
+            local marker = siteMarkers:GetInstance()
+            local x, y, z = UI.GridToWorld(site.x, site.y)
+            marker.Anchor:SetWorldPositionVal(x, y, z + 20)
+            marker.Symbols:SetText(table.concat(symbols))
+        end
+    end
+    lines[#lines + 1] = Text("MAP_LEGEND")
+end
+
+local function SiteCosts(city, site, state, lines)
+    local power = city.GetPower and city:GetPower()
+    if power and power.GetFreePower and power.GetTemporaryPower and power.GetRequiredPower
+        and not (power.IsFullyPoweredByActiveProject and power:IsFullyPoweredByActiveProject()) then
+        local margin = power:GetFreePower() + power:GetTemporaryPower() - power:GetRequiredPower()
+        lines[#lines + 1] = Text("POWER_MARGIN", margin)
+    end
+    local queue = city.GetBuildQueue and city:GetBuildQueue()
+    if not site.center or not site.powered or state.stage == Stage.NONE or state.crisis == "BREACH"
+        or not queue or not queue.GetProjectCost or not queue.GetTurnsLeft then return end
+    local function cost(project, label)
+        local row = GameInfo.Projects and GameInfo.Projects[project]
+        if row then
+            local turns = queue:GetTurnsLeft(row.Hash)
+            if turns and turns > 0 then lines[#lines + 1] = Text(label, queue:GetProjectCost(row.Index), turns) end
+        end
+    end
+    if not site.lead then cost("PROJECT_A27_RELOCATE_LAB", "MOVE_COST") end
+    if not site.deployed then cost("PROJECT_A27_PUBLIC_DEPLOYMENT", "DEPLOY_COST") end
+end
+
 local function SiteReport(player, route, speed, ending)
     local report = player:GetProperty("A27_SITE_REPORT")
     local state = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
@@ -1181,6 +1277,12 @@ local function SiteReport(player, route, speed, ending)
         return a.id < b.id
     end)
     local lines = {}
+    DrawMap(player, sites, lines)
+    local reserve = player:GetProperty("A27_BACKUP_LAB")
+    if reserve and OwnSite(player, reserve) then
+        lines[#lines + 1] = Text(reserve.used and "BACKUP_USED" or "BACKUP_PAID",
+            CityName(localID, reserve.id, localID))
+    end
     local last = player:GetProperty("A27_BREAK_" .. route)
     if type(last) == "table" then
         local reason = last.reason
@@ -1212,6 +1314,23 @@ local function SiteReport(player, route, speed, ending)
         if site.deployed then tags[#tags + 1] = Text("SITE_SERVICE") end
         if ending.secured[Core.CityKey(site)] == site.id then tags[#tags + 1] = Text("SITE_SECURED") end
         lines[#lines + 1] = table.concat(tags, " · ")
+        if route == "GRACE" and state.stage >= Stage.AGENTIC and state.crisis ~= "BREACH"
+            and site.center and site.powered and report.total > 0 and report.served then
+            local served = report.served + (site.deployed and -site.population or site.population)
+            lines[#lines + 1] = Text(site.deployed and "POWER_IMPACT" or "POWER_GAIN",
+                math.floor(100 * served / report.total))
+        end
+        SiteCosts(OwnSite(player, site), site, state, lines)
+        local canReserve = not reserve and state.stage >= Stage.AGI and not state.victory
+            and state.crisis == "NONE" and lab and lab.center and lab.powered and not site.lead
+            and site.center and site.powered and state.hold == 0 and (ComputeStockpile(player) or 0) > 0
+        local phase = Property(player, "AUT_PHASE", "")
+        if phase == "ACTIVE" or phase == "CEDED" or phase == "REVOLT" then canReserve = false end
+        for _, hold in pairs(ending.holds) do if hold > 0 then canReserve = false end end
+        if canReserve or (reserve and not reserve.used) then
+            Controls.ReserveButton:SetHide(false)
+            Controls.ReserveButton:SetText(Text(reserve and "BACKUP_CANCEL" or "BACKUP_ADD"))
+        end
         Controls.SiteFocus:SetHide(false)
         Controls.SiteNext:SetHide(#sites < 2)
         Controls.SiteNext:SetText(Text("SITE_NEXT", siteIndex, #sites))
@@ -1346,6 +1465,7 @@ local function EndingText(player, localID, speed, holds)
         partner.exchange and Text("BOOL_YES") or Text("BOOL_NO"),
         partner.secretariat and partner.sponsor == selectedPartner and Text("BOOL_YES") or Text("BOOL_NO"))
         .. "[NEWLINE]" .. Text("AGREEMENT_TIMING", inspection, maturity)
+        .. AgreementCalendar(options, localID, state, turn, speed)
         .. "[NEWLINE]" .. Text("AGREEMENT_RULES")
         .. (route == "ACCORD" and FrontierFunded(player) and "[NEWLINE]" .. Text("FRONTIER_FUNDED") or ""))
     local atWar = player:GetDiplomacy().IsAtWarWith and player:GetDiplomacy():IsAtWarWith(selectedPartner)
@@ -1372,6 +1492,8 @@ local function TrayOpen()
 end
 
 local function HideTray()
+    ClearMap()
+    mapOpen = false
     closing = false
     surrenderArmed = false
     cedeArmed = false
@@ -1458,6 +1580,7 @@ local function Refresh(force)
     local sig = DirtySignature(localID, player, holds, details)
     if force ~= true and sig == lastRefreshSig then return end
     lastRefreshSig = sig
+    ClearMap()
     -- The short ribbon title leaves the adjacent toolbar buttons unobstructed.
     local title = Text("REPORT_BUTTON")
     Controls.Title:SetText(Locale.ToUpper and Locale.ToUpper(title) or title)
@@ -1790,6 +1913,20 @@ Controls.RefuseButton:RegisterCallback(Mouse.eLClick, function()
     Respond("REFUSE")
 end)
 Controls.DirectiveButton:RegisterCallback(Mouse.eLClick, CycleDirective)
+Controls.SiteLayerButton:RegisterCallback(Mouse.eLClick, function()
+    mapOpen = not mapOpen
+    Refresh(true)
+end)
+Controls.ReserveButton:RegisterCallback(Mouse.eLClick, function()
+    local id = Game.GetLocalPlayer()
+    local player = Players[id]
+    if not player or id ~= siteOwner then return end
+    local reserve = player:GetProperty("A27_BACKUP_LAB")
+    local site = reserve or focusSite
+    if not site or not OwnSite(player, site) then return end
+    SendOperation({OnStart = "A27_EndingAction", Action = reserve and "CANCEL_RESERVE" or "RESERVE_LAB",
+        Player = id, Turn = Game.GetCurrentGameTurn(), id = site.id, x = site.x, y = site.y})
+end)
 Controls.SiteFocus:RegisterCallback(Mouse.eLClick, function()
     local player = Players[Game.GetLocalPlayer()]
     if player and siteOwner == player:GetID() and focusSite and OwnSite(player, focusSite)

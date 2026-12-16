@@ -146,8 +146,8 @@
     },
     {
       "path": "AI2027/Config/Ai2027_Config.sql",
-      "size": 1959,
-      "sha256": "ab12a2246fdd04ad549bb4d3418386777dbe3f4309f585686f0c83bafcc2a7ee"
+      "size": 2745,
+      "sha256": "67b041bfab1e97db7d89bebe9456b3280c76787f86cead36f564b9394a139c72"
     },
     {
       "path": "AI2027/Cyberdyne.dep",
@@ -396,13 +396,13 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027Endings.lua",
-      "size": 21156,
-      "sha256": "8cae3a10617ce22fba0224f3c689faddf0165a5068517de7db3da1dbea0592b8"
+      "size": 21199,
+      "sha256": "12175e1d89c966918764e160490bd56229dc527093040b560a4b5ac10dfd5bf1"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Gameplay.lua",
-      "size": 124367,
-      "sha256": "669dcf8d36ca6f9155189291cf8583d00006cc0eafe186653ff75708299bb99f"
+      "size": 129776,
+      "sha256": "aed1db52086988df6f6aae0adf6ee4af01d1a9432bf2317e11dfe904d7968607"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Glow.lua",
@@ -9461,8 +9461,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 159987,
-      "sha256": "88f9417629cdf04130010df1a70acbf9a5a90ef5ee6e71a1e23b09c32f00e16a"
+      "size": 164424,
+      "sha256": "1a137e597927b6b45b2281ffc0ce41b70a27a04c58f806bdc2cf3928939451c0"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
@@ -9851,13 +9851,13 @@
     },
     {
       "path": "AI2027/UI/Ai2027Panel.lua",
-      "size": 99821,
-      "sha256": "17c5a11a50bdc33b0d203fed474e874975cc0f52c1b0744549fa5193b859cb45"
+      "size": 107159,
+      "sha256": "99656b5f3474c92ebb8f2d20f09290a55e232f77fe1aa2c72d5b39d8e5b4e228"
     },
     {
       "path": "AI2027/UI/Ai2027Panel.xml",
-      "size": 23503,
-      "sha256": "ced1c5ad10edad6f81eb851f130d1fe84700771ea159557e4a9cae182f0271bf"
+      "size": 24085,
+      "sha256": "9c001d2e38f0badc4b4598c63dcd4f8b948830739447219a92d5fb768c6f2edf"
     },
     {
       "path": "AI2027/UI/Ai2027PatrolPanel.lua",
@@ -9921,8 +9921,8 @@
     },
     {
       "path": "AI2027/UI/EndGameMenu_Ai2027.lua",
-      "size": 3300,
-      "sha256": "a84dd5d6830d5a1d9ac4106793ce3153cd043727112170ab2fe444c4067b62fa"
+      "size": 6354,
+      "sha256": "544fe5438bfd5b23695e93c535e8ad9c3c8fdd6d90a46edbb5a7db32345cca17"
     },
     {
       "path": "AI2027/Wonders.dep",

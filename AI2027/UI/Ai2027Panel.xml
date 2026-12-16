@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027Panel">
+    <Container ID="SiteLayer"/>
+    <Instance Name="SiteMarker">
+        <WorldAnchor ID="Anchor">
+            <Label ID="Symbols" Anchor="C,C" Offset="0,20" Style="FontNormal18"/>
+        </WorldAnchor>
+    </Instance>
     <!-- Docked into top-right PartialScreenHooks beside World Rankings; falls back cleanly to top-right if absent. -->
     <Container ID="OpenButtonDock" Anchor="R,T" Offset="196,33" Size="47,40">
         <Stack ID="OpenButtonStack" StackGrowth="Right" StackPadding="-2">
@@ -153,6 +159,10 @@
                         <Stack StackGrowth="Right" StackPadding="12">
                             <GridButton ID="SiteFocus" Size="226,32" Style="ButtonControlBrown" String="LOC_A27_SITE_FOCUS" Hidden="1"/>
                             <GridButton ID="SiteNext" Size="226,32" Style="ButtonControlBrown" Hidden="1"/>
+                        </Stack>
+                        <Stack StackGrowth="Right" StackPadding="12">
+                            <GridButton ID="SiteLayerButton" Size="226,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="ReserveButton" Size="226,32" Style="ButtonControlBrown" Hidden="1" ToolTip="LOC_A27_BACKUP_RULES"/>
                         </Stack>
                         <Label ID="RelayPreview" Style="FontNormal15" WrapWidth="464" Hidden="1"/>
                         <Stack ID="EndingMetrics" Size="464,0" StackGrowth="Bottom" StackPadding="6">

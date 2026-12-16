@@ -1486,7 +1486,7 @@
         <Row Tag="LOC_A27_CHECK_ACCORD_METERS" Language="en_US"><Text>Maintain 70+ Control and 60+ Trust</Text></Row>
         <Row Tag="LOC_A27_CHECK_ACCORD_INSPECTION" Language="en_US"><Text>Keep your compute inspection current</Text></Row>
         <Row Tag="LOC_A27_CHECK_ACCORD_COALITION" Language="en_US"><Text>Verify {1_Cur}/{2_Req} teams with 60% of world compute ({3_Share}%)</Text></Row>
-        <Row Tag="LOC_A27_CHECK_ACCORD_RESEARCH" Language="en_US"><Text>Collect alignment proofs from at least two members ({1_Cur}/6)</Text></Row>
+        <Row Tag="LOC_A27_CHECK_ACCORD_RESEARCH" Language="en_US"><Text>Alignment proofs {1_Cur}/6 · Contributors {2_Members} (minimum 2)</Text></Row>
         <Row Tag="LOC_A27_CHECK_HOLD" Language="en_US"><Text>Hold conditions ({1_Hold}/{2_Req} turns)</Text></Row>
         <!-- Giant Death Robot: gated behind Superintelligence and a powered Datacenter -->
         <Replace Tag="LOC_UNIT_GIANT_DEATH_ROBOT_DESCRIPTION" Language="en_US">
@@ -1495,5 +1495,35 @@
         <Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_GIANT_DEATH_ROBOT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>The GDR is not a stealthy weapon, but it is an effective one. The use of a roughly-human anatomy allows pilots a more intuitive grasp of the weapon and defensive systems, and allows motion feedback systems to tap into human locomotion to assist. Indeed, some people regard the locomotion controls of the GDR to be the most impressive advancement in the entire system. Requires Superintelligence and a powered Datacenter in the training city.</Text>
         </Replace>
+        <Row Tag="LOC_A27_RACE_PRESET" Language="en_US"><Text>Intelligence race without a deadline</Text></Row>
+        <Row Tag="LOC_A27_RACE_BUDGET" Language="en_US"><Text>An Information Era start on Online speed can leave just 43 turns before Score, from turn 208 through 250. Select this preset to turn off Score and the turn limit. To restore a deadline, change Turn Limit below and enable Score.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_GRACE" Language="en_US"><Text>The labs kept their promise. Public services reached the people who had the most to lose.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_CAGE" Language="en_US"><Text>The network survived its last test. Its citizens could still ask it to stop. They could no longer insist.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_AWARENESS" Language="en_US"><Text>The secured sites held. The world’s largest intelligence stayed under one flag.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_CURSE" Language="en_US"><Text>The clients kept paying. Independence had become too expensive.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_ACCORD" Language="en_US"><Text>The inspectors signed the last report. The treaty partners had kept the frontier closed together.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_TURN" Language="en_US"><Text>Turn {1_Turn}</Text></Row>
+        <Row Tag="LOC_A27_AFTER_NEAREST" Language="en_US"><Text>Closest other proof · {1_Name} · {2_Turns} turns left</Text></Row>
+        <Row Tag="LOC_A27_AFTER_BREAK" Language="en_US"><Text>Your last interruption · Turn {1_Turn} at {2_Hold}/{3_Required}</Text></Row>
+        <Row Tag="LOC_A27_EXPIRY" Language="en_US"><Text>{1_Name} · Last valid turn {2_Turn} · {3_Total} research projects</Text></Row>
+        <Row Tag="LOC_A27_NO_INSPECTION" Language="en_US"><Text>{1_Name} · Open an inspection</Text></Row>
+        <Row Tag="LOC_A27_CLIENT_ROW" Language="en_US"><Text>{1_Name} · {2_Population} citizens · {3_Turns} turns to maturity · {4_Status}</Text></Row>
+        <Row Tag="LOC_A27_PAID" Language="en_US"><Text>Paid</Text></Row>
+        <Row Tag="LOC_A27_DUE" Language="en_US"><Text>Payment pending</Text></Row>
+        <Row Tag="LOC_A27_EXIT_COST" Language="en_US"><Text>Cancelling saves 12 Gold per turn and ends the 15% Science and Production bonus at powered Cores. Losing a counted client restarts the supplier’s proof.</Text></Row>
+        <Row Tag="LOC_A27_ACCORD_HOST" Language="en_US"><Text>Only the host can win this Accord. Leaving lets you train SI again and removes your contribution.</Text></Row>
+        <Row Tag="LOC_A27_POWER_IMPACT" Language="en_US"><Text>If this city loses services, coverage falls to {1_Percent}%.</Text></Row>
+        <Row Tag="LOC_A27_POWER_GAIN" Language="en_US"><Text>Deploying here would raise coverage to {1_Percent}%.</Text></Row>
+        <Row Tag="LOC_A27_MAP_ON" Language="en_US"><Text>Show site markers</Text></Row>
+        <Row Tag="LOC_A27_MAP_OFF" Language="en_US"><Text>Hide site markers</Text></Row>
+        <Row Tag="LOC_A27_MAP_LEGEND" Language="en_US"><Text>[ICON_Science] Lab  [ICON_CheckmarkBlue] Online  [ICON_Bolt] Offline  [ICON_Citizen] Services  [ICON_Capital] Origin  [ICON_Production] Terafab range</Text></Row>
+        <Row Tag="LOC_A27_POWER_MARGIN" Language="en_US"><Text>Power margin {1_Power}</Text></Row>
+        <Row Tag="LOC_A27_DEPLOY_COST" Language="en_US"><Text>Services · {1_Cost} Production · {2_Turns} turns</Text></Row>
+        <Row Tag="LOC_A27_MOVE_COST" Language="en_US"><Text>Lab relocation · {1_Cost} Production · {2_Turns} turns</Text></Row>
+        <Row Tag="LOC_A27_BACKUP_ADD" Language="en_US"><Text>Reserve for 1 Compute</Text></Row>
+        <Row Tag="LOC_A27_BACKUP_CANCEL" Language="en_US"><Text>Release backup</Text></Row>
+        <Row Tag="LOC_A27_BACKUP_PAID" Language="en_US"><Text>Backup lab · {1_City} · 1 Compute per turn</Text></Row>
+        <Row Tag="LOC_A27_BACKUP_USED" Language="en_US"><Text>{1_City} is covering the outage for this turn. Restore power or relocate your lab.</Text></Row>
+        <Row Tag="LOC_A27_BACKUP_RULES" Language="en_US"><Text>Choose a second powered Core before proof starts. Pay 1 Compute each turn from the next settlement. During the first outage it preserves economic bonuses for one turn, then expires. Training, proof and the network origin still require their original sites. Loss of the backup or insufficient Compute ends the reserve.</Text></Row>
     </LocalizedText>
 </GameData>

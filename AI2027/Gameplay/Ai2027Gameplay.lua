@@ -591,7 +591,8 @@ local function CaptureAutonomy(playerID, autonomy, context, opening)
     return result
 end
 
-local function CaptureWorld(ids)
+local syncedCities = {}
+local function CaptureWorld(ids, settlement)
     ids = ids or PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
     local world = {ids = {}, players = {}, enabled = {}, turn = Game.GetCurrentGameTurn(), speed = SpeedMultiplier()}
@@ -603,6 +604,10 @@ local function CaptureWorld(ids)
         local ending = ReadEnding(player)
         if main and autonomy and ending then
             local context = Capture(player, main, autonomy)
+            -- Only retain a post-marker snapshot for a completely stable pass.
+            if settlement and settlement[id] and settlement[id] == syncedCities[id] then
+                settlement[id].cities = context.cities
+            end
             local record = {id = id, team = player:GetTeam(), main = main, autonomy = autonomy, ending = ending,
                 cities = {}, cityCount = context.cityCount, population = context.totalPopulation,
                 labActive = context.labActive, labPowered = context.labPowered, footprint = context.footprint,
@@ -656,7 +661,7 @@ local function SetBuilding(city, buildingType, desired)
     elseif not desired and current then
         buildings:RemoveBuilding(row.Index)
     end
-    return buildings:HasBuilding(row.Index) == desired and (not desired or not buildings:IsPillaged(row.Index))
+    return buildings:HasBuilding(row.Index) == desired and (not desired or not buildings:IsPillaged(row.Index)), true
 end
 
 local function ComputeStockpile(player)
@@ -667,6 +672,33 @@ local function ComputeStockpile(player)
     local ok, value = pcall(resources.GetResourceAmount, resources, resource.Index)
     if ok and tonumber(value) ~= nil then return math.max(0, math.floor(tonumber(value))) end
     return nil
+end
+
+-- Insurance protects economic bonuses only. Never mutate the lab, power,
+-- coverage, origin, training prerequisites or ending eligibility.
+local function ReserveSite(context, reserve, lab)
+    if type(reserve) ~= "table" or not lab or not Core.SameCity(reserve.lead, lab) then return end
+    for _, entry in ipairs(context.cities) do
+        local site = entry.info
+        if Core.SameCity(site, reserve) and not Core.SameCity(site, lab)
+            and site.center and site.powered then return site end
+    end
+end
+
+local function FundReserve(player, state, autonomy, context)
+    local reserve = player:GetProperty("A27_BACKUP_LAB")
+    if type(reserve) ~= "table" or reserve.paid == context.turn then return end
+    local resources = player.GetResources and player:GetResources()
+    if reserve.used or state.victory or state.crisis == "BREACH" or not context.labOwned
+        or Auto.IsActive(autonomy) or not ReserveSite(context, reserve, state.lab)
+        or not resources or not resources.ChangeResourceAmount or (ComputeStockpile(player) or 0) < 1 then
+        player:SetProperty("A27_BACKUP_LAB", nil)
+        return
+    end
+    resources:ChangeResourceAmount(GameInfo.Resources.RESOURCE_A27_COMPUTE.Index, -1)
+    local paid = Core.Copy(reserve)
+    paid.paid, paid.used = context.turn, not (context.labActive and context.labPowered)
+    player:SetProperty("A27_BACKUP_LAB", paid)
 end
 
 local VICTORY_CRITICAL_MARKERS = {
@@ -764,7 +796,6 @@ local function PlayerHasPoweredCore(player)
     return false
 end
 
-local syncedCities = {}
 local function CityStillSynced(playerID, city)
     if not city or not city.GetOwner or city:GetOwner() ~= playerID then return false end
     local entries = syncedCities[playerID]
@@ -787,18 +818,34 @@ local function CityStillSynced(playerID, city)
     return true
 end
 
-local function SyncBenefits(player, state, context, autonomy)
+-- A single settlement may refine AI production and agreement markers after
+-- diplomacy. Remember verified values only between its two passes. Any engine
+-- write, failed verification or external refresh discards the fast path.
+local fullMarkerScan = false
+local function SyncBenefits(player, state, context, autonomy, settlement, final)
     local criticalApplied, optionalApplied = true, true
     local pending, markers = {}, {}
-    syncedCities[player:GetID()] = nil
+    local id = player:GetID()
+    local previous = settlement and final and settlement[id]
+    if previous and previous ~= syncedCities[id] then previous = nil end
+    local writing, verified, values = false, nil, nil
+    syncedCities[id] = nil
     local function ApplyMarker(city, buildingType, desired)
-        if not SetBuilding(city, buildingType, desired) then
+        local ok, changed = true, false
+        if writing or not verified or verified[buildingType] ~= desired then
+            ok, changed = SetBuilding(city, buildingType, desired)
+            if changed then writing = true end
+        end
+        if not ok then
             if VICTORY_CRITICAL_MARKERS[buildingType] then
                 criticalApplied = false
             else
                 optionalApplied = false
             end
             return false
+        end
+        if settlement and not final and not writing then
+            values[buildingType] = desired
         end
         if desired then markers[#markers + 1] = buildingType end
         return true
@@ -812,6 +859,11 @@ local function SyncBenefits(player, state, context, autonomy)
     local wonderEval = context.wonderEval
     local boosts = autonomy ~= nil and Auto.BoostsActive(autonomy, context.turn)
     local computeStockpile = ComputeStockpile(player)
+    local reserve = player:GetProperty("A27_BACKUP_LAB")
+    local economicLab = (context.labActive and context.labPowered)
+        or (type(reserve) == "table" and reserve.used and reserve.paid == context.turn
+            and context.labOwned and not Auto.IsActive(autonomy)
+            and ReserveSite(context, reserve, state.lab) ~= nil)
     local rivalHolding = not player:IsHuman() and AnyMetRivalHolding(player) or false
     local networkHostKey = nil
     for _, entry in ipairs(context.cities) do
@@ -842,7 +894,11 @@ local function SyncBenefits(player, state, context, autonomy)
         local city, info = entry.object, entry.info
         local key = Core.CityKey(info)
         markers = {}
+        values = settlement and not final and {} or nil
+        local before = previous and previous[info.id]
+        verified = before and Core.SameCity(before.info, info) and before.values
         pending[info.id] = {turn = context.turn, info = info, compute = computeStockpile,
+            values = values,
             civPoweredCore = civPoweredCore,
             markers = markers, armory = HasIntact(city, "BUILDING_ARMORY"),
             cinema = HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)}
@@ -880,7 +936,7 @@ local function SyncBenefits(player, state, context, autonomy)
         ApplyMarker(city, "BUILDING_A27_LOCAL_AGI", poweredCenter and state.stage >= Stage.AGI)
         local recursiveOnline = poweredCenter and state.stage >= Stage.AGI
             and state.breakthroughs.RSI == true and state.crisis ~= "BREACH"
-            and context.labActive and context.labPowered and ending.sponsor < 0
+            and economicLab and ending.sponsor < 0
         -- A pillaged internal marker must be rebuilt before it can supply yields.
         local recursiveReady = ApplyMarker(city, "BUILDING_A27_RECURSIVE_ACCELERATION", recursiveOnline)
         city:SetProperty("A27_RECURSIVE_ACCELERATION_ACTIVE", recursiveOnline and recursiveReady and 1 or 0)
@@ -893,7 +949,7 @@ local function SyncBenefits(player, state, context, autonomy)
         local deployed = active and state.deployments[key] == info.id
         ApplyMarker(city, PUBLIC_SERVICE, deployed)
         local delegationOnline = active and state.stage >= Stage.AGI and state.mode == "DELEGATED"
-            and context.labActive and context.labPowered
+            and economicLab
         ApplyMarker(city, DELEGATED, delegationOnline)
         ApplyMarker(city, ROBOTICS_LICENSE, active and state.stage >= Stage.AGI)
         local engineer = poweredCenter and state.stage >= Stage.SI and HasIntact(city, "BUILDING_ARMORY")
@@ -928,6 +984,7 @@ local function SyncBenefits(player, state, context, autonomy)
             end
         end
         local labOperational = context.labActive and context.labPowered and state.crisis ~= "BREACH"
+        local labBenefits = economicLab and state.crisis ~= "BREACH"
         local researchMarkers = {
             {"BUILDING_A27_TURING_BONUS", poweredCenter and state.breakthroughs.TURING == true},
             {"BUILDING_A27_PROTEIN_FOLDING_BONUS", state.breakthroughs.PROTEIN_FOLDING == true
@@ -936,10 +993,10 @@ local function SyncBenefits(player, state, context, autonomy)
             {"BUILDING_A27_VOIGHT_KAMPFF_DEFENSE", lead and labOperational and state.breakthroughs.VOIGHT_KAMPFF == true},
             {"BUILDING_A27_DE_EXTINCTION_PARKS", state.breakthroughs.DE_EXTINCTION == true and info.hasZooOrPreserve},
             {"BUILDING_A27_DE_EXTINCTION_TOURISM", lead and state.breakthroughs.DE_EXTINCTION == true},
-            {"BUILDING_A27_LONGEVITY_BONUS", labOperational and state.breakthroughs.LONGEVITY == true},
-            {"BUILDING_A27_P_VS_NP_EFFICIENCY", poweredCenter and labOperational and state.breakthroughs.P_VS_NP == true},
+            {"BUILDING_A27_LONGEVITY_BONUS", labBenefits and state.breakthroughs.LONGEVITY == true},
+            {"BUILDING_A27_P_VS_NP_EFFICIENCY", poweredCenter and labBenefits and state.breakthroughs.P_VS_NP == true},
             {"BUILDING_A27_SIMULATION_INSIGHT", lead and labOperational and state.breakthroughs.SIMULATION == true},
-            {"BUILDING_A27_UBC_BENEFIT", labOperational and state.breakthroughs.UBC == true},
+            {"BUILDING_A27_UBC_BENEFIT", labBenefits and state.breakthroughs.UBC == true},
             {"BUILDING_A27_THREE_LAWS_ACTIVE", lead and state.crisis ~= "BREACH" and state.protocols and state.protocols.threeLaws == true},
             {"BUILDING_A27_DEAD_INTERNET_ACTIVE", lead and state.crisis ~= "BREACH" and state.protocols and state.protocols.deadInternet == true},
         }
@@ -1049,7 +1106,10 @@ local function SyncBenefits(player, state, context, autonomy)
         end
     end
     player:SetProperty("A27_OPTIONAL_SYNC_WARNING", optionalApplied and "" or "OPTIONAL_MARKER_SKIPPED")
-    if criticalApplied and optionalApplied then syncedCities[player:GetID()] = pending end
+    if criticalApplied and optionalApplied then
+        syncedCities[id] = pending
+        if settlement and not final and not writing then settlement[id] = pending end
+    end
     context.runtimeReady = criticalApplied
     return criticalApplied
 end
@@ -1283,6 +1343,7 @@ local function Store(player, state, context, autonomy)
     -- Tables returned by the engine are copied before modification; avoid aliasing a saved value.
     player:SetProperty(Core.PROPERTY, Core.Copy(state))
     StoreSites(player, state, context, autonomy)
+    player:SetProperty("A27_TOTAL_POPULATION", context.totalPopulation)
     local snapshot = Core.Snapshot(state, context)
     for _, mapping in ipairs(SNAPSHOT_PROPERTIES) do
         player:SetProperty("A27_" .. mapping[2], snapshot[mapping[1]])
@@ -1480,7 +1541,7 @@ local function StripNonMajorCities()
     end
 end
 
-local function Refresh(playerID, preserveHold)
+local function Refresh(playerID, preserveHold, settlement)
     if A27City01Runtime.IsActor(playerID) then
         A27City01Runtime.RefreshUnitEligibility(playerID)
         local machine = Players[playerID]
@@ -1509,8 +1570,10 @@ local function Refresh(playerID, preserveHold)
     local state, autonomy = ReadProgram(player)
     if not state or not autonomy then return end
     local savedHold, savedFootprint = state.hold, state.proofFootprint
-    local context = Capture(player, state, autonomy)
-    SyncBenefits(player, state, context, autonomy)
+    local stable = settlement and settlement[playerID]
+    local cities = stable and stable == syncedCities[playerID] and stable.cities or nil
+    local context = Capture(player, state, autonomy, cities)
+    SyncBenefits(player, state, context, autonomy, settlement, true)
     if preserveHold == true then
         -- On initial save reload, modifier-backed A27_POWERED may not have re-evaluated yet;
         -- restore HUD properties without destructively zeroing an active victory hold.
@@ -1526,14 +1589,14 @@ local conquestPending = false
 local awaitingFirstTurn = true
 local OnCityChanged
 
-local function RefreshAll(preserveHold)
+local function RefreshAll(preserveHold, settlement)
     if refreshingCities or not CampaignReady() then return end
     refreshingCities = true
     local ok, err = pcall(function()
         local keepHold = preserveHold == true
         local ids = PlayerManager.GetAliveMajorIDs()
         table.sort(ids)
-        for _, playerID in ipairs(ids) do Refresh(playerID, keepHold) end
+        for _, playerID in ipairs(ids) do Refresh(playerID, keepHold, settlement) end
         StripNonMajorCities()
     end)
     refreshingCities = false
@@ -2070,6 +2133,32 @@ local function OnEndingAction(playerID, params)
     local world = CaptureWorld()
     local record, player = world.players[playerID], Players[playerID]
     if not record or not player or (player.IsTurnActive and not player:IsTurnActive()) then return end
+    if params.Action == "RESERVE_LAB" or params.Action == "CANCEL_RESERVE" then
+        if not player:IsHuman() or params.Turn ~= world.turn or params.Player ~= playerID
+            or record.city01 then return end
+        local reserve = player:GetProperty("A27_BACKUP_LAB")
+        if params.Action == "CANCEL_RESERVE" then
+            if type(reserve) == "table" and not reserve.used and Core.SameCity(reserve, params) then
+                player:SetProperty("A27_BACKUP_LAB", nil)
+            end
+            return
+        end
+        local s = record.main
+        if reserve or not Endings.Online(record) or not Endings.HumanLed(record) or not s.lab
+            or not player.GetResources or not player:GetResources() or not player:GetResources().ChangeResourceAmount
+            or s.stage < Stage.AGI or s.victory or s.hold > 0 or record.autonomy.hold > 0
+            or (ComputeStockpile(player) or 0) < 1 then return end
+        for _, hold in pairs(record.ending.holds) do if hold > 0 then return end end
+        for _, site in ipairs(record.cities) do
+            if Core.SameCity(site, params) and not Core.SameCity(site, s.lab)
+                and site.center and site.powered then
+                player:SetProperty("A27_BACKUP_LAB", {id = site.id, x = site.x, y = site.y,
+                    lead = Core.Copy(s.lab), paid = -1, used = false})
+                return
+            end
+        end
+        return
+    end
     local ending, applied, reason = Endings.Action(record.ending, params.Action, params.Target, world, playerID)
     player:SetProperty("A27_ENDING_RESPONSE", reason)
     if not applied then return end
@@ -2118,6 +2207,10 @@ local function AwardVictory(victoryType, winners)
     if not victory then return false end
     -- A same-turn tie resolves by player slot, as documented; no local-player preference.
     -- Civ VI's native method takes team and victory type. This is not Civ V's SetWinner.
+    if Game.SetProperty then
+        Game:SetProperty("A27_FINISH", {winner = winners[1], victory = victoryType,
+            turn = Game.GetCurrentGameTurn()})
+    end
     Game.SetWinningTeam(Players[winners[1]]:GetTeam(), victory.Index)
     return true
 end
@@ -2265,6 +2358,7 @@ local function OnTurnStarted()
             opening.population = opening.population + entry.info.population
         end
     end
+    local settlement = not fullMarkerScan and {} or nil
     local breachedPlayers, programs, loyaltyChanged = {}, {}, false
     for _, playerID in ipairs(ids) do
         local player, initial = Players[playerID], opening.players[playerID]
@@ -2319,7 +2413,8 @@ local function OnTurnStarted()
             -- Recompute program-dependent values. Loyalty effects can also change ownership.
             local cities = not loyaltyChanged and opening.players[id].cities or nil
             local context = Capture(player, state, autonomy, cities)
-            if not SyncBenefits(player, state, context, autonomy) then
+            if program.advance then FundReserve(player, state, autonomy, context) end
+            if not SyncBenefits(player, state, context, autonomy, settlement) then
                 state.hold, state.victory, state.status = 0, false, "RUNTIME_INCOMPLETE"
                 autonomy.hold, autonomy.autopia = 0, false
             elseif program.advance then
@@ -2339,7 +2434,7 @@ local function OnTurnStarted()
     end
     -- Choices are simultaneous. Diplomacy then updates only agreement records
     -- in slot order. Neither phase changes physical cities or pays fees.
-    local world, choices = CaptureWorld(), {}
+    local world, choices = CaptureWorld(nil, settlement), {}
     for _, id in ipairs(world.ids) do
         if not Players[id]:IsHuman() and not A27City01Runtime.IsActor(id) then
             choices[id] = Strategy.Choose(world.players[id], world)
@@ -2385,7 +2480,12 @@ local function OnTurnStarted()
     for _, id in ipairs(world.ids) do
         if deltas[id] then Players[id]:GetTreasury():ChangeGoldBalance(deltas[id]) end
     end
-    RefreshAll()
+    -- A treasury callback may trigger other modifiers. Payees and buyers
+    -- always take the full repair path, including a fresh city capture.
+    if settlement then
+        for id in pairs(deltas) do settlement[id] = nil end
+    end
+    RefreshAll(false, settlement)
     -- Read the settled proofs once for both alerts and awards. No city scan
     -- is needed after the final refresh.
     for _, id in ipairs(world.ids) do

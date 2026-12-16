@@ -30,3 +30,17 @@ INSERT INTO Victories (Domain, VictoryType, Name, Description, Icon) VALUES
  'LOC_VICTORY_A27_CURSE_DESCRIPTION', 'ICON_VICTORY_A27_CURSE'),
 ('Expansion2_Victories', 'VICTORY_A27_ACCORD', 'LOC_VICTORY_A27_ACCORD_NAME',
  'LOC_VICTORY_A27_ACCORD_DESCRIPTION', 'ICON_VICTORY_A27_ACCORD');
+
+-- A one-shot preset. Leave the native controls editable and never overwrite
+-- the host's custom deadline when opening setup or clearing the checkbox.
+INSERT INTO Parameters
+    (Key1, Key2, ParameterId, Name, Description, Domain, DefaultValue,
+     ConfigurationGroup, ConfigurationId, GroupId, Visible, ReadOnly, SortIndex)
+VALUES ('Ruleset', 'RULESET_EXPANSION_2', 'A27RacePreset', 'LOC_A27_RACE_PRESET',
+        'LOC_A27_RACE_BUDGET', 'bool', 0, 'Game', 'A27_RACE_PRESET', 'AdvancedOptions', 1, 0, 1999);
+
+INSERT INTO ConfigurationUpdates
+    (SourceGroup, SourceId, SourceValue, TargetGroup, TargetId, TargetValue, Hash)
+VALUES
+    ('Game', 'A27_RACE_PRESET', 1, 'Game', 'GAME_TURN_LIMIT', 'TURNLIMIT_NONE', 1),
+    ('Game', 'A27_RACE_PRESET', 1, 'Game', 'VICTORY_SCORE', 0, 0);
