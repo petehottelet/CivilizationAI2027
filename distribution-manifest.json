@@ -487,97 +487,97 @@
     {
       "path": "AI2027/Icons/A27_Illustrations_128.dds",
       "size": 8388736,
-      "sha256": "aeb3b7714ad3cc3f4c70d56102735036de1724a19539088b455a4fc12cbc6ae3"
+      "sha256": "536bc55407b30d72b077e6a7937305554e794c7378c82aefb37fd6f1786945b7"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_16.dds",
       "size": 131200,
-      "sha256": "65197bcf27d922bb9e4b58c86222de73fc74dfba73646a4a16b6dafa4e1ea0fc"
+      "sha256": "372cd7c2075498bfe3b05314b74b3644e1d7830d9fc58a14ea129adab5d4c18e"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_160.dds",
       "size": 13107328,
-      "sha256": "2c9c6a9d8c1164ade2470f041d02d821c72969733c9b68a25f383a47e8c47279"
+      "sha256": "5d80e14a0a3b630fb0300004ef298eea78e118681bd1321a97a0534075af6ec2"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_200.dds",
       "size": 20480128,
-      "sha256": "c408602e6d445c8352f03c0d62a4fa9c38c13bab620da34cad401d791573da17"
+      "sha256": "93f9edb9a8ac5a6a1c6df6830a16e314864380c8b06c5dd826135c540f4855dd"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_22.dds",
       "size": 247936,
-      "sha256": "9522329bb333b401a67b7dcff02d53a9142e4cec2728e7af796286c71276b52c"
+      "sha256": "8e200a12c3ec7ec2fec48efd836eebf11719df1946f7057853124b95339afd17"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_24.dds",
       "size": 295040,
-      "sha256": "89b56d07f19492ff0934eed20a7d36d89731a02ab52927028b399d05e0ae9d01"
+      "sha256": "2180e8d74b2cc38cfbf74930bade0585553b58c0d41ce45cb07cf0162e6c10c8"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_256.dds",
       "size": 33554560,
-      "sha256": "25f5993018e6102605e0aaf6165eb6b10c821675fb1bc88f2e80c5c561dc3f4a"
+      "sha256": "10a2d6e777fde539ae09e058c78f8c337512c475ddd4423d389ae93ee4634f13"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_30.dds",
       "size": 460928,
-      "sha256": "9d1cb8027dac0d60799560344e14d85f8350deba459faaabc1b4875be099a53d"
+      "sha256": "fda4b0f79bd849e8e32e115c588446ede23a915716c76eee1edda06b3a8dce5d"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_32.dds",
       "size": 524416,
-      "sha256": "bfe3a56a9aca2a1266f3a937a28c364e8523da74b9de2becb7cd921ef0356559"
+      "sha256": "3de665bb86f05fa9be62235660d9f3f91cbe4a3343219202e7dd8161c6ff87ef"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_36.dds",
       "size": 663680,
-      "sha256": "28e24a4f6e3e694673a4976f671386e681a9b3acc85d54fdb9d044a39d9fa047"
+      "sha256": "509b11f5be2b1ce83c6c857f755c0fdb412e9295840b81394348619064bb14d6"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_38.dds",
       "size": 739456,
-      "sha256": "c69f71f2f89fae60a078d92b29a8b9ffe211dddebd5a3732635750de08b64c29"
+      "sha256": "d2793f65dd3dfa9d52a861c66fa05bce7c600d6674098b1814ce2893a75aeb0b"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_40.dds",
       "size": 819328,
-      "sha256": "d2fb944e4e659cb323dd6b01a120091dad1cd051005f58d21e51551653d2f07b"
+      "sha256": "a2b1e2d15de72b3736524275ca57804f9bc7b95eeb2f0e50ec9978ac9432bb97"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_44.dds",
       "size": 991360,
-      "sha256": "de4dc716a8db1cb0e0a5fdade012e2d06cdc699db43874a1ff754f25e2a99cf5"
+      "sha256": "ee7e95452c322ebc6933d0ab9ed739a8cc56d353c1fd5bc5465ea311dcf66c62"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_48.dds",
       "size": 1179776,
-      "sha256": "a6b9847c652cbcbfd2d13baae09db4851174951bc6918964c58b13853bb5fbe4"
+      "sha256": "2f93a9795cfeac902b04c16922bef3c6203931e2b7accc11492d074fbd563a8a"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_50.dds",
       "size": 1280128,
-      "sha256": "3a861ef3da27b3c4ad0cb692f13e9b7d925f30d5109f6fe91d37a0376c53673e"
+      "sha256": "2ad6713d3c0962dc7f3c8f88a3d0379814407a10b93bd51d2c63441cbc7d6018"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_64.dds",
       "size": 2097280,
-      "sha256": "c21f8dceda1e41d3b00cbeeea2d8c4a8126889e6c70cff193ade6aaf47105a54"
+      "sha256": "a351dd4168fd2e2faf86f053a94b5f9fc0b6318d834dffe1ed6fa1c04ee7f421"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_70.dds",
       "size": 2508928,
-      "sha256": "747b5278213314c46844b62b2c30f7e8f8d47b663275043e1885041edf6b916b"
+      "sha256": "ee4f6087d1dabb21de46c5b9e9b395b1d6745b83ddacd99b8c2a22a0dbe3c56f"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_80.dds",
       "size": 3276928,
-      "sha256": "316814f42247b37df3e06bad2a0e6dc9fb1c55d47fa6e631fdfcbdf893c12cdf"
+      "sha256": "00dd776f49d759811e403b6f6749c39693c7952403d62203f5cbce81a9420336"
     },
     {
       "path": "AI2027/Icons/A27_Illustrations_95.dds",
       "size": 4620928,
-      "sha256": "c9d45c5ebfd75f59d8de6241b36a8b45d321299b6353280130f1493f81dd5dca"
+      "sha256": "27fddb5f9657f9b1b2ed321f91825aeeace3fafc4f6d79bb42cf8a9b2ddaaf8d"
     },
     {
       "path": "AI2027/Icons/A27_Portraits_200.dds",
@@ -612,87 +612,87 @@
     {
       "path": "AI2027/Icons/A27_Symbols_128.dds",
       "size": 8388736,
-      "sha256": "d1f99f723da29fad4c83e3162460a212d5dfa371b2af28e1047b38589139db33"
+      "sha256": "8bb13f137dae09ed37643da786d93581976e86f7b62709b4a67dd85baeb38ea4"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_16.dds",
       "size": 131200,
-      "sha256": "f02e28dd75d07ced6289449972abba3658978ce2665b7fd47239b7fe8ada900d"
+      "sha256": "ee1e1d9bfb600f12b564ce1628db47fe83982395a023818f23105911e1e3c1b0"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_200.dds",
       "size": 20480128,
-      "sha256": "c5a8ceced289bd7852928e4157fb673ba7324f358ab6516b6de52ae4bc3f479c"
+      "sha256": "89a3cd0fd75f3f24bf4360df0f91a8ab2b70fd2f093fb827d81d46804728aca4"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_22.dds",
       "size": 247936,
-      "sha256": "4b8e834e4b6774275848ce7d382c597e551a416298b1f9f05aab8736ec91a051"
+      "sha256": "be04cb8fd1f392e35dae91aa954f478b6c3fe7d209a0e2e79937c1da977820a2"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_24.dds",
       "size": 295040,
-      "sha256": "3713092276249c49469df0705eb08f9157e69aac9359f585c2b1da663aae638e"
+      "sha256": "13e5f78cdc21c4db7e21701545a4a7e7450d63f765184bcf4230fcd6b9394aa3"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_256.dds",
       "size": 33554560,
-      "sha256": "c036dcb01662f15aae1266bba69e63534da9f760cd43c03e7716d2b8c41dc46a"
+      "sha256": "bdf03457ef74cc94a8c871650bf8eb673486646fe700223c6a478f51364045fb"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_30.dds",
       "size": 460928,
-      "sha256": "c84609847936959a31d50260e01fa0eb9eddd1df11d7c983f800b11da62a4454"
+      "sha256": "8fe4f380fd6e398ad065373368a489b4b41ab0c3c2c09ac99e29f089aaa93a65"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_32.dds",
       "size": 524416,
-      "sha256": "8dc0f507a967b569bfb43450363eed1ae4e5344d759bb060330a15412276af14"
+      "sha256": "2d875f554415debb5c557f62975460716086e2a2fd60bf5a482ed1626c8eca05"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_36.dds",
       "size": 663680,
-      "sha256": "f4ff1b9f77c4337b12e25912a17663c5d7f351440263f6fc7a1b57beae32a3e2"
+      "sha256": "7e535ced7961afe476b75fda424699b33c1b4cc38069b33baf77daa2f637c046"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_38.dds",
       "size": 739456,
-      "sha256": "5cec333eb0cb68398ea2068edd6f278be3840b8f92fb3af4830ca58b47f411fb"
+      "sha256": "68c28fda820dee10f3325e6cba55faa6b5cfefb578278ed07e14b7f743464672"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_40.dds",
       "size": 819328,
-      "sha256": "be2cb076a8460ff07e568ffe06a836782992860716daf47eee1be2cc77b06e67"
+      "sha256": "2560975fdb50a09c0ceb779e610f50bc38864ecf5cb151b24170af6e9d0c78d7"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_44.dds",
       "size": 991360,
-      "sha256": "bc3acfeb0f0238b34ee4574fcfaaf5f4955414be11907dc7fedb41a90e68b726"
+      "sha256": "5bccee32b1f56ecb2ad87648d384d9df29fbabd68f4ab4aaecc5e30f5c72ed74"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_48.dds",
       "size": 1179776,
-      "sha256": "2babe7041797e7a4d59ed201b74771e1916fc460ac10e00c5e854d92d0e1b9b0"
+      "sha256": "a05b1240f0f4bd0852622df5a622772d3b6eccb2eca804451ab046687ef3d3ad"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_50.dds",
       "size": 1280128,
-      "sha256": "da1a1d56aa8d90a31fd248fde38f85fbe5b26538d9cdf8f92c633c3e25b1ede8"
+      "sha256": "9006a29e2fa7fb54af8097b557005af62c840ae1fcde95f3ad0c8af7b2ebfda0"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_64.dds",
       "size": 2097280,
-      "sha256": "7af90726b35473bacc549c5decfbc8594d7d359bb6799d5fd8d9b0e6fc63f65e"
+      "sha256": "f0bc5ce1b7ab7f728d70ce5e9825be440ace7b60c9f3a1487f61e481e26a38a1"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_70.dds",
       "size": 2508928,
-      "sha256": "604ea7c1777629b54bf732f838506f68fb729678fb727ba3e97110a1481209fd"
+      "sha256": "076a692fbb458e6a1890b4870e53b03372db8ee20562d59671972efd17937aff"
     },
     {
       "path": "AI2027/Icons/A27_Symbols_80.dds",
       "size": 3276928,
-      "sha256": "3644536c0d84cacfdfe6ee62590c192af94010c9dbb6119870ebff324616875e"
+      "sha256": "2ca501caa3ea45eacbe104d962050d2f34331144cf1631ceda9031800c837643"
     },
     {
       "path": "AI2027/Icons/A27_Victories_128.dds",
@@ -922,92 +922,92 @@
     {
       "path": "AI2027/Icons/protein-farm-symbol-128.dds",
       "size": 131200,
-      "sha256": "f756add1ca765a8256191a5b3b190a906695bf45be2dd26e44b7b47823d56fb2"
+      "sha256": "3af34493095bf94c7670d4fb2d3962b85f956772242dd20ea92b303f011f6940"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-16.dds",
       "size": 2176,
-      "sha256": "cb055aab03f8098852e1341ea0f45023bdf29fa4713814c32be2be39d4df7881"
+      "sha256": "6c785346f1d25197ab4fc93a1bfbedff2c633083cb4f0f07caea554ad2a160c6"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-200.dds",
       "size": 320128,
-      "sha256": "7e518cbc46d9d0f9131ec389aae42a0aad94b26f3d456e4fc63cf902ea4013b6"
+      "sha256": "0451bc2d64fa4d7047234c8433918757237da41d9bd4ab00052b3f34e5b4784d"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-22.dds",
       "size": 4000,
-      "sha256": "7995ef5a8916f630115a022984e2807f38fe70ad671d830f43d857b1f74106ae"
+      "sha256": "d55549670e5ce64d6dcb5c79c177393b2d26b3d67ab9219c5816d18e854cc0fa"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-24.dds",
       "size": 4736,
-      "sha256": "1521e7ca554e144f4b1216f8136d9704fdb739635fb82a984593159c1f5c6a52"
+      "sha256": "10faf5b98d193e66be70cf3f3c3a026010b75d257e76d40a0088483dcd944abb"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-256.dds",
       "size": 524416,
-      "sha256": "76f2c498ec61eee84d60f97467f761a8611bab6cc963b3a268ec0770b52b1ce2"
+      "sha256": "5ca2fa69089fb28d9b1910fd0ba2d2221d4cbe55052b4870124eca3daba6e715"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-30.dds",
       "size": 7328,
-      "sha256": "855e89c9c7426b9acc16024708d2a18233eb6a99c86157f48e346324cc77ccf1"
+      "sha256": "70bfb8b0ae8c2c66ece081d5ddd3cf58b2f05dbaf60ef0c175ea67df3cff91f4"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-32.dds",
       "size": 8320,
-      "sha256": "414daa0c55634e62d1d8136e65361771558a4d24533a6062c2230f76318a07f2"
+      "sha256": "58e1a25725e0495cf943e5583ce4c53e27368ad1d03b918ec549a9050cb52cbe"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-36.dds",
       "size": 10496,
-      "sha256": "33ae62fb373bfbeb6ae52f2b84f057ed1652c603f451588b4e45b51ed8ab613c"
+      "sha256": "a785347719d2419b5874af4e1636d4df169ae4a628562357ceb8464c9b3b5529"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-38.dds",
       "size": 11680,
-      "sha256": "2eea68c0b2ec33fd44f896722f72396749b0bc96f43589339fd82ad468b7d41c"
+      "sha256": "61c13a5053ea48ab824e318530ae477cfcd3b78ccde33b8e123cab27018c6bb1"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-40.dds",
       "size": 12928,
-      "sha256": "484861c34ceae24b0a95bdf89c76a40bc6aea6678cbce94385ca9c6c0c48db8f"
+      "sha256": "c3fc8ec7658b0946dcd5427eae5a31659fffbdc2cbc6a590d4a86423f4fd94e5"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-44.dds",
       "size": 15616,
-      "sha256": "bb5a6ba58a880eefd0c0bd871f2f91ada58266a0d93b2b7a4af064b6b4625c87"
+      "sha256": "dcc736a4927e07064d6aeb062162a4b9bcabb7d8147911275d74f26a5227a052"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-48.dds",
       "size": 18560,
-      "sha256": "5ee48e7fd3d7da4b0af4a98031ce074bf5f03ba7ffdc54b9717a3e41e98d096d"
+      "sha256": "a472e811acc448b0c7786ad32a652e919b7c0f9dd4cb358a774d0fb6f41a940b"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-50.dds",
       "size": 20128,
-      "sha256": "d6f24bc85d42424c7af3a63bb1b9c046d7a2d93fce47e07166aab356ce11cc70"
+      "sha256": "d7e741b19974b7dbc930eec99593d170b619ef8be85aa57953792a936b434462"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-64.dds",
       "size": 32896,
-      "sha256": "18b1e2f47ae521b6038970767c00c8fd35600ffac92eea712255e0ef1537ef37"
+      "sha256": "4fc9a73dbda2e1d5ccaf733cd8f366cf1d4370749e402593f6ab84d91ad2f45f"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-70.dds",
       "size": 39328,
-      "sha256": "cd8a4dee761cb56af01d7919f220f38434904d46ccec29bd438f4890c3f1655a"
+      "sha256": "4c026f81a35b08b6c5dbb0107b1dff015197bc16a39226d97ce7421bccfb4ae0"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-80.dds",
       "size": 51328,
-      "sha256": "88973b57fa3274f13f1553b9b87c56b416b9cebad218aaef2e6a82102603c818"
+      "sha256": "2d8b41d5bbfeca9de2f8414056a21c4c698b2b73ee694e39a7201ce0f0ec27f5"
     },
     {
       "path": "AI2027/Icons/protein-farm-symbol-95.dds",
       "size": 72328,
-      "sha256": "8908d119b79d7ce652d7a1f23504810c12ee2c14ab42310e1c7e9de939130f04"
+      "sha256": "352cbc93584bf9588a7b5e64747580d97c7161a60ff0bd5d734c600890e13cab"
     },
     {
       "path": "AI2027/LICENSE",
@@ -9411,8 +9411,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_PopCultureUpgrades.xml",
-      "size": 19369,
-      "sha256": "6ad5710cc1a068933fd4934d41e2db8ffc2af5a0b19eec57fdb547342ce312cf"
+      "size": 19382,
+      "sha256": "73467baa8929be5227434a5fa112d08b425f9f57a4d7b7299dd78e1d9477a64a"
     },
     {
       "path": "AI2027/Text/Ai2027_PopCultureWonders.xml",
