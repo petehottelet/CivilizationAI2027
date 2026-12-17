@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027WonderMap" Layer="WorldAnchor">
+    <Container ID="Markers" ConsumeMouse="0"/>
+    <Instance Name="WonderMarker">
+        <WorldAnchor ID="Anchor" Scaling="1" UnitsPerPixel="0.22" Billboard="1" ConsumeMouse="0">
+            <Image ID="Art" Anchor="C,C" Size="256,256" ConsumeMouse="0"/>
+            <Image ID="Building" Anchor="C,C" Offset="0,75" Size="80,80" IconSize="80"
+                   Icon="ICON_DISTRICT_UNDER_CONSTRUCTION" ConsumeMouse="0"/>
+        </WorldAnchor>
+    </Instance>
+</Context>

@@ -16,15 +16,22 @@
   </RequiredGameArtIDs>
   <SystemDependencies>
     <Element>
+      <ConsumerName text="WonderMovie" />
+      <ArtDefDependencyPaths>
+        <Element text="WonderMovie.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies>
+        <Element text="WonderMovie" />
+      </LibraryDependencies>
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+    <Element>
       <ConsumerName text="Landmarks" />
       <ArtDefDependencyPaths>
         <Element text="WonderBuildings.artdef" />
-        <Element text="WonderLandmarks.artdef" />
       </ArtDefDependencyPaths>
-      <LibraryDependencies>
-        <Element text="TileBase" />
-      </LibraryDependencies>
-      <LoadsLibraries>true</LoadsLibraries>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
     </Element>
     <Element>
       <ConsumerName text="StrategicView_Sprite" />
@@ -40,15 +47,13 @@
   </SystemDependencies>
   <ArtDefDependencies>
     <Element>
+      <ArtDefPath text="WonderMovie.artdef" />
+      <ArtDefDependencyPaths />
+    </Element>
+    <Element>
       <ArtDefPath text="WonderBuildings.artdef" />
       <ArtDefDependencyPaths>
         <Element text="WonderBuildings.artdef" />
-      </ArtDefDependencyPaths>
-    </Element>
-    <Element>
-      <ArtDefPath text="WonderLandmarks.artdef" />
-      <ArtDefDependencyPaths>
-        <Element text="WonderLandmarks.artdef" />
       </ArtDefDependencyPaths>
     </Element>
     <Element>
@@ -60,9 +65,9 @@
   </ArtDefDependencies>
   <LibraryDependencies>
     <Element>
-      <LibraryName text="TileBase" />
+      <LibraryName text="WonderMovie" />
       <PackageDependencies>
-        <Element text="a27_wonders.blp" />
+        <Element text="a27_wonder_movies.blp" />
       </PackageDependencies>
     </Element>
     <Element>

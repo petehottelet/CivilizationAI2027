@@ -317,6 +317,7 @@
             <File>Gameplay/Ai2027Text.lua</File>
             <File>UI/Ai2027Panel.lua</File>
             <File>UI/Ai2027WonderReveal.lua</File>
+            <File>UI/Ai2027WonderMap.lua</File>
             <File>UI/Ai2027PatrolPanel.lua</File>
             <File>UI/Ai2027PatrolPlanner.lua</File>
             <File>UI/Ai2027Planner.lua</File>
@@ -348,6 +349,13 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027WonderReveal.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_WONDER_MAP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027WonderMap.xml</File>
         </AddUserInterfaces>
         <AddGameplayScripts id="A27_PATROL_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -943,6 +951,8 @@
         <File>UI/Ai2027Panel.xml</File>
         <File>UI/Ai2027WonderReveal.lua</File>
         <File>UI/Ai2027WonderReveal.xml</File>
+        <File>UI/Ai2027WonderMap.lua</File>
+        <File>UI/Ai2027WonderMap.xml</File>
         <File>UI/EndGameMenu_Ai2027.lua</File>
         <File>Text/Ai2027_Text.xml</File>
         <File>Text/Ai2027_Simulacrum.xml</File>
@@ -2495,7 +2505,7 @@
         <File>Text/Ai2027_Wonders.xml</File>
         <File>Wonders.dep</File>
         <File>ArtDefs/WonderBuildings.artdef</File>
-        <File>ArtDefs/WonderLandmarks.artdef</File>
+        <File>ArtDefs/WonderMovie.artdef</File>
         <File>Platforms/Windows/BLPs/a27_precision_drone_vtol.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_precision_drone_vtol_Attack</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_precision_drone_vtol_Death</File>
@@ -2725,7 +2735,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_service_replicant_material_0_Normal1</File>
         <File>Platforms/Windows/BLPs/a27_service_replicant.blp</File>
         <File>Platforms/Windows/BLPs/a27_wonder_sprites.blp</File>
-        <File>Platforms/Windows/BLPs/a27_wonders.blp</File>
+        <File>Platforms/Windows/BLPs/a27_wonder_movies.blp</File>
         <File>ServiceReplicant.dep</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_0_BaseColor_a27_2p4c_projection_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_2p4c_projection_armor_1_BaseColor_a27_2p4c_projection_TintMask</File>
