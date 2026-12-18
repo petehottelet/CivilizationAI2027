@@ -7,6 +7,7 @@
     <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT" width="82" height="20"></a>
   </p>
   <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="INSTALL.md">Install with your agent</a></p>
+  <p><img src="assets/landing.gif" alt="A sailboat on a bay between sunlit gardens and an industrial port under storm clouds." width="720"></p>
 </div>
 
 A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
