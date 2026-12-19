@@ -593,6 +593,13 @@ local function ParkSafeguardsActive(state, context)
         and state.protocols and state.protocols.threeLaws == true
 end
 
+-- Only Neural Link Clinics share the two-point cap. Each active Exchange adds one.
+local function CityExposure(context)
+    local clinics = math.max(0, math.floor(tonumber(context.neuralLinkCities) or 0))
+    local exchanges = math.max(0, math.floor(tonumber(context.wetwareCities) or 0))
+    return math.min(2, clinics), exchanges
+end
+
 -- The adapter settles cross-player breach effects before advancing Grace.
 function Core.AdvanceProgram(saved, context)
     local state, failure = Core.Normalize(saved)
@@ -604,6 +611,7 @@ function Core.AdvanceProgram(saved, context)
     if state.victory then return state, true, "VICTORY_ALREADY_EARNED" end
     if state.stage > Stage.NONE then
         local speed = Clamp(context.speed or 100, 25, 1000)
+        local neuralExposure, wetwareExposure = CityExposure(context)
         state.standardBudget = state.standardBudget + 100
         while state.standardBudget >= speed do
             state.standardBudget = state.standardBudget - speed
@@ -629,10 +637,7 @@ function Core.AdvanceProgram(saved, context)
                         + (paperclip and 1 or 0)
                     state.exposure = math.max(0, state.exposure - exposureDrop)
                 end
-                local neuralExposure = math.min(2, math.max(0, math.floor(tonumber(context.neuralLinkCities) or 0)))
-                if neuralExposure > 0 then
-                    state.exposure = math.min(100, state.exposure + neuralExposure)
-                end
+                state.exposure = math.min(100, state.exposure + neuralExposure + wetwareExposure)
                 local ubcActive = state.breakthroughs and state.breakthroughs.UBC == true
                     and context.labActive and context.labPowered
                 local parkSafeguards = ParkSafeguardsActive(state, context)
@@ -754,6 +759,7 @@ end
 
 function Core.Snapshot(state, context)
     local _, reason, coverage, requiredCities = Core.Evaluate(state, context)
+    local neuralExposure, wetwareExposure = CityExposure(context)
     local warningRemaining = 0
     if state.crisis == "WARNING" then
         warningRemaining = math.max(0, Core.ScaleTurns(Core.LIMITS.warning, context.speed)
@@ -779,7 +785,8 @@ function Core.Snapshot(state, context)
         nextAuditExposure = Core.AuditExposureReduction(state.auditStrain),
         threeLaws = (state.protocols and state.protocols.threeLaws) and 1 or 0,
         deadInternet = (state.protocols and state.protocols.deadInternet) and 1 or 0,
-        neuralLinkExposure = math.min(2, math.max(0, math.floor(tonumber(context.neuralLinkCities) or 0))),
+        neuralLinkExposure = neuralExposure,
+        wetwareExposure = wetwareExposure,
         paperclip = (state.breakthroughs and state.breakthroughs.PAPERCLIP) and 1 or 0,
         ubcActive = (state.breakthroughs and state.breakthroughs.UBC and context.labActive
             and context.labPowered and state.crisis ~= "BREACH") and 1 or 0,

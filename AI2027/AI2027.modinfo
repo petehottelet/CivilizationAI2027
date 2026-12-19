@@ -79,6 +79,7 @@
             <File>Icons/A27_Illustrations_36.dds</File>
             <File>Icons/A27_Illustrations_38.dds</File>
             <File>Icons/A27_Illustrations_40.dds</File>
+            <File>Icons/A27_Illustrations_42.dds</File>
             <File>Icons/A27_Illustrations_44.dds</File>
             <File>Icons/A27_Illustrations_48.dds</File>
             <File>Icons/A27_Illustrations_50.dds</File>
@@ -330,11 +331,16 @@
             <File>UI/Ai2027TechPages.lua</File>
             <File>Gameplay/Ai2027Terafab.lua</File>
             <File>Gameplay/Ai2027Wonders.lua</File>
+            <File>Gameplay/Ai2027WonderSites.lua</File>
             <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Gameplay/Ai2027Gameplay.lua</File>
+        </AddGameplayScripts>
+        <AddGameplayScripts id="A27_WONDER_SIGHTINGS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Gameplay/Ai2027WonderSightings.lua</File>
         </AddGameplayScripts>
         <AddUserInterfaces id="A27_REPORT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -422,6 +428,7 @@
             <File>Icons/A27_Illustrations_36.dds</File>
             <File>Icons/A27_Illustrations_38.dds</File>
             <File>Icons/A27_Illustrations_40.dds</File>
+            <File>Icons/A27_Illustrations_42.dds</File>
             <File>Icons/A27_Illustrations_44.dds</File>
             <File>Icons/A27_Illustrations_48.dds</File>
             <File>Icons/A27_Illustrations_50.dds</File>
@@ -943,6 +950,8 @@
         <File>Gameplay/Ai2027Strategy.lua</File>
         <File>Gameplay/Ai2027Text.lua</File>
         <File>Gameplay/Ai2027Gameplay.lua</File>
+        <File>Gameplay/Ai2027WonderSites.lua</File>
+        <File>Gameplay/Ai2027WonderSightings.lua</File>
         <File>UI/Ai2027Panel.lua</File>
         <File>UI/Ai2027PatrolPanel.lua</File>
         <File>UI/Ai2027PatrolPlanner.lua</File>
@@ -993,6 +1002,7 @@
         <File>Icons/A27_Illustrations_36.dds</File>
         <File>Icons/A27_Illustrations_38.dds</File>
         <File>Icons/A27_Illustrations_40.dds</File>
+        <File>Icons/A27_Illustrations_42.dds</File>
         <File>Icons/A27_Illustrations_44.dds</File>
         <File>Icons/A27_Illustrations_48.dds</File>
         <File>Icons/A27_Illustrations_50.dds</File>

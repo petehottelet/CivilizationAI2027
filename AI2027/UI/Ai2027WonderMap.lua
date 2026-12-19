@@ -1,56 +1,35 @@
 -- Strategic map markers use the same illustrated icons as the production menu.
 include("InstanceManager")
+include("Ai2027WonderSites")
+local W = A27WonderSites
 local pool = InstanceManager:new("WonderMarker", "Anchor", Controls.Markers)
-local shown, remembered = {}, {}
-local observer, visibility
+-- Each observer keeps the wonders they have seen, in either map view.
+local shown, remembered, memories = {}, {}, {}
+local visibility, drawing
 
 local function clear()
     pool:ResetInstances()
-    shown, visibility = {}, nil
+    shown, drawing = {}, false
 end
 
-local function wonderIcon(id)
-    local row = GameInfo.Buildings[id]
-    if row and row.IsWonder and row.BuildingType:match("^BUILDING_A27_") then
-        return "ICON_" .. row.BuildingType
+local function restore(observer)
+    local player = Players and Players[observer]
+    local saved = player and player:GetProperty(W.PROPERTY)
+    if not saved then return memories[observer] or {} end
+    local known = {}
+    for key, site in pairs(saved) do
+        local index = tonumber(key)
+        local plot = index and Map.GetPlotByIndex(index)
+        if plot and W.Kind(site.kind) then
+            known[index] = {x = plot:GetX(), y = plot:GetY(), icon = "ICON_" .. site.kind,
+                            finished = site.finished}
+        end
     end
+    return known
 end
 
-local function locatedIcon(ids)
-    for _, id in ipairs(ids) do
-        local icon = wonderIcon(id)
-        if icon then return icon, id end
-    end
-end
-
-local function siteIcon(plot)
-    if plot:GetDistrictType() ~= GameInfo.Districts.DISTRICT_WONDER.Index then return end
-    -- The game can leave a new district's plot ID unset until a reload.
-    -- Use the city's building or production queue in that interval.
-    local native = plot:GetWonderType()
-    if native >= 0 then return wonderIcon(native), plot:IsWonderComplete() end
-    local city = Cities.GetPlotPurchaseCity(plot)
-    if not city then return end
-    local buildings = city:GetBuildings()
-    local icon, id = locatedIcon(buildings:GetBuildingsAtLocation(plot:GetIndex()))
-    if icon then return icon, buildings:HasBuilding(id) end
-    icon = locatedIcon(city:GetBuildQueue():GetConstructionsAtLocation(plot:GetIndex()))
-    return icon, false
-end
-
-local function update(x, y)
-    if not visibility or not x or not y then return end
-    local plot = Map.GetPlot(x, y)
-    if not plot then return end
-    local index = plot:GetIndex()
-    local visible = visibility:IsVisible(x, y)
-    -- Do not query the live wonder or its construction progress through fog.
-    if visible then
-        local icon, finished = siteIcon(plot)
-        remembered[index] = icon and { x = x, y = y, icon = icon, finished = finished }
-    elseif not visibility:IsRevealed(x, y) then
-        remembered[index] = nil
-    end
+local function draw(index, visible)
+    if not drawing then return end
     local site, marker = remembered[index], shown[index]
     if not site then
         if marker then
@@ -62,7 +41,7 @@ local function update(x, y)
     if not marker then
         marker = pool:GetInstance()
         shown[index] = marker
-        local worldX, worldY = UI.GridToWorld(x, y)
+        local worldX, worldY = UI.GridToWorld(site.x, site.y)
         marker.Anchor:SetWorldPositionVal(worldX, worldY, 0)
     end
     marker.Art:SetIcon(site.icon, 256)
@@ -71,43 +50,66 @@ local function update(x, y)
     marker.Building:SetAlpha(visible and 1 or 0.44)
 end
 
+local function update(x, y)
+    if not visibility or not x or not y then return end
+    local plot = Map.GetPlot(x, y)
+    if not plot then return end
+    local index = plot:GetIndex()
+    local visible = visibility:IsVisible(x, y)
+    if visible then
+        local kind, finished = W.AtPlot(plot)
+        if finished ~= nil then
+            remembered[index] = kind and {x = x, y = y, icon = "ICON_" .. kind, finished = finished}
+        end
+    elseif not visibility:IsRevealed(x, y) then
+        remembered[index] = nil
+    end
+    draw(index, visible)
+end
+
 local function refreshKnown()
-    if not visibility then return end
     for _, site in pairs(remembered) do update(site.x, site.y) end
 end
 
 local function redraw()
     clear()
-    local current = Game.GetLocalObserver()
-    if observer ~= current then
-        remembered, observer = {}, current
-    end
-    if UI.GetWorldRenderView() ~= WorldRenderView.VIEW_2D or not UI.IsInGame() then return end
-    visibility = PlayerVisibilityManager.GetPlayerVisibility(observer)
+    local observer = Game.GetLocalObserver()
+    visibility = UI.IsInGame() and PlayerVisibilityManager.GetPlayerVisibility(observer) or nil
     if not visibility then return end
+    if not memories[observer] then memories[observer] = restore(observer) end
+    remembered = memories[observer]
+    drawing = UI.GetWorldRenderView() == WorldRenderView.VIEW_2D
     refreshKnown()
     -- Districts include wonder sites before construction finishes.
     for _, player in ipairs(Game.GetPlayers()) do
         for _, district in player:GetDistricts():Members() do
-            if district:GetType() == GameInfo.Districts.DISTRICT_WONDER.Index then
-                update(district:GetX(), district:GetY())
+            local x, y = district:GetX(), district:GetY()
+            if visibility:IsVisible(x, y) and district:GetType() == GameInfo.Districts.DISTRICT_WONDER.Index then
+                update(x, y)
             end
         end
     end
 end
 
 local function districtChanged(_, _, _, x, y, kind)
-    if visibility and kind == GameInfo.Districts.DISTRICT_WONDER.Index then update(x, y) end
+    if kind == GameInfo.Districts.DISTRICT_WONDER.Index then update(x, y) end
 end
 
-local function playerChanged()
-    remembered = {}
+local function loaded()
+    memories = {}
+    redraw()
+end
+
+local function observerChanged()
+    -- Another player may have spotted a site while this map was inactive.
+    local observer = Game.GetLocalObserver()
+    if observer ~= nil then memories[observer] = restore(observer) end
     redraw()
 end
 
 local hooks = {
-    {Events.LoadScreenClose, redraw},
-    {Events.LocalPlayerChanged, playerChanged},
+    {Events.LoadScreenClose, loaded},
+    {Events.LocalPlayerChanged, observerChanged},
     {Events.WorldRenderViewChanged, redraw},
     {Events.PlotVisibilityChanged, update},
     {Events.DistrictAddedToMap, districtChanged},

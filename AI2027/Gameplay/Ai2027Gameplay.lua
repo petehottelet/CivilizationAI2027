@@ -97,7 +97,8 @@ local SNAPSHOT_PROPERTIES = {
     {"orbitals", "ORBITALS"}, {"maxOrbitals", "MAX_ORBITALS"}, {"cyberdyneLicensed", "CYBERDYNE_LICENSED"},
     {"unservedCities", "UNSERVED_CITIES"}, {"trustDrift", "TRUST_DRIFT"},
     {"threeLaws", "THREE_LAWS"}, {"deadInternet", "DEAD_INTERNET"},
-    {"neuralLinkExposure", "NEURAL_LINK_EXPOSURE"}, {"paperclip", "PAPERCLIP"},
+    {"neuralLinkExposure", "NEURAL_LINK_EXPOSURE"}, {"wetwareExposure", "WETWARE_EXPOSURE"},
+    {"paperclip", "PAPERCLIP"},
     {"ubcActive", "UBC_ACTIVE"}, {"parkSafeguards", "PARK_SAFEGUARDS"},
     {"svalbardVault", "SVALBARD_VAULT"}, {"passiveTrust", "PASSIVE_TRUST"},
 }
@@ -335,6 +336,7 @@ local function ReadCity(city)
         hasFactory = HasIntactBuildingOrReplacement(city, "BUILDING_FACTORY"),
         hasLongevityClinic = HasIntact(city, "BUILDING_A27_LONGEVITY_CLINIC"),
         hasNeuralLink = HasIntact(city, "BUILDING_A27_NEURAL_LINK_CLINIC"),
+        hasWetware = HasIntact(city, A27PopCultureUpgrades.WETWARE_EXCHANGE),
         hasHoloCompanion = HasIntact(city, "BUILDING_A27_HOLO_COMPANION"),
         hasBaselineBureau = HasIntact(city, "BUILDING_A27_BASELINE_BUREAU"),
         science = Yield(city, "YIELD_SCIENCE"), culture = Yield(city, "YIELD_CULTURE"),
@@ -473,7 +475,7 @@ local function Capture(player, state, autonomy, entries)
         accordActive = ending ~= nil and ending.sponsor >= 0,
         hostsAccord = ending ~= nil and ending.secretariat and ending.sponsor == player:GetID(),
         habitatCities = 0, fusionGridCities = 0,
-        neuralLinkCities = 0,
+        neuralLinkCities = 0, wetwareCities = 0,
         cyberTrifecta = false,
         secondRenaissance = Game.GetProperty and Game:GetProperty("A27_SECOND_RENAISSANCE") == 1 or false,
     }
@@ -486,8 +488,9 @@ local function Capture(player, state, autonomy, entries)
         context.cityCount = context.cityCount + 1
         context.totalPopulation = context.totalPopulation + item.population
         if item.hasZooOrPreserve then context.habitatCities = context.habitatCities + 1 end
-        if item.hasNeuralLink and item.center and item.powered then
-            context.neuralLinkCities = context.neuralLinkCities + 1
+        if item.center and item.powered then
+            if item.hasNeuralLink then context.neuralLinkCities = context.neuralLinkCities + 1 end
+            if item.hasWetware then context.wetwareCities = context.wetwareCities + 1 end
         end
         if item.cyberdyne and item.hasSimulacrum and item.hasProteinFarm then
             context.cyberTrifecta = true
@@ -1308,7 +1311,7 @@ local function StoreSites(player, state, context, autonomy)
     local sites = {}
     local signature = {tostring(context.turn), tostring(context.genevaInstitute),
         tostring(context.replicantPark), tostring(state.standardBudget), tostring(state.auditStrain),
-        tostring(context.neuralLinkCities), tostring(context.totalPopulation),
+        tostring(context.neuralLinkCities), tostring(context.wetwareCities), tostring(context.totalPopulation),
         tostring(context.unservedAutomatedCities), tostring(context.deployedPopulation)}
     for _, entry in ipairs(context.cities) do
         local info = entry.info
@@ -1335,6 +1338,7 @@ local function StoreSites(player, state, context, autonomy)
     player:SetProperty("A27_SITE_REPORT", {sites = sites, turn = context.turn,
         total = context.totalPopulation, served = context.deployedPopulation,
         unserved = context.unservedAutomatedCities, neural = context.neuralLinkCities,
+        wetware = context.wetwareCities,
         geneva = context.genevaInstitute, park = context.replicantPark})
     player:SetProperty("A27_SITE_REVISION", revision)
 end
@@ -1626,6 +1630,7 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
         or row.BuildingType == Wonders.REPLICANT_THEME_PARK
         or row.BuildingType == "BUILDING_A27_VR_SIMULACRUM"
         or row.BuildingType == "BUILDING_A27_NEURAL_LINK_CLINIC"
+        or row.BuildingType == A27PopCultureUpgrades.WETWARE_EXCHANGE
         or row.BuildingType == "BUILDING_A27_HOLO_COMPANION"
         or row.BuildingType == "BUILDING_A27_BASELINE_BUREAU"
         or row.BuildingType == "BUILDING_A27_LONGEVITY_CLINIC") then

@@ -6,9 +6,10 @@ local syncing = false
 local WATCHED = {
     [U.CENTER] = true,
     [U.VR_SIMULACRUM] = true,
-    [U.ELECTRIC_SHEEP] = true,
-    [U.ELECTRIC_SHEEP_SERVICE] = true,
-    [U.ELECTRIC_SHEEP_TOUR] = true,
+    [U.TOKEN_ALLOWANCE] = true,
+    [U.TOKEN_ALLOWANCE_SERVICE] = true,
+    [U.WETWARE_EXCHANGE] = true,
+    [U.WETWARE_EXCHANGE_SERVICE] = true,
     [U.HOLO_COMPANION] = true,
     [U.HOLO_COMPANION_SERVICE] = true,
     [U.FEED] = true,
@@ -51,18 +52,16 @@ local function RefreshPlayer(playerID)
         for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
         table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
         local turn = CurrentTurn()
-        local assigned = {cinema = false, sheep = false, junipero = false, blockbuster = false}
+        local assigned = {cinema = false, junipero = false, blockbuster = false}
         for _, city in ipairs(cities) do
             local hosts = {
                 cinema = not assigned.cinema,
-                sheep = not assigned.sheep,
                 junipero = not assigned.junipero,
                 blockbuster = not assigned.blockbuster,
             }
             local _, activeMap = U.SyncCity(city, turn, not assigned.cinema, hosts)
             if activeMap then
                 if not assigned.cinema and activeMap[U.SYNTHETIC_CINEMA] then assigned.cinema = true end
-                if not assigned.sheep and activeMap[U.ELECTRIC_SHEEP] then assigned.sheep = true end
                 if not assigned.junipero and activeMap[U.SAN_JUNIPERO] then assigned.junipero = true end
                 if not assigned.blockbuster and activeMap[U.BLOCKBUSTER_SURGE] then assigned.blockbuster = true end
             end
@@ -127,7 +126,7 @@ local function OnProjectCompleted(playerID, cityID, projectID, _, _, _, cancelle
     RefreshPlayer(playerID)
 end
 
-if GameInfo.Buildings[U.ELECTRIC_SHEEP] then
+if GameInfo.Buildings[U.WETWARE_EXCHANGE] then
     GameEvents.OnGameTurnStarted.Add(RefreshAll)
     GameEvents.BuildingConstructed.Add(OnBuildingTrigger)
     GameEvents.BuildingPillageStateChanged.Add(OnBuildingTrigger)

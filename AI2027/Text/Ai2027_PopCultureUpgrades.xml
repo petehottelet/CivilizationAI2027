@@ -1,23 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
+        <Row Tag="LOC_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_NAME" Language="en_US">
+            <Text>Universal Token Allowance</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_DESCRIPTION" Language="en_US">
+            <Text>+3 [ICON_Science] Science and +2 [ICON_Culture] Culture in this city while the Allowance and local Datacenter Core are intact and powered. Requires 6 [ICON_RESOURCE_A27_COMPUTE] Compute to build, 2 [ICON_Gold] Gold upkeep and 1 [ICON_Power] Power.</Text>
+        </Row>
+        <Row Tag="LOC_A27_UNIVERSAL_TOKEN_ALLOWANCE_SERVICE_DESCRIPTION" Language="en_US">
+            <Text>+3 [ICON_Science] Science and +2 [ICON_Culture] Culture from this city's powered Universal Token Allowance.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>At dawn the city library refills every resident's allowance of AI tokens. A mechanic spends hers translating the repair manual for a motor that went out of production decades ago. Her daughter spends hers asking a tutor why the motor keeps burning out. By the end of the week the two have drawn up a replacement.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>After researching Computers, build the Allowance in a Datacenter with a Datacenter Core for 400 Production at Standard speed and 6 Compute. It costs 2 Gold per turn and uses 1 Power. While both buildings are intact and powered, the city gains 3 Science and 2 Culture. The Allowance does not count toward Public Intelligence Services coverage. You can also complete Universal Basic Compute later for empire-wide benefits.</Text>
+        </Row>
+
+        <Row Tag="LOC_BUILDING_A27_TERRAFOAM_HOUSING_NAME" Language="en_US">
+            <Text>Terrafoam Housing</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_TERRAFOAM_HOUSING_DESCRIPTION" Language="en_US">
+            <Text>3D-printed homes provide +4 [ICON_Housing] Housing in this city, even during a power outage. Build once in the City Center for 2 [ICON_Gold] Gold upkeep. Requires no additional tile, Compute or Power.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERRAFOAM_HOUSING_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERRAFOAM_HOUSING_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>The lot between the bakery and the railway curves twice in thirty meters. For years nobody could fit a house on it. Then a 3D printer followed the bends, laying down ribbons of mineral foam. The kitchen fits in the narrow end. At the wide end, three front doors open onto a courtyard that smells of fresh bread.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERRAFOAM_HOUSING_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>After Computers, build Terrafoam Housing once per city in the City Center for 360 Production at Standard speed and 2 Gold per turn. Its 4 Housing requires no Datacenter, Compute or Power. A powered FDVR Simulacrum adds 1 more Housing from these homes unless it has already reached its +6 Housing cap. During a blackout, the physical homes still provide their full 4 Housing.</Text>
+        </Row>
+
         <Row Tag="LOC_BUILDING_A27_ELECTRIC_SHEEP_NAME" Language="en_US">
-            <Text>Electric Sheep Emporium</Text>
+            <Text>Wetware Exchange</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_ELECTRIC_SHEEP_DESCRIPTION" Language="en_US">
-            <Text>While intact and powered, provides +2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture, and +1 Appeal in this city, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one is powered. One per city in an Entertainment Complex. Requires 4 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep, and 1 [ICON_Power] Power.</Text>
+            <Text>+2 [ICON_Amenities] Amenities, +3 [ICON_Culture] Culture and +4 [ICON_Gold] Gold while the Exchange and local Datacenter Core are intact and powered. From Applied AI onward, each active Exchange adds 1 Exposure per Standard turn. Requires an Entertainment Complex, 4 [ICON_RESOURCE_A27_COMPUTE] Compute, 2 [ICON_Gold] Gold upkeep and 1 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_ELECTRIC_SHEEP_SERVICE_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_Amenities] Amenities, +2 [ICON_Culture] Culture, +1 city Appeal, and a non-stacking +5% empire [ICON_Tourism] Tourism bonus supplied by this city's powered Electric Sheep Emporium.</Text>
+            <Text>+2 [ICON_Amenities] Amenities, +3 [ICON_Culture] Culture and +4 [ICON_Gold] Gold from this city's powered Wetware Exchange.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_ELECTRIC_SHEEP_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_ELECTRIC_SHEEP_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Synthetic pet sanctuaries fill dense late-modern neighborhoods with gentle robotic companions, from wool-coated grazing quadrupeds on rooftop terraces to expressive mechanical house pets. Families who cannot keep biological livestock or rare fauna adopt tuned synthetic companions that answer to voice, learn routines and brighten neighborhood parks.</Text>
+            <Text>The courier checks her coat at the door. The only recording of last night's concert is still in her head. Downstairs, the club sells a hundred tickets to experience the final encore through the drummer's eyes. A week later, the drummer recognizes a private conversation playing in the club next door.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_ELECTRIC_SHEEP_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Unlocked by Computers and built in an Entertainment Complex for 380 Production at Standard speed, 4 Compute, 2 Gold upkeep and 1 Power. While intact and powered, it grants +2 Amenities, +2 Culture and +1 Appeal across the city without requiring a local Datacenter Core, plus a non-stacking +5% empire Tourism bonus while at least one is active.</Text>
+            <Text>After Computers, build a Wetware Exchange in an Entertainment Complex in a city with a Datacenter Core. It costs 380 Production at Standard speed and 4 Compute, with 2 Gold upkeep and 1 Power. While both buildings are intact and powered, the Exchange supplies 2 Amenities, 3 Culture and 4 Gold. From Applied AI onward, each active Exchange adds 1 Exposure per Standard turn unless a breach is underway or you have ceded control. A city that loses power or its Core loses both the benefits and the risk.</Text>
         </Row>
 
         <Row Tag="LOC_BUILDING_A27_HOLO_COMPANION_NAME" Language="en_US">

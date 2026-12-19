@@ -52,6 +52,7 @@
         <Row Tag="LOC_A27_TREND_THREE_LAWS" Language="en_US"><Text>Asimov's Three Laws Protocol active: +1 Trust and -1 Exposure per Standard turn (-3 robot Combat Strength).</Text></Row>
         <Row Tag="LOC_A27_TREND_DEAD_INTERNET" Language="en_US"><Text>Dead Internet Protocol active: -1 Trust per Standard turn (+4 Loyalty, +10% Culture and +2 Counterspy defense).</Text></Row>
         <Row Tag="LOC_A27_TREND_NEURAL_LINK" Language="en_US"><Text>Neural Link Clinics: +{1_Exposure} Exposure per Standard turn.</Text></Row>
+        <Row Tag="LOC_A27_TREND_WETWARE" Language="en_US"><Text>+{1_Exposure} Exposure per Standard turn from Wetware Exchanges.</Text></Row>
         <Row Tag="LOC_A27_TREND_PAPERCLIP" Language="en_US"><Text>Paperclip Stress Test verified: -1 Exposure pressure per Standard turn; Audit strain recovers every 3 turns.</Text></Row>
         <Row Tag="LOC_A27_TREND_UBC" Language="en_US"><Text>Universal Basic Compute active: +1 Trust per Standard turn and +2 Amenities per city.</Text></Row>
         <Row Tag="LOC_A27_TREND_REPLICANT_PARK" Language="en_US"><Text>Replicant Theme Park host safeguards grant +1 Trust per Standard turn while the Three Laws Protocol is active.</Text></Row>

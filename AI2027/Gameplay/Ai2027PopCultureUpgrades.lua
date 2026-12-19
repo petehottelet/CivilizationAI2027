@@ -5,9 +5,12 @@ local U = A27PopCultureUpgrades
 
 U.CENTER = "BUILDING_A27_COMPUTE_CENTER"
 U.VR_SIMULACRUM = "BUILDING_A27_VR_SIMULACRUM"
-U.ELECTRIC_SHEEP = "BUILDING_A27_ELECTRIC_SHEEP"
-U.ELECTRIC_SHEEP_SERVICE = "BUILDING_A27_ELECTRIC_SHEEP_SERVICE"
-U.ELECTRIC_SHEEP_TOUR = "BUILDING_A27_ELECTRIC_SHEEP_TOUR"
+U.TOKEN_ALLOWANCE = "BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE"
+U.TOKEN_ALLOWANCE_SERVICE = "BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_SERVICE"
+-- Keep the building and its local service compatible with existing cities.
+U.WETWARE_EXCHANGE = "BUILDING_A27_ELECTRIC_SHEEP"
+U.WETWARE_EXCHANGE_SERVICE = "BUILDING_A27_ELECTRIC_SHEEP_SERVICE"
+U.LEGACY_SHEEP_TOUR = "BUILDING_A27_ELECTRIC_SHEEP_TOUR"
 U.HOLO_COMPANION = "BUILDING_A27_HOLO_COMPANION"
 U.HOLO_COMPANION_SERVICE = "BUILDING_A27_HOLO_COMPANION_SERVICE"
 U.FEED = "BUILDING_A27_HYPER_PERSONALIZED_FEED"
@@ -36,10 +39,16 @@ U.RULES = {
 
 U.SERVICES = {
     {
-        building = U.ELECTRIC_SHEEP,
-        service = U.ELECTRIC_SHEEP_SERVICE,
+        building = U.TOKEN_ALLOWANCE,
+        service = U.TOKEN_ALLOWANCE_SERVICE,
+        property = "A27_UNIVERSAL_TOKEN_ALLOWANCE_ACTIVE",
+        needsCenter = true,
+    },
+    {
+        building = U.WETWARE_EXCHANGE,
+        service = U.WETWARE_EXCHANGE_SERVICE,
         property = "A27_ELECTRIC_SHEEP_ACTIVE",
-        needsCenter = false,
+        needsCenter = true,
     },
     {
         building = U.HOLO_COMPANION,
@@ -152,17 +161,15 @@ function U.SyncCity(city, currentTurn, hasTourHost, hosts)
         return hasTourHost == true
     end
     local cinemaTourHost = CanHost("cinema")
-    local sheepTourHost = CanHost("sheep")
     local juniperoTourHost = CanHost("junipero")
     local blockbusterTourHost = CanHost("blockbuster")
     local tourWanted = cinemaTourHost and activeMap[U.SYNTHETIC_CINEMA] == true
     if GameInfo.Buildings[U.SYNTHETIC_CINEMA_TOUR] then
         if not SetMarker(city, U.SYNTHETIC_CINEMA_TOUR, tourWanted) then allOk = false end
     end
-    if GameInfo.Buildings[U.ELECTRIC_SHEEP_TOUR] then
-        if not SetMarker(city, U.ELECTRIC_SHEEP_TOUR, sheepTourHost and activeMap[U.ELECTRIC_SHEEP] == true) then
-            allOk = false
-        end
+    -- The exchange has no Tourism bonus. Clear the old host on load.
+    if GameInfo.Buildings[U.LEGACY_SHEEP_TOUR] and not SetMarker(city, U.LEGACY_SHEEP_TOUR, false) then
+        allOk = false
     end
     if GameInfo.Buildings[U.SAN_JUNIPERO_TOUR] then
         if not SetMarker(city, U.SAN_JUNIPERO_TOUR, juniperoTourHost and activeMap[U.SAN_JUNIPERO] == true) then

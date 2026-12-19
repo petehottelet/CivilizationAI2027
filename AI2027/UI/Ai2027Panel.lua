@@ -1341,7 +1341,8 @@ local function SiteReport(player, route, speed, ending)
     local context = {turn = report.turn, speed = speed, labOwned = lab ~= nil,
         labActive = lab and lab.center, labPowered = lab and lab.powered,
         genevaInstitute = report.geneva, replicantPark = report.park,
-        neuralLinkCities = report.neural, verifiedSilicon = Property(player, "TERAFAB_VERIFIED", 0) == 1,
+        neuralLinkCities = report.neural, wetwareCities = report.wetware,
+        verifiedSilicon = Property(player, "TERAFAB_VERIFIED", 0) == 1,
         unservedAutomatedCities = report.unserved, potentialUnserved = unserved}
     local forecast = {Text("OUTLOOK_RULES")}
     local function add(label, project, city)
@@ -1678,6 +1679,7 @@ local function Refresh(force)
         local threeLaws = Property(player, "THREE_LAWS", 0) == 1
         local deadInternet = Property(player, "DEAD_INTERNET", 0) == 1
         local neuralExposure = Property(player, "NEURAL_LINK_EXPOSURE", 0)
+        local wetwareExposure = Property(player, "WETWARE_EXPOSURE", 0)
         local paperclip = Property(player, "PAPERCLIP", 0) == 1
         local ubcActive = Property(player, "UBC_ACTIVE", 0) == 1
         local parkSafeguards = Property(player, "PARK_SAFEGUARDS", 0) == 1
@@ -1685,6 +1687,9 @@ local function Refresh(force)
         if deadInternet then trendText = trendText .. "[NEWLINE]" .. Text("TREND_DEAD_INTERNET") end
         if neuralExposure > 0 then
             trendText = trendText .. "[NEWLINE]" .. Text("TREND_NEURAL_LINK", neuralExposure)
+        end
+        if wetwareExposure > 0 then
+            trendText = trendText .. "[NEWLINE]" .. Text("TREND_WETWARE", wetwareExposure)
         end
         if paperclip then trendText = trendText .. "[NEWLINE]" .. Text("TREND_PAPERCLIP") end
         if ubcActive then trendText = trendText .. "[NEWLINE]" .. Text("TREND_UBC") end
