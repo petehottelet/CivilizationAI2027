@@ -10,10 +10,26 @@
   <p><img src="assets/landing.gif" alt="A sailboat on a bay between sunlit gardens and an industrial port under storm clouds." width="720"></p>
 </div>
 
-A ready-to-install experimental mod for **Civilization VI: Gathering Storm**.
-Research Applied AI, Agentic AI, AGI and SI, build compute infrastructure, and
-choose among five new victories: Machines of Loving Grace, Situational Awareness,
-The Intelligence Curse, The Velvet Cage and The Long Accord.
+**For 6,000 years, you’ve decided what your civilization builds next. Now one of
+your inventions wants a turn.**
+
+We built **Civilization: AI 2027** to bring the real-world AI race to
+**Civilization VI: Gathering Storm**. In this experimental mod, you get to play
+out what happens as AI moves from the lab into everyday life.
+
+Your first Datacenter comes online in Rome. Across the Mediterranean, Egypt is
+already training the next generation of AI. Do you race to catch up, or put
+your lab to work figuring out how proteins fold so your growing cities can
+produce more food?
+
+Soon robots are folding laundry in Rome, too. In Egypt, crowds turn out to
+see your holographic performer 2P4C on tour. By now, you can even let your AI
+manage Rome’s production queue. The trouble starts when it wants to run the
+rest of the empire.
+
+There are five new ways to win. In **The Long Accord**, you convince Egypt
+and your other rivals to slow the race together. In **The Velvet Cage**, the
+AI you trained to serve Rome ends up ruling it.
 
 **Not affiliated with Firaxis.**
 
@@ -39,22 +55,6 @@ We also thank the authors whose work inspired each ending.
 - A new campaign. Saves from earlier versions are not compatible; keep the
   matching older mod to continue them. Adding or removing this mod during an
   existing game is unsupported.
-
-Build Datacenter, Protein Farm and MegaBuilding districts, power a Datacenter
-Core and train four generations of AI. Enable City 01: Awakening under Game Modes
-to play as City 01. The 30 recruitable units include the Service Replicant,
-R.I. Peacekeeper Model 800, three submarine generations and the holographic
-performer 2P4C. City 01 fields its own Zero One Archon and can pursue its
-Ascendant ending.
-
-Quantum Computing unlocks the Quantum Datacenter. Chip Terafab opens the
-Frontier Wafers and Verified Silicon projects. City projects and protocols
-include the Turing Test, protein folding and Universal Basic Compute. The mod
-includes eight World Wonders and 32 Historic Moments.
-
-An early Envoy to City 01 prevents hostile Ascendancy. Once City 01 has
-mobilized, its takeover countdown can continue after an Envoy arrives. Three
-Envoys and a Recognition Compact or Inspection can de-escalate the crisis.
 
 ## Install
 
@@ -87,10 +87,28 @@ signature of authenticity. Record the GitHub commit to identify your version.
 Research **Electricity**, build a **Datacenter** and its **Datacenter Core**,
 and supply 6 Power. After researching **Computers**, spend 800 Production and
 6 Compute on **Train Applied AI** at Standard speed. That city becomes your
-lead laboratory. Open the **Intelligence**
-report near the upper-right game controls to inspect your program and available
-choices. The AI race replaces the space race by default. You can re-enable the
-Science Victory in Advanced Setup; other victory paths remain available.
+lead laboratory. Open the **Intelligence** report near the upper-right game
+controls to see what you can do next.
+
+From Applied AI, you can advance to Agentic AI, then artificial general
+intelligence (AGI) and finally superintelligence. The AI race replaces the
+space race by default. You can re-enable Science Victory in Advanced Setup.
+Other victory paths remain available.
+
+### Meet City 01
+
+When the first civilization reaches AGI, a new neighbor may settle on
+unclaimed land. **City 01** is a civilization of machines. It can join you
+in The Long Accord or launch a takeover of its own.
+
+Send an Envoy early through the **City 01** tab in **Intelligence** to prevent
+hostile Ascendancy. Once City 01 has mobilized, a single Envoy may no longer
+stop the countdown. Three Envoys and a Recognition Compact or Inspection can
+de-escalate the crisis.
+
+Want to play as the machines? Enable **City 01: Awakening** under **Game Modes**.
+You’ll start with a single city on land nobody wanted, surrounded by human
+empires that have had thousands of years to get comfortable.
 
 ## Troubleshooting and removal
 
