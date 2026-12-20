@@ -58,6 +58,8 @@ We also thank the authors whose work inspired each ending.
 
 ## Install
 
+<p align="center"><img src="assets/guide/install.gif" alt="Extract the ZIP, copy the AI2027 folder into Mods, then enable the mod." width="720"></p>
+
 1. Close Civilization VI. Download this repository using **Code → Download ZIP**,
    or clone it. Extract the download into a temporary folder.
 2. Find your game's user-data **Mods** directory. On Windows it is normally under
@@ -77,12 +79,16 @@ Use the [installation guide](INSTALL.md) for step-by-step installation and verif
 
 ## Verify the download
 
+<p align="center"><img src="assets/guide/verify.gif" alt="Compare each installed file’s size and SHA-256 digest with the distribution manifest." width="720"></p>
+
 `distribution-manifest.json` lists every file inside AI2027 with its size and
 SHA-256 digest. Check the downloaded and installed files against this list.
 Checksums detect incomplete or damaged copies; they are not an independent
 signature of authenticity. Record the GitHub commit to identify your version.
 
 ## Begin the AI race
+
+<p align="center"><img src="assets/guide/ai-race.gif" alt="A Datacenter takes shape as its server halls, cooling fans and power equipment come online." width="720"></p>
 
 Research **Electricity**, build a **Datacenter** and its **Datacenter Core**,
 and supply 6 Power. After researching **Computers**, spend 800 Production and
@@ -96,6 +102,8 @@ space race by default. You can re-enable Science Victory in Advanced Setup.
 Other victory paths remain available.
 
 ### Meet City 01
+
+<p align="center"><img src="assets/guide/city-01.gif" alt="City 01 lights up beneath a storm as its machine citizens enter a sunlit hall." width="720"></p>
 
 When the first civilization reaches AGI, a new neighbor may settle on
 unclaimed land. **City 01** is a civilization of machines. It can join you
@@ -112,6 +120,8 @@ empires that have had thousands of years to get comfortable.
 
 ## Troubleshooting and removal
 
+<p align="center"><img src="assets/guide/troubleshooting.gif" alt="Check the logs, keep a backup and remove only the AI2027 folder." width="720"></p>
+
 If the mod does not appear, check the folder layout and required expansion.
 For loading errors, inspect the first relevant entries in `Database.log`,
 `Modding.log` and `Lua.log`. Remove personal information before sharing excerpts.
@@ -122,6 +132,8 @@ your previous backup. Preserve other mods and saves. A campaign using this mod
 may require that same version to continue.
 
 ## License
+
+<p align="center"><img src="assets/guide/license.gif" alt="The MIT License requires keeping the copyright and license notice with copies." width="720"></p>
 
 All original code, documentation and artwork included in this distribution are
 licensed under the [MIT License](LICENSE). Keep the copyright and license notice
