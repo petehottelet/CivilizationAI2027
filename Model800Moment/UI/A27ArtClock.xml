@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="A27ArtClock">
+    <Instance Name="A27Badge">
+        <Image ID="Badge" Anchor="R,T" Offset="48,2" Size="40,40" ConsumeMouse="0" Hidden="1"/>
+    </Instance>
+</Context>

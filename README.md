@@ -65,14 +65,16 @@ We also thank the authors whose work inspired each ending.
 2. Find your game's user-data **Mods** directory. On Windows it is normally under
    **Documents / My Games / Sid Meier's Civilization VI / Mods**. Use your actual
    Documents location, including any folder redirection.
-3. Copy just the **AI2027** folder into Mods. The final layout must be
-   `Mods/AI2027/AI2027.modinfo`; do not copy the outer repository folder.
-4. Open Civilization VI and enable **AI 2027: Intelligence Victory** in
-   **Additional Content**.
+3. Copy **AI2027** into **Mods**. For the first Model 800 Historic Moment and
+   animated artwork, also copy **Model800Moment** into **Mods** beside **AI2027**.
+   Each folder should contain its own `.modinfo` file.
+4. In **Additional Content**, enable **AI 2027: Intelligence Victory**. If you
+   installed the add-on, also enable **AI 2027 — The First Peacekeeper**.
 5. Start a new **Gathering Storm** game and enable the AI 2027 victories you want.
 
-For an update, back up the existing AI2027 folder outside Mods before replacing
-it. Do not merge different versions or change other mods, settings or saves.
+For an update, move the old AI 2027 folders outside **Mods** as a backup.
+Install both folders from the same download if you use the add-on.
+Leave other mods, settings and saves in place.
 No compiler, package manager or executable installer is needed.
 
 Use the [installation guide](INSTALL.md) for step-by-step installation and verification.
@@ -81,8 +83,8 @@ Use the [installation guide](INSTALL.md) for step-by-step installation and verif
 
 <p align="center"><img src="assets/guide/verify.gif" alt="A cleanroom technician watches a silicon wafer pass through an inspection machine." width="720"></p>
 
-`distribution-manifest.json` lists every file inside AI2027 with its size and
-SHA-256 digest. Check the downloaded and installed files against this list.
+`distribution-manifest.json` lists the size and SHA-256 digest of each file
+in **AI2027** and **Model800Moment**. Check the entries for the folders you install.
 Checksums detect incomplete or damaged copies; they are not an independent
 signature of authenticity. Record the GitHub commit to identify your version.
 
@@ -127,9 +129,12 @@ For loading errors, inspect the first relevant entries in `Database.log`,
 `Modding.log` and `Lua.log`. Remove personal information before sharing excerpts.
 Try a new game with other gameplay and UI mods disabled to isolate conflicts.
 
-To remove the mod, close the game and remove only its AI2027 folder, or restore
-your previous backup. Preserve other mods and saves. A campaign using this mod
-may require that same version to continue.
+To switch the add-on between animated and static artwork, change **Historic Moment
+Reveal Animation** under **Options** → **Interface**.
+
+To remove the mod, close the game and move **AI2027** and any **Model800Moment**
+folder outside **Mods**, or restore your previous backup. Preserve other mods
+and saves. A campaign may require the same mod versions to continue.
 
 ## License
 

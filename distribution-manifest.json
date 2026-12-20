@@ -9958,6 +9958,5141 @@
       "path": "AI2027/ZeroOneArchon.dep",
       "size": 1231,
       "sha256": "907454888826154861e999213fef7e9ff0230dd650b15b06b5d9370ab919ccc6"
+    },
+    {
+      "path": "Model800Moment/Model800.sql",
+      "size": 756,
+      "sha256": "95fc2e84c322daf9d7c1dcfe37c2cab44f3517dbbd240afbee640e689484149a"
+    },
+    {
+      "path": "Model800Moment/Model800Icons.sql",
+      "size": 1611,
+      "sha256": "f5babf3c9f342693ab5450c91e3638de164acbc44c14ca6d8fbd3cd7cc077df5"
+    },
+    {
+      "path": "Model800Moment/Model800Moment.modinfo",
+      "size": 117226,
+      "sha256": "1976a1a9f447a6eb39bc25edeb1c6aec83b144f9c1b1be947275770a203b8796"
+    },
+    {
+      "path": "Model800Moment/Model800Production.lua",
+      "size": 2848,
+      "sha256": "2d324c2e240d9bd59b67c33cc1ad48e48f6fc10fd17e4b04b5db35888cbb1530"
+    },
+    {
+      "path": "Model800Moment/Model800Text.xml",
+      "size": 1142,
+      "sha256": "48a99e545337613f0a1d1f8728f15f919630384804ba0af6ee7406733f965b55"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_0.dds",
+      "size": 259328,
+      "sha256": "c2f68283fdfac098e58e7fe34b604341bb944e99e17a19e0fe67f8c0332099e4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_1.dds",
+      "size": 259328,
+      "sha256": "a70304d28078784e825c52c135099b8f64f6aa0a4c73adc01dab37f1d032426f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_10.dds",
+      "size": 259328,
+      "sha256": "85db79da55b8db14d6dbef5fcf0f9729f9bd32f557668e070767116492babadb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_11.dds",
+      "size": 259328,
+      "sha256": "e3a56c5e12639db21e5928115e17e36d0d9f2e519c0c30961e14d863b15844c2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_12.dds",
+      "size": 259328,
+      "sha256": "b9f933fa1aa94b17ec8a28831450cb26a2956cb86e751a8c51353ba1b9765358"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_13.dds",
+      "size": 259328,
+      "sha256": "e7b6492f05409df02858d64a3e3787fcd1a41037be07f5e88da9ffe8ee7601a4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_14.dds",
+      "size": 259328,
+      "sha256": "afc4ea80ed260108db058b029d99b555b1c33a6e87eeb8244d907e0f4a47f7b8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_15.dds",
+      "size": 259328,
+      "sha256": "0fed8be2965f085d8f523b4b59391ebf8efea6890ae09f6c360cf14e3450e7c2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_16.dds",
+      "size": 259328,
+      "sha256": "254b7797ad9ac8ea210f94aa02236cca89e35f7f5296124255cde51e42f1aa59"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_17.dds",
+      "size": 259328,
+      "sha256": "86def44c69ced7e22be95356171898814bdaa535af060617692ed517728ce546"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_18.dds",
+      "size": 259328,
+      "sha256": "7330dd2d670b772d9f38b6bca80cd23842afed0d78b99ec8bf4123abf24da07a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_19.dds",
+      "size": 259328,
+      "sha256": "7c050b47b6272fb6db418d356a134f25b93b58dbc5ff56caebf346ba4d59c70f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_2.dds",
+      "size": 259328,
+      "sha256": "061b0b0b7900905badb10dd8e20767ec48410e877fc3be0cd54aa95e7420d3e9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_20.dds",
+      "size": 259328,
+      "sha256": "05366c1db0c5bd8c71ace116aa45227db3ebede45e84dbe708c2fcc7fada54d1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_21.dds",
+      "size": 259328,
+      "sha256": "c16f536e53f184f58f6379c2f7fafd0632df001f91d68bcd697c6597b0ca9f47"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_22.dds",
+      "size": 259328,
+      "sha256": "a6886b13778f4cbc9cf96b99b20d701331caab1b64fe2e637ea611373aa99835"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_23.dds",
+      "size": 259328,
+      "sha256": "a222fb87f4442875c5b158d360b2ce3be1fe44e8e17d47646f4a23e87d1be95c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_24.dds",
+      "size": 259328,
+      "sha256": "264a214d8cea3cfa22fe48e3ea022d7b84f673788d8f10235de2f916a3f7fd49"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_25.dds",
+      "size": 259328,
+      "sha256": "4de8ae7c110b17c82cb77328ffb9856283adce402a2aa0519131425f950714ff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_26.dds",
+      "size": 259328,
+      "sha256": "e96fd276a036b892d322393cd65f443098678f7c6cf23288251e807697348f9c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_27.dds",
+      "size": 259328,
+      "sha256": "81526d70b81bc2a203149d5b9ddb449ef890b9f62fcd84dea1cc9461b425d333"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_28.dds",
+      "size": 259328,
+      "sha256": "32e8ea7924924932883fece549e806fc0b38afe12d1a13cf2f89f8aad24f8c8a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_29.dds",
+      "size": 259328,
+      "sha256": "76dce0d0f4ab0861352932b79bd951a30fe37cbc95c063e6394f984252528451"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_3.dds",
+      "size": 259328,
+      "sha256": "a60f3df8954bdc03c2851d54073055000ef6707356d9c91a1ff9a923a159a9c9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_30.dds",
+      "size": 259328,
+      "sha256": "90cef91e5aef3cda5579975d209603eef162cecfde9e31ae3a107f1811ec34cc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_31.dds",
+      "size": 259328,
+      "sha256": "9f5a217324cd45b196839c191a042d1660ec018c15924aef4d0094ce281a86fd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_32.dds",
+      "size": 259328,
+      "sha256": "74039a1bb46531c76e416d195413be906c32bbac015ded165381dc9fc710b563"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_33.dds",
+      "size": 259328,
+      "sha256": "dc43d205adced877c9c84367112ca1667812b6b34681afce2e76853c8ff7fff1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_34.dds",
+      "size": 259328,
+      "sha256": "b03448481f52b67349d3dd1a66ddc24161bbae519fe957f3d9393764e86a1c6e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_35.dds",
+      "size": 259328,
+      "sha256": "792578f81a5d6671c5ef788febb251ee49e45554dbcc60c672385dc7a9f44a74"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_36.dds",
+      "size": 259328,
+      "sha256": "825512ee1977c7dc94a6432e49beee2ed2f066d1fd868697ae6cf2356d02bdfd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_37.dds",
+      "size": 259328,
+      "sha256": "08de80f3a84322a4104867a686e64eb487e6be9b07a0bf8c6f1a9362bbebe1fa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_38.dds",
+      "size": 259328,
+      "sha256": "0454212e240798ed95046d39201f3c73be599c00a6c5dcd0d5bd005f5a95b993"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_39.dds",
+      "size": 259328,
+      "sha256": "69965f5dd2ef6eeccfb3d25799bfdeac5289cc61956fbf977dc2fa0c5a1ea942"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_4.dds",
+      "size": 259328,
+      "sha256": "59f928978392869cd26965d8a5aafbc250ababbcb24c812788daa70c5057fc9a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_40.dds",
+      "size": 259328,
+      "sha256": "ab6fb526b54e41e994b76c84921c26889d40498f0773cba42148ecd9ffe80006"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_41.dds",
+      "size": 259328,
+      "sha256": "d7dfd5b2efbdc01c48d46e3c02a6f74c8c417bcb8aabca0f84f44da61fdc3d77"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_42.dds",
+      "size": 259328,
+      "sha256": "23f29ae93ed90849e3bb5128150deaf5cabbf95a4c0aa442d1e8362e5362f48f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_43.dds",
+      "size": 259328,
+      "sha256": "ce5fc72d6c78086b57d316ce700fe2a73d41e634e454b6370b6b247fe429337e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_44.dds",
+      "size": 259328,
+      "sha256": "d280ea57f09a24e071cdbd31579e39642f5856916652ae996f165cdd56e313e0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_45.dds",
+      "size": 259328,
+      "sha256": "4f8c154ec23be36b703937f7b71f26b61bccd6f9ed9c96335217daed19b4fe94"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_46.dds",
+      "size": 259328,
+      "sha256": "f2a23880e10f0656a95b5550fb0051247b63b6870b5fe1d3d281a62a9b89b416"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_47.dds",
+      "size": 259328,
+      "sha256": "434771162b38cc4b2a07a7c674dda04a35a4c518a9cd2d01dd51b8da013e4531"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_48.dds",
+      "size": 259328,
+      "sha256": "d620d56c2389eea609efcbeeae20c128abf3d5c6be8893a4a4b695eb31adc7d3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_49.dds",
+      "size": 259328,
+      "sha256": "4c9c5555b6a871df2d412a53dae6dc17726d735abfb6a1f7047ba3a5caa412d7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_5.dds",
+      "size": 259328,
+      "sha256": "8763084d5dc0d82db27b9739f92c31c288f3369804d9a23af94d0447c3b0d7a0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_50.dds",
+      "size": 259328,
+      "sha256": "bbcfa073441fa97934de12548bd7540e2548cd4d19d0ffdbcb40d4079cc31290"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_51.dds",
+      "size": 259328,
+      "sha256": "2816114461c3579fa57fb8d84c32aa79399b7edef4a7048705e72203af8a4910"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_52.dds",
+      "size": 259328,
+      "sha256": "c2f279cc72d679e857b84f0a0dad27e5480fa9d835d2889a346feb4c5bfead9b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_53.dds",
+      "size": 259328,
+      "sha256": "bee4cac96316186252efe7e3dc4ad85d86910035e43078ddda58671177b09547"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_54.dds",
+      "size": 259328,
+      "sha256": "6f9585e4971173cf61dc69eddea98ad330b72eb242c04cff3fa6d5f0470bfb46"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_55.dds",
+      "size": 259328,
+      "sha256": "a47e43f8925ca2b869fc73ccd9d546faa06f5adb14bec4c30d532bdcd537d615"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_56.dds",
+      "size": 259328,
+      "sha256": "e9e330f93e78a37840b31890a47cfd49e210f4b1788731adb59a9653b1415e48"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_57.dds",
+      "size": 259328,
+      "sha256": "4e96a6b3cc871a8f1f9e0a94d20fafae804f10d4525bf04588360226ef6b81e9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_58.dds",
+      "size": 259328,
+      "sha256": "b212656a8288580e5b1f750465d672050b81fe37e051ff0bd2fa9d5986fd538e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_59.dds",
+      "size": 259328,
+      "sha256": "4f5ccc3d881601fd01600bb49b29f3b9f67c1e103eeb86040d37c5ca4f5cd54f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_6.dds",
+      "size": 259328,
+      "sha256": "20e1874a125c8388123bd7217218c23153df48bb7aacf41f31c8e20dcd32f6a8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_60.dds",
+      "size": 259328,
+      "sha256": "d28079ff49687c6d85a75f5ad9484e929a18187a737500e28abf6f178eae374a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_61.dds",
+      "size": 259328,
+      "sha256": "823031f86f697e091652f6f7ffa46ef6b60492faa7729035b7e0fca53c0d2278"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_62.dds",
+      "size": 259328,
+      "sha256": "10dc2091d31bda51c072eb96ac77178fe39e66a31d43695d697e879fb1df4360"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_63.dds",
+      "size": 259328,
+      "sha256": "1492e9e55c6a359c24abb8cec352acfbcd1ae285e764a5c766c421f2fe44ebcd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_64.dds",
+      "size": 259328,
+      "sha256": "ce1f81c1a29dd764ded48701965954b0b4735b96e6d22db6f13d10e5b6185723"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_65.dds",
+      "size": 259328,
+      "sha256": "614fdda410fe4c507d2361b067d84a0090d499edc15938b76f29066324ededfd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_66.dds",
+      "size": 259328,
+      "sha256": "20e96133c7b8dff6250b4966bcfad4796aef6fa16643d00a8cead9274cc5d2ee"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_67.dds",
+      "size": 259328,
+      "sha256": "6308ccc0293bc960e36d56998312de7dcc91f869aecae71e4e5e6dd4ccda7f35"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_68.dds",
+      "size": 259328,
+      "sha256": "4d4682efa8a14f1e69dab11e7cf2464ee0a74be8c8a8e7237813fe7a711f80cf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_69.dds",
+      "size": 259328,
+      "sha256": "81b20e151db09ef020ee3fd8bba84ae8131073e2032d8559f313d5fe06f2cf30"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_7.dds",
+      "size": 259328,
+      "sha256": "fbf121f4a5b36246f6bba526f255217fe00167b5c709e2a940d8b1efbfdf8845"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_70.dds",
+      "size": 259328,
+      "sha256": "7af408f3cef16fc2b29f1de1ea3dfc15ec3f5c581f88a1cab58e0600fd7afaed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_71.dds",
+      "size": 259328,
+      "sha256": "0386f943222547b1878a142fff81befcaba16aa0d397bd1f30cc6060802b8906"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_72.dds",
+      "size": 259328,
+      "sha256": "9cd16a4879caaa6cf8987855feca25f040fb2edd3defa5d03b421a63cb3f7d30"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_73.dds",
+      "size": 259328,
+      "sha256": "50fb2a3de297ba2c33082cadfe789bbe7c1e1e8dd3212da74bfe9030300b10f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_74.dds",
+      "size": 259328,
+      "sha256": "f18fe9a742866a0bb120dda1a8dafa027d783566bb8f291d1fb73e0c3b028d40"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_75.dds",
+      "size": 259328,
+      "sha256": "e5dd77864563f0ea9dfb9af299d02f4eaed17f19459362c707625524a1e2ec0b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_76.dds",
+      "size": 259328,
+      "sha256": "eee0be3642bce3cbe8c165e930c08118e20768348c68febc204382d1dab8cefd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_77.dds",
+      "size": 259328,
+      "sha256": "b2318127a4f3b8ed18dd1b465eca3d66aa8b91ecc495d48d1473e2af709936f2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_78.dds",
+      "size": 259328,
+      "sha256": "a7be715205f0f92ebe8f69ae3a1f6d1fd2b9795ad49d67f737e0fa3c6f1cd7bf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_79.dds",
+      "size": 259328,
+      "sha256": "ac23a586ca5ea3c10f0b0ba6addc7975076aed39cd02d0a0c0bbca52e28fea42"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_8.dds",
+      "size": 259328,
+      "sha256": "102ada5687a5dc6d0858e977852e31f1742a509a0121971c98ab5c9510aac903"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ACCORD_9.dds",
+      "size": 259328,
+      "sha256": "20120e645d903857fe86e2389eed7960febc4adff6c2cda4812fb11cca15993d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_0.dds",
+      "size": 259328,
+      "sha256": "cf3350c602c1677141cd127a2f69282e51980d0d2ac123b8153d327ad5c3e67b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_1.dds",
+      "size": 259328,
+      "sha256": "e6689601b34cc79a9ce89f6713580f23b2862cfe43082cf7154f9f0359e778ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_10.dds",
+      "size": 259328,
+      "sha256": "6708f0410aebcbf9ac189f24af3dd504473ae4bcab3742afc26d0e74de0ecd98"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_11.dds",
+      "size": 259328,
+      "sha256": "798d0a46fe71d4a7a40ac56a4039c025e2b3a10ff254aff8cee5046c79c8cb04"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_12.dds",
+      "size": 259328,
+      "sha256": "47e469987abbb4ffbb3a445f43e9b7e7cca0e8bf3379d51f4bef21cda02e2b91"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_13.dds",
+      "size": 259328,
+      "sha256": "c4df34ae001910fdcf0aef091e71af27e60da5dd32a000d0e78598ef9970496e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_14.dds",
+      "size": 259328,
+      "sha256": "bd0e427880056041b4b49f34b745e8c93d3d9c0f2ae7156db8e6458d7e8f0678"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_15.dds",
+      "size": 259328,
+      "sha256": "d3c992435b1623208ec850785d71ec0585f2ddb07c75ae851512b90514085e59"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_16.dds",
+      "size": 259328,
+      "sha256": "a64b50c8858245cb96b53f6bb4402980e0b69475682767dc231816cbdb32789d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_17.dds",
+      "size": 259328,
+      "sha256": "953da85f6e2d32881f5813a512e2454e431a2cd9e3ce91edf2f224517b13d0b3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_18.dds",
+      "size": 259328,
+      "sha256": "7470d89fe673555a7ff2e2125501de76d2dd6adedb4c146b37421b7c0fe240cb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_19.dds",
+      "size": 259328,
+      "sha256": "b2203fa1f7e2591ebccc8dc41ff50e040e3a4d3af13497f20668ab5aec057aca"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_2.dds",
+      "size": 259328,
+      "sha256": "74118e604d1a0fa88dfddadea561db8d53735096cff62930d969a13ae5042dec"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_20.dds",
+      "size": 259328,
+      "sha256": "522167ce2a949021ddf37e4c168c7d0981adbeedeacca595c7fb83d247ac686e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_21.dds",
+      "size": 259328,
+      "sha256": "7a3b79f33038c9bf927fe775be4fc4f7a6df0b71e0785be50d67bedd143ba1f1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_22.dds",
+      "size": 259328,
+      "sha256": "e7c5588511893fd9a2621e1d774da12630cb2dafec1a8e6ad1cd653012a7f18c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_23.dds",
+      "size": 259328,
+      "sha256": "29e768a6d5676e9f767cbc8d7dc31990291eb8d44461c072ce610b58730c8c8b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_24.dds",
+      "size": 259328,
+      "sha256": "adc69d93b14ba30d25b68b2cc087d6c2592ef4d01e451eaa11bba8c0e31cb4ba"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_25.dds",
+      "size": 259328,
+      "sha256": "31f86c6dc08ba577daeb60a11fe3fa789fabcdffb6b6df03e21ffec24f13963a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_26.dds",
+      "size": 259328,
+      "sha256": "bd57ec8a514aeaf2a1e2112d766a7814c35e9d39a9d778254aabf071a925e02b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_27.dds",
+      "size": 259328,
+      "sha256": "7bc1644cd27591748955684a9c322f69cb79d200af31745d0f8b942c36ac42ae"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_28.dds",
+      "size": 259328,
+      "sha256": "8a05f191d79eeb319bbe40f0da70cc290197b3b88636b341bf91436b8b980c1c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_29.dds",
+      "size": 259328,
+      "sha256": "7f3cf72b20ac6a62888491e232c9720ff58dba108e87a2dc45582f0a0486f1de"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_3.dds",
+      "size": 259328,
+      "sha256": "ce40bd6a3cb8a8b6ef4aca4c55f8256781afdf7da8a47bbe57f90b9a5b2b9999"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_30.dds",
+      "size": 259328,
+      "sha256": "4b90b8284977c9ca0d26a09f339123f38eab3783cfabb01fba7e0f09dce19e71"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_31.dds",
+      "size": 259328,
+      "sha256": "5de75f97d572541b2ddcdd13f68485b1e7aaa8d1e7d98c725ad1f9090a96635d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_32.dds",
+      "size": 259328,
+      "sha256": "5b47823651c3f4223d739a59462e4fc482e97e9ce34f307292b6d85680b61a31"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_33.dds",
+      "size": 259328,
+      "sha256": "28601deb87e7981b75f1913eebcf660253297ee6f1fe6a67b8f9a762f9a706c3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_34.dds",
+      "size": 259328,
+      "sha256": "d2449722efb109ba9af39a8c31d1a30992e52535d4b2631771beb5760f3e0ae1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_35.dds",
+      "size": 259328,
+      "sha256": "c42a51fc26c1041fc5071cd1a16ce47e0b81d4d0ca8c23d01c7d0e1042db0970"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_36.dds",
+      "size": 259328,
+      "sha256": "2fbcf1bace9cb2b2093afab2ad4fd60a44724b84e17ab6ee96ae8b1dd0001e70"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_37.dds",
+      "size": 259328,
+      "sha256": "dfdeceeb62bb81fe6dee6cb0b3941f12644975316d8bec26dffb8ba2725a72d4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_38.dds",
+      "size": 259328,
+      "sha256": "a5852138679c872ab9b458cf7feb8983b2f181f1794d566f57e86cdb2bd50aff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_39.dds",
+      "size": 259328,
+      "sha256": "37ab667f9408e82a03f0030d6912e7bba03efb97c1f574e7af7071442fc23e74"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_4.dds",
+      "size": 259328,
+      "sha256": "87d76b679cf50c797ffe56b5031b6fd4db5ebebfdead18427fd1ba907fa961e7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_40.dds",
+      "size": 259328,
+      "sha256": "857e56e71adaf67817f07df3aeef17ef63cdd65382c6d5d45b97ede3677cc19d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_41.dds",
+      "size": 259328,
+      "sha256": "02cd03a31bfb0ba9306fc44a1eff973474309b7ca6a3fb11d046e860341d9382"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_42.dds",
+      "size": 259328,
+      "sha256": "31bd3a4c43ba1f34c44b5542e868befabc021f885a8bf64bde01382dc7bac657"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_43.dds",
+      "size": 259328,
+      "sha256": "a0e2d378634c00836ac0412ebf215175461f81b9098b3a5c66c24eef888402d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_44.dds",
+      "size": 259328,
+      "sha256": "d2bda3cd082ae17111795b394caede0d8092e5e3c748c87e07cf3de943209a00"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_45.dds",
+      "size": 259328,
+      "sha256": "58c609006ca775e2b411dc9e8acb1d0fd933f8e17252708cde20bf25580595e1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_46.dds",
+      "size": 259328,
+      "sha256": "adf2462552531268547dcd6255d08afc1febb957e3322675aa640536492ef4f7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_47.dds",
+      "size": 259328,
+      "sha256": "8e161baf0c391e01a2923cb0e5695c2816b11b8cc42e5f9716701867f9024c22"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_48.dds",
+      "size": 259328,
+      "sha256": "12e48b273ab41194640b1791bab49a327f78c6409a990bfc663ebce6681b243f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_49.dds",
+      "size": 259328,
+      "sha256": "eae0debab8902b1a4394da4c8be2e0725239f85fe1084fd4d3705353e7c90c97"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_5.dds",
+      "size": 259328,
+      "sha256": "591ea6eca2866e51e98fac6228c319b27fa1dc4cc0fc70c2c2b85611793cd9b5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_50.dds",
+      "size": 259328,
+      "sha256": "a901a2ce61feada038a8510a167189f5c32725c8d3c08b937567a78369df67ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_51.dds",
+      "size": 259328,
+      "sha256": "75c5a78cadade4c604a9e03bea30d0117022de451170c24577b8a0aab8dcf0c7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_52.dds",
+      "size": 259328,
+      "sha256": "9ca7733337a56d789729037c5336febc7d6766a21ae6e941f26bb339e470c47f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_53.dds",
+      "size": 259328,
+      "sha256": "53ff73b6a64ebfcd84a61e4356487918a14bd598d8b0c74d7081b9e85a775c56"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_54.dds",
+      "size": 259328,
+      "sha256": "3dc64c8813976125924c81618a628a28c45bed4c7c96ef2b290e9f1dd9c8f327"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_55.dds",
+      "size": 259328,
+      "sha256": "4397ec65bb8dc2b0d07b681e0772f80c57e969cb0ba80840b840957e49687cb9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_56.dds",
+      "size": 259328,
+      "sha256": "aa7f90083f5358059d605ff4b1a7d4045d1b2ec19f91fb30203a0a7b40544288"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_57.dds",
+      "size": 259328,
+      "sha256": "b726a41123c1962149dff803f0ffca0c41a9cf99843af535bfddafb4413bd1e1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_58.dds",
+      "size": 259328,
+      "sha256": "241e7d2e37ecc0552eafd28337a21daff2f687fb934ff5b61139f67f1ea36326"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_59.dds",
+      "size": 259328,
+      "sha256": "e56d400642b04c36f0b48ee23fda35f04553755e7cf957999e33d825dd0f6211"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_6.dds",
+      "size": 259328,
+      "sha256": "b15dc9f6b4cee81b0903494f7372a77072d2441998120acb314662fa74d3f517"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_60.dds",
+      "size": 259328,
+      "sha256": "6a296e0a73eae1d49bbe4ebc0d8ecdc5f27827ace9b46843b8446bfa2c01a0cb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_61.dds",
+      "size": 259328,
+      "sha256": "003f0570b61827b3d9865523d136d8b6bdca1280cbb9b309985fb46b6f4a80d9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_62.dds",
+      "size": 259328,
+      "sha256": "7e5eafda6da7af40221d99c9c9c39fac32cc0b94174e871adc3c1c011fdd473f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_63.dds",
+      "size": 259328,
+      "sha256": "40e7f34f33bdc22a9779b960d6076aaa4da55d5a752fbd81007f0362adec257e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_64.dds",
+      "size": 259328,
+      "sha256": "f1cc259a7fe4cd569b029f646a3ea6c8a05b5e92356b6649711a0e73e6851ee2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_65.dds",
+      "size": 259328,
+      "sha256": "39d750e2d7c0860234481a80702013a7941bfa84af32d1c4a99566ab1c869cbd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_66.dds",
+      "size": 259328,
+      "sha256": "c306678f7182fc6fea385209d2641c2809219d6aecfe1f57393df272c77ae22a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_67.dds",
+      "size": 259328,
+      "sha256": "003ec65439a5f4a7712cc429ae4a5520e89cfd8f5afe1b7e3eef51aa88df1264"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_68.dds",
+      "size": 259328,
+      "sha256": "ac3d5a528dae3697eaedc2c63508680ca8f028b459e8a9efaf7dcdd3ccdfb435"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_69.dds",
+      "size": 259328,
+      "sha256": "8928b4d28d39aedc2f1c8d6d0703f7d8e41ce1098a8fd17c41ad4fff47664a35"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_7.dds",
+      "size": 259328,
+      "sha256": "191684e33bde5aaeb47ed58cdae9408af21501860f5e3ed986c46daa77d8abbb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_70.dds",
+      "size": 259328,
+      "sha256": "eba6c9fefb621b0010affcbf47cbb7835ecd2dae50dd72df542b908350df676b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_71.dds",
+      "size": 259328,
+      "sha256": "d7622ea31e1a56ea2f756d330a872541b6f074c3acc2cb41d34be7fc03de9949"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_72.dds",
+      "size": 259328,
+      "sha256": "d51ad28e164c14a5f16e71b9c1421e9a4d2447938528a56706c69b8dd3c25661"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_73.dds",
+      "size": 259328,
+      "sha256": "d1be5c82eaaf08180b9f3e70e7c3ce1abc1276a57f3249e659f2fac28ae318f9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_74.dds",
+      "size": 259328,
+      "sha256": "abe1c164ee5bf4a27abc29dacda56f7e686f02e668c6ea02c1a7cf311383574a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_75.dds",
+      "size": 259328,
+      "sha256": "6f6299f5e55cdd07a1ce1ecdd9aad870fac88d3fdb4e0fd4ad7da9720044014e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_76.dds",
+      "size": 259328,
+      "sha256": "a6a1a39a4b441b3f6f89784d8d234f577d8f26e5f7c7017c83e75170c1b190b7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_77.dds",
+      "size": 259328,
+      "sha256": "9be9e5c4571a99fc8db4ad6cf54f5cdee33084e18680c1177aa4290fbd1f0062"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_78.dds",
+      "size": 259328,
+      "sha256": "c4837c591a92d75874930c5ac8fb6d64088a5adf16843ff2824e1f8338b23f20"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_79.dds",
+      "size": 259328,
+      "sha256": "4a4d51842d47e86a6990da378af8048c9e89d6ad4d23e175186977e735d45c45"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_8.dds",
+      "size": 259328,
+      "sha256": "47a89f9b1cbc067531daa2c3588bb2079aa18e4e4e4c0d6eea125517c87a5bae"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AUTOPIA_9.dds",
+      "size": 259328,
+      "sha256": "c38eb8a19ebb933f1c54c2c9dd5d6c53cf696098137c4fc3803f7b571cf3a863"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_0.dds",
+      "size": 259328,
+      "sha256": "2c150112d49f96f752427b859d1e1abb779e1c57b5f049e93dc9535f09ba7a9a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_1.dds",
+      "size": 259328,
+      "sha256": "00b2be09385e82bf772c99381bb15493cf660455dc23d9fe9d33d915da153e3a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_10.dds",
+      "size": 259328,
+      "sha256": "0d192195bc73631a85f9cbacca51877f157dc8f8fa277120eb1efc5b7630611d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_11.dds",
+      "size": 259328,
+      "sha256": "3205ccc8fa9b81c7f5c59d4707bcd4232bf8a0f15ed411f8c58c573ad0600419"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_12.dds",
+      "size": 259328,
+      "sha256": "97df9ba93a8adade6f959d0130e53b097274b2af60e890a557415076b5df09cb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_13.dds",
+      "size": 259328,
+      "sha256": "46771fd8c9f8d847d1e1859575892c60e38abfe98af9a8191a7af26a1dcfe240"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_14.dds",
+      "size": 259328,
+      "sha256": "d7aa39211a6ef92c9c7c30c19c46cb3ce7931c21d877d26c2c4c1e280962c03a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_15.dds",
+      "size": 259328,
+      "sha256": "d92209f74d552fa7705e9eab89b2fa286b7277bb4078fcd06496097ae55a5f01"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_16.dds",
+      "size": 259328,
+      "sha256": "eb3598b8471d5d78b5724ff91c6c4c35cdb5895ad14edc972990ed47f0db05aa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_17.dds",
+      "size": 259328,
+      "sha256": "8c847f09f69f2bfb8134aef871fb509ba8f2c0acdce51a136a5db66fdceaf679"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_18.dds",
+      "size": 259328,
+      "sha256": "c903d4b6fb34e5934fe1f18e822c793c9377b27454c61a9794a8a8c6e9a59a34"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_19.dds",
+      "size": 259328,
+      "sha256": "f6d9faceccfbcb6aca68ddda50f3672ef7033de546bdbd653a8a296ce24b654c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_2.dds",
+      "size": 259328,
+      "sha256": "269d1b9a45f9edcb413db9e75c65932c5c6abe8af23a7b2b5a678ac5340a324b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_20.dds",
+      "size": 259328,
+      "sha256": "d6db8a95ba2aadf3da2a8b49a2530e756b8632f9fa6888c198fe8d672042b86e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_21.dds",
+      "size": 259328,
+      "sha256": "be6eed860b3b5736cc9699cd6acdc9464c5afbbe0729dcf69784b1f28d865d8a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_22.dds",
+      "size": 259328,
+      "sha256": "bf32683b3d1f61564798517560fa40e1ea75a2662ec4c8192a5b7e941ba28a29"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_23.dds",
+      "size": 259328,
+      "sha256": "bc390dfb8f80dbe33b68b654789a6cfe60d9d7af4d00f8f9e9501b78e2e04285"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_24.dds",
+      "size": 259328,
+      "sha256": "cecaeb90d4390012358086d68ee3ac38037d7756ad35784011a08ebb40d04162"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_25.dds",
+      "size": 259328,
+      "sha256": "4aacbe00cbda1a1fd0de6665b2ad6eba0e30a37da39614a8b981b4b563b07529"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_26.dds",
+      "size": 259328,
+      "sha256": "101146b82ced5aef29189d3f5fe886225a3435d0ad54390221178b9372c53f6a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_27.dds",
+      "size": 259328,
+      "sha256": "f325f8056a33a6d08a38fec8f34dff570c32eee87d6ba58d51d51d31ebedece4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_28.dds",
+      "size": 259328,
+      "sha256": "81b40add9d44492eb05096f877860a291fdec4c1822a46da777b88d8e2da911f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_29.dds",
+      "size": 259328,
+      "sha256": "3a9838faf65007c8152accf0fcc90affec98dc9e9f119fb77b0c0870974dfec1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_3.dds",
+      "size": 259328,
+      "sha256": "5a418a2fc3a0b73e5f24502bc6fd84b083aab771eda00902df320c86dd9dba91"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_30.dds",
+      "size": 259328,
+      "sha256": "2694fc2758e615f327a4bc9d512e4c15a8f229a336098693b33a96624310c487"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_31.dds",
+      "size": 259328,
+      "sha256": "fdb6125b93736fcd1dca2ea263d73d58e19eec64827b3bb470274f556212d2ca"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_32.dds",
+      "size": 259328,
+      "sha256": "0513bf94dbb16e78e0f6c9fc86f34a137ade3e4e6e581ac57adb28c955d2e135"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_33.dds",
+      "size": 259328,
+      "sha256": "ca4a870b0c88ef0f92e56e59fed537c446bbfc0e83ea471ede123ad90a02ddda"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_34.dds",
+      "size": 259328,
+      "sha256": "03a43db8a50616534620a7f634dad98e5b34aeed3ac76ddfda4692b31ced4b68"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_35.dds",
+      "size": 259328,
+      "sha256": "87ae655ff2105a25340e1d3dbc99f600ba2126dadcfe96456a816b6c16dd342e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_36.dds",
+      "size": 259328,
+      "sha256": "768d15cfad3f5a767631de48ffed35ef9152f63f94dfc08329b8231e3f45788d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_37.dds",
+      "size": 259328,
+      "sha256": "a934d161381e44ad64ee1cfcdbe85aaa3ab2acb7186c25c763868dd7b88c4201"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_38.dds",
+      "size": 259328,
+      "sha256": "81a4aeb69b52284238405784f911de20b3cd961c8071417afe0ae14d7ef3eeaa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_39.dds",
+      "size": 259328,
+      "sha256": "55e653ccaad01866b028d79483bd4b6ead496798cae21c35d64e40bdaab8d6d3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_4.dds",
+      "size": 259328,
+      "sha256": "bf673afec27db45561eb0e50a4557031b8c9df932bfd7504433e234d28985003"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_40.dds",
+      "size": 259328,
+      "sha256": "f731f1f37d48b66d183a52b899aa28ab24b56994a38e878150e3d201581aa7ea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_41.dds",
+      "size": 259328,
+      "sha256": "01480b20e86b4459a5bfa77e0357023247fe44bab5c9c13845322c7f236fefc8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_42.dds",
+      "size": 259328,
+      "sha256": "bdfadf46823443c686916479a1ad09aa64f26f24ceab549a950a225995e78845"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_43.dds",
+      "size": 259328,
+      "sha256": "23fa7f51d5a054c36f4bdbfb4dd93437bb9a274dea3baf7afcc994a0ccf13108"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_44.dds",
+      "size": 259328,
+      "sha256": "ea5cd7ae81bcb10dffa7070c5d1f10af96287251a2f131ce3bb2c535bc1870a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_45.dds",
+      "size": 259328,
+      "sha256": "e3ebfb893172749712a802a66129ace12c1acc562028aa69ecbe2bf575df88c7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_46.dds",
+      "size": 259328,
+      "sha256": "6bf6c7ef1cca6884dbb10ccd88e32d351ba56f01953e88a0c5f8518a38445455"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_47.dds",
+      "size": 259328,
+      "sha256": "3683376711fb346b506426da7af197f4b09927512ad38291876ebdc00f06cfea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_48.dds",
+      "size": 259328,
+      "sha256": "d011184d610427508cd31eb869b2e897e60483b36e32d31bb8711e33e4a61ab9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_49.dds",
+      "size": 259328,
+      "sha256": "09ed0d24b71154e9ea35cf131392feebf97919e5b2be85777139c1282c8dca71"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_5.dds",
+      "size": 259328,
+      "sha256": "3918cf77c346bbebd91255323abfaeba94f34963f345b927d9668b8e0f0fc907"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_50.dds",
+      "size": 259328,
+      "sha256": "f197251c974477d71d08bcd88c8e8ac9780b318b95b911441a80711cc48a8073"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_51.dds",
+      "size": 259328,
+      "sha256": "3106be04ded17f96278c1b106a22a5d0d0571e66a5aa7ecac6444ffe1756ee13"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_52.dds",
+      "size": 259328,
+      "sha256": "e60a76adbedf8e946b5fc279ca72cf73cba5f8b7486b1b2520dd153f1e12bff8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_53.dds",
+      "size": 259328,
+      "sha256": "ff8b794eaf74383e5102cba046884c7d64e021a9ee13a30ccbf12c7fc51b4ac4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_54.dds",
+      "size": 259328,
+      "sha256": "ea5db56db54d72efe6fb2040f3db8217be08c47e44dad42b08f81dbe01f4fe48"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_55.dds",
+      "size": 259328,
+      "sha256": "84c01b92dd24be3262f9f59c72550dfaa414b3fc6b9ff9bbf3a6d4afa4c203ec"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_56.dds",
+      "size": 259328,
+      "sha256": "a5d67504de1622e82e68643eff219c11d8b955c0adaf41ad80d33f7291b65585"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_57.dds",
+      "size": 259328,
+      "sha256": "7cb9ffd3d331f9be3a50fa13f3545ae70c8a69bf0baaa1a901651ecc78c2ba28"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_58.dds",
+      "size": 259328,
+      "sha256": "0313a68403eb0969dddb70eea54c8296a37435bdba3887a611ab11824308b70c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_59.dds",
+      "size": 259328,
+      "sha256": "66cf54ead276a6f0006ad82879e417128c1c52ef9d8610ebe4855278e39b36ec"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_6.dds",
+      "size": 259328,
+      "sha256": "3f8266ce7952f9676e03ce7b9ff4c6294cfdcde08eef08cc80270ea95fe6aff8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_60.dds",
+      "size": 259328,
+      "sha256": "1ad4ffcb41418f4d4f5f4a84183d69b957b72e0c040794380791860eff66e034"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_61.dds",
+      "size": 259328,
+      "sha256": "f6a45f1a64d5e1d0b34fd576d2e122291ce12a50762d54aa65143251ad55d7af"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_62.dds",
+      "size": 259328,
+      "sha256": "1dddd5fcf34f99a20e5c6c1f5cdb11f82f30d7df4b13b3a66839155327d5524f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_63.dds",
+      "size": 259328,
+      "sha256": "db5497fe936da90287126fd830d1a1cd322078a4350e600e4345840440525473"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_64.dds",
+      "size": 259328,
+      "sha256": "5d4705d3e7faff92dfcdc672fdb337933dc4774df37516a83063cb90bb90aa5c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_65.dds",
+      "size": 259328,
+      "sha256": "691eb20df9003bde6535e1818fa0b0876b41b61ee785edf97c28183cf8bc299d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_66.dds",
+      "size": 259328,
+      "sha256": "0c3eb1da388a7acdb71c9ca2cadd234f2be08dc3ef55f774c50fb822f2332675"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_67.dds",
+      "size": 259328,
+      "sha256": "6415c82f3c954d0de8fb3f09e351e4cf5fa6b73be9994f128b8abb4354639a85"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_68.dds",
+      "size": 259328,
+      "sha256": "dd67450f547810c2c4f2e0b4b4ad425f86cfe3f647c40c5c990f6d16318f79dd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_69.dds",
+      "size": 259328,
+      "sha256": "c9f77c856f8a1ce897fbc27046bbf9a0c4cc0036d689283da0af1034a5fd58e4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_7.dds",
+      "size": 259328,
+      "sha256": "d91d5ccab4f9cb6fbdb83ff9a7ea626d17df3fb1fc83b7cff65ee6ff098df03a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_70.dds",
+      "size": 259328,
+      "sha256": "a4fb22a1c827385286afc039ceee06ce53ad8090d944fe949df75635f964182c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_71.dds",
+      "size": 259328,
+      "sha256": "0ce092f72a70b8b7676379b51d2d79c52bb024061c0dd9f3cf9065d36ab9351e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_72.dds",
+      "size": 259328,
+      "sha256": "310293f99e8588694bb778bc98977ae0a0eb54a641d76e03400c6b153d15765b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_73.dds",
+      "size": 259328,
+      "sha256": "1f129c3726914f04a93f825f0c12ffadc6111199a8cdd844c978398885407511"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_74.dds",
+      "size": 259328,
+      "sha256": "f1025cc122e10e54b447ecb200e17fe623fd7b4273eb110040800460bfc8c7d2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_75.dds",
+      "size": 259328,
+      "sha256": "b58d2de4bd95dcfb564736046d55301c52ae96defa3d729d67a3ab3cd85be233"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_76.dds",
+      "size": 259328,
+      "sha256": "42825bfac149dea8dedb16da557b698678163b693a3244f20047259b40248585"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_77.dds",
+      "size": 259328,
+      "sha256": "551e08d2edcf5b290650f8a16b4b95480f6bb49e1fd857f2f2cc258a3a4beb43"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_78.dds",
+      "size": 259328,
+      "sha256": "f32dc3cd900b7c1b39dc395e0df32a7547866261d5f47cdc8ca41af0336a49cd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_79.dds",
+      "size": 259328,
+      "sha256": "0c41280eaf7eb73f6d838324e3f5b2ece099c2261b1bcaf8e33b03a0589b1dc4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_8.dds",
+      "size": 259328,
+      "sha256": "21b0edfe266a5986917bcedd33a87c151f76cf7b275de4e41dd791526b12ec3d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_AWARENESS_9.dds",
+      "size": 259328,
+      "sha256": "5c9a5713e97a938ac71d7033a2b73511292be2d21ec13dacdb4bb69820268817"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_0.dds",
+      "size": 259328,
+      "sha256": "1918c481b9f20819e075436d5645f077e2f3516ae9f4741609ce1d506c59c056"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_1.dds",
+      "size": 259328,
+      "sha256": "f2579dc6549d1c19d7bd4c93066c06318e5f20dafc380892738df5a25e53efe5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_10.dds",
+      "size": 259328,
+      "sha256": "5c3fb0fc25a643f13e5336e86c83fa89e56c81e9201400320eb105a644ba9f97"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_11.dds",
+      "size": 259328,
+      "sha256": "5e9b5200ae308866f4792bd2b807b13ae4c41c3054d405eaf58f3f10721f7ecb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_12.dds",
+      "size": 259328,
+      "sha256": "0dc6d0692692808926d9f5fb246d6978ede424fdcc270bd4feda18fb28a4e404"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_13.dds",
+      "size": 259328,
+      "sha256": "152aa798fb68996f95d8c5a2855d680afd0eaf94880cd1f79c80d89a71ba858e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_14.dds",
+      "size": 259328,
+      "sha256": "2ef82995d1da4aa33e0248f89637444efd46ee44a428808158538e2ad1ef5b09"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_15.dds",
+      "size": 259328,
+      "sha256": "29ca3cba5edd4a3917aefec3106bbf439b51d23c488f2c65c70e92793e9380ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_16.dds",
+      "size": 259328,
+      "sha256": "8c65e781d886a3229445a37679a5e9a18a8109917e4ca2685d030611115825af"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_17.dds",
+      "size": 259328,
+      "sha256": "16768030f71570236c8f940e68e38256c5bfde9ac7dd6a643154e5424c3ae925"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_18.dds",
+      "size": 259328,
+      "sha256": "70b621a77c8356503fb0b9e73670a0e4a99e6970dfbe239395795933cea33cc3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_19.dds",
+      "size": 259328,
+      "sha256": "e7b72e9cc9923a44bd336dbb218dbbefc50924048c2fcb51a420d5f890acbf24"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_2.dds",
+      "size": 259328,
+      "sha256": "23a67748906518f5f8907461301db198355f9ce5d4ffd5007e1e94bce87aa8b6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_20.dds",
+      "size": 259328,
+      "sha256": "1a91fa2c088ed4cfe2aff228c5406cbc71423ca779ffede38685023477f33261"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_21.dds",
+      "size": 259328,
+      "sha256": "dece89f063d15532e5d5780cafbf68f9b7eeb53b55cd2d3dd1e975ba6e138375"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_22.dds",
+      "size": 259328,
+      "sha256": "f1d1663101495dc0cde44cf108d27631a86e5a3f7c7233aff3350c8bdceefff5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_23.dds",
+      "size": 259328,
+      "sha256": "304d727b12fb905df9c5c78e6889fe680ff3324d2840bd41d7039455083df3a1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_24.dds",
+      "size": 259328,
+      "sha256": "00a4145b79f2ae433798e8c1a4e0e2efa76f5cc8803b033810ab08c3d63218f0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_25.dds",
+      "size": 259328,
+      "sha256": "43f00f74c89d80ec028012256e7f979490f97df84b00315af7ae7d4678446df4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_26.dds",
+      "size": 259328,
+      "sha256": "89e39eac1c084a66c0ba923e3f80c5e4da7aeba77d06a828e58fff637b8355d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_27.dds",
+      "size": 259328,
+      "sha256": "26a8b99555e24a5a2303f44da8d62056cfd5c3035f5941d595ba5ca96d9f3220"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_28.dds",
+      "size": 259328,
+      "sha256": "ace32a4067ccce20950c296726646aaf1a37565220fa6a99299ce19594c04ac8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_29.dds",
+      "size": 259328,
+      "sha256": "85ee723bbff6f4123b52c86a5448aee012e9772125dc5d38507416cbd68996e3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_3.dds",
+      "size": 259328,
+      "sha256": "37cb7c9a344f888e5adbefe5f415b821e84174248b53b482ff878d5d5b975f22"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_30.dds",
+      "size": 259328,
+      "sha256": "fddcb4f88659e9eceb718907d3ab99c8c6050c6400c3d0cfb085d4a5f1d2fc2f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_31.dds",
+      "size": 259328,
+      "sha256": "21d15157684f3caaecab0b10a0c009883d8537ea25831ba2b6cb74631d69a5d4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_32.dds",
+      "size": 259328,
+      "sha256": "2a90761b0951b63664b73a1e0e3d68154fc54dc22e3cc92877d2d8ad8e207d7a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_33.dds",
+      "size": 259328,
+      "sha256": "4ab6d267a1fa95a9373b0ce19051f5a5f2b2d187daf4df4c8de73e254c1d62a3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_34.dds",
+      "size": 259328,
+      "sha256": "24196be9fb191d589f25500febb40c63e7fae7f91e90210a4ac4ad7e6f46cad5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_35.dds",
+      "size": 259328,
+      "sha256": "9cc15b41da8399a7a49181dcc5a7dce2698375169c8bc88a324aa8cd71dcdb21"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_36.dds",
+      "size": 259328,
+      "sha256": "558e6da4f70d51a1458f8ed0203f205943b9a36041d1d8a3ed2171df54b82904"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_37.dds",
+      "size": 259328,
+      "sha256": "2aa859b6786fc3d8d06d697fb4ddb50a7d33dda8523b92c33c5f688375084f2d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_38.dds",
+      "size": 259328,
+      "sha256": "d7933c03999b90fbd2d37b505f8fe4b46d778ed4fd990aa45ab48c57acd2f30d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_39.dds",
+      "size": 259328,
+      "sha256": "0d78792b527496f60415e86423fc4cb35a49d34d3ca97aa4c5872ea59812e472"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_4.dds",
+      "size": 259328,
+      "sha256": "9c65817ea560fe909a4a85557c491e2cd86812f9ff06d0982cafa78ea193bfa0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_40.dds",
+      "size": 259328,
+      "sha256": "0615f3e63a0e94c5cbb4dc8760f47b5428d7692cb03444989355dce8fe83b236"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_41.dds",
+      "size": 259328,
+      "sha256": "11fd52d0e767b71e28627fac0d3c54bc61490e10856c007633d6604232c9b584"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_42.dds",
+      "size": 259328,
+      "sha256": "67f4b76574fbedc9766687ec34e6b7910560d35a8ee0a4b1ddfb457c7f78574a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_43.dds",
+      "size": 259328,
+      "sha256": "73d644843fefdaac581c1354a3a0bff7736b6c326f4be098b454fcb1a3006972"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_44.dds",
+      "size": 259328,
+      "sha256": "50e3a75fdf6a98897015e0a12dcc5f37028ba00837c96b09d3554f234f887755"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_45.dds",
+      "size": 259328,
+      "sha256": "dc246cc55b65c72efb9cc1605d632439bdbacc026ba8e1a6916c1f56a8770426"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_46.dds",
+      "size": 259328,
+      "sha256": "559d211c969f539564dc6387c5dba5e2a61d1c8a841db9ad93df9523602ac621"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_47.dds",
+      "size": 259328,
+      "sha256": "71fab76f8fa28542c8c9197ee0a4ce48c75acdd818f2320b7ac14a3db3b29aed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_48.dds",
+      "size": 259328,
+      "sha256": "21baf13bbeeec8c0a1348ce000c0426d4b96e702ef973fec3dbbae2700d8edcb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_49.dds",
+      "size": 259328,
+      "sha256": "4cb77149cfe8aeceb207b7a58558e552ddcfe656c12293be914f0f4bcc0f8ace"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_5.dds",
+      "size": 259328,
+      "sha256": "d42c9c14a347d5d7383d5be19dd6251ab49247debe22d6b880853b6c5df737bb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_50.dds",
+      "size": 259328,
+      "sha256": "a172af0b651138c0a3027839787b3ff6c69f2e6b17507cc2dd5e0285bf5f1981"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_51.dds",
+      "size": 259328,
+      "sha256": "cf9a6d196b7c33679c4e5b84c2477bf84d178d2e21941f49531e03290667c59b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_52.dds",
+      "size": 259328,
+      "sha256": "dd242eb9d9c5dd3c3011cf0b6bc8a3ad8117c6125a798653c7ab608644129426"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_53.dds",
+      "size": 259328,
+      "sha256": "623e8f8a15b02345a9b0d371d7056e8c32b28a5b3e87a1036678e455abbf04ab"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_54.dds",
+      "size": 259328,
+      "sha256": "65b2508ba100a9879b0936affda0dc13b0673c6457c2f9e7242c5c7ba875be6d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_55.dds",
+      "size": 259328,
+      "sha256": "153f4e55cf2ac49ae8e8ea383b4d4347842c42a00fffdcb49ff7551cb1a36d31"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_56.dds",
+      "size": 259328,
+      "sha256": "b1c5b30722896911d18d47cca55a2fa4a796303aa6121c58af2160cca77e5023"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_57.dds",
+      "size": 259328,
+      "sha256": "49ebbe28eceaa08a0c84da538db35419ef1735cd6151db57144c3a076dae2538"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_58.dds",
+      "size": 259328,
+      "sha256": "e988de919a6e6de20b6a986fc75c0343a74f92e2d1d073676d8d88ff0727de3e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_59.dds",
+      "size": 259328,
+      "sha256": "b8594dfd7846e8eb8e88d6800e31b799b28d7d696601ea8f84f0ad3cc1ada7b5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_6.dds",
+      "size": 259328,
+      "sha256": "9c688ff0a4f1edf8ecf0d811645145f71b7714b408d8f236c556c1dceb8c3209"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_60.dds",
+      "size": 259328,
+      "sha256": "37ac7fc27dac6222366828eb77fdbf5b989ca46afd4d017bd38a17b7af8a5dcf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_61.dds",
+      "size": 259328,
+      "sha256": "472abd1578dd9d478320e44aec0e4d7fd5b2466361f73321115c32d9f3950870"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_62.dds",
+      "size": 259328,
+      "sha256": "00f46a089faf2abd1d7de20042246a742e4d51982d187f5d14fa603a04b06055"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_63.dds",
+      "size": 259328,
+      "sha256": "4efb09e3db4e78497798eda9545545deb8fa46d6527cdb46050b2affdcd0e36c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_64.dds",
+      "size": 259328,
+      "sha256": "c498503f8f613bf53caa6dce2f0538194a95e849572454971a573d547b86797c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_65.dds",
+      "size": 259328,
+      "sha256": "e445ed3adf936d7be695c8bdc4fd861ac94554d9506269750ca51ba56c346714"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_66.dds",
+      "size": 259328,
+      "sha256": "b4e96397f883fe6c2b480da1923ae73b6e42528321b1bceba2c6b4f7a3ea1f63"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_67.dds",
+      "size": 259328,
+      "sha256": "cf104b16640a2e26bd44f383004bf144f7a44dbae97288259d90ed181ca814c8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_68.dds",
+      "size": 259328,
+      "sha256": "64dc1cfedfd89fab20d5ff32bf9bb1eefa6afe254418a227c382fb1a139fce46"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_69.dds",
+      "size": 259328,
+      "sha256": "3843e55c6aa6d4fafda2d0c15e0af4c13c1e6291ade878ed0ff8fc0154d3fd94"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_7.dds",
+      "size": 259328,
+      "sha256": "48f42bbaa9b79a89bc78dd47d5905cea014d0a0905f3a21cf45468c4c4b303b9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_70.dds",
+      "size": 259328,
+      "sha256": "8f10592c8b6c4ae8f8b46e8e3356302a77e48ff4943e282dc044e7d22cbadf75"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_71.dds",
+      "size": 259328,
+      "sha256": "30929153bfe7f9c3d36d41610058bbb6c8104d5cbed3d42f4ededafd8876e3a1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_72.dds",
+      "size": 259328,
+      "sha256": "eea06a078fdc42ef1c20b9afa6017c48beda37cb7469c3ac3e069e546ec26f67"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_73.dds",
+      "size": 259328,
+      "sha256": "5f29243552c5d10d780537a516963d389c6561337682341b1a34a279c888a046"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_74.dds",
+      "size": 259328,
+      "sha256": "15455c599e0cb130edf58ee96bf7e5ad1ae3a8ec859de2098836ecc3ca400659"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_75.dds",
+      "size": 259328,
+      "sha256": "5805e6984933b43f177713fc1f3b4827d36ab073e9982cbd3e7fc6c305184e3a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_76.dds",
+      "size": 259328,
+      "sha256": "6080486af86af51cfb780335b28c4149e12f264e2fe7c895c2af2e8fd047de05"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_77.dds",
+      "size": 259328,
+      "sha256": "314782c5e138fb5ce4ae850cb7528e565232c6891162d30cf7809b3282196ba9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_78.dds",
+      "size": 259328,
+      "sha256": "25c453316ebc9adad9baf920208e4114aaeadda7768229d2538c5a643de7238e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_79.dds",
+      "size": 259328,
+      "sha256": "8dc23e2d8d460007d564e24bb5c633461c44af1045b064962c62ad988749be18"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_8.dds",
+      "size": 259328,
+      "sha256": "7e17a7bbe0acc97b58d21ec2a55f1fac99ae0af34b6629062901a4b9ad52bedc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_CURSE_9.dds",
+      "size": 259328,
+      "sha256": "b2e273cfa9aa674f86c738de7704c24b8057bc60f8ab733ca5635c4343ecb357"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_0.dds",
+      "size": 259328,
+      "sha256": "52bf7f250e3934469019ff3b1390ad12d7ad172461dfe725239c40530930ce98"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_1.dds",
+      "size": 259328,
+      "sha256": "79e0578cee15fd128a75e81c655c15b86d3d0cc84ec33df1bd4ec8f877b834dd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_10.dds",
+      "size": 259328,
+      "sha256": "b2553a4ca9e33a45cc3ab3bb75ed6d367532ce5090291e08287240d6c85d1993"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_11.dds",
+      "size": 259328,
+      "sha256": "5252e9a718f553746639707c017d7c5d373db540a043a8632b2d6252e9d3f49a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_12.dds",
+      "size": 259328,
+      "sha256": "65ef68dffd6542142fab19c373527d355777ffa5f6c08023666a671210112ba6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_13.dds",
+      "size": 259328,
+      "sha256": "5a58f095090c5e1ab83d93f408aa0fb54a537b24a0a97e53347e750682fc0a71"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_14.dds",
+      "size": 259328,
+      "sha256": "0338b7302344b9bcc1d53ef66cabafd73d0aa30c3069514aabe23074a12c94b2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_15.dds",
+      "size": 259328,
+      "sha256": "8aa1161c157e26283babc5c62aab4183877e4b783fd23e3deb42cae7240ebc38"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_16.dds",
+      "size": 259328,
+      "sha256": "385ee3d9177c99c2dfdff9d18c496a764ec656f9596b284496211a0f00dc4f6e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_17.dds",
+      "size": 259328,
+      "sha256": "8a627b3f72accaf68ecb17849e97cd39cd42141855ae9eaa1bb6f357f1693075"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_18.dds",
+      "size": 259328,
+      "sha256": "51e4186724a0f5ca2fd413a794987c2003f5db164c0c460810e4988349c3286c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_19.dds",
+      "size": 259328,
+      "sha256": "21c5a15d8b1226b1e850fc80b8950cae9f2a63cfc79bbc363b21b302afc94a97"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_2.dds",
+      "size": 259328,
+      "sha256": "25339b764027cc1d4a5fa8c871fef2c6c47c67814ddba18426671121b9b9c345"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_20.dds",
+      "size": 259328,
+      "sha256": "f0e8e39069f7be52a493ee7186ffe4e47c8a62a19ba082f06511387e94582580"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_21.dds",
+      "size": 259328,
+      "sha256": "a6c5295411db4ffde036434e65dd761114b06da28bdbb701a5e689aa8b0ebac7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_22.dds",
+      "size": 259328,
+      "sha256": "797d257899d9052959304ea02905c7cea4813743ce9395e31835480fd2885d4e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_23.dds",
+      "size": 259328,
+      "sha256": "1ead608d1345dc3eda1340c13a2e659fab8424040c66453308336790ad3e958f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_24.dds",
+      "size": 259328,
+      "sha256": "c76cec06fd524e7152b47ee97b10285ac496558d18bb27ae7514a0333d23cca8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_25.dds",
+      "size": 259328,
+      "sha256": "6b1a2e2974af73a33791c9ebe4dba0ff8e2ab993ea9c09166daaae939d0a3632"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_26.dds",
+      "size": 259328,
+      "sha256": "e2184f6fda874a3aa128401e2ad8f288f70f0e60b8f5697ef9175c78d2fb5bc8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_27.dds",
+      "size": 259328,
+      "sha256": "84af82efb068bd24133b62d6caa9c598da609a12bb3f6f3e77fdbee47f585d05"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_28.dds",
+      "size": 259328,
+      "sha256": "6d4f78b54e80f01aded034e9ec4f4212d2e5c8d022f6b083600d88996dee3ac7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_29.dds",
+      "size": 259328,
+      "sha256": "6fb9afdde2738ea590455d9a21ba6485f8e98604043c7e825c4b614471d6ac70"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_3.dds",
+      "size": 259328,
+      "sha256": "43bc6244ef5c559f6e8c1124dfde081c9c2ce22733c5c0a6e5a7c6632ff34b56"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_30.dds",
+      "size": 259328,
+      "sha256": "655c3b9740065e3a6246b3f52e00122f77c6ae42274e08ac3348474d8c13c70b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_31.dds",
+      "size": 259328,
+      "sha256": "1bf0b32889dacbe3f984bbce83e0fadc255bec7255ef8b6692b1a16768abee23"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_32.dds",
+      "size": 259328,
+      "sha256": "62bb247b0bde5f0c22cbc10043561fa662d5b507f0bea7603aea46a6b1c55774"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_33.dds",
+      "size": 259328,
+      "sha256": "139d80b751e222598a9daef86c7966d99d8b6dfb7221eb214bc6405d1916d748"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_34.dds",
+      "size": 259328,
+      "sha256": "88e5b609fcc8238a211c8845a5fd50c4965d8549e79c48224c69ff254c671789"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_35.dds",
+      "size": 259328,
+      "sha256": "78a341d146347a4415763be060f0d8c03d67a94d43350021b7b11e054d516eff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_36.dds",
+      "size": 259328,
+      "sha256": "5e9cfb8e44f1d3de55a4007b691a48dce694998a6dd8ae9231434760a402c19b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_37.dds",
+      "size": 259328,
+      "sha256": "a4fe64d45cb8d914a8413da07d487f6f490eca0f156f90e3bc1ef2d988c5a389"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_38.dds",
+      "size": 259328,
+      "sha256": "df27d51376ab911de6fe50fd503dde98371a8a32b2d178402e1d25edfddf61e8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_39.dds",
+      "size": 259328,
+      "sha256": "ed6feeab02e0c877fe42cc11cf5b4e2ac5d100e6362dc0107440ada9bd514484"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_4.dds",
+      "size": 259328,
+      "sha256": "81e3147f6384c83c82b86b9fd3936e0f10f9676d29b974c1cfff5d1514a33e41"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_40.dds",
+      "size": 259328,
+      "sha256": "90c6d24fcc5adfac8f2000a7519a40672c32bd21ea684ebb7dda1f75c28e8327"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_41.dds",
+      "size": 259328,
+      "sha256": "1ea6eaec280e9b6c52613b539fe7c7dc319d7873cbee4fb3ec09f3ece0283b27"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_42.dds",
+      "size": 259328,
+      "sha256": "399932934e70746d3f258c6142ead3796b9646634b4b9a356cfb8880429f6384"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_43.dds",
+      "size": 259328,
+      "sha256": "45ba9c51e94a19fb98e9dbfd5608876dd8430914c8ec8236f0549d86028a229d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_44.dds",
+      "size": 259328,
+      "sha256": "bce1a3c624656cd11a843a2d1cbaeabf07dbcc3e0d6cabfaf9f982d4c1c51ae6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_45.dds",
+      "size": 259328,
+      "sha256": "0db60c902559264c32d2ec6bb7d9e61e6158874903c49cf0474c09467f60bd0c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_46.dds",
+      "size": 259328,
+      "sha256": "75aadf6eb783e82563b7eb1a4262ff2b23d9c9149e2c5f4cda6585e9156331ad"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_47.dds",
+      "size": 259328,
+      "sha256": "141c187a119f0f884c9df133e306d6695f3eb68dd5b0ea3b577db7a7607be81b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_48.dds",
+      "size": 259328,
+      "sha256": "4303c0626093f6cb10cfdf449b9312ef1aa295946f667cc0c22be698386296b2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_49.dds",
+      "size": 259328,
+      "sha256": "950720bf17c62ce8bb3ead0e868b7d5b682b65cbd574b8d6b9443332201ea58d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_5.dds",
+      "size": 259328,
+      "sha256": "a646b14c644e3157fcae5211aad5a577bcb907502c40feaa1eedada5b8271847"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_50.dds",
+      "size": 259328,
+      "sha256": "f71d0551874cdeb061f6d17e9c3770d6b5cfc7a4de2467d30b8dbe10b3b015b3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_51.dds",
+      "size": 259328,
+      "sha256": "ff92ad2f67909bcd71de085714e95d7eaf7859f121952af6f96655490a71a96a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_52.dds",
+      "size": 259328,
+      "sha256": "b5eceb279a9ccc09001560c2940d16d7b5ed0d5dd831f11ccd933a588994c78f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_53.dds",
+      "size": 259328,
+      "sha256": "aa7031448c484117bd5e5a7fc8eba3f2f3323e6f76bac2535af43ba978528609"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_54.dds",
+      "size": 259328,
+      "sha256": "6c037a0c994155d318e0cd58fbe6b58a3bbec9a0dd2c682a98d38d785d5efb3d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_55.dds",
+      "size": 259328,
+      "sha256": "f24bf8fdc55d3fc83d361775107fc5c466fa99e718a606c8e0edd73fa0504645"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_56.dds",
+      "size": 259328,
+      "sha256": "789cfb24d4e6ddedd014223c390fd94a96659da55dabda78a36d962d4df247a5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_57.dds",
+      "size": 259328,
+      "sha256": "00174e5abef1cbcc334cd06314b500e7efc95c6c0d1aad1fc4a52df8d615e94b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_58.dds",
+      "size": 259328,
+      "sha256": "ec3644ee9559bc13b58bf8a0619901c3254b6f86cc6c28511156c5925472a832"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_59.dds",
+      "size": 259328,
+      "sha256": "58de0e04cc176337ab543d27918531f93f4a6c88da3316ab9812bbd1ae56665c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_6.dds",
+      "size": 259328,
+      "sha256": "1edbf875a39cea43ffa83e1e9be579be481a1a50777c4a2ceb0cb010946d0639"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_60.dds",
+      "size": 259328,
+      "sha256": "4973bb74d5c7e73abe1ba673d4f972d4293f2b80d8bcd22e5d9b5d797867b334"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_61.dds",
+      "size": 259328,
+      "sha256": "2f449212116cfa09df0076e11a7931237e3af299a374e9662c5d3bf77a0d0c6e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_62.dds",
+      "size": 259328,
+      "sha256": "42dccc6209baba6e0bd32e1d6da776bf4cb69c377bda96c0e18f03d1712fb70f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_63.dds",
+      "size": 259328,
+      "sha256": "a5932648f3ea3088a6f8b08d329b2d2434c01846e28340e039e75498a532bf71"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_64.dds",
+      "size": 259328,
+      "sha256": "b34d18fb658f381d44fa3db5fe4e50fc8edc55ca04adc6363e5fa4a418a22370"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_65.dds",
+      "size": 259328,
+      "sha256": "7b7efe50f154cc1141d95b06ec89b1f5855a0c502ff57617820b8d1636a15c8d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_66.dds",
+      "size": 259328,
+      "sha256": "4709196b1a60ddd1e35af8a1a4119ea6b15a9b5ed53bd6a31dff7e943982afb1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_67.dds",
+      "size": 259328,
+      "sha256": "b63ab5199999ff08250582c2d7bcb4425696dd30bc8ca528822893682debf508"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_68.dds",
+      "size": 259328,
+      "sha256": "7c3fb12c555efbe8b5138c8f2a12e9b895f4ddadf8225a43a7e9e8a34a51a8a2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_69.dds",
+      "size": 259328,
+      "sha256": "86b857052eb2092f04891f49b509a7ed36329a79af9677704e96b00825eca7dd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_7.dds",
+      "size": 259328,
+      "sha256": "bb63fcb846f5a1b5903b5a8311238e3bd1a918772ba846c737d1ef26985dc856"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_70.dds",
+      "size": 259328,
+      "sha256": "e1c7a35417a99d37b83eda4256c80c1a75936d0a086cab266fac0bb3a87d5d3b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_71.dds",
+      "size": 259328,
+      "sha256": "6240362afc9762e56a5b34dd66739409db5460b0f0554c65207e5e77cc940c64"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_72.dds",
+      "size": 259328,
+      "sha256": "c0a50e646be823c92cc65649a6094980ba67870549c071cd35737c0c6ba88c5b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_73.dds",
+      "size": 259328,
+      "sha256": "2e66560c34fd85dd4c3c91b233e71ca3704bcaca68fdff1893b041bf1a1d3eda"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_74.dds",
+      "size": 259328,
+      "sha256": "a70c652e390469976e10c80f1c6b237c2404e19f43a9717ca58053b3d743f7f3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_75.dds",
+      "size": 259328,
+      "sha256": "9b16f7b4c7c3937da4505128fa842ac932cc9ab5814c73cea478d07eaaa33b79"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_76.dds",
+      "size": 259328,
+      "sha256": "635bca8e6e88610849669b2df63a3a498a3ef0ac57ead2e87cf01a4f4990640c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_77.dds",
+      "size": 259328,
+      "sha256": "36f9832c6bc3db35c426c7c630b89bb72a17e8a21389acca34647a764c57e1db"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_78.dds",
+      "size": 259328,
+      "sha256": "089ed8edd6babdf146a242260ddd63972431b1a1e6a8ad191157aa2d2c9787cc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_79.dds",
+      "size": 259328,
+      "sha256": "31d33fe49712fb257cabd2ae230f13ca98acdc542347e54b4eb4c04869994a14"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_8.dds",
+      "size": 259328,
+      "sha256": "c991da270b58097d676f17214a9b82ac3408a7058b1d2aab424bb59b759aad55"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_INTELLIGENCE_9.dds",
+      "size": 259328,
+      "sha256": "2294d397972bf0180c9dde721eaa5eb53ca587a8625baedc6c56a6d7f61b043d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_0.dds",
+      "size": 259328,
+      "sha256": "20587b3210f4cb7b2033c0d46d0cda81cd1fc1ec212aae6bcb9db20ffb8f8079"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_1.dds",
+      "size": 259328,
+      "sha256": "559566344bab4a526c4090d28ae0fc25512e20d3d1b48bfb38be994e7492f8da"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_10.dds",
+      "size": 259328,
+      "sha256": "f63043f1fdca8ebff7fe23b2b3a51d7f3320b8d88adcde1a6427b70f21ebb26d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_11.dds",
+      "size": 259328,
+      "sha256": "e5441be99e08ec0996985b9468f45c1c10730011328433f579ea6000e51ad791"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_12.dds",
+      "size": 259328,
+      "sha256": "551f1ce530dcedae8d66b85fe07d58275203534aed6290a9eff62eab2bc5453f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_13.dds",
+      "size": 259328,
+      "sha256": "77c78d9a80e9dc5d26b1ad1a470141a634b5d348685b09cdb9d9b52e314fcaae"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_14.dds",
+      "size": 259328,
+      "sha256": "6e205dfd76fa6085338448952c65a17ab67c4b3f9ea161f4c9827945dc5de61b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_15.dds",
+      "size": 259328,
+      "sha256": "21304988dc5b9a3ce490b39f2947d1e3c91aadbfac0d4b9cb7a580a58eb37213"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_16.dds",
+      "size": 259328,
+      "sha256": "e3a9327880ff04bd7ced662914d355a64d51b5083f3e937d989d8ea55468c0fa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_17.dds",
+      "size": 259328,
+      "sha256": "631cebcd630deeab88ceb12f3fc38bcfe8bf33794184c2156a33e81070ba68ea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_18.dds",
+      "size": 259328,
+      "sha256": "6bad95b24900689b41f1a21e9f1906496caeb06c649ecf25ea65d3cfc759f24d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_19.dds",
+      "size": 259328,
+      "sha256": "20db07ff247312be059346a009fbc76ba7a511c2340194ec7eea1bad5a5bc76c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_2.dds",
+      "size": 259328,
+      "sha256": "4855f80e37ac96efa9b93cc343f63fa5105d923bd2116f1ec2abc5d809126e91"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_20.dds",
+      "size": 259328,
+      "sha256": "c1cad05a72419b3394b80a704901ec7bf26dcdf32624516bf5ff8177e9142fbd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_21.dds",
+      "size": 259328,
+      "sha256": "08f0b463f224483cdd84fe66ffb1c18eb5c379dfc8d257101e40e823ece00cb4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_22.dds",
+      "size": 259328,
+      "sha256": "caceb9a4736f8e7dbad48c3c2da6d5633bb970a309ac95df34db49dbf9004bb0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_23.dds",
+      "size": 259328,
+      "sha256": "74139298a3c72ffd356ed64b05dc7ba9244229480a04d9da932976a766cb3eed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_24.dds",
+      "size": 259328,
+      "sha256": "6acd71cfb6e73fbdf0e375f0276729c223aafbf70e41619abfc4dba2f385d995"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_25.dds",
+      "size": 259328,
+      "sha256": "cd81107c9bc40e6e9d4b45f8af62ace5eb3185f2c97dc399d4f3cae56be9f632"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_26.dds",
+      "size": 259328,
+      "sha256": "fcc5c38e309c0eef746f3eca5377549ab125f045b41f82bddb4af895ebf5f30b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_27.dds",
+      "size": 259328,
+      "sha256": "a709406edfa108649131cf11e7baf54a2952bf6456bdcda8e3a19ab35ef49dc4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_28.dds",
+      "size": 259328,
+      "sha256": "c9e2c784623e5be938f892558d56dfcb8342476eb7dc956b1e73fdfbeadf8cbe"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_29.dds",
+      "size": 259328,
+      "sha256": "1b6b538a674b084c208048472bf5573ff8bec8441983e24e8227515dfefddf86"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_3.dds",
+      "size": 259328,
+      "sha256": "74ebea50138074fa011e576e121a7e4cfb275b4bf1cd6b6fcc06c1aa9887a683"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_30.dds",
+      "size": 259328,
+      "sha256": "7bf7af61e1a1067dd050d9b16eca4ffe854b5d4d06306d8afbdfb4921e17a0af"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_31.dds",
+      "size": 259328,
+      "sha256": "0dfe37bd54261ad20f43d5072785bc7746ddf4e621b203248c30d74ac9c83942"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_32.dds",
+      "size": 259328,
+      "sha256": "f4bf30735be2d66cef1653fd0699b4e3900328fcf74684e180ec0da5f9b0d50e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_33.dds",
+      "size": 259328,
+      "sha256": "83ada303b82057aa3b6c835f8ccc813731fbdfef30282cdc98bcb63d95dddf4c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_34.dds",
+      "size": 259328,
+      "sha256": "2df9b25ef2e636d3971c65007866cb759d6bedd51986dc71077b0c3f40d5f288"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_35.dds",
+      "size": 259328,
+      "sha256": "59c6b42b2caa27050d974acf07fe441d66c61b990427c6286d7549b0fd8e7575"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_36.dds",
+      "size": 259328,
+      "sha256": "0a779e8efd2d616f34b29db420a560da2fd5d2761dae358152bba6e8e0f39223"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_37.dds",
+      "size": 259328,
+      "sha256": "2f18b5734d1529aa3514b4cd8fcd7511ccd7db57e95dbe13f06c24b7480276f5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_38.dds",
+      "size": 259328,
+      "sha256": "dadc8f5b79e11101b7c76f74226af5844954d0037bced56e6f5c7ffcace0656d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_39.dds",
+      "size": 259328,
+      "sha256": "cc745628a482f03beca22e90f05d31fba17da922c80a190c2d044194f2e61139"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_4.dds",
+      "size": 259328,
+      "sha256": "18d1ca824c4369bbbe983ee27ca674596707b039179142f2fe028791ca4b1625"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_40.dds",
+      "size": 259328,
+      "sha256": "61092a3197bedda13917dd8eca8159a4905dbdc16f1cc7f4f11694a7b5b67928"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_41.dds",
+      "size": 259328,
+      "sha256": "df9ee81f6612e304ad9dc8012eaee3bff9aa9ca48ad793cebc18e9526596cbb9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_42.dds",
+      "size": 259328,
+      "sha256": "cbfeb80b1bf9cfef47b7baaaac869b5d8573edaf6f4759ff7c84ad2a4fdeeb85"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_43.dds",
+      "size": 259328,
+      "sha256": "f7c8318f25a72296bd6e9d78d785a706b9a1dd1e4ab6bf0a22ef5f9234c3ddc0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_44.dds",
+      "size": 259328,
+      "sha256": "a9859fa42878bd2a7a57e546b75e5d51506f268607e4d17a2732ebe655608e14"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_45.dds",
+      "size": 259328,
+      "sha256": "5a0fd41904ade031cfd73b67ed3494a7fb917617eb192f29925ffbe3ad70825f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_46.dds",
+      "size": 259328,
+      "sha256": "4b91e14d25ffef320238e0b77136b0f488dd7fbf405ab69b059e9ffab3c6de5a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_47.dds",
+      "size": 259328,
+      "sha256": "16cd9e22cb4ad36f1575fcb74845f72ec2f346496a39d06f1cc5ff8ce118fd46"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_48.dds",
+      "size": 259328,
+      "sha256": "9d90ae21752be4ad39ca7bff60bc40a066eaf7f8df400a71feb29513a655a4a1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_49.dds",
+      "size": 259328,
+      "sha256": "673f818753ea6ce1d10b71e9d6f5b2e26041f55d60be805be6d77a715defa88d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_5.dds",
+      "size": 259328,
+      "sha256": "b9472570bb378818a34cf4b59072f4fba34d1c069b8d183253dd2e95e1b2582e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_50.dds",
+      "size": 259328,
+      "sha256": "600f5d9966c032262b8d8527623148227e29f3f96da573920543f945cf8d7e26"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_51.dds",
+      "size": 259328,
+      "sha256": "e8d061561926cda15d4c3828c27133efb0332726f4106d5f5da777a37a19abba"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_52.dds",
+      "size": 259328,
+      "sha256": "c6ef460b5f531f396c9a9e4e6246ae2b7fd39efbee5d9018f7c9f9b12e8a152f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_53.dds",
+      "size": 259328,
+      "sha256": "9a1878e4ed7f5ff82f92710753c98a17c4145882937483ea7cb319eafd5368a8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_54.dds",
+      "size": 259328,
+      "sha256": "8dc19b83966c39a2c3a34697a89183b14baa30f30817a164d187e06769296305"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_55.dds",
+      "size": 259328,
+      "sha256": "0dcb91a0b8c713cb5257521086bd1a251f7320e2705e9a1e0d9a425d4a558cfb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_56.dds",
+      "size": 259328,
+      "sha256": "a00c05a27d09bec699779436ebcd84d68e8aeb412ee1ad6608bfe7e2cfa5a99d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_57.dds",
+      "size": 259328,
+      "sha256": "3bcc667b7b426370a7ab2d9948f58a025e35ed26fda39201a9df121852ab37e9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_58.dds",
+      "size": 259328,
+      "sha256": "94e1bece27ef0ab1010bc8d66eb70da0d8c8915f22c9c2c3ff67140b13661c58"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_59.dds",
+      "size": 259328,
+      "sha256": "733f73a8bf4fb5519c7c26394edba2d2eac1f0db09274218c207aac16c537427"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_6.dds",
+      "size": 259328,
+      "sha256": "2f1493e48d1496801e878c68092b172e3a7b3a9be4fe8ddc82958bf5f49f2c85"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_60.dds",
+      "size": 259328,
+      "sha256": "3436764b6f2125c6dac05b42948454d3503dc9384878728dc6e389879d1bc988"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_61.dds",
+      "size": 259328,
+      "sha256": "6d94736a5bbab5981624da61bb1852e87a7af50c177b729d28d3728d24d4b755"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_62.dds",
+      "size": 259328,
+      "sha256": "77d1d1dc63bcc944e4f53eec89ebc26270e214c5e12ee655d9a79d6a26399fcf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_63.dds",
+      "size": 259328,
+      "sha256": "406a06f60fe622bc6b51b95dca7e4769c918e7f95596618646364436a0e51f1d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_64.dds",
+      "size": 259328,
+      "sha256": "5d28e740f92b9143eae866da40413873493e30973c326c16216a999d22b59adf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_65.dds",
+      "size": 259328,
+      "sha256": "23e2ebb3816fc04872f280fcfc3714602e527ad90c1b5355beece25b8f1a39a9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_66.dds",
+      "size": 259328,
+      "sha256": "1aa61fc2537e8fd290583285cb682328eb21765a34183a376e0533b7054d64dc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_67.dds",
+      "size": 259328,
+      "sha256": "a960314d67cc5901ad1846e8e9ce25995845acc9b840289afb151b9025e42db5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_68.dds",
+      "size": 259328,
+      "sha256": "1ec7acb957f6b3002728baa099dbb7365b85e1f1626113800198af02f59ca6bf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_69.dds",
+      "size": 259328,
+      "sha256": "65dfa8ee3acaf08e57e66e194b0c21a74c42e3a085b7e6572bc31480e43957d5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_7.dds",
+      "size": 259328,
+      "sha256": "f135e57cce2fff7b672153658bcdd40e1a830152c68de1f10418d34dbf308de2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_70.dds",
+      "size": 259328,
+      "sha256": "c07196e54188602983c074475f938a06a0536ce988960cc4f255c333b97bfc9b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_71.dds",
+      "size": 259328,
+      "sha256": "37c5242e4b44f8741027115c7b8cb8ba1bc2ab65db745c0dd0b80c6a19f219da"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_72.dds",
+      "size": 259328,
+      "sha256": "cdb884c705ae9a8ae517ca4612f1ad78d701d58cc5f2608b00e77aaf68be417a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_73.dds",
+      "size": 259328,
+      "sha256": "adee795367165c7c692c6d0791bde6cf91b2731bc69226bab0a2878647831630"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_74.dds",
+      "size": 259328,
+      "sha256": "4f08466451a20ca9c2691c00349ec79c90c67cf8dc90e8be21d04ff41f788b06"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_75.dds",
+      "size": 259328,
+      "sha256": "525d7f0c4760ad9d1f68416e3e5111ac81927a5474c401995b5829db59afd94b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_76.dds",
+      "size": 259328,
+      "sha256": "31fdf4578db0943d8776e4d0244457871c281552e4fe0ed93bcf5d8b345a721f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_77.dds",
+      "size": 259328,
+      "sha256": "b31afbef6c4c2b96b3942941597a59675f697fd6f05b82fcb8371899a8bb7eee"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_78.dds",
+      "size": 259328,
+      "sha256": "b071fdb6a14d268a6558098a6ae3ea1292661006896c8fe3a32a1bc3c4c26323"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_79.dds",
+      "size": 259328,
+      "sha256": "6317ec87aff4d7a2e5c60af6f2a487a74ad705ab68baedf4e2b273e97050dd68"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_8.dds",
+      "size": 259328,
+      "sha256": "c86fae5ed735ca3c638d6e36e0bd225355b865807bb091a1afdcb872cfc1c9d5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Horizon_ZERO_ONE_9.dds",
+      "size": 259328,
+      "sha256": "830d566f0e7a16947567638a09eb58d14c3f426044dbcc5f4e7ab55ccf7c95ea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_ABUNDANCE.dds",
+      "size": 9689216,
+      "sha256": "8e059927dcbaa5d2047e378252e55afbbb6542b0fc92fa7e8984509bfe727d8b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_AGENTIC.dds",
+      "size": 9689216,
+      "sha256": "fcf3fc29064d3e2f32f78de6cbb5a5b05c5b6c293977cba8d7a153ebba5c4624"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_AGI.dds",
+      "size": 9689216,
+      "sha256": "5e5b466dcd905f47537e81de4593d0af90c8c809be9f0ecd9084b59ef00dc46d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_AI.dds",
+      "size": 9689216,
+      "sha256": "ee3ced065a1c198059cfe70b5fe8afe7f35001f2d91c2172e07d35a4dcc2c79c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_AUTONOMOUS.dds",
+      "size": 9689216,
+      "sha256": "56aaf058e001914e95ba022df2674ccacd26810d8d389d15f46a18e7b9eedf8f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_CHARTER.dds",
+      "size": 9689216,
+      "sha256": "ab464cd4089aeff9531c215c71545cf9459b31daaaef5532d45358805217075e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_COMPUTE_TREATY.dds",
+      "size": 9689216,
+      "sha256": "b80235d045c4d90a2a0fa9b68c79bbd3707c4e621a7a72ddb47189c79e0f77f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_CYBER_TRIFECTA.dds",
+      "size": 9689216,
+      "sha256": "5320647ee8b6803fd536c4326e31698237cef61c0a9a8d7d2c028b79b4e3e0ff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_DE_EXTINCTION.dds",
+      "size": 9689216,
+      "sha256": "f321ad981d416f42fd4877fa04d4fa1df00848fe4c925bc67da69d4c3f8e63e1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_ECOSYSTEM_RESTORATION.dds",
+      "size": 9689216,
+      "sha256": "4783939ead7a90ccbfa435d9fe5b1471569c5b0904f0fb5b3911075b4200fd28"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_FUSION_GRID.dds",
+      "size": 9689216,
+      "sha256": "7cbdd689f533be0e594285a3d18dd2883cbaeccccccd2d8a7fad85424ce79806"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_LIVE_AT_ZERO_ONE.dds",
+      "size": 9689216,
+      "sha256": "abcb438f03f2fbefbe0412c5eb4f4d86bd2b2c4d5b1e57befb77cf7e31d78352"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_LLM.dds",
+      "size": 9689216,
+      "sha256": "4547bfcca0f35973df33fe7607105ed2c2eacb26a83b118fd3e7d2c11368cc5a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_LONG_AGENTS.dds",
+      "size": 9689216,
+      "sha256": "3d0ca2067151bce9ec58040b118d73c2c0b2bbbaf4cf7b0defbd20ecf4cf650b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_LONGEVITY.dds",
+      "size": 9689216,
+      "sha256": "36ba01079f3208acd83ac69ad348099bf886d3dd42a58765950c82a905500e61"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_NAVIER.dds",
+      "size": 9689216,
+      "sha256": "7c81db662b63acd2a2f9c8ba957670ee4366a20825947558055bafde7e7282d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_NETWORK.dds",
+      "size": 9689216,
+      "sha256": "03dc37cff5972b80514f381289c39bb9ddc43d27bb820e832f1ea5735ba41de2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_P_VS_NP.dds",
+      "size": 9689216,
+      "sha256": "ce0fdeb43e3864f7e0d5fd00789261ef1cfa1f01dd4d4711d62dadab14e221eb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_PAPERCLIP.dds",
+      "size": 9689216,
+      "sha256": "13d6d58015adb6e48f620885cd444d003aeb600d257b9ee3696f23d768b17d94"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_PROTEIN_FOLDING.dds",
+      "size": 9689216,
+      "sha256": "8799afa9dc12fdb2fee640c41e8bc57bb8862c868df639958015cb2d7f33bd1a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_REASONING.dds",
+      "size": 9689216,
+      "sha256": "8714984ba4670802da0c159067f6acd0f76802b3581e741d97ef5921b29dc617"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_RIEMANN.dds",
+      "size": 9689216,
+      "sha256": "18ddebb00b272400264ea3aa2d1ef359a350d7bf8e3744a5d5f597370da63a2e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_RSA2048.dds",
+      "size": 9689216,
+      "sha256": "445900b037aac57dcf83fafb784eeab91b67b7c1c24096195e2af379f3a8d6de"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_RSI.dds",
+      "size": 9689216,
+      "sha256": "5d1e67c9576baa010a17a6fe9d77bab92b2968c40a88ec830498f66799f0da40"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_SECOND_RENAISSANCE.dds",
+      "size": 9689216,
+      "sha256": "db5d71f70c30ea074ec08a7cdefe72a1a657f1a37726a6c70231d18c28d8e6a7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_SI.dds",
+      "size": 9689216,
+      "sha256": "247300bf229c0c00776df41c4ca79cab82721f19e8ad6d389c8140c72532dc2f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_SIMULATION.dds",
+      "size": 9689216,
+      "sha256": "68121ca7d85ed98c3501d33ae3499a1dba6e365ba33a4b482afc9618382be0cc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_SOFTWARE_FACTORY.dds",
+      "size": 9689216,
+      "sha256": "796c0fd7f29595b7d98599e566b666fa1b5dc3519f19374455cb3ddfefd05e9e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_SUPERCONDUCTORS.dds",
+      "size": 9689216,
+      "sha256": "72e0b96d3874fd6aba13a8206c6cae677488afd30e43371cd03c765496a7b205"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_TERAFAB.dds",
+      "size": 9689216,
+      "sha256": "2255ddbe6264a4c29701fafa9e1d54b28bd28e549afa033457cf06cbf68bc911"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_TURING.dds",
+      "size": 9689216,
+      "sha256": "ed306fd104b81095c9196466a18b0e28f00c5d57d04c786b57b3e42d07b4bd7b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_Ink_VOIGHT_KAMPFF.dds",
+      "size": 9689216,
+      "sha256": "e145576f8739f0ae3811e32441dfc8cc6c01cffc69329b80dc553fba533f61ca"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_0_256.dds",
+      "size": 4194432,
+      "sha256": "f707e8b6b80b98da94983c99ba1e18dbf5db2b7834143651679c91af908f2253"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_0_32.dds",
+      "size": 65664,
+      "sha256": "9987f7070647da09d8cd22f40e99bad79b3a1c2ece1dfd4ed59d81e0e2646225"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_0_38.dds",
+      "size": 102528,
+      "sha256": "5116d682acd610ffe56012f2d566f688acae0c07f925ab79a3b60991c81ebe59"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_0_50.dds",
+      "size": 173184,
+      "sha256": "20658e775f500129ac623664773e773a218a3e57d7f1eebb42b5687b8151d912"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_0_80.dds",
+      "size": 409728,
+      "sha256": "e7069d2887006041b1234d182220989e0d7b27fbfd07cac0884a1abc05c3a504"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_256.dds",
+      "size": 4194432,
+      "sha256": "05a847f0d9dc00a2d0cb209041db151a7e35c7631b787ab1ee46f5307d43ebed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_32.dds",
+      "size": 65664,
+      "sha256": "9137181f7e649975d85c60dcc61dd59b15d20680c716e1759218a22104aa4573"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_38.dds",
+      "size": 102528,
+      "sha256": "df9660a0fbd509393bebe72d8944df35e62b6305be8700ec8ec277a558f57977"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_40.dds",
+      "size": 102528,
+      "sha256": "4caf806ac7fbe025249108f61bf89cc834da63bdd587a84201c2d6bbc03945f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_50.dds",
+      "size": 173184,
+      "sha256": "602b14dd9eb4042cc82d4256af8213d9cfd2714e87ea91e5cb9a9b530a7b7fa9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_10_80.dds",
+      "size": 409728,
+      "sha256": "78efe28d5d9ec84c1ae34e3b49fe05654abaebe7f77c4572fff498fe304694ea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_11_256.dds",
+      "size": 4194432,
+      "sha256": "374f4dd06b3052325e434749563720063508850246bb4ce46202360a28c26656"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_11_32.dds",
+      "size": 65664,
+      "sha256": "df81b09601a1065d4b98024a39f07d3e5f8f6590dd92f784ec1351386eb9135d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_11_38.dds",
+      "size": 102528,
+      "sha256": "b23ee4fe2ed8d1a34935ca034eaddbe49725557fc5e0091f321d5401b9f27cc0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_11_50.dds",
+      "size": 173184,
+      "sha256": "2f3e00e7fef2cb4289c2208413b27c53e2fad9e242378017a2c563d1d9c3c871"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_11_80.dds",
+      "size": 409728,
+      "sha256": "af8b32e68b5a3cc04ea5197f2dc4506102704244052d1411ed1f8c17d55e1eb0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_12_256.dds",
+      "size": 4194432,
+      "sha256": "55c2c8cd6acaf61fa61206bc968254a066da6f8365ab3f8e14e2fc5035a8cc88"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_12_32.dds",
+      "size": 65664,
+      "sha256": "d5431ce4f218d094db6c38495fb9fd351069ff9476204f49789d206ac1983d6a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_12_38.dds",
+      "size": 102528,
+      "sha256": "717d020170c15e5a4dfe8527d8d69d3a4bf3d7e12e003361282f24487c456ab6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_12_50.dds",
+      "size": 173184,
+      "sha256": "73395baccee7f326562dd615e04d5c7ef2966310f626ad048bad0062cafc4a6b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_12_80.dds",
+      "size": 409728,
+      "sha256": "3e4ec4bb63d5f6cb1672c04312a17f11fb9918cd442cd899f18e9fb7f34ed97b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_256.dds",
+      "size": 4194432,
+      "sha256": "c9164ed9a2932281a327a61c3ce16bfb8b4aa32d595db1ecbb7f4926a21d925e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_32.dds",
+      "size": 65664,
+      "sha256": "4e8f8599ab3d068cf8c33ed553d71c521f41372442ab00f0d1b22a352bf737dc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_38.dds",
+      "size": 102528,
+      "sha256": "e04fd2f8b3f01794be15b2ca7168174f8bda489c049960e4e26125504e0679da"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_40.dds",
+      "size": 102528,
+      "sha256": "d1fc13404f91022a59d504ba834b80277b4a3626fb1219b3dd5fc4b0f6e4028b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_50.dds",
+      "size": 173184,
+      "sha256": "156ac9d07e9d490bd494bd858cfc5e692040f839e3f3d9af37445c8532b97339"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_13_80.dds",
+      "size": 409728,
+      "sha256": "5d58db665a9d44711e2939087ad985f638d70cf25e4fbee8b45ca556dc9df141"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_14_256.dds",
+      "size": 4194432,
+      "sha256": "0af53e911506c898a071331de0cf48c355a43f59a6531dd820cc3446cde10d56"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_14_32.dds",
+      "size": 65664,
+      "sha256": "2589285d07e53dee6e677b6632ff293eeb2704519d3300f1cb6c747b28f539d2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_14_38.dds",
+      "size": 102528,
+      "sha256": "f5adb8fd2db92eb8e079573ed76b34faec6dedfd8cdd3b28857d2989d39743c9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_14_50.dds",
+      "size": 173184,
+      "sha256": "4015686402bde11af353184c7c8d63568a1111fc074c948e14ced35550bb1592"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_14_80.dds",
+      "size": 409728,
+      "sha256": "2b092155dd48f079b52ab3e30333339a45477b629a2bf3cf0e054196a5525f3d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_256.dds",
+      "size": 4194432,
+      "sha256": "a581db7e3d3e9bb3259d2a00883b48275cc1a9b74846bafc7ac223ee26f74361"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_32.dds",
+      "size": 65664,
+      "sha256": "2994d6aa8a7f7cf8de014dcf96350d9594f20a765480d734d37087b1d48cac53"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_38.dds",
+      "size": 102528,
+      "sha256": "6a5d5df7718000ed097dee9f8a8f361add53d147d8b877f0728d92a1e8234c89"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_40.dds",
+      "size": 102528,
+      "sha256": "767e11f44f5a59903ff078636e8bbed9449d4be1e84304a5ac849a610296f07d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_50.dds",
+      "size": 173184,
+      "sha256": "036579bbe0b3ee347d04b666e81c0259cb24ed3bb9caf5c654120a4003eca407"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_15_80.dds",
+      "size": 409728,
+      "sha256": "d43d55a137b130d4aafca8932fbf284c04d6c97f2141a685f8b7ae251ed42b05"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_256.dds",
+      "size": 4194432,
+      "sha256": "3f95f7055dfcca107881d858ed0fa97af9380a383f0920c56c4b3c9177de9482"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_32.dds",
+      "size": 65664,
+      "sha256": "0342caa3a8a643e8523526dd4ada549ae4920edd071c13d09a43093625e291c1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_38.dds",
+      "size": 102528,
+      "sha256": "b4170c87c4f69a3e2eb75793008624e6bc3e7aaa757c99b3f8df2c7cd3d56ea6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_40.dds",
+      "size": 102528,
+      "sha256": "140d82c063eb612b7e82fde38ae35d5ca80d725ef0881eef30e2a943cff81a06"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_50.dds",
+      "size": 173184,
+      "sha256": "d5f0df8a5a53d6d1b916ae80e0d231a1de6f0fdeaede52b2b488be8cdcc811c5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_16_80.dds",
+      "size": 409728,
+      "sha256": "18b4be928ad41f4d35d93ef893913bac119b2e4b658c7ce8b501cf0d534b4b05"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_256.dds",
+      "size": 4194432,
+      "sha256": "5a5e249812f661c64907e50f3cbce354e739b3b21292dc85e6ff404b26255257"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_32.dds",
+      "size": 65664,
+      "sha256": "99865e7f2f4d2d942cc73dd4936c498b98cb5846863779a5dd967ca02555bbbc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_38.dds",
+      "size": 102528,
+      "sha256": "8e15fb0359b07f5f6ceda73504eb3510b3ebf276d0e7572d68e1f5287ddfb602"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_40.dds",
+      "size": 102528,
+      "sha256": "bccd47bea4e5b7864fe1b1382f3dd659eb9698c87b014a390cdc480d2ddad4a9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_50.dds",
+      "size": 173184,
+      "sha256": "9497a99f9684438b3e0dc31de0084d34942611f13a87105b069e0b46b5da4e4b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_17_80.dds",
+      "size": 409728,
+      "sha256": "4f09059dac41be9e7bd12c63db1cebe3ad9401b0c8f0203f8036850072f2001a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_256.dds",
+      "size": 4194432,
+      "sha256": "1a8c6a784c13c0ede8bac520db7d3d71e0c8fd5ddb7158b2d2bd460f8240bf0e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_32.dds",
+      "size": 65664,
+      "sha256": "4d5d87d78caf4a46ee212b104200792ac2d308f6da35d520258dfc959a4c9d13"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_38.dds",
+      "size": 102528,
+      "sha256": "c5fc7112ca62f17590d1d60a7d6d861fdbd0615d6a3e73dcdd3c274bd288be85"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_40.dds",
+      "size": 102528,
+      "sha256": "9c3228a7057c9b265d2921e033a6a13811e256a52de8c99e3701eb07f2ebfc66"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_50.dds",
+      "size": 173184,
+      "sha256": "503791624112bdb639f31b3903a771501817cf76adaf1f94e04e294148fa2cb1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_18_80.dds",
+      "size": 409728,
+      "sha256": "c6a276633d9de25adba05b5f169a07be37405b88057ce2948faa125650865cc5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_256.dds",
+      "size": 4194432,
+      "sha256": "62912010565228e54638a12e953926094b263c10d14e91bb28e67267bc5733ad"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_32.dds",
+      "size": 65664,
+      "sha256": "4b1a915518e222e534c1ac94652d19996f1d0689e4851e40f818dad6f6295ceb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_38.dds",
+      "size": 102528,
+      "sha256": "12cf7c894fb483c8ad6fc03f5ca8ca28f6a0bc219029c84de1c8f9d97b41de25"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_40.dds",
+      "size": 102528,
+      "sha256": "00121f659d3f7a08a9576818e44a6abae21c25cbed24f1b52aafaea2f807d55d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_50.dds",
+      "size": 173184,
+      "sha256": "e42176a830ba1f822a82dce096da920577789e2223b02181897aaef68d08c4ca"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_19_80.dds",
+      "size": 409728,
+      "sha256": "beecde31a0292e9f89835be75516071c91af013bd32bb0f734a8d65e6a12e8a5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_1_256.dds",
+      "size": 4194432,
+      "sha256": "6f5609687a27f4ffeadad4c7bdfc880c2a9eb73c03831acc1d64e5a0e6e63b74"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_1_32.dds",
+      "size": 65664,
+      "sha256": "10fa24883a8dd81af091d31cca135c9c8a42c31daebae289491b7369359028e0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_1_38.dds",
+      "size": 102528,
+      "sha256": "7bce6af60efbc8a7ef61f28a59075265f4004893a142c5ef150362936dbf9ba9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_1_50.dds",
+      "size": 173184,
+      "sha256": "9c381b1cda1bd1579ac5e874bf5735367e6fb8201fb23af3ece69e4c5b611a1f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_1_80.dds",
+      "size": 409728,
+      "sha256": "f923612752faf778307f4bb6bda00347ce36779d25ca2e8ef7fe5848bd1779bd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_256.dds",
+      "size": 4194432,
+      "sha256": "14799e1e4272bde40c5a4b34c6416eeb1e0b41fe1ee4966dee25a67885eff05e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_32.dds",
+      "size": 65664,
+      "sha256": "56abd5bcb81604603d43643e07cc587bc8e33719d91bcd1da1f5634638db8697"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_38.dds",
+      "size": 102528,
+      "sha256": "40af23add9d18a36ec013a0500df2a5c0aeaae71cfa4672b18ad0eff80a417ff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_40.dds",
+      "size": 102528,
+      "sha256": "988428325b7a493c2f60a1a619428eb21d1d003e16f48764a955e96626eb5425"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_50.dds",
+      "size": 173184,
+      "sha256": "dd86d9935e1be542b7904f3864c0928fa60f870c3a2b40a3784b055350b98e43"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_20_80.dds",
+      "size": 409728,
+      "sha256": "827c0e4b99082dd08aaf5fa94dfb98aede575deded74180808428bc3805ca2ff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_256.dds",
+      "size": 4194432,
+      "sha256": "07ee44863ce3a98803b51f3ab47b2a80cdb3e3326d3af38828b2df5910c2387f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_32.dds",
+      "size": 65664,
+      "sha256": "282e5e94f776c70e0e87760ff69555782b7cacc1ad9f0549b38a4fd3520b88e1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_38.dds",
+      "size": 102528,
+      "sha256": "106e886f35e88e11b23ef825f1f9f60c2f4f7e1a281654d41706285891cf7468"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_40.dds",
+      "size": 102528,
+      "sha256": "3f1f6971d6485997ac787f9900de85a851dd7dec9d103c43ea31223fc8d4bff0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_50.dds",
+      "size": 173184,
+      "sha256": "a1c8b1e8081a1042ca5956c0edb25e1bbe22443d1c52c5cd0845429f3d3b7820"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_21_80.dds",
+      "size": 409728,
+      "sha256": "ec63e038776eea436ab7f7e40cce0305d65de607b924c64cb6f9fbca9d8893e3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_22_256.dds",
+      "size": 4194432,
+      "sha256": "ad6178c584d1fd400fb9990117a5268ef09a54cd4f4a0252e07bcf56cddfd1d7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_22_32.dds",
+      "size": 65664,
+      "sha256": "7f8faf0840b33269dbc1adbaf360c3ca760ee1efab56a865f7a0608b3efdf154"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_22_38.dds",
+      "size": 102528,
+      "sha256": "6309a7db7c624f750194bf7fb51a4e41d4039e25a740dd928328a5e0e73dd0f7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_22_50.dds",
+      "size": 173184,
+      "sha256": "966b44d4cc2e587aac75bb2373ad5645213268060e8fb75b86dd7234182b188f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_22_80.dds",
+      "size": 409728,
+      "sha256": "ebad3b6dad98c2eb8f49882ea9b6dbe94da352332790d303060b629adb4ce4f6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_23_256.dds",
+      "size": 4194432,
+      "sha256": "50423ab7fcf4f18ed4a132545ef227f4505214ea83baecfba298b5c22fdbe65a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_23_32.dds",
+      "size": 65664,
+      "sha256": "a6a4a52fa037304a7b31487599ba5bd538f2aa98bd0a00a7ea4e24b99bfd5ae9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_23_38.dds",
+      "size": 102528,
+      "sha256": "8c013cc548aacaa6916f80e0faf7d7089ef1e8dfe7e18c83644d449f00dc2547"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_23_50.dds",
+      "size": 173184,
+      "sha256": "ca865b0513efbc39ca169b05b55b4ff92135a4d42b130c46b3e678994b7de8a3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_23_80.dds",
+      "size": 409728,
+      "sha256": "498b1d2f1e548abdfbf863279b1ab277b7b451857ac197602cde14010bfe1aa2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_24_256.dds",
+      "size": 4194432,
+      "sha256": "3654d20d901f688ea9388dc2b116fadbf62b60d94cbaffcc0c65bcbebc847555"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_24_32.dds",
+      "size": 65664,
+      "sha256": "285c5405a5174b5ea40e74c526cc30d172f6425367b823db64aac8db7ef7eed6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_24_38.dds",
+      "size": 102528,
+      "sha256": "88b394fe0719474f3e94dade4c2c457dbc934f5f0bb59c525605a480df50eec6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_24_50.dds",
+      "size": 173184,
+      "sha256": "647fcb70e1ce9d53295c5e1978e070a7b3c6ac88aa82b2c0627f0448613cd9cf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_24_80.dds",
+      "size": 409728,
+      "sha256": "d5ea678c98ef32d654393e7635ae967e52fbc73a5fd2d046ed12769fa98e28f4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_25_256.dds",
+      "size": 4194432,
+      "sha256": "7430aaa89f181f23fa1284d48217b82a82733c25b14f33574fb00996c72c7bb6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_25_32.dds",
+      "size": 65664,
+      "sha256": "f6aeb6716d66812def197abb90c2f10bf34e423f31c82f53c30b1df2a63fc1ea"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_25_38.dds",
+      "size": 102528,
+      "sha256": "22b204f323c8e3b584845207b99437efad22895248b79356086fb2328cf9d7cc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_25_50.dds",
+      "size": 173184,
+      "sha256": "5fca155c4e0e354de80400d70bd2e33ce8dfa11a6d039efc86e3c1de81e61709"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_25_80.dds",
+      "size": 409728,
+      "sha256": "fbc9f9f2f218624aa93fe42a934bade2df042081f53b3c6ad0575a63ed1642bd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_256.dds",
+      "size": 4194432,
+      "sha256": "09babe57c417f3dcb8abdb3120fee85b5bc7deb12bf9c48b9510cd21bf1ee31b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_32.dds",
+      "size": 65664,
+      "sha256": "87fa5b4f4e25d85d03ae645e7004dac065b948a6ac0b9b83480ee1d32e6cbb7a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_38.dds",
+      "size": 102528,
+      "sha256": "2cbbed9ce388cba8d78afce7d2835b9553ed253936506b59c1b56263b3144e28"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_40.dds",
+      "size": 102528,
+      "sha256": "aa353edae64d26682336fb170ac2f6e325b9b18aeffb9b00c47c6260a89be223"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_50.dds",
+      "size": 173184,
+      "sha256": "e8e7c0bdaf205e8cbe6f50cb448da19082aeb5185dbd85e6cf543686ef51c4fc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_26_80.dds",
+      "size": 409728,
+      "sha256": "edc540200edc6037451955535177152e616085354f289bb463eb88bf86efbf8c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_27_256.dds",
+      "size": 4194432,
+      "sha256": "f34deaaa1f265879d7e7db631c0e0bc9cd85cb210e65f757627f03384b7fd37e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_27_32.dds",
+      "size": 65664,
+      "sha256": "40b0c08f2727d6a1011b35b1e0b7c8598a44bc72b539dfd8386e18a5f2a57807"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_27_38.dds",
+      "size": 102528,
+      "sha256": "d714eddaf148314227459beea6a9ec1efe04160039157f92986d25366d4ef10b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_27_50.dds",
+      "size": 173184,
+      "sha256": "f29cb72d2e982fc49ba6ea2b5445467d210560e1bb1452c77ea8e43e9a6abadf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_27_80.dds",
+      "size": 409728,
+      "sha256": "a0528f88305eb990cd57c7aaf33f7d3ca2f8881260ae8580421dcf9df5b40854"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_28_256.dds",
+      "size": 4194432,
+      "sha256": "d03c2c448dfce86f79ed0bb6114805f1351be18acd6d9fa41251bbb4e2bfcfc9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_28_32.dds",
+      "size": 65664,
+      "sha256": "910e9c89be257a213c4149a1e1f2df333d5918db938a2d0779513ecec2f96246"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_28_38.dds",
+      "size": 102528,
+      "sha256": "c956052d6b913f184ed0bfeb1471839794e72c50fa63e52e1fb3815cd1972dc5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_28_50.dds",
+      "size": 173184,
+      "sha256": "e270a48534a9860571a0e405002395ea2f6282cb3fbafc4de11c63d209f85e74"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_28_80.dds",
+      "size": 409728,
+      "sha256": "7be57462a0d306dcf68c46639d3b95963b709ad17e55063259bf8b9f4bcaec54"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_256.dds",
+      "size": 4194432,
+      "sha256": "c1f0d52ee2ec4d1b075fdd04bc96d0f9ed5c07fff7146ee96d47fc9b6b33e1a2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_32.dds",
+      "size": 65664,
+      "sha256": "b481428d3d25627a6d779cae38ce0af8caf4ffbee4ca5ed9474583bf8954ac14"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_38.dds",
+      "size": 102528,
+      "sha256": "40158558eb75c10332d54c9e8b4e7a020f26dd5833f0fd8548622fb0a747ab59"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_40.dds",
+      "size": 102528,
+      "sha256": "efa6b1026cd5f7a3075bf6743f0a7c9ffd468283e6d6f3a7d60fce94c1119deb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_50.dds",
+      "size": 173184,
+      "sha256": "c504107ca48d1965aad0b51f32acfe8b17fe208077cf8af8d39a3bad9ff58ae6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_29_80.dds",
+      "size": 409728,
+      "sha256": "25034766176fa7d49a759637768ca31009e6f8986eaa5a6c4ea904d758c204b3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_256.dds",
+      "size": 4194432,
+      "sha256": "3b46be67b6e766792bab9cf775f7bf6be00eedfb07daf5f42e6df13e99fffde6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_32.dds",
+      "size": 65664,
+      "sha256": "5019bc258716dda578008279401e7c3d9bba06a7208c4929c8d02102b113fe23"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_38.dds",
+      "size": 102528,
+      "sha256": "50512faac353c39a8b312baffa73670ac2977e2527c5dd1e63e8c9c7d5b9e30b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_40.dds",
+      "size": 102528,
+      "sha256": "ec1e819c756b2cf867a99a04bad2febd63907804a6bbe3e7794fe0f8be11e825"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_50.dds",
+      "size": 173184,
+      "sha256": "9ed55cf168ea6f0d491eef2f4db8b19cebc9ff37d3645d39c7dfccd17da230cf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_2_80.dds",
+      "size": 409728,
+      "sha256": "01496ac01a75118e69ca23ac117f30c972d6bec08c866862a7cda01e95119300"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_30_256.dds",
+      "size": 4194432,
+      "sha256": "1ae2fd71fd4ec9ab347a3a73fdaf1bf2b8a76995454bc264e4b5ff9963908663"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_30_32.dds",
+      "size": 65664,
+      "sha256": "722c7ef5d05326fa397a17bfec8775f13daaff6064fe9194f643314cc43b3b3e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_30_38.dds",
+      "size": 102528,
+      "sha256": "f4c9849d4d97188495066f084568efa88ff5f02735b1769f57d39a539dd4450c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_30_50.dds",
+      "size": 173184,
+      "sha256": "c6d6d0beb3ca4d59da2d6abfe0dc24575d6c424dfc07d24c2ed00895afe6091f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_30_80.dds",
+      "size": 409728,
+      "sha256": "314384db6a40a66df77f071be04d529de4722883876145f4235df5efd31c8354"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_31_256.dds",
+      "size": 4194432,
+      "sha256": "9165f12a00b5a5979d2305c3fb7469ba1135aadcd5713f6526bcf9c57ee9538c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_32_256.dds",
+      "size": 4194432,
+      "sha256": "f32014fe28ca0008e737faa1ce17c77a582b4d47df8012b01e375000ed097d67"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_32_32.dds",
+      "size": 65664,
+      "sha256": "c2a1826a9547fb3baca65a48f529f11e05b351ab0949b495b1a438757915fdd6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_32_38.dds",
+      "size": 102528,
+      "sha256": "896b820f94a86d799f79c836247e7e70abf00a3914cc9cdedfae8d19d4d09da1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_32_50.dds",
+      "size": 173184,
+      "sha256": "c710fc9d2e0f77d951961f8e31353cc3640b8a7a2b8e98fcc69842396ce770dc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_32_80.dds",
+      "size": 409728,
+      "sha256": "f450d5d966540d3d46cc6fdfe6e15f6c42fe1788ab9d97df41627a238c5d56f2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_33_256.dds",
+      "size": 4194432,
+      "sha256": "7358e8eee5fb0318caeefda99e84ac88d2c79427d1d2558bd20a231e96000771"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_33_32.dds",
+      "size": 65664,
+      "sha256": "0349a24e53b995c6ad09c2e17daea9867cac7083d71d5317386a8fd4245696d7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_33_38.dds",
+      "size": 102528,
+      "sha256": "7046d79250bccaabe7654cb31675a1290dca0617290fcf54ed031ff4bb3d01f3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_33_50.dds",
+      "size": 173184,
+      "sha256": "cbbd00d2f6a919d086d1cd479ce871287f8c479c9098f8102337d22a5aed2be0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_33_80.dds",
+      "size": 409728,
+      "sha256": "6d4677b3117ff82aee8adf9ae6588f9800d41d0fe0ba8cab35ced6713d650fcd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_34_256.dds",
+      "size": 4194432,
+      "sha256": "82f2c0a6707b9adb034dc74207f2339fd12a2a6cee9c087604765578c681a46d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_34_32.dds",
+      "size": 65664,
+      "sha256": "c9760dc94cfc1a453b611d30fde91aaac5b2a4c7f0e5dec487efcbc2e7444e0a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_34_38.dds",
+      "size": 102528,
+      "sha256": "399bb15cfc879964bab6db29958a3264cdffff99e834c873f523394cf0088d4d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_34_50.dds",
+      "size": 173184,
+      "sha256": "1460f6e264ee1b4d44c2a6efdde6b3421f9d5cc800991f5782ebf07b1957b14f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_34_80.dds",
+      "size": 409728,
+      "sha256": "f39d49c9051ad9a0f9dbd424693a7f17fbd0aa261340eb3a921430aa2ea639d0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_35_256.dds",
+      "size": 4194432,
+      "sha256": "aa460ac7df3f66e3df7f3cec2514a9b88e70271296ae76f4360a40983394e467"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_35_32.dds",
+      "size": 65664,
+      "sha256": "37aa15f5726a5ed16c98b75caa47771f1c77e40a4439a0d511dc0a91b6ada9b8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_35_38.dds",
+      "size": 102528,
+      "sha256": "0735a1e6cbabb7e5095ef74a4a7aaaaed0ba371fb1ef221c427a565dd594b994"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_35_50.dds",
+      "size": 173184,
+      "sha256": "e6e7e9c1412f9f4dd319cc498bdf8bfa423290a8937f159a5fee9981ccf18ed8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_35_80.dds",
+      "size": 409728,
+      "sha256": "9eb329abcdc9e5e5d5c9d05cbf9d571b5f98ee3ce676a058d4d40b7381bff4be"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_256.dds",
+      "size": 4194432,
+      "sha256": "704342ea6adb56d465c20eb09cd19a906f8830a0e32cbb9be70f0df25d416231"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_32.dds",
+      "size": 65664,
+      "sha256": "bc2140b0c1ef25dce1a5d9209bd8e2fc3011ab14cb119ee3b7c52dea7d8b5dfd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_38.dds",
+      "size": 102528,
+      "sha256": "29ad9f79f81ea9328dcfa6585f7f950e0d0bf138acd2736f14e86a367882f7dd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_40.dds",
+      "size": 102528,
+      "sha256": "e6201a9a7abff7e7bc68212b336cfe88069920397669c33e53f23776578d1a2f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_50.dds",
+      "size": 173184,
+      "sha256": "c20c6196d76ad9f6c797cab37abaef743bff88e2f4781b3ded59d9f7de681c41"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_36_80.dds",
+      "size": 409728,
+      "sha256": "7bf3b39961537378c0722549c623a83f368a326ea8a7eb46f708dc283f322150"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_37_256.dds",
+      "size": 4194432,
+      "sha256": "5723c0f3bf4446f0fb20f22a2fd90cf6099fd579b7174a9394535b5f340a8473"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_37_40.dds",
+      "size": 102528,
+      "sha256": "f35333fa227ab23a93ba474ffb9ec3bd359c721eb0fe11f32ea980ca3b195230"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_38_256.dds",
+      "size": 4194432,
+      "sha256": "4ebb2e3297c9182ff19e6334e8df38f4b84149057bb67e0be5b612c14b073ee6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_38_40.dds",
+      "size": 102528,
+      "sha256": "74ba35af45802258a9fe7b6f63407fe98b6295c0e5a7d0ca754a40ec32fa903a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_256.dds",
+      "size": 4194432,
+      "sha256": "ded58cdb6952adc9757129b2e1b0f634dec3cee03242457dbb508af5724a9dd8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_32.dds",
+      "size": 65664,
+      "sha256": "5bd43aeae7cff2b6631d54158795cfa1d50a519dd77ce87c8306b14c19c6df14"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_38.dds",
+      "size": 102528,
+      "sha256": "67d2f25374dbd0fdabf0e074114648c0f2880b5e5615b204e1464eb8f0f942df"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_40.dds",
+      "size": 102528,
+      "sha256": "8abe0728575d5fa0164e404a3c498f9d42b176ecc5006a9e6fd7f9db0ae4a9dd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_50.dds",
+      "size": 173184,
+      "sha256": "7f9ddc5c3d0c5fc207bea7524faed292a348e22b5f768c659a21ac156fa1d701"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_39_80.dds",
+      "size": 409728,
+      "sha256": "892310a923163e222ce6ae5f99f5cbe32f9805e05680382c2e10a3c4cec6a7fa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_256.dds",
+      "size": 4194432,
+      "sha256": "367a3a42c957f6d9efb67252d17f448cc838233adf98cc905957cc179c9b529f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_32.dds",
+      "size": 65664,
+      "sha256": "56d3b0a091a401b42e6c321c51d360f4712a5957bbb734dd342456af7867731c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_38.dds",
+      "size": 102528,
+      "sha256": "65879c6717bbd4e45318e049ff8e59ca83e049c87284c7bc72514f63475138eb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_40.dds",
+      "size": 102528,
+      "sha256": "01dd23357e04d599ed4f15c27bbe7fe993c284009627288eed6a2a7e06a0a5a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_50.dds",
+      "size": 173184,
+      "sha256": "b7c35509f6733f0537acb5d0ce39271bebd789adc78991a660c83badf8a26640"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_3_80.dds",
+      "size": 409728,
+      "sha256": "b3aec19cad70f1e09c8abf729341c5cefe991cc879acb7aed6407c12e7add904"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_40_256.dds",
+      "size": 4194432,
+      "sha256": "e2a2a51cbcc6d1c24a3a9604456e8b31807bc4faa911d2d38ac4d50f00694469"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_40_32.dds",
+      "size": 65664,
+      "sha256": "dc36e642a164366cc2dbcddc5a0b01453218de7ee6b23ebb37e43c75d255a6ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_40_38.dds",
+      "size": 102528,
+      "sha256": "2bca9d0c2c7c96e45a36be4f518a15249ebe483fdcef655ce60e18909f8f5e91"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_40_50.dds",
+      "size": 173184,
+      "sha256": "5eb95b0ea096d8b50406be2af69e2bba90236603c3277122d31ba4cecf527eb7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_40_80.dds",
+      "size": 409728,
+      "sha256": "142d38abae195f91ea6b18ee7aa6e80e8bc511581a10bcc2468a62d00de09f9a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_41_256.dds",
+      "size": 4194432,
+      "sha256": "454cb097c65f868487c32efdbe474473a32de13e442a2c76a851917d2fe4c29c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_41_32.dds",
+      "size": 65664,
+      "sha256": "de38558d39c26707cd82e4249c3424d8787d236340f2fb7ca81c781a73892c9f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_41_38.dds",
+      "size": 102528,
+      "sha256": "388e7c9ef63d14a5e36442d06fe83442dd8bce00e8ae67db212b164bbfb06711"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_41_50.dds",
+      "size": 173184,
+      "sha256": "0f748a64b97cb10e68a136a0c7e0202396a8d66e9e83952c8c11dde5784d1364"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_41_80.dds",
+      "size": 409728,
+      "sha256": "fffb4180d2b4ac4baa2367363b2b1a9e276c819bf9e1c5824ec57da5e0fea50f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_42_256.dds",
+      "size": 4194432,
+      "sha256": "a1650ff48e2034ef122575794e10c0624f7f92537cd4c7888a3aef48a243330d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_42_32.dds",
+      "size": 65664,
+      "sha256": "9c9ff78ceb1e3ca1e80d14d2244b1ff115d3d215217d2cf2a2e9c17655e1d93c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_42_38.dds",
+      "size": 102528,
+      "sha256": "e09c3f3c70eba1572cdeee544edcf283fb9a7c44a82872fd402d830273e5f4c3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_42_50.dds",
+      "size": 173184,
+      "sha256": "e0bec9c0c3ddbcb7b54ef5950ff0e9b6f938f5712d2eb64b1ad20e3fc45f5511"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_42_80.dds",
+      "size": 409728,
+      "sha256": "22c4163162d142605ed78cf77ac3f376bb8a07073257207ec38ada5f653559cb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_256.dds",
+      "size": 4194432,
+      "sha256": "ac1f02a8478104da6c9aab7c0f40fa6d08e07550922d8e0217dcf8e26b766ad2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_32.dds",
+      "size": 65664,
+      "sha256": "3549f128803c85795bde386e73ee28d2d00b87827977009b191dc79c7cc2300f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_38.dds",
+      "size": 102528,
+      "sha256": "b3f21ed5ec53095e0f7fdcfbb1207562945151347104617fafc08621862a122e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_40.dds",
+      "size": 102528,
+      "sha256": "0761af32f653385f58bf2b2984d1d9101e86c5c2332ae2f242f7540405d7734c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_50.dds",
+      "size": 173184,
+      "sha256": "f565c041fe491c023a7fcdc81ad667a3f97094c6db9fe18e132e6d84e945625f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_43_80.dds",
+      "size": 409728,
+      "sha256": "2ccc5b507bb859d104eeba6092584c47e0f7d0f1211be521607f71ad1251c29d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_44_256.dds",
+      "size": 4194432,
+      "sha256": "9d3667b3f7b9cadb8557a56ce1637b55be224f1ac1f5ac48b6ca52bd5f3e4dca"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_44_32.dds",
+      "size": 65664,
+      "sha256": "ca81de17335b42271f73d63108dd5b4f158ecbf55f51ea389f22422bfb0a249a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_44_38.dds",
+      "size": 102528,
+      "sha256": "f230bf5e9bbe9f53874d0080346fae038c9be2c5aeb3d655cd9372547bfde2d0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_44_50.dds",
+      "size": 173184,
+      "sha256": "04bccfdc617d2e4a3f8b6423d59a6d7ee7329f580048329a2910de2c8e1c81ac"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_44_80.dds",
+      "size": 409728,
+      "sha256": "c3cee9864a2ba861702f93b0b9c39b3319d75e541e52fdceea9c5bb83c865b54"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_45_256.dds",
+      "size": 4194432,
+      "sha256": "0d97c7f1c2c3cff12a6170f92e4a7a7f7315aa970f19ed34e2f0346c4ee4555e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_45_32.dds",
+      "size": 65664,
+      "sha256": "acdbe5065415f71ca84aa3aa20861a27b2f262a015a0f0f4d1b49d1c65bda604"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_45_38.dds",
+      "size": 102528,
+      "sha256": "df060509912108bbdce92a55226b587a786f441258187a241fbb4df384bb8890"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_45_50.dds",
+      "size": 173184,
+      "sha256": "5d749bddee86896d082b6b878a750848a43d6debe35e9647f0d868b02c5ba6fc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_45_80.dds",
+      "size": 409728,
+      "sha256": "b7e379d4137e72a1acc9094cc46972a918f3f2046d527d039c585e9d801e02a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_46_256.dds",
+      "size": 4194432,
+      "sha256": "89a4e42fa068a220cecdf716cddc483bcdfa715ea1e139b1ca54dc00423fb8fc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_46_32.dds",
+      "size": 65664,
+      "sha256": "ecf43ef05a1a53993d515e57e885f71ba0f82423d1ae592616f055989a50822b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_46_38.dds",
+      "size": 102528,
+      "sha256": "92f3664ce558b2ad4b3475c1c493f711120986edac1a3155f612c286c5379a75"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_46_50.dds",
+      "size": 173184,
+      "sha256": "f9cab742bb6c5d9c717e2880cc1874db5ab530ff72db65756b63f411d19fac85"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_46_80.dds",
+      "size": 409728,
+      "sha256": "a360511944e0a5ff45fd9cf775e10faac1b1f9f4b7cf2fccf8fcca45067511d3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_47_256.dds",
+      "size": 4194432,
+      "sha256": "344064a9820060fcb4bcee0be4cd67fe8723aee77ba90bc7d5185cb9e462a178"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_47_32.dds",
+      "size": 65664,
+      "sha256": "fdc07bef10dba5baee51f9f173252eb5528db0a53c922f23ce4415ba0f9a09a9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_47_38.dds",
+      "size": 102528,
+      "sha256": "e59dbfd471d80a712bb1c35af7063028889fbbc3603547e5d6dcbae74d99fb97"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_47_50.dds",
+      "size": 173184,
+      "sha256": "0acacd270257fd0c53d50029e9a63f412794d45d19fddff39b0288fcc8f3d8a1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_47_80.dds",
+      "size": 409728,
+      "sha256": "a53fb69a641146c46030e2b7c3275324d05d4a2497d737c74b0841e7cb1aabcb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_256.dds",
+      "size": 4194432,
+      "sha256": "f51e67905bddedd69da929a7d92ea5f27ea96c7fa209114e857f0cd5f136d1a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_32.dds",
+      "size": 65664,
+      "sha256": "b526352af7af528a7b6d4c714933cf0de01309546496444988b809ce94969696"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_38.dds",
+      "size": 102528,
+      "sha256": "fcd292f4ba3b18a04a687d9f6262a3fa1e0529b6cb5c5993fa655978394eb016"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_40.dds",
+      "size": 102528,
+      "sha256": "339f4ca6c65de43f62744d0619652971bae4a8babc56fea9fb2cf66fb38fedf8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_50.dds",
+      "size": 173184,
+      "sha256": "68711b2bf90cb769fd4573b2db97c32c1964934752058bfdff5f40c3e989ded5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_48_80.dds",
+      "size": 409728,
+      "sha256": "79fcbfeb89dc7d6fa335d7edbd495818aeea0013ddd325c3f088794b2aa7d56a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_49_256.dds",
+      "size": 4194432,
+      "sha256": "750c024ad2ce5edf439d2c4d4c8aee2f0a127845383aabc49437f864b894b6d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_49_32.dds",
+      "size": 65664,
+      "sha256": "43d3b3185f81cbeb92e5907f4a42ee62775f2a4d53d6f2e4d6e66521d016e6dc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_49_38.dds",
+      "size": 102528,
+      "sha256": "23fdf212b1c82bd3bf9fc6addaa8bb166c56860ed0fdcdc7321c7aaf83cbfabf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_49_50.dds",
+      "size": 173184,
+      "sha256": "9100f196030b1f341537ef7c03bf95afcdb13a37ce98cf8a8e2e4db697a1d6be"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_49_80.dds",
+      "size": 409728,
+      "sha256": "64f82adeaf05184012839672907ad16aa0907898708ec2f2706137c6eaab2daa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_256.dds",
+      "size": 4194432,
+      "sha256": "8fc361236e808935316224a9430204bcd3dd012a8bb998f4c5f80e1c31c38644"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_32.dds",
+      "size": 65664,
+      "sha256": "8554e72f9f53a68f6fd92be42128680969d865344287af03c5f88a89e1d9c520"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_38.dds",
+      "size": 102528,
+      "sha256": "410adf366136522f2e59c5c9023e969b8012ad774038c3ebbb201fbe988caa06"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_40.dds",
+      "size": 102528,
+      "sha256": "7ad182e680266b397fa1f207f5585b267a40518bb14db1720a6114bb91e9cde2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_50.dds",
+      "size": 173184,
+      "sha256": "a0878e7c73d4817070e083d3d760edec2afa2b2a43e0f7b655e011eabf6577d1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_4_80.dds",
+      "size": 409728,
+      "sha256": "f715004884c9a3be197c0cb93b7839cdc130971587f9f4e7ceadfb977a8e4dcb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_50_256.dds",
+      "size": 4194432,
+      "sha256": "00f03bad52fdb72650bf143a5a3320713ffafcf4b9688c2ad9ca8f6769059989"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_50_32.dds",
+      "size": 65664,
+      "sha256": "35a41cb6e9aa4afb26cd91f49b11769e746ee919c6def1c4cca013859f4a2fc6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_50_38.dds",
+      "size": 102528,
+      "sha256": "ee51dd686379d8502c12369d782926290c39c75c22c231f204192e55f138dfef"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_50_50.dds",
+      "size": 173184,
+      "sha256": "0673c356bdb5555fe2afa061fb08cb7f1ca91b472799bfa4791fe425638592e3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_50_80.dds",
+      "size": 409728,
+      "sha256": "156b7726a5a1a1cd1ea03f82359dc5bdcbd102cadb078a8aeef679f196c59d9c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_51_256.dds",
+      "size": 4194432,
+      "sha256": "65db5d68c9179a2924cd5b5e82cc5594c3a3e748da32f79d42372d10174980c5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_51_32.dds",
+      "size": 65664,
+      "sha256": "ef1162098890df3e5c481f90bf1a6870406e581ac373714717268d0b6030ce2c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_51_38.dds",
+      "size": 102528,
+      "sha256": "0d8020c4bf30ceaa1e7351444766511dc27f2f36357e0283842fe262b1b50fab"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_51_50.dds",
+      "size": 173184,
+      "sha256": "c4a89a22dad93ccf981ff83c147a58f0bc559287a63d3502703b11351cdcbfd7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_51_80.dds",
+      "size": 409728,
+      "sha256": "bf2229b353f83a3f5845f62b15591e9f9dd79bc3db62a24077497fb0896aa9a1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_256.dds",
+      "size": 4194432,
+      "sha256": "8b6450a278c9b98fa682aa2d6b22b6c21f1a0b068fe1279990aaab6225c7a2a9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_32.dds",
+      "size": 65664,
+      "sha256": "c8c712130afdf3938d8755964d7eaa472cfa5daa65e0bb42a24db86689120de8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_38.dds",
+      "size": 102528,
+      "sha256": "16fd82a90841d25561d1fb2155edd8b40acde5cf99943a499579d690c8c0f223"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_40.dds",
+      "size": 102528,
+      "sha256": "a409979e99f4911f34ca559872596e52f49ee2639a41c52897fe1ef3cbf4800c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_50.dds",
+      "size": 173184,
+      "sha256": "937a4f572b8262912525844cf789d82da77e2be5dd02d4a8b1ce6d6e7af1a3d6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_52_80.dds",
+      "size": 409728,
+      "sha256": "0b162caf2a46f48c73e4a44bbf34fe4e72c0b802fed4332ce445510126c46ff3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_256.dds",
+      "size": 4194432,
+      "sha256": "878967ef32dd1c6b6d312230e6bf9b892fab65f0074e5f2e0c2bc1149e66cb2f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_32.dds",
+      "size": 65664,
+      "sha256": "e12fbabf6cca5865e527527a8e8fcbd85670656c77561b6f5b21e7f632df78f1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_38.dds",
+      "size": 102528,
+      "sha256": "063ce7373039b581e21e643a408c34b40375513a4ab9e5f786039b77f389fce5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_40.dds",
+      "size": 102528,
+      "sha256": "bb4d478ed7ab9518c580b6745d32f9fcc9f2b42080a30d3b2260f01889bd779e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_50.dds",
+      "size": 173184,
+      "sha256": "27db3af94d42926d2d7b594ab12cfab045b2ae0d910c93d94d70068c6a8f3c74"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_53_80.dds",
+      "size": 409728,
+      "sha256": "70ab31700067b3c60b0450703a5095ad075e786bcde37cdfeabd96a638a26d24"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_256.dds",
+      "size": 4194432,
+      "sha256": "62d775255191026e49bdcb0a3568a3840753c32d8c09537d311304aba3695190"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_32.dds",
+      "size": 65664,
+      "sha256": "be7860cf86cea2aa07c9e9f9d3762283f259cb4bce843aa4aba89d6be9abe70e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_38.dds",
+      "size": 102528,
+      "sha256": "4147fb944de751faa7dca267151212dfd82f55ce67ff9c5029ebc5f6abfc34c5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_40.dds",
+      "size": 102528,
+      "sha256": "58f6911610fdda98172a9da085c682fb451e1f083266c41e79a8ec62c96b0c65"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_50.dds",
+      "size": 173184,
+      "sha256": "87c7fea4fee46c90e781aec4bb152eb79517bd28d0a9cc1cf1b69b0075eb7b39"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_54_80.dds",
+      "size": 409728,
+      "sha256": "b9ced6407d794ad4b8eeaa58439f62f86f33a8c80bfde36b6861956273140c4c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_256.dds",
+      "size": 4194432,
+      "sha256": "89cfb8fcad980d1ddc5176b61a91da8a9f7c55c9b3c9944ec0eefda9b4d26c1c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_32.dds",
+      "size": 65664,
+      "sha256": "7cb2dffa4f78a4aee01ca21dc2d5db3347388f45a3e7fd007a2e4492810b931b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_38.dds",
+      "size": 102528,
+      "sha256": "7a0683dfab98af32acec5dc4db2a0609daf32ff23a1d28242bb5963a373c460e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_40.dds",
+      "size": 102528,
+      "sha256": "073a8a19937e7fa6961ef1311eae38a0fd3f4f045f1302719b91144eeb68fa4e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_50.dds",
+      "size": 173184,
+      "sha256": "e3241188dc121158667beb9b1c51c01a420392c928096641c074fbe96d737a79"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_55_80.dds",
+      "size": 409728,
+      "sha256": "9adbf6ffec039613bbf30891dd10b909e618257825dab8364a803b2172c4bf9b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_256.dds",
+      "size": 4194432,
+      "sha256": "1f35e3952ea5f444fe5837fa41e9ad9fd54577d7be9330708ce869419443fca8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_32.dds",
+      "size": 65664,
+      "sha256": "594c1611e5cb0832b625ddec07536d7c093acf0f4406c97cd4d389304c6297c0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_38.dds",
+      "size": 102528,
+      "sha256": "d369c5a849b81db49ffeba21ba1f571dda302beeb98540248e5e40083485077a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_40.dds",
+      "size": 102528,
+      "sha256": "322ca930a2e5120b5d5802a5077cd425cab24a2805b3797fb3d368a391d8431d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_50.dds",
+      "size": 173184,
+      "sha256": "3b42d64d9715e5d787c9a548c893d10812a696aaace2dc3994d0564c355198ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_56_80.dds",
+      "size": 409728,
+      "sha256": "47cf1c84494416d8fb34ad5091f95758a38b9ab3468cb5dda0c53cf1f5b0d60b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_256.dds",
+      "size": 4194432,
+      "sha256": "f49fa8a0cf73fd81a6f617748d02559f4160c7aea8543b5bd17e420dcb074f7e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_32.dds",
+      "size": 65664,
+      "sha256": "90603ae620746d882a5d21e91a0d4ed93d75d293e5604b99f1146538c0941990"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_38.dds",
+      "size": 102528,
+      "sha256": "3d2060a1a693684cd16b05335febe067267da3ef72d922e4241c73a20d986913"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_40.dds",
+      "size": 102528,
+      "sha256": "49c7632b04306cb4dbf041973d4cdec30f0e4d07d55066a90ded7edf3085e19e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_50.dds",
+      "size": 173184,
+      "sha256": "db5ca9cacf7b676ddf99ece3c9c243b657db5ee71012dc2d47febe7954942c0c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_57_80.dds",
+      "size": 409728,
+      "sha256": "0f904c76a9499f38aca076c8d84e6d1a7d66079e1740e7ab0dc255cf7ae5559f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_256.dds",
+      "size": 4194432,
+      "sha256": "4f605693bcd247e971a07b5818cf8e9b7cb7792ed1fce3f0a00f4d24fd8f5654"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_32.dds",
+      "size": 65664,
+      "sha256": "110d8414b697bb9f388d91a517c4572d57ba84826bed95328f7cd68cc1359c2a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_38.dds",
+      "size": 102528,
+      "sha256": "8ceadfd5903dd1955e1064eba250ea447dbb2a3a4caf9ebe8499cb5ae0836dc2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_40.dds",
+      "size": 102528,
+      "sha256": "4bdd301e8adcc6403c0616a75bf02757613e5508150238ea4be19bf56d1580ab"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_50.dds",
+      "size": 173184,
+      "sha256": "31e9cd6763511814118a1691e056be32aec2377863d0b0217740faf645fdc617"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_58_80.dds",
+      "size": 409728,
+      "sha256": "729b1e01b2109a3617f10a15ef47ca9122871b90c73d69ceee1a2bcdfe50c65e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_256.dds",
+      "size": 4194432,
+      "sha256": "e6894943a9129d39c54e94f29e6815cd22de0240ae7e8c4d1c34acb455316018"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_32.dds",
+      "size": 65664,
+      "sha256": "69ffd321f70f3372fda7645b6f62fd7ca4b820d767cb806cce6cb60414f669ef"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_38.dds",
+      "size": 102528,
+      "sha256": "dee35cb6a101a8cc1e7a7bb84eaf12453027f6a20bd5ab408b3e5890f569a5e9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_40.dds",
+      "size": 102528,
+      "sha256": "25e8b430041cd7a3d45e51a4e03652c92731cd23d1986aa94fc0f75767c0ba56"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_50.dds",
+      "size": 173184,
+      "sha256": "44a6d15c505def5157ce7aee846ffc4462a45cb9618aff8c3aa7e94efef02b2e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_59_80.dds",
+      "size": 409728,
+      "sha256": "645ebd2b091986dc2a4dd2ffacafe62c356985f5daa75fdd40bd84380b1a1422"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_256.dds",
+      "size": 4194432,
+      "sha256": "18ed88a10c15ea34db3d9e44075e28cd3c471c50e2ce30d39135b92c883929dc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_32.dds",
+      "size": 65664,
+      "sha256": "66cb8f1870ade50f40a5ed8497b52729b59163635a29cf5d5e927dd9e272edf7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_38.dds",
+      "size": 102528,
+      "sha256": "f49234c5959eedc2d8595169783bc412919bc225d66f52931ba560398f706d6c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_40.dds",
+      "size": 102528,
+      "sha256": "a8513189869de165052af1a5dfe7094a98c336aed32fcfd32d943c22bcd78b64"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_50.dds",
+      "size": 173184,
+      "sha256": "d7b0e606a8db54e847e3f447934005c07d951994c267ea7ffeb1c1b1139830d2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_5_80.dds",
+      "size": 409728,
+      "sha256": "3ea5e961a5ac3dd210e22849b493b8f64643ca5ae13f6954ccd4b0b5820a9895"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_256.dds",
+      "size": 4194432,
+      "sha256": "7236a461c1b900aa0c6e555e9834694d1406b48d88c85cf07b713a13e13092fa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_32.dds",
+      "size": 65664,
+      "sha256": "f20e862c5f6d1c76af5a3692a8fb394e71c511122e9a9e8065762577ca4bf790"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_38.dds",
+      "size": 102528,
+      "sha256": "cfa2b6fc8bfa6d62817bc479d5871297ae9fcf11883409702d12c52e9a8f5f45"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_40.dds",
+      "size": 102528,
+      "sha256": "619f31443de3e8b62d2cbed8d958c008fd40ef1ac5a38bf1a449ec3402ffeeff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_50.dds",
+      "size": 173184,
+      "sha256": "4e49ca84e659523c4ab39846269b8322066d26f51c537b6f45d143367bf8391a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_60_80.dds",
+      "size": 409728,
+      "sha256": "e6e27662772cac33ea048bb22467e344176499285a97087245fa50523a05c3a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_61_256.dds",
+      "size": 4194432,
+      "sha256": "02abe4a13aaa583acc7998a4adf0e8c37f97b6a058ea99dc4979a7b0ea541415"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_61_32.dds",
+      "size": 65664,
+      "sha256": "6d4ea6ec372383d438d1b8802e3ac0b32173a31ed763b94b7ec38ea699391dc7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_61_38.dds",
+      "size": 102528,
+      "sha256": "f03a7d4239d212028787a11be3e62c273a1405bd102fd8045436c12a3c26c568"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_61_50.dds",
+      "size": 173184,
+      "sha256": "050fb988e48c6c739485be7ce4d45cdaad933bb91a136877c5959c4ff45f6abb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_61_80.dds",
+      "size": 409728,
+      "sha256": "719c01b24c2c95fc27bc7323fffb2ee72ea6787b598f0bdd1507db5d7a134f58"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_62_256.dds",
+      "size": 4194432,
+      "sha256": "e60f3bb6271dd7925a6f5f00a130b01dca292120fca8dd8e76eae0d1c3dd89a7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_62_32.dds",
+      "size": 65664,
+      "sha256": "dbac77289351cb438c83b6642c9bf82e1da09f22353492c5701f267a693ad36a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_62_38.dds",
+      "size": 102528,
+      "sha256": "411327872dfadaa322efea814bf1b9b916afd7a99a6fad9c1d5d894ff25b2772"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_62_50.dds",
+      "size": 173184,
+      "sha256": "9a22ade35f288d80e21c04df936e915a7fbcb4ad3d0f8a34ef5cf5a1de7fea65"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_62_80.dds",
+      "size": 409728,
+      "sha256": "f5973c968aa0d2c04479189ac018b191c520fbf6a4559adc0cbe0200deabaa22"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_63_256.dds",
+      "size": 4194432,
+      "sha256": "5ee3e2162a87761f0641f6358d09877099f5a8ef1329492674d2edc372d9d6b1"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_63_32.dds",
+      "size": 65664,
+      "sha256": "2ee4c3038f0985154e025485eafab27ff79c7a42d7fe400a7e037a1910ae9301"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_63_38.dds",
+      "size": 102528,
+      "sha256": "05d24edba8f5d6a3725f132c826bd1dc1e5583ff206b379a2db1dcb13e5419bf"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_63_50.dds",
+      "size": 173184,
+      "sha256": "1ac0c699f66ddd3ec6e231f18f20b0941e0ad857d2856b7d3c4da68de842a527"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_63_80.dds",
+      "size": 409728,
+      "sha256": "c45c41c8627646fe6cf224777aa85f522895734d6ea654211bce29412a71b26f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_64_256.dds",
+      "size": 4194432,
+      "sha256": "0c6d2fd3e95fb215f9dfb3ce578a20f3545a8c6f1738e76d4facef08fcb903d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_64_32.dds",
+      "size": 65664,
+      "sha256": "2e67de55fe8554ada3c8b71414b134fb6a1c9ed61175118d5e55a948f52179a8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_64_38.dds",
+      "size": 102528,
+      "sha256": "a57bdd7f7835337b26e9ddab3cc3dc3b5d4544db70e77a2238841fb7ea138d8f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_64_50.dds",
+      "size": 173184,
+      "sha256": "b7a05810671b88c73177166e9985170981d1a08a08825d14a30307c44f0d3968"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_64_80.dds",
+      "size": 409728,
+      "sha256": "29298545c33f4c98f541503b665bbf75eae92c6af8cf12339a8467b4d2dd6052"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_65_256.dds",
+      "size": 4194432,
+      "sha256": "4f3d19308199dce1a317256399875a8bf6328e09aab0bc4ebf0dc28b0dad29ce"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_65_32.dds",
+      "size": 65664,
+      "sha256": "c589f2d39ee22bbc2708266566fcfc8804fc9f60c9cbbc583e2490eefcd5cb65"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_65_38.dds",
+      "size": 102528,
+      "sha256": "e20a628b3197f8ff247702c0b9de475ee9f4d8a456903386e35efe6dca2370de"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_65_50.dds",
+      "size": 173184,
+      "sha256": "5653dab8ca9f7c4db2e584a1927839a943fe37458b75503f7d4a9c0b000c6fb2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_65_80.dds",
+      "size": 409728,
+      "sha256": "79137f35201bdef4249fa0965874d485dcfd06da9cab178797b5386a46e0b60b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_66_256.dds",
+      "size": 4194432,
+      "sha256": "3c723a542822f8239b1979fe6b757f3516da8a089deda02d79a9a4208ca3770d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_66_32.dds",
+      "size": 65664,
+      "sha256": "5ff2fdb83a5c1516986b37cda2b053ef4409a92fc30c8892b78de5b469fb210d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_66_38.dds",
+      "size": 102528,
+      "sha256": "0ec5a967b8ac818624074b1e42e35a2cf5c06a14512686aa8f64c14d09ff0d16"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_66_50.dds",
+      "size": 173184,
+      "sha256": "d1a3e7b91c6b766bf516396a484a4351dfe8797d64dec9a17d76f80c0f48830b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_66_80.dds",
+      "size": 409728,
+      "sha256": "73016ab506fd3e181219cbfa81bed5868b0345c9aebadae541c488dc45607e52"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_67_256.dds",
+      "size": 4194432,
+      "sha256": "7882c72d9284f46db2e9c0698454bb24a9befa550bacd0be8f8ed9cc249f7ad6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_67_32.dds",
+      "size": 65664,
+      "sha256": "b02bd319c5e04469a9eb00793fb4a2af0a50bfc1b121d0ab20af8f8190983f78"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_67_38.dds",
+      "size": 102528,
+      "sha256": "c99a2f14fac6a2c5d752f70dbf6fc5599a3d0eeb9d89ba3a5b36398ea56e7b1b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_67_50.dds",
+      "size": 173184,
+      "sha256": "3400c0f06e1903802d8c324e732ba53ce10c9d334c81a73e2bfa849a809e71a5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_67_80.dds",
+      "size": 409728,
+      "sha256": "a8dc58f231af6503a7a3e781bd2de17cdd7141adfa6a68616d7e1f66a709b548"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_68_256.dds",
+      "size": 4194432,
+      "sha256": "b724129c1e0b6a7eeabaacb89ce11073666e73b0a4f9ccd4222278df282a1c28"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_68_40.dds",
+      "size": 102528,
+      "sha256": "502e48db0771255a31b95ea9b0d6eb49e9262e1f328ffbcd3515d0f2bac39b66"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_69_256.dds",
+      "size": 4194432,
+      "sha256": "7641b4d32184a17474f99ba6a9dbc247da9cf4a85e324160f908b2f82ece812d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_69_40.dds",
+      "size": 102528,
+      "sha256": "46138f34c80e94f6e50f001eb88162470925a2a4bdcfdc314a20c6eda855e70a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_6_256.dds",
+      "size": 4194432,
+      "sha256": "cb9609fc7860376c2047d8e2c417e3d34e7682acca641adbcbc0fd9a115ce0d7"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_6_32.dds",
+      "size": 65664,
+      "sha256": "68dc97f272f84a1269cac21005c5c4f8d03811997355bba8ab744eae41dc9286"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_6_38.dds",
+      "size": 102528,
+      "sha256": "7c27664c382f9b42d451298a3c16186a56ce21147e4fdf5dc0245bee5cc22089"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_6_50.dds",
+      "size": 173184,
+      "sha256": "07e89b0d83d054fa7839504993522089cc6ec38a221da20e67b74f209543c64a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_6_80.dds",
+      "size": 409728,
+      "sha256": "f34ead4aebee2a7ee4c62d3c54719a9add105697e5b8821ed1188cee729b80d6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_70_256.dds",
+      "size": 4194432,
+      "sha256": "0f8e1444b4ce170e74c26e88fa13b3253f42370792ce2d9e3d8f82cfe2086cc5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_70_32.dds",
+      "size": 65664,
+      "sha256": "3c00cbbbe032884876fcc3d2f0795c9c466c6aab8246c9169acced31508cb722"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_70_38.dds",
+      "size": 102528,
+      "sha256": "8d1b9cf73aff3120397d1dd8c7dfc253f3b048b413acf11a83af1afd44021ec9"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_70_50.dds",
+      "size": 173184,
+      "sha256": "6b0b9e7e8f923943ae2cde45295c1f761f8fadb1ebd0250265532c115efe74da"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_70_80.dds",
+      "size": 409728,
+      "sha256": "e9126d41896d8a355c87282072d35456a615efaa724808cc64dc3123dce7d563"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_71_256.dds",
+      "size": 4194432,
+      "sha256": "40fa31582e6bcee4bc2c8dd36d32b15e385b9f92cf570222a41cba103d75cdab"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_71_32.dds",
+      "size": 65664,
+      "sha256": "364f178ede636776aa5525f3c3e6d836293c0d82bd1455d952db62c79a2fe981"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_71_38.dds",
+      "size": 102528,
+      "sha256": "b0f98160114284b5a68f1cacecabc391ef7aabf26cf0d0569220753abcc25146"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_71_50.dds",
+      "size": 173184,
+      "sha256": "16cdcc40de9edc311a0d7567c6b23bd7a00d83c7feb760017e0461018c247d6c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_71_80.dds",
+      "size": 409728,
+      "sha256": "387c27ca107126a0de4d569d2076c0e2ea51b6337e1426d6f052b432bf55271c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_72_256.dds",
+      "size": 4194432,
+      "sha256": "276e94db303933eec0eaf6d04fe107079df1a80a3bb9590a33d4a849c2cb7560"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_72_32.dds",
+      "size": 65664,
+      "sha256": "b0036bd1108426757e572ad1fa2511fced3d956fa8f9fa6dfebad79e5181eeb2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_72_38.dds",
+      "size": 102528,
+      "sha256": "6eb725f6efa824674caac8dede0492a8be7a0cbc7818c50648bff7faf10b78b8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_72_50.dds",
+      "size": 173184,
+      "sha256": "78db210a9b592d681c6c0503460f0a7b962d53b4dac06271861c48392118912c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_72_80.dds",
+      "size": 409728,
+      "sha256": "59c9dc5c4f50c0c1879a932791d44cb0d58d9de4080a361bca4d2e49c5e0bb77"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_73_256.dds",
+      "size": 4194432,
+      "sha256": "cb28bc71314320955065930f176ce83846a6f841c9993fed572226c7414b7c1c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_73_32.dds",
+      "size": 65664,
+      "sha256": "2b4b784b5965dbc2fbefe96235edf90413a2a5f5e2447e71df4fe6ab74ad070f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_73_38.dds",
+      "size": 102528,
+      "sha256": "ce2e506f7e05d4ca305381999e34731a1093ff80983921abb4ac7f78ce7b9f8d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_73_50.dds",
+      "size": 173184,
+      "sha256": "e96ee442524586345b532dc56448a29e824547e04a5057d9a4f845bd9e2d990c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_73_80.dds",
+      "size": 409728,
+      "sha256": "033651e5c677bf58339bc652d144eb2ab759f5081fa3d0d1b55346da5d288f23"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_74_256.dds",
+      "size": 4194432,
+      "sha256": "8c8427101d9752c2ad1a9770c6afbe53c057ed77c9ac45eb59623bf64b6e1698"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_75_256.dds",
+      "size": 4194432,
+      "sha256": "5565cd3210d55a5825392736a36d2a89b21be881fb5b2f797730cbe1e27b39a6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_76_160.dds",
+      "size": 1638528,
+      "sha256": "83bc145c608509c93b0ba1f10dc4823fe559c2dbf1baf6623165d380c7d6f15a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_76_256.dds",
+      "size": 4194432,
+      "sha256": "7e29e834b6de902414c63fe074240f27e237e9789375b876145d70847eb406f3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_76_30.dds",
+      "size": 65664,
+      "sha256": "d3a52f8013b9dcaea1aaa36e8519f2203646ed1e38287b8c70356467b9c9e9ab"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_76_38.dds",
+      "size": 102528,
+      "sha256": "df166c8733ea2edd4b36811bff2da6163fb02395096430e0afbab92d55dcd6aa"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_76_42.dds",
+      "size": 124032,
+      "sha256": "79889e78396b3efe286ae40e7e1c4bd59fdab0c9c5fb6cb30c03d7ee7cd3cbbe"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_77_256.dds",
+      "size": 4194432,
+      "sha256": "d723544a19d8e17c9b2915d35573520bde4e4056a96b6b5d643938aaa2563944"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_77_32.dds",
+      "size": 65664,
+      "sha256": "71b6e7b4ea2b92a638e4b6b68ceffe29cc2df4a51b375d3297856bef0e1ac066"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_77_38.dds",
+      "size": 102528,
+      "sha256": "d2aa08dc065f181363b1b3ef0f30cf47488d14e7a73e093369e5e20202e2ca4e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_77_50.dds",
+      "size": 173184,
+      "sha256": "0085815be5370dc7d1bb20f42eb098105afd157a841f41634778b2e3ee2c9a1e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_77_80.dds",
+      "size": 409728,
+      "sha256": "d5342d10a139410ee1b73b1bd82e6565f50d4ca1ce4598d56064c68591f5ef21"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_256.dds",
+      "size": 4194432,
+      "sha256": "aca834116f7d55a2a1a8f11f3dcf41e1a9ca519d48724c2c40902997659ceb58"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_32.dds",
+      "size": 65664,
+      "sha256": "c2155d2c19d407eb88b98bcf1f2ebd4f3a7da776fa30d158c96003f997d85495"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_38.dds",
+      "size": 102528,
+      "sha256": "4f3c4ab2661a889ebfc472af26eb59aa4955df5bd9abc3110d04e3f4147d05f0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_40.dds",
+      "size": 102528,
+      "sha256": "59783541f3f45647c4f14af3c07000c66b95d8cdac887555dd906c3f33b42c57"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_50.dds",
+      "size": 173184,
+      "sha256": "9f6fc3a122c7508c39b3b28f11354a29f4ec00b94a6cf2c4b099a80aa2b8c786"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_78_80.dds",
+      "size": 409728,
+      "sha256": "c789624db78631f88ded57391721cbc77116aa49a7829daf2bd853647485987b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_79_256.dds",
+      "size": 4194432,
+      "sha256": "f17da25b291bf0f38e43ea4d9e45a83a4e6d13b76cc15a61695f3572f581d457"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_79_32.dds",
+      "size": 65664,
+      "sha256": "baed533ec0280f21287957662969fc9ddb5d1587e8ab9b1cb135d6241cb2804d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_79_38.dds",
+      "size": 102528,
+      "sha256": "599872f54c8eeddd78b05c04ba1006df70e4506cf71521274962e27d1ce3d26a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_79_50.dds",
+      "size": 173184,
+      "sha256": "75334ea7a15e86633d3abe2d166e70a0658f9eb77e990bf8616e15b423a5f5b3"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_79_80.dds",
+      "size": 409728,
+      "sha256": "3aaa9b9c09a7c22ac1e2411762c02c89cda32c25d956d7d2c7ddba64aafd654b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_7_256.dds",
+      "size": 4194432,
+      "sha256": "67189165b53d28b006561d093aad807e0dadf93d9524bfb9fd49ad2765eca18f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_7_32.dds",
+      "size": 65664,
+      "sha256": "8c3fa0f43b9c3f55e9643429a9830aa431f72bcbb139b09eda42cef53c3d66eb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_7_38.dds",
+      "size": 102528,
+      "sha256": "d27dfebf37d29702d3e1320a50650744d171e67f3a7ccdd703d5a17d78b69e51"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_7_50.dds",
+      "size": 173184,
+      "sha256": "0db533f6feec94471eb75e37be885df180165867cdf9f65cc8c1b0b8370b8dee"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_7_80.dds",
+      "size": 409728,
+      "sha256": "da0d4625b28210c958db14376cece7b2eaee7ddd9879d8c740b40f9bdc8f429b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_80_256.dds",
+      "size": 4194432,
+      "sha256": "815048111c0d197a9f841f8a34c218fb72ab4c58e42464eea8116521592d428b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_80_40.dds",
+      "size": 102528,
+      "sha256": "3edc5260561fcafd33dfc4f3cd12c1c63e9dbb857f53ede0587225e52e1fe6d8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_81_256.dds",
+      "size": 4194432,
+      "sha256": "6d74be123cdb57b820dfd4c20aaab96f0cc6816e2870c79b064856324d3e6740"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_81_32.dds",
+      "size": 65664,
+      "sha256": "7fe73a158aaf161e810e325d5ad50c84bbfcf353ccc73da172ba26086fa84443"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_81_38.dds",
+      "size": 102528,
+      "sha256": "0b7fdbb42ffbd7823de454b17a106793dfbe2861a614bc596ff37cdffc30927a"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_81_50.dds",
+      "size": 173184,
+      "sha256": "983f347f6fc8355c41cbf3c250f1ef3e733c330b65f898399e3c129d556fa65e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_81_80.dds",
+      "size": 409728,
+      "sha256": "2a6f26cec641688da03fef059ee0181f226f26a44ca7ce106aba07ed01994b51"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_82_256.dds",
+      "size": 4194432,
+      "sha256": "5ad0a3d66be25e97426badfd75f747ef56c9786d924f905ce96d82639439c9f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_82_32.dds",
+      "size": 65664,
+      "sha256": "f500d1e8dcfde482045a3b9b65207ecac6285b0d7ec1f38cfcd523298b5ed0b2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_82_38.dds",
+      "size": 102528,
+      "sha256": "125a5f7f759b498d8659cb16b40869570d9f4d01440e610d7c34d9a492d152b6"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_82_50.dds",
+      "size": 173184,
+      "sha256": "cf8ea421f6281d0530e500554bc6be1caafc7f36686138da8629952cd9e9ea47"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_82_80.dds",
+      "size": 409728,
+      "sha256": "65c6f79fc142e8f3f2d2cdbccdfe3f64fb7b85201a374dac36dc7b7ecdc88f2e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_83_256.dds",
+      "size": 4194432,
+      "sha256": "066bdb796ce1397ebcada9b7bef1c21c57e2e54f231a980646f934c4fd655b25"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_83_32.dds",
+      "size": 65664,
+      "sha256": "5c7057b810f6bdcb7149ead56240526308d4646ac1ecfb7da0d95a2d439df35c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_83_38.dds",
+      "size": 102528,
+      "sha256": "9c8bbc825010f6d2b04b9025a2beb73f15981caa3ea753169d985231eb19059b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_83_50.dds",
+      "size": 173184,
+      "sha256": "137676f11c546c9e21d1b24007aec5a315b67c02458543443ac0ab7abbd37ec8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_83_80.dds",
+      "size": 409728,
+      "sha256": "0c6551b7951413bdf2284102bdaa5e89fbacd31014e72239448b619d83033377"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_84_256.dds",
+      "size": 4194432,
+      "sha256": "3a51890024116e804e6019ea5ac0c315e85ac8754741790a474cecbe87cb6429"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_84_32.dds",
+      "size": 65664,
+      "sha256": "24c4f9ab29a4e654dfb98bf32c0cedf448f6f8595c2dec347dc3dee4d1a76196"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_84_38.dds",
+      "size": 102528,
+      "sha256": "92f88d61e99ae546f23743f0c3bc02fced613f5117bcbee7713ebf484b7ad77d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_84_50.dds",
+      "size": 173184,
+      "sha256": "d5c8caf4fedcbab983806f5777a759575ec5cbe9e3d271adabb1c669a8ce62cd"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_84_80.dds",
+      "size": 409728,
+      "sha256": "43da922ff63d3deeaaff43f747e5dd3014d43137a7898195575b0e0f0a5011f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_85_256.dds",
+      "size": 4194432,
+      "sha256": "ac9ecc8d64866d2da15f170ba5af49f4da25ad4e61c7d4974ae125ed27fae95c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_85_32.dds",
+      "size": 65664,
+      "sha256": "de3b1daa15439d5d8cf6c19acf6db4008224a61e65124c79408ba2ec65c37a49"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_85_38.dds",
+      "size": 102528,
+      "sha256": "8210f8396a2923a3e8ff656b80ea368192f86b023627c5d1382a8b549babe8b8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_85_50.dds",
+      "size": 173184,
+      "sha256": "39b33f9f301bba76caac50c424c5e67c5fff84fbed1858a3f9e96a9c2a6c9dac"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_85_80.dds",
+      "size": 409728,
+      "sha256": "02c714e9c844eefa275b08dda1932b638a233aac2a3596f9714cc1824aef9d97"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_86_256.dds",
+      "size": 4194432,
+      "sha256": "7c063ce821b3c07cc78c903f73b01b1de381d48f13e5bf54a61df46d7350352f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_86_32.dds",
+      "size": 65664,
+      "sha256": "2f69a4d9a75848d8713866e8c0c7ae0b5d9838d4bc21787e629f84ff264d53ed"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_86_38.dds",
+      "size": 102528,
+      "sha256": "b51f3064b9deb3c5ee2eca0575eac34a513276f8e4927b6bc28c05618e84adae"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_86_50.dds",
+      "size": 173184,
+      "sha256": "9748a3afd496f275feca0e9ddeeb12edc36e04ec4f0824c8f5013bfe0597ef9e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_86_80.dds",
+      "size": 409728,
+      "sha256": "ef624899e40b987a34ab1104f48a7cae269ac68bbd1287e964a5de31f2bbe50d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_87_130.dds",
+      "size": 1115264,
+      "sha256": "56916d0974634ab23c069c9f839d646209c21d8c34a8963ab6657b0b39470346"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_87_256.dds",
+      "size": 4194432,
+      "sha256": "32c9232fdfe5cfc362659b5a028c5a6e3f0788a3742561e2208006dd77355e22"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_87_38.dds",
+      "size": 102528,
+      "sha256": "38bf8a7f96d94266dc3e5a242b84106036efa44502fba5bbcabac532e58bd002"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_87_64.dds",
+      "size": 262272,
+      "sha256": "8262f54b5a782952fa13e763f3dfed61645d2f6bc04c21300fe622f3df3a70f8"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_87_80.dds",
+      "size": 409728,
+      "sha256": "6d032cabe1bf48d54f75e695bffd0d8ef44067d3a72ca158a8534de3f3570898"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_88_130.dds",
+      "size": 1115264,
+      "sha256": "03f9877d09a6370d5c196e77dc95b4cb882b25f260324b4d4edbe9ac2b36d035"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_88_256.dds",
+      "size": 4194432,
+      "sha256": "de2dced88992bbb38f4ef51d4f8a0f2cc0016438c5fe160c1f20786b99eda12b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_88_38.dds",
+      "size": 102528,
+      "sha256": "cb9c623ed8388aad9b62b8281a95262fe32be57e7314aebe4465ba6956abacfe"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_88_64.dds",
+      "size": 262272,
+      "sha256": "26e602037c468c1d0d98be86ca8e58e6ae1044288849ea0c3964325157b2a077"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_88_80.dds",
+      "size": 409728,
+      "sha256": "e91304fe608dd612dd0d557c87cf1e7b981a05d926aa9eea210d33349b4ecfa5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_89_130.dds",
+      "size": 1115264,
+      "sha256": "329f82fde9204a094c9074d760c1ef2194f3310c844a9e9d7c2edd4db1515f6c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_89_256.dds",
+      "size": 4194432,
+      "sha256": "12f58640d07ca836a541c3c534b1553fd0a0daaa58b695e1674efa158588824e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_89_38.dds",
+      "size": 102528,
+      "sha256": "59751833a730c89782db05014e737ba9f48a3346815d92e4bdc3afd5516aa33f"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_89_64.dds",
+      "size": 262272,
+      "sha256": "25ff05315529828f846d2b1603491b75f8ab13e46dc9f863d15e230aa266616c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_89_80.dds",
+      "size": 409728,
+      "sha256": "4e41e6ea1752282ee4f7827c3f53aaf709b0f9fb72defe4ecd473bfbc6f1bdf4"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_256.dds",
+      "size": 4194432,
+      "sha256": "3d3287ca65c37e48f7b2dfe1eebf347d670e3097dae4947b8d6291b1114f5283"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_32.dds",
+      "size": 65664,
+      "sha256": "673a30cd5ec6388dde7be626b1a413e3d84671dcb33bd745956fed8a73894d89"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_38.dds",
+      "size": 102528,
+      "sha256": "caace4b5ac686abfff842bcfadb48e1098a87250f623811133fb29a6d55e9ad5"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_40.dds",
+      "size": 102528,
+      "sha256": "494c127454dbcb436294da0348eba891dd8a6c3ff767d1bf7c56091a2f768865"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_50.dds",
+      "size": 173184,
+      "sha256": "7530c5c8be3dfc95c3d5204c80e4ed98d9acbc642c1c9e883a8941e0309c5e65"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_8_80.dds",
+      "size": 409728,
+      "sha256": "5513e01cd6c74333f60cfdfd903b5ec0a9f65e5f873dde2f62c5482b74a0d7de"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_90_130.dds",
+      "size": 1115264,
+      "sha256": "63bfd671f4c7e0c71d977518fb6f0c7ccb7a198ff2c3c5e253d50e9506678bb2"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_90_256.dds",
+      "size": 4194432,
+      "sha256": "416202368d6b15b43c64f24642c864318426ae2b3aebdff72bd15f3c3b26636c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_90_38.dds",
+      "size": 102528,
+      "sha256": "36dce05875b3a37ee8422c167bce01d729fa26f90fe625c6de3a26e32dc0a057"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_90_64.dds",
+      "size": 262272,
+      "sha256": "e3789e5dcf6c295139becf621914b7a05939865ea3481e4b555df2a852289925"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_90_80.dds",
+      "size": 409728,
+      "sha256": "5110b821c5dc3e8db34a0148ccb6ced74d5f0caecda934a8b41f11525d3256ff"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_91_130.dds",
+      "size": 1115264,
+      "sha256": "7f3f30d5ae7b156fcd72b244a09959585d25a1a8426c29f8f4ca715faac592fc"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_91_256.dds",
+      "size": 4194432,
+      "sha256": "76dcc65c57577f164634f6879e10b781915d10a338ca2c5a46aefe0c4e7cc8ac"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_91_38.dds",
+      "size": 102528,
+      "sha256": "37cd696e1a0800774872a90df60cf43dde06b51def98e46d32157cb2c0b48f4e"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_91_64.dds",
+      "size": 262272,
+      "sha256": "f513c38c4a202f7f794752b553002b6f667a6dbbb17544c08ccc71a4c238c65b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_91_80.dds",
+      "size": 409728,
+      "sha256": "2294e03d26b0eee650615cb7cc66150248f2fa2396658e12150b2b3b3e417a44"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_92_130.dds",
+      "size": 1115264,
+      "sha256": "8e09ab5c8b39a5e4b65b70bd0edd7094033e1e7f7fdbc4c8bbdbfb008c516624"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_92_256.dds",
+      "size": 4194432,
+      "sha256": "10f76002bd07f70ef19ab4bec51a424730c7bc6ae26306ce91c840124793ccf0"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_92_38.dds",
+      "size": 102528,
+      "sha256": "78cf96af63a63df9efbec066f9a087053aa66f69bdf53ff536c63d32a9b576ad"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_92_64.dds",
+      "size": 262272,
+      "sha256": "28193181bb9aaa614c652debfa1334fcbba2e6e6356019fa739fbfb8a1858feb"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_92_80.dds",
+      "size": 409728,
+      "sha256": "3069a2ba85453bde864e3ffb904fe0972cba0f8d5c8c7920e299ea6ca93f612c"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_93_256.dds",
+      "size": 4194432,
+      "sha256": "85700724b9cee98399c8c1d95ae29db5990c9f82bfc1efd75520a6a634e53242"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_93_40.dds",
+      "size": 102528,
+      "sha256": "9bf01220743e95ce187aa3da3a9da055b1298219e2d5a5a6b3453c4a1c4bf710"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_9_256.dds",
+      "size": 4194432,
+      "sha256": "cff5a4b6d987a052ab6ac475cb2b2f66a6087df5b9beb6970e24b65999623323"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_9_32.dds",
+      "size": 65664,
+      "sha256": "23787c21bb9ce6eeed02d678203badcca7677d85383ef811c87034997fea6428"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_9_38.dds",
+      "size": 102528,
+      "sha256": "1d900f8e4b4a59836d9be0cb652743c814717ae13e7c5144528a9465429ed68d"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_9_50.dds",
+      "size": 173184,
+      "sha256": "79fb5e1e6f5503bc57a2d58851159d8ab7b06ab3a3c4c8b0aa4ded02eb11db1b"
+    },
+    {
+      "path": "Model800Moment/Motion/A27_LiveArt_9_80.dds",
+      "size": 409728,
+      "sha256": "431a9ea19bf156a2ace6d342f3c3758ef17e94ec77c69ff7d62fd2ab9f61e7ba"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_Moment_T800.dds",
+      "size": 605696,
+      "sha256": "e8a46739c175d4a21c2fe4c99f32f453c398a89f53ea1187b7208e144ac3c941"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Activation.dds",
+      "size": 16777344,
+      "sha256": "b36f21d273442b8d5eada9489a0c65c44f948f6e9a16eb158fed8d1d0943e1f8"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_128.dds",
+      "size": 65664,
+      "sha256": "b2886217cef976c37f56f40a804670160ab803f448aab8497afba1587fe08227"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_16.dds",
+      "size": 1152,
+      "sha256": "21ffe1407eb49ebb6b9f5f0101eb67de8e1b13caffcf1c952a7f79e83ef46daa"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_160.dds",
+      "size": 102528,
+      "sha256": "a61caaa47362d2b6b2f9a576f673bc9f436bbb764e907235b8e7121abcb44d5f"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_200.dds",
+      "size": 160128,
+      "sha256": "98df07ac13f3ff6477dd31f93d8cb246bc043dcd86718714281a94f228fa8373"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_22.dds",
+      "size": 2064,
+      "sha256": "4c8a5b01bded1ef2df0b239615e7209af43524230047679599aeff4223e3e123"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_24.dds",
+      "size": 2432,
+      "sha256": "f9be3c3170a05e4c13e70905578e28ecfd473b6d59bda09f97a0cd80089577ac"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_256.dds",
+      "size": 262272,
+      "sha256": "0949ca65d5694a952b46dad3a9c52641dddeb6c8d8898e55709ae4d52e6f5c9c"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_30.dds",
+      "size": 3728,
+      "sha256": "0a021c5881a219d30efcbf09049b58ee95613ea6ec1c5552aaf1fc48655115e1"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_32.dds",
+      "size": 4224,
+      "sha256": "0afed6d69a14489d55ae8bc432c528e14c6a0b96343eee9a955bcce4c594d299"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_36.dds",
+      "size": 5312,
+      "sha256": "456a59bf2059a7ac5a65d49dc8bb91fab6e079e4e933663f998e0f3deba12279"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_38.dds",
+      "size": 5904,
+      "sha256": "3c31149d035cc6525884f8f0cd73b857a8fb7cf121b669dc0367dc83954af136"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_40.dds",
+      "size": 6528,
+      "sha256": "b69c9b06961377505b4c879427c37f32e2ba0be49d355abd6e05e82aeef9ec38"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_42.dds",
+      "size": 7184,
+      "sha256": "0c7b7e5e4337d9d2adaea1e906c2cd689766b43de2fc044974cea51ed4d18cc0"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_44.dds",
+      "size": 7872,
+      "sha256": "56bbf1fd50ab62466efdd7233439994556c48a294e38b3629b091d5090f0b525"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_48.dds",
+      "size": 9344,
+      "sha256": "2729f301b3a0d8c69d14e30d2eb79091961e4dea910e0c5da97ee693845192d4"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_50.dds",
+      "size": 10128,
+      "sha256": "4e8379281baee975157b895eb1a1572d68739bfc0222a2b436fb0312f007fd3b"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_64.dds",
+      "size": 16512,
+      "sha256": "eb8800b17ba5817194396741312b6933127928838165920ecc805e7dbbe6c89f"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_70.dds",
+      "size": 19728,
+      "sha256": "7d062a6d46f036e33faf60cde759b4e9619674ab44e6031b6a7908181c3c0ac9"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_80.dds",
+      "size": 25728,
+      "sha256": "81260778fdf9e06c9a873d7ced95862ab05e86c3159b563ffdba1130c499755a"
+    },
+    {
+      "path": "Model800Moment/Textures/A27_T800_Icon_95.dds",
+      "size": 36228,
+      "sha256": "f0385079ced1e03bfad607e254c16f4dd994398628c5b19c1984d2548ee63fd2"
+    },
+    {
+      "path": "Model800Moment/UI/A27ArtClock.lua",
+      "size": 6341,
+      "sha256": "bf14af1dafed84fd10b04367f7e9bb0d8e96873ed39671a8c85e76e744c71ce7"
+    },
+    {
+      "path": "Model800Moment/UI/A27ArtClock.xml",
+      "size": 222,
+      "sha256": "b62e2df6e249fcbce92e767a034f9904c415667899d2eade82551e0252430aa0"
+    },
+    {
+      "path": "Model800Moment/UI/A27LiveCatalog.lua",
+      "size": 39427,
+      "sha256": "1476ddbd44b6f6405e74f759de8152fd1599c63d2ab9e95c1239d34b3c2d94c1"
+    },
+    {
+      "path": "Model800Moment/UI/A27Motion.lua",
+      "size": 3061,
+      "sha256": "3cda77e2fff05bbdeecc4858cd0692405719467103818bca4af025ef059a2468"
+    },
+    {
+      "path": "Model800Moment/UI/A27ProductionManager.lua",
+      "size": 76,
+      "sha256": "4b0ab91c6c159e12d7ada172d646ebc575f6b70630914b60621c43754b238b41"
+    },
+    {
+      "path": "Model800Moment/UI/A27ProductionPanel.lua",
+      "size": 486,
+      "sha256": "88c25dd1b0c6f03dbe3a9ff726518625dba491a6ab412d5b8ab977a652a89e8b"
+    },
+    {
+      "path": "Model800Moment/UI/A27QueueMotion.lua",
+      "size": 732,
+      "sha256": "50c7fc17e08b820c0ee2fa9c2d69f448e2877d13bee5e0589f87bd57ce376cff"
+    },
+    {
+      "path": "Model800Moment/UI/A27ResearchChooser.lua",
+      "size": 62,
+      "sha256": "64c2d2de55e983ae4616ee2da3c343ee81bd56c2e99fe3fa75954139687cdb47"
+    },
+    {
+      "path": "Model800Moment/UI/A27ResearchMotion.lua",
+      "size": 2400,
+      "sha256": "3385fbcc93c6c3f6f8a6e2be1a4f6bc3c119a6603aa9e0cd8242ddecde4bba8e"
+    },
+    {
+      "path": "Model800Moment/UI/A27TechCivicCompletedPopup.lua",
+      "size": 254,
+      "sha256": "8170c2d7728503382680d4f381d96e59db3cb3c78752bc0eb385125d6769d729"
+    },
+    {
+      "path": "Model800Moment/UI/A27TechTree.lua",
+      "size": 72,
+      "sha256": "bbf43803edecb71393d21bacf87e79b1d2140c625186e9e27999cf552e53b28d"
+    },
+    {
+      "path": "Model800Moment/UI/A27WorldRankings.lua",
+      "size": 1331,
+      "sha256": "c22414f8df34a9fd4bde17146f894d5ac096145c09c55bc35d3ef23b1f4dc25b"
+    },
+    {
+      "path": "Model800Moment/UI/A27WorldTracker.lua",
+      "size": 59,
+      "sha256": "023353dcf0d59398f4c0c51177565e1d4ab7ef2b05cc33565bfcec359e23ff96"
+    },
+    {
+      "path": "Model800Moment/UI/CityBannerManager_A27Motion.lua",
+      "size": 900,
+      "sha256": "88aa3b78d7869230151f8280accad23e3c405843463978aeff7f3726cb1b13a1"
+    },
+    {
+      "path": "Model800Moment/UI/CivilopediaPage_A27Motion.lua",
+      "size": 1214,
+      "sha256": "f71a1b47782b9f3eb8f1ac165b6f635a96bd0d554490e137c9e5fc7d1f14e796"
+    },
+    {
+      "path": "Model800Moment/UI/EndGameMenu_A27Motion.lua",
+      "size": 2290,
+      "sha256": "8861bce1497f9636165a762dd85a4ea0f5c8df5f051e75b248bf5e6a430c240a"
+    },
+    {
+      "path": "Model800Moment/UI/Model800Timeline.lua",
+      "size": 4908,
+      "sha256": "89a63b16551691790aef3c9a105b1a9ed100fb19530a5609452f90a9fce904b5"
+    },
+    {
+      "path": "Model800Moment/UI/NotificationPanel_A27Motion.lua",
+      "size": 978,
+      "sha256": "2f4e82e3df6e06b2b339258027d26fecb892805fa159496c532c0fce01d5ebdf"
     }
   ]
 }

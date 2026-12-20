@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_A27_MOMENT_T800" Language="en_US">
+            <Text>The First Peacekeeper</Text>
+        </Row>
+        <Row Tag="LOC_A27_CARD_T800" Language="en_US">
+            <Text>The world’s first R.I. Peacekeeper Model 800 steps off the assembly line. Its first orders are already waiting.[NEWLINE][NEWLINE]Be the first civilization to train a Model 800 to earn +3 Era Score.</Text>
+        </Row>
+        <Row Tag="LOC_A27_T800_CAPTION" Language="en_US">
+            <Text>The First Peacekeeper · Model 800[NEWLINE][COLOR_White]“rally round the family, with a pocket full of shells”[ENDCOLOR][NEWLINE]— Zack de la Rocha, “Bulls on Parade”</Text>
+        </Row>
+        <Row Tag="LOC_A27_T800_BUILDER" Language="en_US">
+            <Text>You built the world’s first R.I. Peacekeeper Model 800. +3 Era Score.</Text>
+        </Row>
+        <Row Tag="LOC_A27_T800_WITNESS" Language="en_US">
+            <Text>The world’s first R.I. Peacekeeper Model 800 has stepped off the assembly line.</Text>
+        </Row>
+    </LocalizedText>
+</GameData>
