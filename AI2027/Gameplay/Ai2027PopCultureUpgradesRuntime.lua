@@ -6,6 +6,8 @@ local syncing = false
 local WATCHED = {
     [U.CENTER] = true,
     [U.VR_SIMULACRUM] = true,
+    [U.DARK_FACTORIES] = true,
+    [U.DARK_FACTORIES_SERVICE] = true,
     [U.TOKEN_ALLOWANCE] = true,
     [U.TOKEN_ALLOWANCE_SERVICE] = true,
     [U.WETWARE_EXCHANGE] = true,
@@ -80,7 +82,13 @@ end
 
 local function OnBuildingTrigger(playerID, _, buildingIndex)
     local row = GameInfo.Buildings[buildingIndex]
-    if row and WATCHED[row.BuildingType] then RefreshPlayer(playerID) end
+    if row and (WATCHED[row.BuildingType] or U.FACTORIES[row.BuildingType]) then RefreshPlayer(playerID) end
+end
+
+local function OnPopulationChanged(playerID, cityID)
+    local player = Players[playerID]
+    local city = player and player:GetCities():FindID(cityID)
+    if city and city:GetProperty("A27_DARK_FACTORIES_ACTIVE") == 1 then RefreshPlayer(playerID) end
 end
 
 local function OnBuildingChanged(_, _, buildingIndex, playerID)
@@ -137,6 +145,9 @@ if GameInfo.Buildings[U.WETWARE_EXCHANGE] then
     Events.CityRemovedFromMap.Add(RefreshPlayer)
     Events.CityTransfered.Add(RefreshAll)
     if Events.CityPowerChanged then Events.CityPowerChanged.Add(RefreshPlayer) end
+    if Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnPopulationChanged) end
+    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(RefreshPlayer) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(RefreshPlayer) end
     Events.CityProjectCompleted.Add(OnProjectCompleted)
     RefreshAll()
 end

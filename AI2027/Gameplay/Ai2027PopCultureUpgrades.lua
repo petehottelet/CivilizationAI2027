@@ -5,6 +5,24 @@ local U = A27PopCultureUpgrades
 
 U.CENTER = "BUILDING_A27_COMPUTE_CENTER"
 U.VR_SIMULACRUM = "BUILDING_A27_VR_SIMULACRUM"
+U.DARK_FACTORIES = "BUILDING_A27_DARK_FACTORIES"
+U.DARK_FACTORIES_SERVICE = "BUILDING_A27_DARK_FACTORIES_SERVICE"
+U.FACTORIES = {BUILDING_FACTORY = true}
+local industrialZones = {DISTRICT_INDUSTRIAL_ZONE = true}
+if GameInfo and GameInfo.DistrictReplaces then
+    for row in GameInfo.DistrictReplaces() do
+        if row.ReplacesDistrictType == "DISTRICT_INDUSTRIAL_ZONE" then
+            industrialZones[row.CivUniqueDistrictType] = true
+        end
+    end
+end
+if GameInfo and GameInfo.BuildingReplaces then
+    for row in GameInfo.BuildingReplaces() do
+        if row.ReplacesBuildingType == "BUILDING_FACTORY" then
+            U.FACTORIES[row.CivUniqueBuildingType] = true
+        end
+    end
+end
 U.TOKEN_ALLOWANCE = "BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE"
 U.TOKEN_ALLOWANCE_SERVICE = "BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_SERVICE"
 -- Keep the building and its local service compatible with existing cities.
@@ -38,6 +56,13 @@ U.RULES = {
 }
 
 U.SERVICES = {
+    {
+        building = U.DARK_FACTORIES,
+        service = U.DARK_FACTORIES_SERVICE,
+        property = "A27_DARK_FACTORIES_ACTIVE",
+        needsCenter = false,
+        needsFactory = true,
+    },
     {
         building = U.TOKEN_ALLOWANCE,
         service = U.TOKEN_ALLOWANCE_SERVICE,
@@ -114,6 +139,53 @@ local function SetMarker(city, name, desired)
     return Intact(city, name) == desired
 end
 
+local function IndustrialZoneOnline(city)
+    local districts = city.GetDistricts and city:GetDistricts()
+    if not districts then return false end
+    if districts.Members then
+        for _, district in districts:Members() do
+            local row = GameInfo.Districts[district:GetType()]
+            if row and industrialZones[row.DistrictType]
+                and (not district.IsComplete or district:IsComplete())
+                and (not district.IsPillaged or not district:IsPillaged()) then
+                return true
+            end
+        end
+    elseif districts.HasDistrict then
+        for name in pairs(industrialZones) do
+            local row = GameInfo.Districts[name]
+            if row and districts:HasDistrict(row.Index, false, true) then return true end
+        end
+    end
+    return false
+end
+
+local function HasFactory(city)
+    for name in pairs(U.FACTORIES) do
+        if Intact(city, name) then return IndustrialZoneOnline(city) end
+    end
+    return false
+end
+
+-- Only complete pairs of residents count. Apply the savings as city yields
+-- so repeated refreshes never make additional payments to the treasury.
+local savings = {1, 2, 4, 8}
+local function SyncSavings(city, active)
+    local gold = active and math.min(10, math.floor(city:GetPopulation() / 2)) or 0
+    local ready = true
+    -- Remove old bits before adding new ones, especially at the 7 to 8 transition.
+    for _, enable in ipairs({false, true}) do
+        for _, amount in ipairs(savings) do
+            local wanted = math.floor(gold / amount) % 2 == 1
+            if wanted == enable
+                and not SetMarker(city, U.DARK_FACTORIES .. "_GOLD_" .. amount, wanted) then
+                ready = false
+            end
+        end
+    end
+    return ready
+end
+
 -- Reads live power and building state, so a premiere finished during an outage pays nothing.
 function U.CinemaOnline(city)
     local power = city:GetProperty("A27_POWERED")
@@ -149,12 +221,14 @@ function U.SyncCity(city, currentTurn, hasTourHost, hosts)
         local isPowered = corePowered or (not spec.needsCenter and upgradePowered)
         local online = isPowered and Intact(city, spec.building)
             and (not spec.needsCenter or centerIntact)
+            and (not spec.needsFactory or HasFactory(city))
             and (not spec.prereq or Intact(city, spec.prereq))
         if not SetMarker(city, spec.service, online) then allOk = false end
         local active = Intact(city, spec.service)
         SetActive(city, spec.property, active)
         activeMap[spec.building] = active
     end
+    if not SyncSavings(city, activeMap[U.DARK_FACTORIES]) then allOk = false end
     -- A prior host for one service must not inherit the cinema vacancy.
     local function CanHost(key)
         if type(hosts) == "table" and hosts[key] ~= nil then return hosts[key] end

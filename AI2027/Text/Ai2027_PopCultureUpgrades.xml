@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
+        <Row Tag="LOC_BUILDING_A27_DARK_FACTORIES_NAME" Language="en_US">
+            <Text>Automate the Means of Production</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_DARK_FACTORIES_DESCRIPTION" Language="en_US">
+            <Text>Dark factories supply household goods at close to the cost of materials. While powered with the upgrade and local Factory intact, gain +2 [ICON_Amenities] Amenities, +1 [ICON_Gold] Gold per 2 citizens (max +10) and +100% [ICON_Production] Production toward Domestic Robots, Autonomous Vehicles, Solar Roofs and Terrafoam Housing in this city. Costs 8 [ICON_RESOURCE_A27_COMPUTE] Compute to build, 4 [ICON_Gold] Gold upkeep and 3 [ICON_Power] Power.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DARK_FACTORIES_SERVICE_DESCRIPTION" Language="en_US">
+            <Text>Affordable household goods and faster production of civilian equipment from this city's automated Factory.</Text>
+        </Row>
+        <Row Tag="LOC_A27_DARK_FACTORIES_SAVINGS_DESCRIPTION" Language="en_US">
+            <Text>Gold from local spending freed up by cheaper consumer goods.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>The last person on the night shift switched off the lights. The kettles kept coming. In a dark factory, machines stamp the steel, fit the heating elements, test for leaks and pack each order. Once the line has paid for itself, the cost of one more kettle comes close to the cost of its steel, copper and plastic. Across the city, families can afford to replace a broken appliance and still have money left to spend.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>After Robotics, automate a Factory or its unique replacement once per city in the Industrial Zone. Construction costs 560 Production at Standard speed and 8 Compute. The line uses 3 Power and costs 4 Gold per turn. It needs no local Datacenter Core. A blackout or damage to either building suspends the benefits.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>The city gains 2 Amenities. Every 2 citizens add 1 Gold, up to 10 Gold. At 16 citizens that leaves 4 Gold per turn after upkeep. The Amenities count toward the FDVR Simulacrum's usual capped bonus. Even a city that already owns every household upgrade keeps these benefits.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_4" Language="en_US">
+            <Text>Automate first to gain +100% Production toward Domestic Robots, Autonomous Vehicles, Solar Roofs and Terrafoam Housing here. At 40 Production per turn with no other bonuses, Domestic Robots take 5 turns instead of 10. Their Datacenter Core requirement and 6 Compute cost still apply. Gold purchases, military units and wonders receive no discount.</Text>
+        </Row>
+
         <Row Tag="LOC_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE_NAME" Language="en_US">
             <Text>Universal Token Allowance</Text>
         </Row>
