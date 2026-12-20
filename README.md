@@ -58,7 +58,7 @@ We also thank the authors whose work inspired each ending.
 
 ## Install
 
-<p align="center"><img src="assets/guide/install.gif" alt="Extract the ZIP, copy the AI2027 folder into Mods, then enable the mod." width="720"></p>
+<p align="center"><img src="assets/guide/install.gif" alt="A researcher slots a blue processor into a tabletop machine, and the core lights up." width="720"></p>
 
 1. Close Civilization VI. Download this repository using **Code → Download ZIP**,
    or clone it. Extract the download into a temporary folder.
@@ -79,7 +79,7 @@ Use the [installation guide](INSTALL.md) for step-by-step installation and verif
 
 ## Verify the download
 
-<p align="center"><img src="assets/guide/verify.gif" alt="Compare each installed file’s size and SHA-256 digest with the distribution manifest." width="720"></p>
+<p align="center"><img src="assets/guide/verify.gif" alt="A cleanroom technician watches a silicon wafer pass through an inspection machine." width="720"></p>
 
 `distribution-manifest.json` lists every file inside AI2027 with its size and
 SHA-256 digest. Check the downloaded and installed files against this list.
@@ -88,7 +88,7 @@ signature of authenticity. Record the GitHub commit to identify your version.
 
 ## Begin the AI race
 
-<p align="center"><img src="assets/guide/ai-race.gif" alt="A Datacenter takes shape as its server halls, cooling fans and power equipment come online." width="720"></p>
+<p align="center"><img src="assets/guide/ai-race.gif" alt="The camera sweeps past cooling fans and glowing server racks to reveal a coastal datacenter in a storm." width="720"></p>
 
 Research **Electricity**, build a **Datacenter** and its **Datacenter Core**,
 and supply 6 Power. After researching **Computers**, spend 800 Production and
@@ -103,7 +103,7 @@ Other victory paths remain available.
 
 ### Meet City 01
 
-<p align="center"><img src="assets/guide/city-01.gif" alt="City 01 lights up beneath a storm as its machine citizens enter a sunlit hall." width="720"></p>
+<p align="center"><img src="assets/guide/city-01.gif" alt="Machines march through a sunlit hall in City 01. One turns toward the camera, its eyes glowing." width="720"></p>
 
 When the first civilization reaches AGI, a new neighbor may settle on
 unclaimed land. **City 01** is a civilization of machines. It can join you
@@ -120,7 +120,7 @@ empires that have had thousands of years to get comfortable.
 
 ## Troubleshooting and removal
 
-<p align="center"><img src="assets/guide/troubleshooting.gif" alt="Check the logs, keep a backup and remove only the AI2027 folder." width="720"></p>
+<p align="center"><img src="assets/guide/troubleshooting.gif" alt="Researchers open a server cabinet and inspect its components with a magnifying glass." width="720"></p>
 
 If the mod does not appear, check the folder layout and required expansion.
 For loading errors, inspect the first relevant entries in `Database.log`,
@@ -133,7 +133,7 @@ may require that same version to continue.
 
 ## License
 
-<p align="center"><img src="assets/guide/license.gif" alt="The MIT License requires keeping the copyright and license notice with copies." width="720"></p>
+<p align="center"><img src="assets/guide/license.gif" alt="A hand lifts a signed charter bearing a red wax seal and blue ribbon." width="720"></p>
 
 All original code, documentation and artwork included in this distribution are
 licensed under the [MIT License](LICENSE). Keep the copyright and license notice
