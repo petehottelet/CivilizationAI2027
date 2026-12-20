@@ -46,6 +46,7 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorProjects', 'PROJECT_A27_GRANT_AUTONOMY', 1, 80),
 ('A27_MajorProjects', 'PROJECT_A27_SHUTDOWN', 1, 80),
 ('A27_MajorProjects', 'PROJECT_A27_RELOCATE_LAB', 1, 80),
+('A27_MajorDistricts', 'DISTRICT_A27_BROADCAST_ARRAY', 1, 70),
 ('A27_MajorBuildings', 'BUILDING_A27_TRANSMISSION_CENTER', 1, 70);
 UPDATE Projects SET RequiredBuilding = 'BUILDING_A27_CAN_CHARTER' WHERE ProjectType = 'PROJECT_A27_CHARTER';
 

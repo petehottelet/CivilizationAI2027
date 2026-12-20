@@ -20,6 +20,7 @@ P.WEIGHTS = {
 -- The district families the planner understands, keyed by the base district type.
 P.DISTRICTS = {
     DISTRICT_A27_DATACENTER = {yield = "SCIENCE"},
+    DISTRICT_A27_BROADCAST_ARRAY = {},
     DISTRICT_A27_PROTEIN_FARM = {yield = "FOOD", fixed = 4},
     DISTRICT_CAMPUS = {yield = "SCIENCE"}, DISTRICT_THEATER = {yield = "CULTURE"},
     DISTRICT_COMMERCIAL_HUB = {yield = "GOLD"}, DISTRICT_HARBOR = {yield = "GOLD"},
@@ -38,6 +39,7 @@ P.PROJECTS = {
 }
 -- A human-queued shutdown is the one order the autopilot always leaves in place.
 P.PROTECTED = {PROJECT_A27_SHUTDOWN = true}
+P.ARRAY = "DISTRICT_A27_BROADCAST_ARRAY"
 P.TRANSMITTER = "BUILDING_A27_TRANSMISSION_CENTER"
 P.COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 P.TERAFAB = "BUILDING_A27_TERAFAB"
@@ -63,7 +65,7 @@ function P.NetworkBonus(item, needs)
     end
     if item.generatesPower and needs.powered == false then bonus = bonus + network.power end
     -- A transmitter is a source only in a powered Compute Center city.
-    if item.name == P.TRANSMITTER and needs.hasComputeCenter then
+    if (item.name == P.TRANSMITTER or item.name == P.ARRAY) and needs.hasComputeCenter then
         if (needs.networkTransmitters or 0) == 0 then
             bonus = bonus + network.firstTransmitter
         elseif (needs.transmitterDistance or 0) > P.TRANSMIT_RANGE then

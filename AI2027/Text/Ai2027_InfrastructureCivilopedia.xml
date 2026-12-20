@@ -28,11 +28,20 @@
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CYBERDYNE_LAB_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>After acquiring the license, recruit Cyberdyne AGI units in any city while at least one of your Datacenters is powered; Cyberdyne SI variants still require a powered Datacenter in the training city. Additional laboratories improve local AI-unit production while operational, but are not required in every recruiting city. Budget for the laboratory's additional Power, Compute and Gold upkeep, and retain any Aerodrome or other requirement belonging to the unit itself.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_BROADCAST_ARRAY_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_BROADCAST_ARRAY_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>The Autonomy Broadcast Array gives the network its own transmission site. Satellites unlocks one Array per city. Place it on land in a city with a Datacenter Core and build the Broadcast Transmitter once the city is autonomous. The Array uses a separate tile and leaves the population limit for other districts unchanged.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_BROADCAST_ARRAY_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Choose the host city for its reach. Broadcast range is measured from the City Center, so placing the towers closer to the border does not extend their reach. Keep the Datacenter and Array intact and supply enough Power for the host city.</Text>
+        </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>The Autonomy Broadcast Array's three broadcast towers carry the autonomous network into nearby cities. The network spends Transmission Charge to bring one of your cities into its control or subvert a rival city. The array requires an autonomous host city and a Datacenter Core.</Text>
+            <Text>The Autonomy Broadcast Array's three broadcast towers carry the autonomous network into nearby cities. The network spends Transmission Charge to bring one of your cities into its control or subvert a rival city. Its Broadcast Transmitter requires an autonomous host city and an intact Datacenter Core.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TRANSMISSION_CENTER_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Use an operational transmitter to reach eligible cities within eight tiles. A transmission takes time to arrive, allowing defenders to prepare a powered Datacenter and sufficient Control. Friendly cities join the autonomous network; foreign cities suffer subversion and Loyalty pressure rather than changing ownership immediately. Pillaging or capturing every transmitter stops new transmissions.</Text>
@@ -173,7 +182,7 @@
             <Text>An Orbital Proof Relay places high-bandwidth telemetry and cryptographic verification satellites in orbit to accelerate confirmation of a civilization's AI victory proof. Unlocked by Offworld Mission and launched from an intact Spaceport, up to three relays may be completed while any AI ending is enabled.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ORBITAL_PROOF_RELAY_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Each completed relay shortens the consecutive proof period required for your civilization's AI ending by 1 Standard turn (speed-scaled, never below 6 Standard turns; for the Long Accord, the host civilization's relays count), at the cost of +5 Exposure. Weigh the speed-up carefully against your Exposure budget, since Machines of Loving Grace requires Exposure 25 or less, Situational Awareness requires 20 or less, and containment warnings begin at 70.</Text>
+            <Text>Each completed relay shortens the consecutive proof period required for your civilization's AI ending by 1 Standard turn (speed-scaled, never below 6 Standard turns; for the Long Accord, the host civilization's relays count; The Republic of Machines 15-turn constitutional term is exempt), at the cost of +5 Exposure. Weigh the speed-up carefully against your Exposure budget, since Machines of Loving Grace and The Republic of Machines require Exposure 25 or less, Situational Awareness requires 20 or less, and containment warnings begin at 70.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_AUDIT_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>

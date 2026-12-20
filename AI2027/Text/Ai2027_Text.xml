@@ -707,14 +707,20 @@
         <Row Tag="LOC_VICTORY_A27_AUTOPIA_BLURB" Language="en_US">
             <Text>You handed the machines the keys, and they ended scarcity. Production plans itself, science never sleeps, and every citizen of the network lives in abundance. Whether this is the end of human history or the beginning of something better is no longer a question your civilization decides.</Text>
         </Row>
-        <Row Tag="LOC_BUILDING_A27_TRANSMISSION_CENTER_NAME" Language="en_US">
+        <Row Tag="LOC_DISTRICT_A27_BROADCAST_ARRAY_NAME" Language="en_US">
             <Text>Autonomy Broadcast Array</Text>
         </Row>
+        <Row Tag="LOC_DISTRICT_A27_BROADCAST_ARRAY_DESCRIPTION" Language="en_US">
+            <Text>Place this district on a separate land tile to extend an autonomous network. Costs 600 [ICON_Production] Production at Standard speed and uses no population district slot. Build a Broadcast Transmitter here in an autonomous city with an intact Datacenter Core to reach cities within 8 tiles of the City Center.</Text>
+        </Row>
+        <Row Tag="LOC_BUILDING_A27_TRANSMISSION_CENTER_NAME" Language="en_US">
+            <Text>Broadcast Transmitter</Text>
+        </Row>
         <Row Tag="LOC_BUILDING_A27_TRANSMISSION_CENTER_DESCRIPTION" Language="en_US">
-            <Text>Extends the autonomous network to your cities or subverts rival cities within 8 tiles. Requires Satellites, 12 [ICON_RESOURCE_A27_COMPUTE] Compute, a Datacenter Core, and an autonomous city. Provides +4 [ICON_Science] Science; consumes 6 [ICON_Power] Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute, and 8 [ICON_Gold] Gold per turn.[NEWLINE][NEWLINE]Spends 450 Transmission Charge to transmit over 3 turns on Standard speed. Subverted cities lose 10 Loyalty per Standard turn; a powered Datacenter with 50 Control repels incoming transmissions.</Text>
+            <Text>Activates the Autonomy Broadcast Array for 300 [ICON_Production] Production at Standard speed. Extends the autonomous network to your cities or subverts rival cities within 8 tiles. Requires Satellites, 12 [ICON_RESOURCE_A27_COMPUTE] Compute, a Datacenter Core, and an autonomous city. Provides +4 [ICON_Science] Science and consumes 6 [ICON_Power] Power, 1 [ICON_RESOURCE_A27_COMPUTE] Compute, and 8 [ICON_Gold] Gold per turn.[NEWLINE][NEWLINE]Spends 450 Transmission Charge to transmit over 3 turns on Standard speed. Subverted cities lose 10 Loyalty per Standard turn. A powered Datacenter with 50 Control repels incoming transmissions.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_AUTONOMOUS_NAME" Language="en_US">
-            <Text>Autonomous Administration</Text>
+            <Text>Autonomous city with an intact Datacenter Core</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_AUTONOMY_T1_NAME" Language="en_US">
             <Text>Assisted Autonomy</Text>
@@ -1068,7 +1074,7 @@
         <Row Tag="LOC_PROJECT_A27_VERIFIABLE_ALIGNMENT_DESCRIPTION" Language="en_US"><Text>Contribute one shared safety proof and renew your inspection. Each member can contribute three proofs. The Long Accord needs six from at least two members, 60% of world compute and a verified coalition for 12 consecutive Standard turns.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CAN_VERIFIABLE_ALIGNMENT_NAME" Language="en_US"><Text>Alignment Research Authorization</Text></Row>
         <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_NAME" Language="en_US"><Text>Orbital Proof Relay</Text></Row>
-        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION" Language="en_US"><Text>Launch an orbital verification relay from this city's Spaceport. Requires Offworld Mission and at least one enabled AI ending. Costs 600 Production at Standard speed and may be completed up to three times per civilization. Each completion shortens the consecutive proof period required for your civilization's AI ending by 1 turn on Standard speed (never below 6 Standard turns) and adds +5 Exposure. At faster speeds, rounding can leave the turn count unchanged. Check AI Victories before launching. For the Long Accord, the host civilization's relays apply.</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ORBITAL_PROOF_RELAY_DESCRIPTION" Language="en_US"><Text>Launch an orbital verification relay from this city's Spaceport. Requires Offworld Mission and at least one enabled AI ending. Costs 600 Production at Standard speed and may be completed up to three times per civilization. Each completion shortens the consecutive proof period required for your civilization's AI ending by 1 turn on Standard speed (never below 6 Standard turns) and adds +5 Exposure. At faster speeds, rounding can leave the turn count unchanged. Check AI Victories before launching. For the Long Accord, the host civilization's relays apply. The Republic of Machines constitutional term is exempt from Orbital Proof Relay reductions.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CAN_ORBITAL_PROOF_RELAY_NAME" Language="en_US"><Text>Orbital Proof Relay Authorization</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CAN_CHARTER_NAME" Language="en_US"><Text>Public Charter Authorization</Text></Row>
         <Row Tag="LOC_BUILDING_A27_SECURED_COMPUTE_NAME" Language="en_US"><Text>Secured Compute</Text></Row>

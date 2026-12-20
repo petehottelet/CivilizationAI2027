@@ -6,6 +6,7 @@ local routes = {
     VICTORY_A27_AWARENESS = {route = "AWARENESS", art = "SI"},
     VICTORY_A27_CURSE = {route = "CURSE", art = "TERAFAB"},
     VICTORY_A27_ACCORD = {route = "ACCORD", art = "COMPUTE_TREATY"},
+    VICTORY_A27_REPUBLIC = {route = "REPUBLIC", art = "WE_THE_PEOPLE"},
 }
 
 -- Use the recorded slot, not the first player on a winning team. Observers and
@@ -54,8 +55,14 @@ local function Epilogue(data, team, victoryType)
     if last then
         parts[#parts + 1] = Locale.Lookup("LOC_A27_AFTER_BREAK", last.turn, last.hold, last.required)
     end
-    data.VictoryBlurb = Locale.Lookup("LOC_A27_AFTER_" .. style.route)
-        .. "[NEWLINE]" .. table.concat(parts, " · ")
+    if viewer:GetTeam() ~= team and victoryType == "VICTORY_A27_REPUBLIC" then
+        data.VictoryBlurb = Locale.Lookup("LOC_A27_REPUBLIC_DEFEAT")
+            .. "[NEWLINE]" .. Locale.Lookup("LOC_A27_AFTER_REPUBLIC")
+            .. "[NEWLINE]" .. table.concat(parts, " · ")
+    else
+        data.VictoryBlurb = Locale.Lookup("LOC_A27_AFTER_" .. style.route)
+            .. "[NEWLINE]" .. table.concat(parts, " · ")
+    end
 end
 
 if Styles then
@@ -67,12 +74,19 @@ if Styles then
             VICTORY_A27_AWARENESS = "ICON_VICTORY_A27_AWARENESS",
             VICTORY_A27_CURSE = "ICON_VICTORY_A27_CURSE",
             VICTORY_A27_ACCORD = "ICON_VICTORY_A27_ACCORD",
+            VICTORY_A27_REPUBLIC = "ICON_VICTORY_A27_REPUBLIC",
         }) do
             local style = {}
             for key, value in pairs(base) do style[key] = value end
             style.RibbonIcon = icon
             style.Background = "A27_Moment_" .. routes[victoryType].art .. ".dds"
-            style.Movie = nil
+            -- Optional external Bink movie hook for Republic; nil falls back cleanly to static art.
+            local movie = nil
+            if victoryType == "VICTORY_A27_REPUBLIC" and Game and Game.GetProperty then
+                local custom = Game:GetProperty("A27_REPUBLIC_MOVIE")
+                if type(custom) == "string" and custom ~= "" then movie = custom end
+            end
+            style.Movie = movie
             Styles[victoryType] = style
         end
     end

@@ -60,7 +60,9 @@ end
 
 local function HasBuilding(city, buildingType)
     local row = GameInfo.Buildings[buildingType]
-    return row ~= nil and city:GetBuildings():HasBuilding(row.Index)
+    local buildings = city:GetBuildings()
+    return row ~= nil and buildings:HasBuilding(row.Index)
+        and (not buildings.IsPillaged or not buildings:IsPillaged(row.Index))
 end
 
 -- CityPower is available in this UI context. Without it, assume power is not a need.
@@ -83,10 +85,18 @@ end
 
 -- Network sources, as gameplay counts them: a transmitter in an autonomous city with a
 -- powered Compute Center.
+local function OperationalDistrict(city, name)
+    local row = GameInfo.Districts[name]
+    return row ~= nil and city:GetDistricts():HasDistrict(row.Index, false, true)
+end
+
 local function Transmitters(player)
     local result = {}
     for _, city in player:GetCities():Members() do
-        if (tonumber(city:GetProperty("A27_AUTONOMOUS")) or 0) == 1 and HasBuilding(city, P.TRANSMITTER)
+        local autonomous = city:GetProperty("A27_AUTONOMOUS")
+        if tonumber(autonomous) == 1 and HasBuilding(city, P.TRANSMITTER)
+            and OperationalDistrict(city, P.ARRAY)
+            and OperationalDistrict(city, "DISTRICT_A27_DATACENTER")
             and HasBuilding(city, P.COMPUTE_CENTER) and Powered(city) then
             result[#result + 1] = city
         end
@@ -199,8 +209,10 @@ local function BuildParams(item, current)
         parameters[CityOperationTypes.PARAM_BUILDING_TYPE] = item.hash
     elseif item.kind == "DISTRICT" then
         parameters[CityOperationTypes.PARAM_DISTRICT_TYPE] = item.hash
-        parameters[CityOperationTypes.PARAM_X] = item.plot:GetX()
-        parameters[CityOperationTypes.PARAM_Y] = item.plot:GetY()
+        if item.plot then
+            parameters[CityOperationTypes.PARAM_X] = item.plot:GetX()
+            parameters[CityOperationTypes.PARAM_Y] = item.plot:GetY()
+        end
     elseif item.kind == "PROJECT" then
         parameters[CityOperationTypes.PARAM_PROJECT_TYPE] = item.hash
     else
@@ -236,11 +248,17 @@ local function Candidates(player, city, needs)
     local districts = city:GetDistricts()
     for row in GameInfo.Districts() do
         local family = P.DISTRICTS[BaseDistrict(row.DistrictType)]
-        if family and not row.InternalOnly and not districts:HasDistrict(row.Index)
-            and queue:CanProduce(row.Hash, true) then
-            local plot, adjacency = BestDistrictPlot(player, city, row,
-                family.fixed and nil or family.yield)
-            if plot then
+        -- A paused or pillaged Array keeps its existing tile. The native
+        -- production operation takes only the district hash in that case.
+        local resume = row.DistrictType == P.ARRAY and queue.HasBeenPlaced
+            and queue:HasBeenPlaced(row.Hash) and not OperationalDistrict(city, P.ARRAY)
+        if family and not row.InternalOnly and (resume or not districts:HasDistrict(row.Index))
+            and queue:CanProduce(row.Hash, not resume) then
+            local plot, adjacency = nil, 0
+            if not resume then
+                plot, adjacency = BestDistrictPlot(player, city, row, family.fixed and nil or family.yield)
+            end
+            if resume or plot then
                 local item = {kind = "DISTRICT", name = row.DistrictType, hash = row.Hash, plot = plot,
                     yields = {}, housing = family.housing or 0, amenities = family.amenities or 0,
                     computeChain = COMPUTE_CHAIN[BaseDistrict(row.DistrictType)] == true,

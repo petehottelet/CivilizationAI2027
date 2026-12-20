@@ -16,7 +16,15 @@ function V.SyncCity(city)
     if not row then return false end
     local property = city:GetProperty("A27_POWERED")
     local power = tonumber(property) or 0
+    local contractProp = city:GetProperty("A27_MR_CONTRACT")
+    local stoppageProp = city:GetProperty("A27_MR_STOPPAGE")
+    local paidContract = (tonumber(contractProp) or 0) > 0
+    local stoppage = (tonumber(stoppageProp) or 0) > 0
+    -- Remove the ordinary +4 Production service while replaced by a paid Machine
+    -- Specialist contract or paused by a labor stoppage (essential care / Amenity
+    -- lives on the replacement marker so neither stacks with ordinary output).
     local online = Intact(city, V.BUILDING) and Intact(city, V.CENTER) and power > 0
+        and not paidContract and not stoppage
     local buildings = city:GetBuildings()
     if buildings:HasBuilding(row.Index) and (not online or buildings:IsPillaged(row.Index)) then
         buildings:RemoveBuilding(row.Index)
@@ -25,7 +33,9 @@ function V.SyncCity(city)
         city:GetBuildQueue():CreateBuilding(row.Index)
     end
     local active = Intact(city, V.SERVICE)
-    city:SetProperty("A27_DOMESTIC_ROBOTS_ACTIVE", active and 1 or 0)
+    local operational = active or (Intact(city, V.BUILDING) and Intact(city, V.CENTER) and power > 0
+        and (paidContract or stoppage))
+    city:SetProperty("A27_DOMESTIC_ROBOTS_ACTIVE", operational and 1 or 0)
     return active == online
 end
 

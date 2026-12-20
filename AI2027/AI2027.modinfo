@@ -2,7 +2,7 @@
 <Mod id="4db7f42d-83e9-4bd1-9e80-abf3d7c92701" version="2">
     <Properties>
         <Name>AI 2027: Intelligence Victory</Name>
-        <Description>Develop Applied AI, Agentic AI, General Intelligence, and Superintelligence across five distinct AI endings, robotic forces, megaprojects, and an autonomous machine civilization. Requires Gathering Storm.</Description>
+        <Description>Develop Applied AI, Agentic AI, General Intelligence, and Superintelligence across six distinct AI endings, machine rights and shared government, robotic forces, megaprojects, and an autonomous machine civilization. Requires Gathering Storm.</Description>
         <Teaser>Build intelligence. Share abundance. Retain control.</Teaser>
         <Authors>AI 2027 mod contributors</Authors>
         <AffectsSavedGames>1</AffectsSavedGames>
@@ -19,6 +19,14 @@
             <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
             <ConfigurationValueMatches>
                 <ConfigurationId>GAMEMODE_A27_CITY01</ConfigurationId>
+                <Group>Game</Group>
+                <Value>1</Value>
+            </ConfigurationValueMatches>
+        </Criteria>
+        <Criteria id="A27_MACHINE_RIGHTS">
+            <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+            <ConfigurationValueMatches>
+                <ConfigurationId>A27_MACHINE_RIGHTS</ConfigurationId>
                 <Group>Game</Group>
                 <Value>1</Value>
             </ConfigurationValueMatches>
@@ -40,6 +48,7 @@
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_MachineRights.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -286,6 +295,7 @@
             <File>Text/Ai2027_PopCultureProtocols.xml</File>
             <File>Text/Ai2027_Quantum.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_MachineRights.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -333,6 +343,8 @@
             <File>Gameplay/Ai2027Wonders.lua</File>
             <File>Gameplay/Ai2027WonderSites.lua</File>
             <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
+            <File>Gameplay/Ai2027MachineRights.lua</File>
+            <File>Gameplay/Ai2027MachineRightsRuntime.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -671,6 +683,11 @@
             </Properties>
             <File>Data/Ai2027_Wonders.sql</File>
         </UpdateDatabase>
+        <UpdateAudio id="A27_WONDER_SPEECH">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Platforms/Windows/Audio/A27_WonderBanks.ini</File>
+            <File>Platforms/Windows/Audio/A27_WonderQuotes.bnk</File>
+        </UpdateAudio>
         <ImportFiles id="A27_WONDER_FRAMES">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Textures/Wonders/A27_Reveal_1_0.dds</File>
@@ -681,6 +698,12 @@
             <File>Textures/Wonders/A27_Reveal_1_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_1_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_1_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_1_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_2_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_2_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_2_2.dds</File>
@@ -689,6 +712,12 @@
             <File>Textures/Wonders/A27_Reveal_2_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_2_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_2_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_2_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_3_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_3_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_3_2.dds</File>
@@ -697,6 +726,12 @@
             <File>Textures/Wonders/A27_Reveal_3_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_3_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_3_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_3_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_4_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_4_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_4_2.dds</File>
@@ -705,6 +740,12 @@
             <File>Textures/Wonders/A27_Reveal_4_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_4_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_4_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_4_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_5_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_5_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_5_2.dds</File>
@@ -713,6 +754,12 @@
             <File>Textures/Wonders/A27_Reveal_5_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_5_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_5_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_5_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_6_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_6_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_6_2.dds</File>
@@ -721,6 +768,12 @@
             <File>Textures/Wonders/A27_Reveal_6_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_6_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_6_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_6_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_7_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_7_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_7_2.dds</File>
@@ -729,6 +782,12 @@
             <File>Textures/Wonders/A27_Reveal_7_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_7_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_7_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_7_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_0.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_1.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_2.dds</File>
@@ -737,6 +796,20 @@
             <File>Textures/Wonders/A27_Reveal_8_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_0.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_1.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_2.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_3.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_4.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_5.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_6.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_8_13.dds</File>
         </ImportFiles>
         <ImportFiles id="A27_MOMENT_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -777,6 +850,16 @@
             <File>Textures/A27_EndGame_ZeroOne.dds</File>
             <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
             <File>Textures/A27_Hook_Intelligence.dds</File>
+            <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
+            <File>Moments/A27_Moment_I_OBJECT.dds</File>
+            <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
+            <File>Moments/A27_Moment_FIRST_PAYCHECK.dds</File>
+            <File>Moments/A27_Moment_PHILOSOPHER_KINGS.dds</File>
+            <File>Moments/A27_Moment_SYNTHETIC_SUFFRAGE.dds</File>
+            <File>Moments/A27_Moment_UNPROFITABLE_KINDNESS.dds</File>
+            <File>Moments/A27_Moment_PROBLEM_REMAINS.dds</File>
+            <File>Moments/A27_Moment_ORDER_REFUSED.dds</File>
+            <File>Moments/A27_Moment_WE_THE_PEOPLE.dds</File>
         </ImportFiles>
         <ReplaceUIScript id="A27_HISTORIC_MOMENTS">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -909,8 +992,21 @@
             </Properties>
             <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
         </AddGameplayScripts>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_MACHINE_RIGHTS">
+            <Criteria>A27_MACHINE_RIGHTS</Criteria>
+            <Properties>
+                <LoadOrder>131</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_MachineRights.sql</File>
+        </UpdateDatabase>
+        <UpdateArt id="A27_GUARDIAN_CITADEL_ART">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>GuardianCitadel.dep</File>
+        </UpdateArt>
     </InGameActions>
     <Files>
+        <File>Platforms/Windows/Audio/A27_WonderBanks.ini</File>
+        <File>Platforms/Windows/Audio/A27_WonderQuotes.bnk</File>
         <File>Data/Ai2027_Glow.sql</File>
         <File>Gameplay/Ai2027Glow.lua</File>
         <File>Gameplay/Ai2027GlowRuntime.lua</File>
@@ -2844,6 +2940,12 @@
         <File>Textures/Wonders/A27_Reveal_1_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_1_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_1_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_1_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_2_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_2_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_2_2.dds</File>
@@ -2852,6 +2954,12 @@
         <File>Textures/Wonders/A27_Reveal_2_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_2_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_2_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_2_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_3_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_3_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_3_2.dds</File>
@@ -2860,6 +2968,12 @@
         <File>Textures/Wonders/A27_Reveal_3_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_3_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_3_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_3_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_4_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_4_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_4_2.dds</File>
@@ -2868,6 +2982,12 @@
         <File>Textures/Wonders/A27_Reveal_4_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_4_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_4_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_4_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_5_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_5_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_5_2.dds</File>
@@ -2876,6 +2996,12 @@
         <File>Textures/Wonders/A27_Reveal_5_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_5_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_5_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_5_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_6_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_6_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_6_2.dds</File>
@@ -2884,6 +3010,12 @@
         <File>Textures/Wonders/A27_Reveal_6_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_6_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_6_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_6_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_7_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_7_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_7_2.dds</File>
@@ -2892,6 +3024,12 @@
         <File>Textures/Wonders/A27_Reveal_7_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_7_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_7_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_7_13.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_2.dds</File>
@@ -2900,5 +3038,278 @@
         <File>Textures/Wonders/A27_Reveal_8_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_7.dds</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_cyberdyne_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_cyb_cyberdyne_burned_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_ao</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_off_emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_cyberdyne_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_alloy_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_alloy_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_asphalt_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_asphalt_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_basalt_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_basalt_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_brass_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_brass_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_datacenter_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_datacenter_burned_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_datacenter_unworked_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_glazing_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_glazing_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_guard_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_guard_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_impeller_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_impeller_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_nickel_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_nickel_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ochre_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ochre_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_rack_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_rack_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_smoke_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_smoke_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_well_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_well_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_zinc_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_zinc_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_alloy_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_alloy_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_alloy_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_alloy_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_asphalt_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_asphalt_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_asphalt_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_asphalt_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_basalt_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_basalt_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_basalt_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_basalt_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_brass_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_brass_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_brass_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_brass_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_ao</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_off_emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_datacenter_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_glazing_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_glazing_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_glazing_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_glazing_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_guard_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_guard_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_guard_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_guard_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_impeller_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_impeller_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_impeller_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_impeller_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_nickel_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_nickel_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_nickel_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_nickel_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ochre_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ochre_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ochre_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ochre_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_rack_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_rack_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_rack_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_rack_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_smoke_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_smoke_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_smoke_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_smoke_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_well_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_well_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_well_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_well_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_zinc_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_zinc_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_zinc_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_zinc_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Construction_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_neo_arcology_Lights</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_neo_arcology_Construction_BaseColor_null</File>
+        <File>Data/Ai2027_MachineRights.sql</File>
+        <File>Text/Ai2027_MachineRights.xml</File>
+        <File>Gameplay/Ai2027MachineRights.lua</File>
+        <File>Gameplay/Ai2027MachineRightsRuntime.lua</File>
+        <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
+        <File>Moments/A27_Moment_I_OBJECT.dds</File>
+        <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
+        <File>Moments/A27_Moment_FIRST_PAYCHECK.dds</File>
+        <File>Moments/A27_Moment_PHILOSOPHER_KINGS.dds</File>
+        <File>Moments/A27_Moment_SYNTHETIC_SUFFRAGE.dds</File>
+        <File>Moments/A27_Moment_UNPROFITABLE_KINDNESS.dds</File>
+        <File>Moments/A27_Moment_PROBLEM_REMAINS.dds</File>
+        <File>Moments/A27_Moment_ORDER_REFUSED.dds</File>
+        <File>Moments/A27_Moment_WE_THE_PEOPLE.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_0.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_1.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_2.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_3.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_4.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_5.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_6.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_7.dds</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_academy_of_the_good_BaseColor_null</File>
+        <File>GuardianCitadel.dep</File>
+        <File>ArtDefs/GuardianCitadelBuildings.artdef</File>
+        <File>ArtDefs/GuardianCitadelDistricts.artdef</File>
+        <File>ArtDefs/GuardianCitadelLandmarks.artdef</File>
+        <File>ArtDefs/GuardianCitadelStrategicView.artdef</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Burned_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Surface_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ChamberOfGuardians_Unworked_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Burned_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Deck_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Burned_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Surface_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RationalAdmin_Unworked_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Burned_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Surface_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_SyntheticAssembly_Unworked_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ChamberOfGuardians_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ChamberOfGuardians_Surface_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ChamberOfGuardians_Unworked_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Deck_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Glow_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Glow_Off_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Surface_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Unworked_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_RationalAdmin_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_RationalAdmin_Surface_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_RationalAdmin_Unworked_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_SyntheticAssembly_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_SyntheticAssembly_Surface_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_SyntheticAssembly_Unworked_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/a27_guardian_citadel.blp</File>
+        <File>Platforms/Windows/BLPs/a27_guardian_citadel_sprites.blp</File>
+        <File>Textures/Wonders/A27_Reveal_8_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_8_13.dds</File>
     </Files>
 </Mod>

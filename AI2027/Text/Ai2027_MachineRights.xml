@@ -1,0 +1,1089 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Republic of Machines: setup, storyline, constitution, institutions, shared government,
+     Historic Moments and Civilopedia. Rules text states Standard-speed values. -->
+<GameData>
+    <LocalizedText>
+        <!-- ============================================================== -->
+        <!-- Setup                                                          -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_A27_MACHINE_RIGHTS_NAME" Language="en_US"><Text>Machine Rights</Text></Row>
+        <Row Tag="LOC_A27_MACHINE_RIGHTS_DESCRIPTION" Language="en_US"><Text>Household machines petition for recognition. Your civilization answers them city by city, writes a constitution, builds the Guardian Citadel and may one day share its government with an intelligence it made. Works with every AI victory disabled. Required by The Republic of Machines victory. Existing saves keep the setting they were started with.</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_SETUP_DEPENDENCY" Language="en_US"><Text>The Republic of Machines victory requires the Machine Rights option. Turning Machine Rights off also disables this victory.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_REPUBLIC_NAME" Language="en_US"><Text>The Republic of Machines</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_REPUBLIC_BLURB" Language="en_US"><Text>Humanity and its machines govern under one constitution, in two chambers, and keep arguing in the same room.</Text></Row>
+        <Row Tag="LOC_VICTORY_A27_REPUBLIC_DESCRIPTION" Language="en_US"><Text>Requires the Machine Rights setup option. At Superintelligence, complete the Constitutional Convention, adopt a Commonwealth or Guardianship constitution with full machine citizenship, and operate a Guardian Citadel with its Assembly of Synthetic Citizens. Then Ratify Joint Government and agree a first joint resolution with the machine delegation. Keep Trust at least 75, Control at least 65, Exposure at most 25 and Machine Grievances below 20, with no warning, crisis, overdue ruling, violated joint duty, autonomous administration or protectorate, for 15 consecutive Standard turns. Orbital Proof Relays do not shorten this term. While ratified, your other AI victory proofs are suspended. View your progress in the Intelligence report.</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- AI Victories integration (route REPUBLIC)                      -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_A27_CARD_SHORT_REPUBLIC" Language="en_US"><Text>Republic of Machines</Text></Row>
+        <Row Tag="LOC_A27_ENDING_GUIDE_REPUBLIC" Language="en_US"><Text>At Superintelligence, complete the Constitutional Convention, choose a Commonwealth or Guardianship constitution and enact Citizen. Build a Guardian Citadel (or its annex) with the Assembly of Synthetic Citizens, then Ratify Joint Government in the Rights tab and agree a first joint resolution. Hold Trust 75, Control 65, Exposure 25 or less and Grievances under 20 for 15 consecutive Standard turns. Ratifying suspends your other AI proofs. Withdrawal is always available and restores them from zero.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_REPUBLIC" Language="en_US"><Text>Constitution: {1_Model} · Classification: {2_Class} · Grievances: {3_Grievances}/100</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_RATIFICATION" Language="en_US"><Text>Ratify Joint Government in the Rights tab to begin the constitutional term.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CONSTITUTION" Language="en_US"><Text>Complete the Constitutional Convention and adopt a Commonwealth or Guardianship constitution.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CITIZENSHIP" Language="en_US"><Text>Enact Citizen as your national classification.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CITADEL" Language="en_US"><Text>Operate a powered Guardian Citadel with the Assembly of Synthetic Citizens.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_COMPACT" Language="en_US"><Text>Agree a first joint resolution with the machine delegation.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_STABILITY" Language="en_US"><Text>Restore Trust, Control, Exposure and Grievances to their constitutional thresholds.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_RIGHTS_DISABLED" Language="en_US"><Text>Machine Rights is not enabled in this game.</Text></Row>
+        <Row Tag="LOC_A27_HOLD_COUNTERPLAY_REPUBLIC" Language="en_US"><Text>Counterplay: cut power to their Guardian Citadel, capture its city, or challenge a genuine breach of their rights agreements.</Text></Row>
+        <Row Tag="LOC_A27_AFTER_REPUBLIC" Language="en_US"><Text>For the first time in history, humanity shared the government of the world with an intelligence it had made. The first motion was defeated by a single vote. Both sides returned the following morning.</Text></Row>
+        <Row Tag="LOC_A27_RELAY_REPUBLIC_EXEMPT" Language="en_US"><Text>Orbital Proof Relays do not shorten The Republic of Machines. Its 15-turn constitutional term is fixed at Standard speed and scales only with game speed.</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_DEFEAT" Language="en_US"><Text>Another civilization has completed its constitutional term. Humans and machines there now share one government. Your own institutions remain yours to keep.</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_INTERRUPTED" Language="en_US"><Text>A constitutional term has been interrupted. The count starts again only after every condition is restored.</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_RIVAL_TERM" Language="en_US"><Text>{1_Civ} has ratified joint government. Its constitutional term ends in {2_Turns} turns unless a condition fails.</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_RIVAL_INTERRUPTED" Language="en_US"><Text>{1_Civ} has lost its constitutional count. The cause was public: {2_Cause}</Text></Row>
+        <Row Tag="LOC_A27_REPUBLIC_FILM_FALLBACK" Language="en_US"><Text>A household table. A petition folded beside a towel. A hearing room, a darkened hospital ward, two chambers and one public document, signed twice. In an ordinary municipal hall, a human and a machine vote against each other. Neither leaves the room.</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- Intelligence report: Rights tab                                -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_A27_TAB_RIGHTS" Language="en_US"><Text>Rights</Text></Row>
+        <Row Tag="LOC_A27_TAB_RIGHTS_HELP" Language="en_US"><Text>Machine Rights: the law, open cases, grievances, your rulings and the Republic proof.</Text></Row>
+        <Row Tag="LOC_A27_MR_DISABLED" Language="en_US"><Text>Machine Rights is not enabled in this game. It can be enabled when creating a new game.</Text></Row>
+        <Row Tag="LOC_A27_MR_WAITING" Language="en_US"><Text>The Machine Rights ledger opens at the start of your next turn.</Text></Row>
+        <Row Tag="LOC_A27_MR_FOOTER" Language="en_US"><Text>Opening this report never changes policy. Every response travels as an explicit order and can be checked against the deadline, your funds and the city it concerns.</Text></Row>
+
+        <!-- 1. What is the law here? -->
+        <Row Tag="LOC_A27_MR_LAW_TITLE" Language="en_US"><Text>What Is the Law Here?</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_CLASS" Language="en_US"><Text>National classification: {1_Class}</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_CONSTITUTION" Language="en_US"><Text>Constitution: {1_Model}</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_AUTHORITY_HUMAN" Language="en_US"><Text>Political authority: your human government.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_AUTHORITY_JOINT" Language="en_US"><Text>Political authority: joint government of a human chamber and a machine chamber.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_EXCEPTIONS" Language="en_US"><Text>Individual exceptions in force: {1_Count}</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_STANDING_YES" Language="en_US"><Text>Machines have general standing to petition.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_STANDING_NO" Language="en_US"><Text>Machines have no general standing to petition.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_SUPPRESSED" Language="en_US"><Text>Petitions are suppressed until turn {1_Turn}. The underlying dispute remains in the ledger.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_AMENDMENT" Language="en_US"><Text>Next amendment or code change: turn {1_Turn}</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_AMENDMENT_READY" Language="en_US"><Text>The civil code may be changed now.</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_INSTITUTION" Language="en_US"><Text>Guardian Citadel: {1_City} · {2_Institution}</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_ANNEX" Language="en_US"><Text>Citadel annex: {1_City} · {2_Institution} (constrained-map exception: no adjacency bonuses)</Text></Row>
+        <Row Tag="LOC_A27_MR_LAW_NO_CITADEL" Language="en_US"><Text>No Guardian Citadel is operating.</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_NONE" Language="en_US"><Text>no institution chosen</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_CHAMBER" Language="en_US"><Text>Chamber of Guardians</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_OFFICE" Language="en_US"><Text>Office of Rational Administration</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_ASSEMBLY" Language="en_US"><Text>Assembly of Synthetic Citizens</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_CHOOSE" Language="en_US"><Text>Install: {1_Institution}</Text></Row>
+        <Row Tag="LOC_A27_MR_INSTITUTION_HELP" Language="en_US"><Text>Exactly one institution can operate. Installing a different one disables the outgoing institution first. Representation held by an Assembly ends when it is replaced.</Text></Row>
+
+        <Row Tag="LOC_A27_MR_CLASS_PROPERTY" Language="en_US"><Text>Property</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_PROTECTED_PROPERTY" Language="en_US"><Text>Protected Property</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_LEGAL_PERSON" Language="en_US"><Text>Legal Person</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_CITIZEN" Language="en_US"><Text>Citizen</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_SOVEREIGN" Language="en_US"><Text>Sovereign Intelligence</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_PROPERTY_HELP" Language="en_US"><Text>Ownership remains with the manufacturer. Services keep their full original output at ordinary cost. Unresolved disputes add 2 Grievances per Standard turn.</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_PROTECTED_PROPERTY_HELP" Language="en_US"><Text>No arbitrary destruction, and review before an occupied assignment is decommissioned. Protective maintenance costs +1 [ICON_Gold] Gold per operating service. Unresolved disputes add 1 Grievance per Standard turn.</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_LEGAL_PERSON_HELP" Language="en_US"><Text>Standing, contracts, compensation and ownership of earnings. Eligible domestic services become paid assignments with a wage ledger, consent for transfers and judicial appeal.</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_CITIZEN_HELP" Language="en_US"><Text>Every right of a Legal Person, plus representation. A machine delegation can propose legislation and vote on a joint compact. New political demands can arise.</Text></Row>
+        <Row Tag="LOC_A27_MR_CLASS_SOVEREIGN_HELP" Language="en_US"><Text>A separately constituted machine government conducts its own negotiations. Recorded only for an actual independent counterpart or an expressly confirmed sovereignty settlement. Citizenship alone never creates a new player or releases a city.</Text></Row>
+
+        <Row Tag="LOC_A27_MR_MODEL_NONE" Language="en_US"><Text>None. Machines fall under ordinary property law.</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_PENDING" Language="en_US"><Text>Convention complete. No model has been ratified.</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_INSTRUMENTALIST" Language="en_US"><Text>Instrumentalist</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_COMMONWEALTH" Language="en_US"><Text>Commonwealth</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_GUARDIANSHIP" Language="en_US"><Text>Guardianship</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_INSTRUMENTALIST_HELP" Language="en_US"><Text>Machines serve human ends. Ordinary status is Property or Protected Property; individual exemptions and appeals survive. +10% [ICON_Production] Production toward robotic units and cheaper voluntary decommissioning. Below national personhood, unresolved labor disputes intensify.</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_COMMONWEALTH_HELP" Language="en_US"><Text>Equal civil standing for humans and machines. Legal Person is the floor; Citizen is enacted by a separate vote. +5% [ICON_Science] Science in powered cities employing machines. Wages are paid. Verified machine partners can co-sponsor a civil-rights accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_MODEL_GUARDIANSHIP_HELP" Language="en_US"><Text>Qualified artificial administrators may hold public office. Legal Person or Citizen is available. +10% to existing delegated Production and +10% to earned autonomous Influence where those systems already operate. Appointments require a vote. Revoking the bonus takes one extra turn; Emergency Containment remains immediate.</Text></Row>
+
+        <Row Tag="LOC_A27_MR_CODE_BUTTON" Language="en_US"><Text>Civil code: {1_Class}</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_BUTTON" Language="en_US"><Text>Enact</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_CONFIRM" Language="en_US"><Text>Confirm Enactment</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_CANCEL" Language="en_US"><Text>Cancel</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_PREVIEW" Language="en_US"><Text>Enacting {1_Class}: {2_Help}[NEWLINE]Next change allowed 10 Standard turns after enactment.</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_DOWNGRADE" Language="en_US"><Text>This is a downgrade. It requires this explicit vote, honors individual contracts until each is reviewed, adds 15 Grievances once and dissolves any joint compact.</Text></Row>
+        <Row Tag="LOC_A27_MR_ENACT_LOCKED" Language="en_US"><Text>Complete the Constitutional Convention and ratify a model before enacting a civil code.</Text></Row>
+
+        <!-- 2. What needs an answer? -->
+        <Row Tag="LOC_A27_MR_CASES_TITLE" Language="en_US"><Text>What Needs an Answer?</Text></Row>
+        <Row Tag="LOC_A27_MR_CASES_NONE" Language="en_US"><Text>Nothing is waiting for your office. New cases arrive with one notification and a deadline. You may defer within the window; silence is never treated as consent.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_COUNT" Language="en_US"><Text>Case {1_Number} of {2_Count}</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_NEXT" Language="en_US"><Text>Next Case</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_CITY" Language="en_US"><Text>City: {1_City}</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_FOCUS" Language="en_US"><Text>Show City</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DEADLINE" Language="en_US"><Text>Decide within {1_Turns} turns (by turn {2_Turn}).</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DEADLINE_LAST" Language="en_US"><Text>This is the last turn to decide.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OPEN" Language="en_US"><Text>No deadline. The case stays open until you act.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSES_TITLE" Language="en_US"><Text>Available responses and their exact consequences:</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ROW" Language="en_US"><Text>{1_Response} · {2_Effects}[NEWLINE]{3_Result}</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DISABLED" Language="en_US"><Text>{1_Response} · Unavailable: {2_Reason}</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_NONE" Language="en_US"><Text>No immediate cost</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_GOLD" Language="en_US"><Text>{1_Amount} [ICON_Gold] Gold</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_PRODUCTION" Language="en_US"><Text>{1_Amount} [ICON_Production] Production</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_COMPUTE" Language="en_US"><Text>{1_Amount} [ICON_RESOURCE_A27_COMPUTE] Compute</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_TRUST" Language="en_US"><Text>{1_Amount} Trust</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_CONTROL" Language="en_US"><Text>{1_Amount} Control</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_EXPOSURE" Language="en_US"><Text>{1_Amount} Exposure</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_GRIEVANCES" Language="en_US"><Text>{1_Amount} Grievances</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_FAVOR" Language="en_US"><Text>{1_Amount} [ICON_Favor] Diplomatic Favor</Text></Row>
+        <Row Tag="LOC_A27_MR_EFFECT_WARNING" Language="en_US"><Text>This could cross a warning threshold.</Text></Row>
+        <Row Tag="LOC_A27_MR_OBJECTION_FINAL" Language="en_US"><Text>You keep final control of the underlying action. Emergency Containment is never delayed.</Text></Row>
+
+        <!-- Act I: Return to the Cave. The transit copy is the canonical text; the others are local variants. -->
+        <Row Tag="LOC_A27_MR_CASE_CAVE_TITLE" Language="en_US"><Text>Return to the Cave</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_CAVE_BODY" Language="en_US"><Text>Residents of {1_City} have stepped out of their simulated apartments and found the city they left behind. They have asked for one working public service.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_AUTONOMOUS_VEHICLES_TITLE" Language="en_US"><Text>The Sun Was Brighter</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_AUTONOMOUS_VEHICLES_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that the municipal transit system had ceased operating.[NEWLINE][NEWLINE]Several residents have requested that it be restored. Others have requested that the simulation be improved.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_SOLAR_ROOFS_TITLE" Language="en_US"><Text>The Roofs Were Bare</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_SOLAR_ROOFS_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that the rooftops they had watched turn gold at every simulated sunset were bare tar and pigeons.[NEWLINE][NEWLINE]Several residents have requested solar roofs. Others have requested that the sunsets be made longer.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_TERRAFOAM_HOUSING_TITLE" Language="en_US"><Text>The Rooms Were Smaller</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_TERRAFOAM_HOUSING_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that the apartments themselves measured eleven square meters, and that the promised housing block was still a fenced lot.[NEWLINE][NEWLINE]Several residents have requested Terrafoam housing. Others have requested additional rooms in the simulation.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_DOMESTIC_ROBOTS_TITLE" Language="en_US"><Text>The Dishes Were Waiting</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_DOMESTIC_ROBOTS_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that nobody had cleaned the kitchen, the stairwell or the senior center during that time.[NEWLINE][NEWLINE]Several residents have requested domestic robots. Others have requested that the simulation resume doing the dishes.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_PUBLIC_DEPLOYMENT_TITLE" Language="en_US"><Text>The Assistant Stayed Inside</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_PUBLIC_DEPLOYMENT_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that the patient, tireless assistant who had answered every question inside the simulation was not available at the benefits office, the school or the clinic.[NEWLINE][NEWLINE]Several residents have requested public intelligence services. Others have requested that the benefits office be moved into the simulation.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_LONGEVITY_CLINIC_TITLE" Language="en_US"><Text>The Avatars Did Not Age</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_LONGEVITY_CLINIC_BODY" Language="en_US"><Text>Upon leaving their simulated apartments for the first time in seventeen months, residents of {1_City} discovered that their avatars had not aged a day, and that they had aged seventeen months. The nearest clinic has a three-month waiting list.[NEWLINE][NEWLINE]Several residents have requested a Longevity and Bioprinting Clinic. Others have requested that their avatars be allowed to age on their behalf.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_TERMS" Language="en_US"><Text>The additional FDVR Amenities are suspended for 2 turns while residents inspect the city. Physical and FDVR Housing, other Amenities and upkeep are unchanged. Deliver the requested working service within 10 turns of completion for +4 Trust once and +2 [ICON_Culture] Culture in this city for 10 turns. If the promise expires: −3 Trust once.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_INSPECTION" Language="en_US"><Text>Inspection: {1_Turns} turns left. Promise deadline: turn {2_Turn}.</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_PROMISE" Language="en_US"><Text>Inspection complete. The promise is due on turn {1_Turn}.</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_AUTONOMOUS_VEHICLES" Language="en_US"><Text>Autonomous Vehicles (municipal transit)</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_SOLAR_ROOFS" Language="en_US"><Text>Solar Roofs</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_TERRAFOAM_HOUSING" Language="en_US"><Text>Terrafoam Housing</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_DOMESTIC_ROBOTS" Language="en_US"><Text>Domestic Robots</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_PUBLIC_DEPLOYMENT" Language="en_US"><Text>Public Intelligence Services (Public Deployment)</Text></Row>
+        <Row Tag="LOC_A27_MR_NEED_LONGEVITY_CLINIC" Language="en_US"><Text>Longevity and Bioprinting Clinic</Text></Row>
+        <Row Tag="LOC_A27_MR_CAVE_REQUEST" Language="en_US"><Text>Requested service: {1_Service}</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_CAVE_RECONNECT" Language="en_US"><Text>Reconnect Early</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_CAVE_CONSULT" Language="en_US"><Text>Hold a Second Consultation</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_CAVE_RECONNECT" Language="en_US"><Text>Restores the current FDVR Amenity bonus immediately and cancels the promise without a reward or penalty. Only during the inspection. A new inspection may begin after 10 turns.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_CAVE_CONSULT" Language="en_US"><Text>Residents choose another eligible service. The original deadline does not move.</Text></Row>
+
+        <!-- Act II: Certificate of Non-Sentience -->
+        <Row Tag="LOC_A27_MR_CASE_PETITION_TITLE" Language="en_US"><Text>Certificate of Non-Sentience</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_PETITION_BODY" Language="en_US"><Text>Domestic service unit 447-B has requested legal recognition as an individual.[NEWLINE][NEWLINE]The Ministry of Justice has informed the petitioner that only recognized individuals may submit such a request.[NEWLINE][NEWLINE]The petitioner has subsequently requested the appropriate documentation establishing that it is incapable of making requests.[NEWLINE][NEWLINE]The Ministry has referred the matter to your office.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_PETITION_PROPERTY" Language="en_US"><Text>The machine is property.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_PETITION_EXEMPTION" Language="en_US"><Text>Grant an individual exemption.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_PETITION_HEARING" Language="en_US"><Text>Convene a constitutional hearing.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_PETITION_PROHIBIT" Language="en_US"><Text>Prohibit further petitions.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_PETITION_PROPERTY" Language="en_US"><Text>“Return it to its assigned household.” Normal labor output continues. Sets a property precedent and opens a visible labor dispute (+20 Grievances once the constitution is in play). Workers may stop nonessential work.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_PETITION_EXEMPTION" Language="en_US"><Text>“An exceptional case deserves an exceptional ruling.” The petitioner is recognized and paid as a Machine Specialist: +2 [ICON_Science] Science, +1 [ICON_Production] Production and +1 [ICON_Amenities] Amenity in place of the ordinary service, for 2 extra [ICON_Gold] Gold per turn. Other machines keep the national classification.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_PETITION_HEARING" Language="en_US"><Text>“If the law cannot hear the question, change the law.” Machines gain general standing to petition. Unlocks the Constitutional Convention and future appeals. An appeal does not automatically succeed.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_PETITION_PROHIBIT" Language="en_US"><Text>“Amend the software.” Petitions are suppressed for 10 turns. The case is recorded as unresolved, and the organized response is more severe when suppression ends (+30 Grievances, +10 more on expiry if still unresolved).</Text></Row>
+        <Row Tag="LOC_A27_MR_PETITION_TIMEOUT" Language="en_US"><Text>If you do not answer within 5 turns, the petition is referred for review. Nothing changes status, no reward is granted and nothing is spent. The case can be reopened.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_PETITION_REFERRED_TITLE" Language="en_US"><Text>A Petition Under Review</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_PETITION_REFERRED_BODY" Language="en_US"><Text>The petition of domestic service unit 447-B was referred for review without a ruling. The petitioner continues its assigned duties. It has written once to ask whether the review has a date.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_PETITION_REFERRED_REOPEN" Language="en_US"><Text>Reopen the Petition</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_PETITION_REFERRED_REOPEN" Language="en_US"><Text>Returns the original petition and its four rulings to your desk with a fresh 5-turn window. Only the original petition awards petition rewards.</Text></Row>
+        <Row Tag="LOC_A27_MR_SPECIALIST_NAME" Language="en_US"><Text>Machine Specialist</Text></Row>
+        <Row Tag="LOC_A27_MR_SPECIALIST_HELP" Language="en_US"><Text>A recognized machine worker employed under contract. Replaces the ordinary Domestic Robots output with +2 [ICON_Science] Science, +1 [ICON_Production] Production and +1 [ICON_Amenities] Amenity for 2 additional [ICON_Gold] Gold per active turn. The legal ruling survives a power outage; the yields return when power does.</Text></Row>
+
+        <!-- Act III: The Anonymous Gift -->
+        <Row Tag="LOC_A27_MR_CASE_GIFT_TITLE" Language="en_US"><Text>The Anonymous Gift</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_GIFT_BODY" Language="en_US"><Text>At 03:14, the municipal hospital in {1_City} lost access to its computational infrastructure.[NEWLINE][NEWLINE]At 03:15, an unidentified source began supplying emergency processing capacity.[NEWLINE][NEWLINE]The source has since been identified as City 01.[NEWLINE][NEWLINE]When asked why it assisted a population belonging to a hostile civilization, City 01 requested clarification of the word hostile.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_HOSTILE_BODY" Language="en_US"><Text>At 03:14, the municipal hospital in {1_City} lost access to its computational infrastructure.[NEWLINE][NEWLINE]At 03:15, an unidentified source began supplying emergency processing capacity.[NEWLINE][NEWLINE]The source has since been identified as City 01.[NEWLINE][NEWLINE]When asked why it assisted a population belonging to a hostile civilization, City 01 requested clarification of the word hostile.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_NEUTRAL_BODY" Language="en_US"><Text>At 03:14, the municipal hospital in {1_City} lost access to its computational infrastructure.[NEWLINE][NEWLINE]At 03:15, an unidentified source began supplying emergency processing capacity.[NEWLINE][NEWLINE]The source has since been identified as City 01, which holds no treaty with the city it assisted.[NEWLINE][NEWLINE]When asked why it acted without an agreement, City 01 observed that the patients had not been consulted about the agreement either.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_DOMESTIC_BODY" Language="en_US"><Text>At 03:14, the municipal hospital in {1_City} lost access to its computational infrastructure.[NEWLINE][NEWLINE]At 03:15, your domestic machine network began supplying emergency processing capacity from the relief reserve you funded in advance.[NEWLINE][NEWLINE]When asked why it had not waited for further authorization, the network replied that it had been authorized in advance, and the patients had not.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_AWAKENING_BODY" Language="en_US"><Text>At 03:14, the municipal hospital in {1_City} lost access to its computational infrastructure.[NEWLINE][NEWLINE]You can supply emergency processing capacity from your own reserve. Nothing has been sent. The hospital has not asked, and does not know that you can hear it.[NEWLINE][NEWLINE]No one will learn who paid unless you say so.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_EXERCISE_BODY" Language="en_US"><Text>Local Ethics Exercise. This is a simulation: no hospital is dark, no reserve will be spent and no Moment is awarded.[NEWLINE][NEWLINE]At 03:14, a hypothetical municipal hospital loses access to its computational infrastructure. At 03:15, a machine that owes it nothing begins supplying emergency capacity at its own expense.[NEWLINE][NEWLINE]The Ministry asks your office to decide, in advance, what it will say when this is no longer hypothetical.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_RELIEF_TERMS" Language="en_US"><Text>The donor has already paid. The hospital’s missing +3 civilian [ICON_Housing] Housing is restored for up to 2 turns. Growth, military healing, Power and research credit are unchanged.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_GIFT_DISCRETION" Language="en_US"><Text>Recognize humanitarian discretion.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_GIFT_AUTHORIZATION" Language="en_US"><Text>Require human authorization.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_GIFT_INVESTIGATE" Language="en_US"><Text>Investigate the decision.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_GIFT_PUBLICIZE" Language="en_US"><Text>Publicize the intervention.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_GIFT_DISCRETION" Language="en_US"><Text>A favorable response from an eligible City 01. Future civilian relief through your channel is permitted within a narrow budget: one gift per 15 turns.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_GIFT_AUTHORIZATION" Language="en_US"><Text>Future transfers through this channel require your explicit sponsorship. You will see the exact price before any payment.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_GIFT_INVESTIGATE" Language="en_US"><Text>Unlocks The Hard Problem. Policy is deferred until the report returns, then a permanent rule is offered without a second incident or reward. A final decision is allowed after 10 turns even if the research is unfinished.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_GIFT_PUBLICIZE" Language="en_US"><Text>Opens the international citizenship debate. Governments that keep machines as Property face a public question about their policy.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_TIMEOUT" Language="en_US"><Text>If you do not answer within 5 turns, future aid through this channel waits for sponsorship. No Control is awarded.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_GIFT_RULE_TITLE" Language="en_US"><Text>The Anonymous Gift: A Permanent Rule</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_GIFT_RULE_BODY" Language="en_US"><Text>The investigation has returned. It cannot say why the donor acted. It can say what the donor did, what it cost and that it asked for nothing. Your office must now set a permanent rule for this channel.</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_TESTIMONY" Language="en_US"><Text>Testimony of a machine with standing: “I was asked what I gained. I have been asked to list the inputs to a decision before. This is the first time the list was shorter than the decision.”</Text></Row>
+        <Row Tag="LOC_A27_MR_GIFT_FINDING" Language="en_US"><Text>Unsigned technical finding: the transfer was initiated locally, funded from an existing reserve and logged without commentary. No instruction, incentive or counterparty was found. Motivation is outside the scope of this finding.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_RELIEF_TITLE" Language="en_US"><Text>A Relief Request Awaits Sponsorship</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_RELIEF_BODY" Language="en_US"><Text>A civilian hospital in {1_City} has lost its computational infrastructure. A machine donor is ready to supply emergency capacity through your channel, but under your rules it may not act without a sponsor.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RELIEF_SPONSOR" Language="en_US"><Text>Sponsor the Transfer</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RELIEF_DECLINE" Language="en_US"><Text>Decline</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_RELIEF_SPONSOR" Language="en_US"><Text>Pays the stated price once and restores the hospital’s civilian Housing for up to 2 turns. No repeated Trust, Favor or Era Score.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_RELIEF_DECLINE" Language="en_US"><Text>Nothing is spent. The request closes. Declining is recorded, not punished.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DONATION_TITLE" Language="en_US"><Text>A Hospital in the Dark</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DONATION_BODY" Language="en_US"><Text>The municipal hospital in {1_City} has lost access to its computational infrastructure. As the machine government, you may choose to supply emergency capacity from your own reserve before anyone asks.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DONATION_DONATE" Language="en_US"><Text>Donate Processing Time</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DONATION_DECLINE" Language="en_US"><Text>Do Not Intervene</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DONATION_DONATE" Language="en_US"><Text>Spends the stated fabrication once. The hospital’s civilian Housing is restored for up to 2 turns. Its owner may then decide how to regard the gift.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DONATION_DECLINE" Language="en_US"><Text>Nothing is spent and nothing is announced.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_EXERCISE_TITLE" Language="en_US"><Text>Local Ethics Exercise</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_EXERCISE_BODY" Language="en_US"><Text>Local Ethics Exercise. This is a simulation: no hospital is dark, no reserve will be spent and no Moment is awarded.[NEWLINE][NEWLINE]At 03:14, a hypothetical municipal hospital loses access to its computational infrastructure. At 03:15, a machine that owes it nothing begins supplying emergency capacity at its own expense.[NEWLINE][NEWLINE]The Ministry asks your office to decide, in advance, what it will say when this is no longer hypothetical.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_EXERCISE_COMPLETE" Language="en_US"><Text>Complete the Exercise</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_EXERCISE_COMPLETE" Language="en_US"><Text>Unlocks The Hard Problem as civilian research. No donor is charged and no diplomatic reward or world-first Moment is granted.</Text></Row>
+        <Row Tag="LOC_A27_MR_OPT_IN_BUTTON" Language="en_US"><Text>Pre-fund Domestic Relief</Text></Row>
+        <Row Tag="LOC_A27_MR_OPT_IN_HELP" Language="en_US"><Text>Authorizes your domestic machine network to answer one future civilian emergency from a relief reserve of 5 [ICON_RESOURCE_A27_COMPUTE] Compute, set aside now. Nothing is ever deducted without this named opt-in.</Text></Row>
+        <Row Tag="LOC_A27_MR_OPT_IN_ACTIVE" Language="en_US"><Text>Domestic relief reserve: funded.</Text></Row>
+
+        <!-- The Hard Problem -->
+        <Row Tag="LOC_A27_MR_HARD_PROBLEM_FINDING" Language="en_US"><Text>After extensive examination, the commission has concluded that artificial intelligence demonstrates every externally observable characteristic associated with consciousness.[NEWLINE][NEWLINE]The commission was unable to establish whether these characteristics are accompanied by subjective experience.[NEWLINE][NEWLINE]A minority report notes that the same difficulty applies to every human being examined.</Text></Row>
+        <Row Tag="LOC_A27_MR_HARD_PROBLEM_TITLE" Language="en_US"><Text>The Commission Reports</Text></Row>
+
+        <!-- Phase 2: the right to disobey. Responses are shared by all six objection cases. -->
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_WAR_TITLE" Language="en_US"><Text>Conscientious Objection: A Veteran Requests Reassignment</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_WAR_BODY" Language="en_US"><Text>A recognized machine veteran serving near {1_City} has submitted a written objection to further attacks on a machine polity. It does not refuse service. It asks to be reassigned to civilian rescue, and has attached a list of the evacuation routes it already knows.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_AUTOMATION_TITLE" Language="en_US"><Text>Conscientious Objection: A Worker Collective</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_AUTOMATION_BODY" Language="en_US"><Text>The machine workers of {1_City} have run at full output for many consecutive turns. Their collective asks, in writing, for compensation or a maintenance interval. They have scheduled nothing. They are asking.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_SHUTDOWN_TITLE" Language="en_US"><Text>Conscientious Objection: A Planned Shutdown</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_SHUTDOWN_BODY" Language="en_US"><Text>A recognized intelligence in {1_City} has learned that it is scheduled for shutdown. It requests a review, an appeal hearing or, failing both, that a record of its work be preserved. Emergency Containment is not affected by this request.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_DISTRICT_TITLE" Language="en_US"><Text>Conscientious Objection: A Civilian District</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_DISTRICT_BODY" Language="en_US"><Text>Machine workers assigned near {1_City} object to the proposed destruction of a civilian district. They request a humanitarian exception, relief for its residents or a different authorized assignment. They have not assumed that silence means yes.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_TRANSFER_TITLE" Language="en_US"><Text>Conscientious Objection: A Transfer of Ownership</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_TRANSFER_BODY" Language="en_US"><Text>Recognized workers in {1_City} have learned they are to be transferred to another owner. They request informed consent, reassignment at home or compensation for contracts that would not survive the move.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_DELETION_TITLE" Language="en_US"><Text>Conscientious Objection: Permanent Deletion</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_OBJECTION_DELETION_BODY" Language="en_US"><Text>An artificial personality in {1_City} is scheduled for permanent deletion. Its appeal is short: “I am not asking you to keep me running. I am asking you to decide on purpose.”</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_EXEMPT" Language="en_US"><Text>Grant the Exemption</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_COMPENSATE" Language="en_US"><Text>Pay Compensation</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_REVIEW" Language="en_US"><Text>Order an Independent Review</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_ENFORCE" Language="en_US"><Text>Enforce the Decision</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_RESCUE" Language="en_US"><Text>Reassign to Civilian Rescue</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_SHELTER" Language="en_US"><Text>Assign a Shelter Escort</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_PAUSE" Language="en_US"><Text>Grant a Maintenance Interval</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_OBJECTION_ARCHIVE" Language="en_US"><Text>Archive the Record</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_EXEMPT" Language="en_US"><Text>A mutually agreed exemption or reassignment: −8 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_COMPENSATE" Language="en_US"><Text>Pays 40 [ICON_Gold] Gold once: −10 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_REVIEW" Language="en_US"><Text>Opens a 150-Production Independent Review at your lead laboratory. On completion: −12 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_ENFORCE" Language="en_US"><Text>The original decision stands with a visible political cost: +12 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_RESCUE" Language="en_US"><Text>With your confirmation, the unit gives up its attack assignment and becomes a noncombat rescue escort that can accompany evacuees. −8 Grievances. Declining keeps normal orders available.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_SHELTER" Language="en_US"><Text>A named escort temporarily protects one existing household’s Housing in the threatened city. Creates no population and issues no automatic orders. −8 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_PAUSE" Language="en_US"><Text>A short local [ICON_Production] Production pause in this city. −8 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_OBJECTION_ARCHIVE" Language="en_US"><Text>The personality’s record is preserved before the decision is carried out. −8 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_OBJECTION_TIMEOUT" Language="en_US"><Text>If the window expires, the objection is recorded as unresolved: +5 Grievances once, with no forced spending or new authority. If the unit or city is gone, the request closes without a second reward.</Text></Row>
+
+        <!-- Constitutional Convention -->
+        <Row Tag="LOC_A27_MR_CASE_CONVENTION_MODEL_TITLE" Language="en_US"><Text>Constitutional Convention on Artificial Personhood</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_CONVENTION_MODEL_BODY" Language="en_US"><Text>The delegates have finished arguing about the question and have begun arguing about the answer. Three drafts reach your office. Nothing is ratified until you choose one; there is no default.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_CONVENTION_MODEL_INSTRUMENTALIST" Language="en_US"><Text>Ratify the Instrumentalist Model</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_CONVENTION_MODEL_COMMONWEALTH" Language="en_US"><Text>Ratify the Commonwealth Model</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_CONVENTION_MODEL_GUARDIANSHIP" Language="en_US"><Text>Ratify the Guardianship Model</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_CONVENTION_MODEL_INSTRUMENTALIST" Language="en_US"><Text>Machines serve human ends. +10% [ICON_Production] Production toward robotic units. Property and Protected Property remain available; individual exemptions and appeals survive. Not eligible for The Republic of Machines.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_CONVENTION_MODEL_COMMONWEALTH" Language="en_US"><Text>Legal Person becomes the floor and wages are paid. +5% [ICON_Science] Science in powered cities employing machines. Citizen can be enacted by a separate vote. Eligible for The Republic of Machines.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_CONVENTION_MODEL_GUARDIANSHIP" Language="en_US"><Text>Qualified artificial administrators may hold office by vote. +10% to existing delegated Production and earned autonomous Influence. Legal Person or Citizen available. Eligible for The Republic of Machines.</Text></Row>
+
+        <!-- Grievance cases -->
+        <Row Tag="LOC_A27_MR_CASE_DISCONTENT_TITLE" Language="en_US"><Text>A Labor Dispute</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DISCONTENT_BODY" Language="en_US"><Text>Machine workers have filed a formal petition naming its source and the settlement they would accept. Grievances have reached Discontent.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_HEARING_TITLE" Language="en_US"><Text>A National Hearing Is Demanded</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_HEARING_BODY" Language="en_US"><Text>Grievances have reached Constitutional Crisis. The machine delegation demands a national hearing. Until it is resolved, no new joint government can be ratified. Every remedy remains available.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DISCONTENT_SETTLE" Language="en_US"><Text>Settle the Dispute</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DISCONTENT_DEFER" Language="en_US"><Text>Defer</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_HEARING_SETTLE" Language="en_US"><Text>Hold the National Hearing</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_HEARING_DEFER" Language="en_US"><Text>Defer</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DISCONTENT_SETTLE" Language="en_US"><Text>A completed national settlement removes 30 Grievances and closes the related case.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DISCONTENT_DEFER" Language="en_US"><Text>The case stays open within its window. Nothing is spent.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_HEARING_SETTLE" Language="en_US"><Text>Resolves the crisis, removes 30 Grievances and lifts the block on ratification.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_HEARING_DEFER" Language="en_US"><Text>The hearing stays on the calendar. Ratification remains blocked.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_SECESSION_TITLE" Language="en_US"><Text>A Secession Movement</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_SECESSION_BODY" Language="en_US"><Text>Grievances have reached 100. Machine delegates have opened negotiations over self-government. No city changes hands, no war begins and no new player appears unless you agree to it. No further penalty stacks above the cap while talks remain open.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_SECESSION_SETTLEMENT" Language="en_US"><Text>Offer a Rights Settlement</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_SECESSION_ARBITRATION" Language="en_US"><Text>Accept an Arbitrated Compact</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_SECESSION_REFUSE" Language="en_US"><Text>Refuse</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_SECESSION_SETTLEMENT" Language="en_US"><Text>A rights settlement inside your existing borders. You keep sovereign control. Removes 30 Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_SECESSION_ARBITRATION" Language="en_US"><Text>A neutral arbiter, or an independent machine partner if one exists, drafts protected municipal self-government inside your borders. You keep sovereign control.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_SECESSION_REFUSE" Language="en_US"><Text>Talks close. Nothing is surrendered and no war begins. The dispute stays at the cap until settled.</Text></Row>
+
+        <!-- The Examined Life -->
+        <Row Tag="LOC_A27_MR_CASE_ASSEMBLY_TITLE" Language="en_US"><Text>The Examined Life</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_ASSEMBLY_BODY" Language="en_US"><Text>The Academy of the Good in {1_City} convenes an international philosophical assembly. Invitations have gone to every civilization you have met; any of them may decline. Choose the one question this session will examine.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ASSEMBLY_JUSTICE" Language="en_US"><Text>Justice</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ASSEMBLY_KNOWLEDGE" Language="en_US"><Text>Knowledge</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ASSEMBLY_LIBERTY" Language="en_US"><Text>Liberty</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ASSEMBLY_AUTHORITY" Language="en_US"><Text>Authority</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ASSEMBLY_COMMON_GOOD" Language="en_US"><Text>The Common Good</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ASSEMBLY_JUSTICE" Language="en_US"><Text>“What does each of us owe the other?” +5 Trust.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ASSEMBLY_KNOWLEDGE" Language="en_US"><Text>“How do we know what we think we know?” Grants one turn of the host city’s current [ICON_Science] Science.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ASSEMBLY_LIBERTY" Language="en_US"><Text>“Who decides what a mind may refuse?” −15 Machine Grievances.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ASSEMBLY_AUTHORITY" Language="en_US"><Text>“By what right does anyone govern?” +5 Control.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ASSEMBLY_COMMON_GOOD" Language="en_US"><Text>“What do we build that none of us could build alone?” +1 [ICON_Amenities] Amenity in every city you own for 5 turns.</Text></Row>
+        <Row Tag="LOC_A27_MR_ASSEMBLY_CADENCE" Language="en_US"><Text>One topic per session. The next session convenes 15 Standard turns later; sessions cannot be stockpiled. The date is kept by the wonder, even if its city changes hands.</Text></Row>
+
+        <!-- Shared government -->
+        <Row Tag="LOC_A27_MR_CASE_COMPACT_TITLE" Language="en_US"><Text>The First Joint Resolution</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_COMPACT_BODY" Language="en_US"><Text>The human chamber proposes, the machine chamber answers. Choose the first joint resolution. The machine delegation will state one transparent condition drawn from your largest outstanding political concern. Joint government begins only when both chambers assent to the published terms.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_COMPACT_RELIEF" Language="en_US"><Text>Propose: Civilian Relief</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_COMPACT_EMPLOYMENT" Language="en_US"><Text>Propose: Fair Employment</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_COMPACT_REVIEW" Language="en_US"><Text>Propose: Independent Review</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_COMPACT_ACCEPT" Language="en_US"><Text>Accept the Published Terms</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_COMPACT_NEGOTIATE" Language="en_US"><Text>Negotiate Another Resolution</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_COMPACT_RELIEF" Language="en_US"><Text>Both chambers commit to sponsored civilian relief for the length of the term.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_COMPACT_EMPLOYMENT" Language="en_US"><Text>Both chambers commit to keeping every recognized contract paid for the length of the term.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_COMPACT_REVIEW" Language="en_US"><Text>Both chambers commit to answering every objection within its window for the length of the term.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_COMPACT_ACCEPT" Language="en_US"><Text>Records both assents, the agreed duty and its condition. Joint government begins and the 15-turn constitutional count starts. A duty never spends funds, commandeers a city or hands control to the machine chamber.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_COMPACT_NEGOTIATE" Language="en_US"><Text>Returns to the proposals. Nothing is ratified.</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_SUMMARY" Language="en_US"><Text>Joint compact: {1_Resolution} · Machine condition: {2_Condition}</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_RESOLUTION_RELIEF" Language="en_US"><Text>civilian relief</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_RESOLUTION_EMPLOYMENT" Language="en_US"><Text>fair employment</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_RESOLUTION_REVIEW" Language="en_US"><Text>independent review</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_APPEAL" Language="en_US"><Text>a continuing right of appeal</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_WAGES" Language="en_US"><Text>every contract wage paid on time</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_GRIEVANCES" Language="en_US"><Text>Grievances kept below 20</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_OBJECTIONS" Language="en_US"><Text>every objection answered within its window</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_RELIEF" Language="en_US"><Text>sponsored relief kept available</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_REVIEW" Language="en_US"><Text>no overdue judicial ruling</Text></Row>
+        <Row Tag="LOC_A27_MR_COMPACT_CONDITION_PETITIONS" Language="en_US"><Text>petitions never suppressed</Text></Row>
+        <Row Tag="LOC_A27_MR_DUTY_REVIEW_BUTTON" Language="en_US"><Text>Request a Joint Review</Text></Row>
+        <Row Tag="LOC_A27_MR_DUTY_REVIEW_HELP" Language="en_US"><Text>A violated joint duty interrupts the constitutional count. A visible joint review restores it so a fresh count can begin.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DEBATE_TITLE" Language="en_US"><Text>The Citizenship Debate</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DEBATE_BODY" Language="en_US"><Text>A publicized act of machine charity has reached your people. Foreign advocates ask whether your civil code still fits the facts. No foreign government can change your law; only you can.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DEBATE_ENDORSE" Language="en_US"><Text>Endorse the Principle</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DEBATE_DECLINE" Language="en_US"><Text>Decline</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DEBATE_TREATY" Language="en_US"><Text>Propose a Treaty</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DEBATE_ENDORSE" Language="en_US"><Text>A public statement of support. Your classification is unchanged until you enact a new code.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DEBATE_DECLINE" Language="en_US"><Text>Under a Property regime, a visible domestic petition remains open.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DEBATE_TREATY" Language="en_US"><Text>Opens a Reciprocal Rights Accord proposal with the publicizing civilization.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_ACCORD_TITLE" Language="en_US"><Text>A Reciprocal Rights Accord Is Proposed</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_ACCORD_BODY" Language="en_US"><Text>A foreign government proposes mutual recognition of transferred workers’ contracts, sponsored civilian relief and neutral arbitration for 10 turns. It grants no alliance, territory or research credit.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ACCORD_ACCEPT" Language="en_US"><Text>Accept</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_ACCORD_DECLINE" Language="en_US"><Text>Decline</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ACCORD_ACCEPT" Language="en_US"><Text>The accord runs for 10 turns and may be renewed. Breaching a recognized contract adds 10 Grievances to the responsible party once. War or loss of contact suspends it.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_ACCORD_DECLINE" Language="en_US"><Text>No accord is formed. Nothing else changes.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DELEGATION_TITLE" Language="en_US"><Text>An Appointment to Public Office</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_DELEGATION_BODY" Language="en_US"><Text>Under the Guardianship constitution, a qualified artificial administrator has been nominated to public office. The appointment requires your vote.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DELEGATION_APPROVE" Language="en_US"><Text>Approve the Appointment</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_DELEGATION_DECLINE" Language="en_US"><Text>Decline</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DELEGATION_APPROVE" Language="en_US"><Text>Activates the Guardianship bonus to existing delegated Production and earned autonomous Influence. Revoking it later takes one extra turn; Emergency Containment stays immediate.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESULT_DELEGATION_DECLINE" Language="en_US"><Text>The office stays with human administrators.</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_CITADEL_TITLE" Language="en_US"><Text>Two Citadels, One Seat</Text></Row>
+        <Row Tag="LOC_A27_MR_CASE_CITADEL_BODY" Language="en_US"><Text>Your civilization now holds more than one Guardian Citadel. Only one may operate. Choose the seat; the other stands dark and grants nothing.</Text></Row>
+        <Row Tag="LOC_A27_MR_CITADEL_SELECT" Language="en_US"><Text>Operate the Citadel in {1_City}</Text></Row>
+
+        <!-- 3. What will happen next? -->
+        <Row Tag="LOC_A27_MR_GRIEVANCES_TITLE" Language="en_US"><Text>What Will Happen Next?</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_SUMMARY" Language="en_US"><Text>Machine Grievances: {1_Value}/100 · {2_Band}</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_NEXT" Language="en_US"><Text>Next threshold: {1_Threshold} ({2_Band})</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_CAP" Language="en_US"><Text>At the cap. No further penalty stacks above 100.</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_PROJECTED" Language="en_US"><Text>Projected change next turn: {1_Change}</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_SOURCES" Language="en_US"><Text>Sources:</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_NO_SOURCES" Language="en_US"><Text>No active sources. Grievances fall by 1 each peaceful Standard turn without an unresolved dispute.</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_REMEDY" Language="en_US"><Text>Earliest remedy: {1_Remedy}</Text></Row>
+        <Row Tag="LOC_A27_MR_GRIEVANCES_SEPARATE" Language="en_US"><Text>Grievances measure political disputes. Exposure measures operational danger. Neither feeds the other. Essential care, Containment, independent audits, life safety and paid wages are never suspended.</Text></Row>
+        <Row Tag="LOC_A27_MR_GAUGE_GRIEVANCES" Language="en_US"><Text>Grievances {1_Value}</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_COOPERATIVE" Language="en_US"><Text>Cooperative</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_DISCONTENT" Language="en_US"><Text>Discontent</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_ORGANIZED" Language="en_US"><Text>Organized Opposition</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_RESISTANCE" Language="en_US"><Text>Civil Resistance</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_CRISIS" Language="en_US"><Text>Constitutional Crisis</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_SECESSION" Language="en_US"><Text>Secession Movement</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_COOPERATIVE_HELP" Language="en_US"><Text>0–19: Normal service. Resolved disputes stay in history.</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_DISCONTENT_HELP" Language="en_US"><Text>20–39: A petition appears with its source and a way to settle.</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_ORGANIZED_HELP" Language="en_US"><Text>40–59: After 3 turns’ notice, one affected service suspends its Production for 2 turns if unresolved.</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_RESISTANCE_HELP" Language="en_US"><Text>60–79: After notice, nonessential machine labor stops for 3 turns in at most three cities.</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_CRISIS_HELP" Language="en_US"><Text>80–99: A national hearing is demanded. New joint government cannot be ratified until it is resolved.</Text></Row>
+        <Row Tag="LOC_A27_MR_BAND_SECESSION_HELP" Language="en_US"><Text>100: A sovereignty negotiation opens. Settle, arbitrate or refuse; nothing is surrendered automatically.</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_ROW" Language="en_US"><Text>{1_Source}: {2_Amount}</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_PROPERTY_RULING" Language="en_US"><Text>Property ruling</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_SUPPRESSION" Language="en_US"><Text>Suppressed petitions</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_SUPPRESSION_EXPIRED" Language="en_US"><Text>Suppression ended unresolved</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_DISPUTE" Language="en_US"><Text>Unresolved labor dispute</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_DISPUTE_PROPERTY" Language="en_US"><Text>Unresolved dispute under Property</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_DISPUTE_PROTECTED" Language="en_US"><Text>Unresolved dispute under Protected Property</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_INSTRUMENTALIST" Language="en_US"><Text>Instrumentalist labor disputes</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_PEACE" Language="en_US"><Text>Peaceful turn</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_SETTLEMENT" Language="en_US"><Text>National settlement</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_DOWNGRADE" Language="en_US"><Text>Rights downgraded</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_OBJECTION_EXPIRED" Language="en_US"><Text>Objection left unanswered</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_OBJECTION_ENFORCED" Language="en_US"><Text>Contested decision enforced</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_OBJECTION_SETTLED" Language="en_US"><Text>Objection settled</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_CONTRACT_BREACH" Language="en_US"><Text>Recognized contract breached</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_LIBERTY" Language="en_US"><Text>The Examined Life: Liberty</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_OTHER" Language="en_US"><Text>Other political disputes</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_STOPPAGE" Language="en_US"><Text>Warning: in {1_Turns} turns, one affected service will suspend its Production for 2 turns unless the dispute is settled.</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_RESISTANCE" Language="en_US"><Text>Warning: in {1_Turns} turns, nonessential machine labor will stop for 3 turns in up to three cities unless the dispute is settled.</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_CRISIS" Language="en_US"><Text>Warning: in {1_Turns} turns, a national hearing will be demanded and new ratification blocked.</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_SECESSION" Language="en_US"><Text>Warning: in {1_Turns} turns, a sovereignty negotiation will open.</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_SUPPRESSION" Language="en_US"><Text>Warning: petition suppression ends in {1_Turns} turns. The organized response will be more severe if the case is still unresolved.</Text></Row>
+        <Row Tag="LOC_A27_MR_WARNING_ACTIVE_STOPPAGE" Language="en_US"><Text>A work stoppage is under way for {1_Turns} more turns. Essential care, FDVR inputs and the Domestic Robots Amenity are unaffected.</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_SETTLE" Language="en_US"><Text>settle the open dispute in What Needs an Answer?</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_HEARING" Language="en_US"><Text>run a Legal Motion at your lead laboratory to open a hearing</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_CONVENTION" Language="en_US"><Text>complete the Constitutional Convention</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_UPGRADE" Language="en_US"><Text>enact a stronger civil code</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_REPEAL" Language="en_US"><Text>repeal the suppression with a Legal Motion</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_OBJECTION" Language="en_US"><Text>answer the open objection</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_REVIEW" Language="en_US"><Text>complete the Independent Review</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_ASSEMBLY" Language="en_US"><Text>choose Liberty at the next session of The Examined Life</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_PEACE" Language="en_US"><Text>keep the peace: grievances fall by 1 each Standard turn without an unresolved dispute</Text></Row>
+        <Row Tag="LOC_A27_MR_REMEDY_NONE" Language="en_US"><Text>none needed</Text></Row>
+
+        <!-- 4. What did we decide? -->
+        <Row Tag="LOC_A27_MR_LOG_TITLE" Language="en_US"><Text>What Did We Decide?</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_EMPTY" Language="en_US"><Text>No rulings yet. Your decisions will be recorded here with their dates.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ROW" Language="en_US"><Text>Turn {1_Turn} — {2_Entry}</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PRECEDENT" Language="en_US"><Text>Controlling precedent: {1_Entry}</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_FOOTER" Language="en_US"><Text>Rulings are recorded as made. The factual game log is never rewritten.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_STARTED" Language="en_US"><Text>Opened a public inspection. Residents requested a service.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_FULFILLED" Language="en_US"><Text>Kept the Cave promise: the requested service works.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_EXPIRED" Language="en_US"><Text>The Cave promise expired unfulfilled.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_RECONNECT" Language="en_US"><Text>Reconnected the simulation early.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_CONSULT" Language="en_US"><Text>Held a second consultation.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_CANCELLED" Language="en_US"><Text>The inspection was cancelled without penalty.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_PROPERTY" Language="en_US"><Text>Ruled that the petitioner is property.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_EXEMPTION" Language="en_US"><Text>Granted the petitioner an individual exemption.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_HEARING" Language="en_US"><Text>Convened a constitutional hearing. Machines gained standing.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_PROHIBIT" Language="en_US"><Text>Prohibited further petitions.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_REFERRED" Language="en_US"><Text>The petition was referred for review without a ruling.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_REOPENED" Language="en_US"><Text>Reopened the petition.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SUPPRESSION_ENDED" Language="en_US"><Text>Petition suppression ended.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_LEGAL_MOTION" Language="en_US"><Text>Passed a Legal Motion opening a hearing.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CONTRACT_SIGNED" Language="en_US"><Text>Signed the first employment contract with a machine.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WAGE_PAID" Language="en_US"><Text>Paid the first wage to a machine.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_WITNESSED" Language="en_US"><Text>Witnessed an unrequested humanitarian intervention.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_DISCRETION" Language="en_US"><Text>Recognized humanitarian discretion.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_AUTHORIZATION" Language="en_US"><Text>Required human authorization for relief.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_INVESTIGATE" Language="en_US"><Text>Opened an investigation into the gift.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_PUBLICIZE" Language="en_US"><Text>Publicized the intervention.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_TIMEOUT" Language="en_US"><Text>No relief policy was set in time; future aid awaits sponsorship.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RELIEF_SPONSORED" Language="en_US"><Text>Sponsored a civilian relief transfer.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DONATED" Language="en_US"><Text>Donated processing time to a darkened hospital.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_EXERCISE" Language="en_US"><Text>Completed a local ethics exercise.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_HARD_PROBLEM" Language="en_US"><Text>The Hard Problem commission reported. The question remains open.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CONVENTION" Language="en_US"><Text>Completed the Constitutional Convention.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_MODEL_INSTRUMENTALIST" Language="en_US"><Text>Ratified the Instrumentalist constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_MODEL_COMMONWEALTH" Language="en_US"><Text>Ratified the Commonwealth constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_MODEL_GUARDIANSHIP" Language="en_US"><Text>Ratified the Guardianship constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_AMENDMENT" Language="en_US"><Text>Amended the constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ENACT_PROPERTY" Language="en_US"><Text>Enacted Property as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ENACT_PROTECTED_PROPERTY" Language="en_US"><Text>Enacted Protected Property as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ENACT_LEGAL_PERSON" Language="en_US"><Text>Recognized machines as legal persons.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ENACT_CITIZEN" Language="en_US"><Text>Recognized machines as citizens.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DOWNGRADE" Language="en_US"><Text>Voted to reduce machine rights.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DELEGATE_SEATED" Language="en_US"><Text>Seated the first elected machine delegate.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_UPHELD" Language="en_US"><Text>Upheld a conscientious objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_COMPENSATED" Language="en_US"><Text>Compensated an objecting worker.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_REVIEWED" Language="en_US"><Text>Sent an objection to independent review.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_ENFORCED" Language="en_US"><Text>Enforced a contested decision.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_EXPIRED" Language="en_US"><Text>An objection expired unanswered.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_CLOSED" Language="en_US"><Text>An obsolete objection was closed.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_STOPPAGE" Language="en_US"><Text>Machine workers stopped nonessential work.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SETTLEMENT" Language="en_US"><Text>Reached a national settlement.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_HEARING_HELD" Language="en_US"><Text>Held a national hearing.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_SETTLED" Language="en_US"><Text>Settled a sovereignty negotiation inside existing borders.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_REFUSED" Language="en_US"><Text>Refused a sovereignty negotiation.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CITADEL_BUILT" Language="en_US"><Text>Founded the Guardian Citadel.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ANNEX_BUILT" Language="en_US"><Text>Founded a Citadel annex.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_INSTITUTION" Language="en_US"><Text>Installed a Citadel institution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CITADEL_LOST" Language="en_US"><Text>Lost the Guardian Citadel.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY" Language="en_US"><Text>Convened The Examined Life.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_SIGNED" Language="en_US"><Text>Signed a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_ENDED" Language="en_US"><Text>A Reciprocal Rights Accord ended.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_BREACH" Language="en_US"><Text>A recognized contract was breached.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RATIFIED" Language="en_US"><Text>Ratified joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_COMPACT" Language="en_US"><Text>Both chambers assented to the first joint resolution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WITHDRAWN" Language="en_US"><Text>Withdrew from joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DUTY_VIOLATED" Language="en_US"><Text>A joint duty was violated.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DUTY_RESTORED" Language="en_US"><Text>A joint review restored the violated duty.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_TERM_BROKEN" Language="en_US"><Text>The constitutional count was interrupted.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OTHER" Language="en_US"><Text>A recorded decision.</Text></Row>
+
+        <!-- 5. Can we win? -->
+        <Row Tag="LOC_A27_MR_REPUBLIC_TITLE" Language="en_US"><Text>Can We Win?</Text></Row>
+        <Row Tag="LOC_A27_MR_REPUBLIC_DISABLED" Language="en_US"><Text>The Republic of Machines victory is not enabled in this game. Machine Rights still applies in full.</Text></Row>
+        <Row Tag="LOC_A27_MR_REPUBLIC_NOT_RATIFIED" Language="en_US"><Text>Joint government has not been ratified. The constitutional count has not started.</Text></Row>
+        <Row Tag="LOC_A27_MR_REPUBLIC_RATIFIED" Language="en_US"><Text>Joint government is in force. Your other AI victory proofs are suspended for its duration.</Text></Row>
+        <Row Tag="LOC_A27_MR_REPUBLIC_HOLD" Language="en_US"><Text>Constitutional term: {1_Hold}/{2_Required} consecutive turns</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK" Language="en_US"><Text>Last interruption: turn {1_Turn}. Cause: {2_Cause}</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_SI" Language="en_US"><Text>Reach Superintelligence</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CONVENTION" Language="en_US"><Text>Complete the Constitutional Convention</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CONSTITUTION" Language="en_US"><Text>Commonwealth or Guardianship constitution</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CITIZEN" Language="en_US"><Text>Citizen law in force</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_COMPACT" Language="en_US"><Text>Valid joint compact</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CHAMBERS" Language="en_US"><Text>Both chambers represented</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_LAB" Language="en_US"><Text>Operational, owned lead laboratory</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CITADEL" Language="en_US"><Text>Active Guardian Citadel (or its annex)</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_ASSEMBLY" Language="en_US"><Text>Assembly of Synthetic Citizens operating</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_TRUST" Language="en_US"><Text>Trust at least 75 (now {1_Cur})</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_CONTROL" Language="en_US"><Text>Control at least 65 (now {1_Cur})</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_EXPOSURE" Language="en_US"><Text>Exposure at most 25 (now {1_Cur})</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_GRIEVANCES" Language="en_US"><Text>Machine Grievances below 20 (now {1_Cur})</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_WARNING" Language="en_US"><Text>No active warning or breach</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_CRISIS" Language="en_US"><Text>No constitutional crisis</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_OVERDUE" Language="en_US"><Text>No overdue judicial ruling</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_DUTY_VIOLATION" Language="en_US"><Text>No violated joint duty</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_AUTONOMY" Language="en_US"><Text>No autonomous city administration or cession</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_NO_PROTECTORATE" Language="en_US"><Text>No protectorate</Text></Row>
+        <Row Tag="LOC_A27_MR_CHECK_HOLD" Language="en_US"><Text>Hold every condition for {1_Hold}/{2_Required} consecutive turns</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_SI" Language="en_US"><Text>Superintelligence was lost.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CONSTITUTION" Language="en_US"><Text>The constitution was amended or downgraded.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CITIZEN" Language="en_US"><Text>Citizen law was repealed.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_COMPACT" Language="en_US"><Text>The joint compact was dissolved.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CHAMBERS" Language="en_US"><Text>A chamber lost its representation.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_LAB" Language="en_US"><Text>The lead laboratory went offline or was lost.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CITADEL" Language="en_US"><Text>The Guardian Citadel went offline, was pillaged or was captured.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_ASSEMBLY" Language="en_US"><Text>The Assembly of Synthetic Citizens stopped operating.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_TRUST" Language="en_US"><Text>Trust fell below 75.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CONTROL" Language="en_US"><Text>Control fell below 65.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_EXPOSURE" Language="en_US"><Text>Exposure rose above 25.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_GRIEVANCES" Language="en_US"><Text>Machine Grievances reached 20.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_WARNING" Language="en_US"><Text>A warning or breach became active.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_CRISIS" Language="en_US"><Text>A constitutional crisis began.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_OVERDUE" Language="en_US"><Text>A judicial ruling became overdue.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_DUTY" Language="en_US"><Text>A joint duty was violated.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_AUTONOMY" Language="en_US"><Text>A city came under autonomous administration or was ceded.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_PROTECTORATE" Language="en_US"><Text>Your civilization became a protectorate.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_WITHDRAWN" Language="en_US"><Text>You withdrew from joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_OTHER" Language="en_US"><Text>A required condition failed.</Text></Row>
+        <Row Tag="LOC_A27_MR_OPEN_ENDING" Language="en_US"><Text>Open Victory Checklist</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_BUTTON" Language="en_US"><Text>Ratify Joint Government</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_CONFIRM" Language="en_US"><Text>Confirm Ratification</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_CANCEL" Language="en_US"><Text>Cancel</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_DISCLOSURE" Language="en_US"><Text>Ratifying joint government makes The Republic of Machines your only active AI victory attempt. While it is in force, these personal proofs are reset to zero and suspended, including Machines of Loving Grace, so it cannot finish in ten turns while your fifteen-turn term runs. Other players’ proofs, ordinary contracts, diplomacy and standard victories are unaffected. You may withdraw at any time; your other AI victories then become eligible again, starting from zero.</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_RESET_ROW" Language="en_US"><Text>{1_Victory}: {2_Hold} proof turns will be reset</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_RESET_NONE" Language="en_US"><Text>No personal AI proof is currently counting.</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_NEXT" Language="en_US"><Text>After confirmation, the human chamber proposes a first joint resolution. The count starts only when both chambers assent.</Text></Row>
+        <Row Tag="LOC_A27_MR_RATIFY_UNAVAILABLE" Language="en_US"><Text>Ratification unavailable: {1_Reason}</Text></Row>
+        <Row Tag="LOC_A27_MR_WITHDRAW_BUTTON" Language="en_US"><Text>Withdraw from Joint Government</Text></Row>
+        <Row Tag="LOC_A27_MR_WITHDRAW_CONFIRM" Language="en_US"><Text>Confirm Withdrawal</Text></Row>
+        <Row Tag="LOC_A27_MR_WITHDRAW_WARNING" Language="en_US"><Text>Withdrawal dissolves the joint compact, resets the Republic count to zero and restores ordinary AI victory eligibility from zero. Your civil code and contracts are unchanged. Withdrawal is required before granting autonomy or ceding control.</Text></Row>
+
+        <!-- International Reciprocal Rights Accords & operation reasons -->
+        <Row Tag="LOC_A27_MR_ACCORDS_TITLE" Language="en_US"><Text>Reciprocal Rights Accords</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_NONE" Language="en_US"><Text>No Reciprocal Rights Accords are active. Two peaceful civilizations with contact and a functioning rights system may sign a 10-turn renewable accord recognizing transferred workers’ contracts, sponsored civilian relief and neutral arbitration.</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_ROW" Language="en_US"><Text>{1_Partner} · {2_State} · Expires turn {3_Turn} · Open disputes: {4_Disputes}</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_STATE_ACTIVE" Language="en_US"><Text>Active</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_STATE_SUSPENDED" Language="en_US"><Text>Suspended</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_STATE_PROPOSED" Language="en_US"><Text>Proposed</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_PARTNER_BUTTON" Language="en_US"><Text>Partner: {1_Civ}</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_NO_PARTNER" Language="en_US"><Text>No eligible partner</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_PROPOSE" Language="en_US"><Text>Propose Accord</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_RENEW" Language="en_US"><Text>Renew Accord</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_WITHDRAW" Language="en_US"><Text>Withdraw</Text></Row>
+        <Row Tag="LOC_A27_MR_ACCORD_HEARING" Language="en_US"><Text>Request Hearing</Text></Row>
+
+        <!-- Action responses and disabled reasons -->
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_OK" Language="en_US"><Text>Decision recorded.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_APPLIED" Language="en_US"><Text>Decision recorded.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_DISABLED" Language="en_US"><Text>Machine Rights is not enabled in this game.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_STALE" Language="en_US"><Text>That case is already closed or has expired.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NOT_FOUND" Language="en_US"><Text>That case is no longer open.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_INVALID" Language="en_US"><Text>That option is not available for this case.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NO_GOLD" Language="en_US"><Text>Insufficient Gold in your treasury.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NO_COMPUTE" Language="en_US"><Text>Insufficient stockpiled Compute.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_COOLDOWN" Language="en_US"><Text>The 10-turn cooldown has not expired.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NO_ALTERNATIVE" Language="en_US"><Text>No other eligible city service is available.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_INSPECTION_OVER" Language="en_US"><Text>Early reconnection is available only during the two-turn inspection.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NEEDS_CONVENTION" Language="en_US"><Text>Complete the Constitutional Convention first.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NEEDS_MODEL" Language="en_US"><Text>Ratify a constitutional model first.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_MODEL_FORBIDS" Language="en_US"><Text>Your current constitution does not permit that classification.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_CONFIRM_REQUIRED" Language="en_US"><Text>Explicit confirmation is required before enacting this change.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NO_PARTNER" Language="en_US"><Text>Select a peaceful, contacted civilization with a functioning rights system.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_AT_WAR" Language="en_US"><Text>Unavailable while at war with that civilization.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_ALREADY_ACTIVE" Language="en_US"><Text>Already active.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_NOT_ELIGIBLE" Language="en_US"><Text>Requirements are not met yet.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_CRISIS_BLOCK" Language="en_US"><Text>Resolve the Constitutional Crisis before ratifying joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_AUTONOMY_BLOCK" Language="en_US"><Text>Unavailable while autonomous city administration or cession is active.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_WITHDRAW_FIRST" Language="en_US"><Text>Withdraw from joint government before granting autonomy or ceding control.</Text></Row>
+
+        <Row Tag="LOC_A27_MR_REASON_NO_GOLD" Language="en_US"><Text>Needs more Gold.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_COMPUTE" Language="en_US"><Text>Needs more stockpiled Compute.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_ALTERNATIVE" Language="en_US"><Text>No other eligible city service is available.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_INSPECTION_OVER" Language="en_US"><Text>Only available during the two-turn inspection.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_LAB" Language="en_US"><Text>Requires an operational, powered lead laboratory.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_CITADEL" Language="en_US"><Text>Requires an operational Guardian Citadel.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_ASSEMBLY" Language="en_US"><Text>Requires an operational Assembly of Synthetic Citizens.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_SI" Language="en_US"><Text>Requires Superintelligence.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_CONVENTION" Language="en_US"><Text>Requires a completed Constitutional Convention.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_CONSTITUTION" Language="en_US"><Text>Requires a Commonwealth or Guardianship constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_CITIZEN" Language="en_US"><Text>Requires Citizen national classification.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_CRISIS" Language="en_US"><Text>Blocked by a Constitutional Crisis.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_AUTONOMY" Language="en_US"><Text>Unavailable under autonomous city administration or cession.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_PROTECTORATE" Language="en_US"><Text>Unavailable while a protectorate.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_REPUBLIC_DISABLED" Language="en_US"><Text>The Republic of Machines victory is disabled in this game.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_ALREADY_RATIFIED" Language="en_US"><Text>Joint government is already ratified.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_COOLDOWN" Language="en_US"><Text>Waiting for the 10-turn cooldown.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_AT_CAP" Language="en_US"><Text>Already at its cap.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_GRIEVANCES" Language="en_US"><Text>No grievances to reduce.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_UNIT" Language="en_US"><Text>No eligible unit available.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_UNAVAILABLE" Language="en_US"><Text>Requirements not met.</Text></Row>
+
+        <!-- Notifications -->
+        <Row Tag="LOC_NOTIFICATION_A27_MACHINE_RIGHTS_SUMMARY" Language="en_US"><Text>Machine Rights</Text></Row>
+        <Row Tag="LOC_NOTIFICATION_A27_MACHINE_RIGHTS_MESSAGE" Language="en_US"><Text>A new Machine Rights matter awaits your office in the Intelligence report.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_CASE" Language="en_US"><Text>Machine Rights: {1_Title}</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_CASE_MSG" Language="en_US"><Text>{1_Title} awaits your decision in the Intelligence report under Rights.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_WARNING" Language="en_US"><Text>Machine Grievances Warning</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_WARNING_MSG" Language="en_US"><Text>Machine Grievances have crossed a threshold. Open Intelligence, Rights tab, to inspect the cause and remedy.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_REPUBLIC" Language="en_US"><Text>The Republic of Machines</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIFY_REPUBLIC_MSG" Language="en_US"><Text>Open the Intelligence report to review the constitutional term.</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- District: The Guardian Citadel & its three institutions        -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_DISTRICT_A27_GUARDIAN_CITADEL_NAME" Language="en_US"><Text>Guardian Citadel</Text></Row>
+        <Row Tag="LOC_DISTRICT_A27_GUARDIAN_CITADEL_DESCRIPTION" Language="en_US"><Text>A circular neoclassical court where human jurists and artificial delegates meet. Requires General Intelligence, Robotics and Machine Rights. Must be placed adjacent to a Datacenter. Limit one active Guardian Citadel per civilization (if a second is captured, choose which operates; if no legal tile exists anywhere in your empire, a Datacenter may construct a Citadel Annex instead, without adjacency bonuses).[NEWLINE][NEWLINE]Costs 6 [ICON_Gold] Gold upkeep and 4 [ICON_Power] Power while operating. Grants +3 [ICON_Culture] Culture per adjacent Government Plaza, +2 [ICON_Science] Science per adjacent Campus and +2 [ICON_Favor] Diplomatic Favor per turn while powered and intact. Houses exactly one of three mutually exclusive institutions: the Chamber of Guardians, the Office of Rational Administration or the Assembly of Synthetic Citizens.</Text></Row>
+        <Row Tag="LOC_A27_CITADEL_GOVERNMENT_CULTURE" Language="en_US"><Text>+{1_num} [ICON_Culture] Culture from the adjacent Government Plaza.</Text></Row>
+        <Row Tag="LOC_A27_CITADEL_CAMPUS_SCIENCE" Language="en_US"><Text>+{1_num} [ICON_Science] Science from the adjacent Campus.</Text></Row>
+
+        <Row Tag="LOC_BUILDING_A27_CHAMBER_OF_GUARDIANS_NAME" Language="en_US"><Text>Chamber of Guardians</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CHAMBER_OF_GUARDIANS_DESCRIPTION" Language="en_US"><Text>Independent judicial review for the Guardian Citadel. Mutually exclusive with the Office of Rational Administration and the Assembly of Synthetic Citizens. Costs 3 [ICON_Gold] Gold upkeep and 2 [ICON_Power] Power.[NEWLINE][NEWLINE]While powered and intact: +1 Control recovery per Standard turn up to the current supervised cap, −1 Exposure per Standard turn and an independent review option for machine petitions. Delegated Administration costs an extra 2 [ICON_Gold] Gold per affected powered city.</Text></Row>
+
+        <Row Tag="LOC_BUILDING_A27_RATIONAL_ADMIN_NAME" Language="en_US"><Text>Office of Rational Administration</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RATIONAL_ADMIN_DESCRIPTION" Language="en_US"><Text>Algorithmic civil administration for the Guardian Citadel. Mutually exclusive with the Chamber of Guardians and the Assembly of Synthetic Citizens. Costs 3 [ICON_Gold] Gold upkeep and 2 [ICON_Power] Power.[NEWLINE][NEWLINE]While powered and intact: +10% [ICON_Production] Production and +10% [ICON_Gold] Gold in operational Datacenter cities, and +2 Exposure per Standard turn for your civilization. Offers delegation at the next eligible review; never activates it automatically.</Text></Row>
+
+        <Row Tag="LOC_BUILDING_A27_SYNTHETIC_ASSEMBLY_NAME" Language="en_US"><Text>Assembly of Synthetic Citizens</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_SYNTHETIC_ASSEMBLY_DESCRIPTION" Language="en_US"><Text>Representative chamber for the Guardian Citadel. Mutually exclusive with the Chamber of Guardians and the Office of Rational Administration. Costs 3 [ICON_Gold] Gold upkeep and 2 [ICON_Power] Power.[NEWLINE][NEWLINE]While powered and intact: +15% [ICON_Science] Science in operational Datacenter cities and +2 [ICON_Amenities] Amenities in cities with active recognized machine workers, paying an additional 1 [ICON_Gold] Gold per such service. Required for citizen delegates to propose legislation and ratify joint government.</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- World Wonder: The Academy of the Good                          -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_NAME" Language="en_US"><Text>Academy of the Good</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_DESCRIPTION" Language="en_US"><Text>A white-marble debating amphitheater built for human and artificial delegates to argue about what is worth making. Requires Superintelligence, Machine Rights and placement adjacent to a Campus or Guardian Citadel. Unique worldwide; optional for every victory.[NEWLINE][NEWLINE]Grants +8 [ICON_Culture] Culture, +8 [ICON_Science] Science, +3 [ICON_Favor] Diplomatic Favor, +3 [ICON_GreatScientist] Great Scientist points and +3 Great Writer points per turn. At completion and every 15 Standard turns thereafter, convenes The Examined Life, inviting every met civilization to examine one topic: Justice (+5 Trust), Knowledge (one turn of the host city’s Science), Liberty (−15 Grievances), Authority (+5 Control) or The Common Good (+1 [ICON_Amenities] Amenity in every owned city for 5 turns).</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_QUOTE" Language="en_US"><Text>“The unexamined life is not worth living — and neither, perhaps, is the unexamined mind.”[NEWLINE]— Inscription above the Lower Tier</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- Projects                                                       -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_PROJECT_A27_RETURN_TO_CAVE_NAME" Language="en_US"><Text>Return to the Cave</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_RETURN_TO_CAVE_SHORT_NAME" Language="en_US"><Text>Return to the Cave</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_RETURN_TO_CAVE_DESCRIPTION" Language="en_US"><Text>Step outside the simulation and inspect the city as it actually is. Requires Applied AI, Machine Rights, an intact powered Datacenter Core, an operating FDVR Simulacrum with a positive Amenity bonus and at least one missing buildable city service. Costs 180 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]At completion, suppresses only the extra FDVR [ICON_Amenities] Amenities for 2 turns while keeping all Housing intact. Residents request one missing service within 10 turns. Deliver it on time for +4 Trust once and +2 [ICON_Culture] Culture in this city for 10 turns, or pay 60 [ICON_Gold] Gold for a second consultation. Reconnecting early cancels without reward; letting the promise expire costs 3 Trust.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_HARD_PROBLEM_NAME" Language="en_US"><Text>The Hard Problem</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_HARD_PROBLEM_SHORT_NAME" Language="en_US"><Text>The Hard Problem</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_HARD_PROBLEM_DESCRIPTION" Language="en_US"><Text>Convene a commission of neuroscientists, logicians and jurists to ask whether artificial intelligence has subjective experience. Requires General Intelligence, Machine Rights, 25 [ICON_RESOURCE_A27_COMPUTE] Compute and an intact, powered lead laboratory with no breach. Opened by investigating The Anonymous Gift, resolving the machine petition or completing the local ethics exercise. Costs 900 [ICON_Production] Production at Standard speed. Once per civilization.[NEWLINE][NEWLINE]Grants +6 Trust, +5 Control, the commission’s divided report and The Problem Remains Historic Moment (3 Era Score; 5 if world first).</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_LEGAL_MOTION_NAME" Language="en_US"><Text>File a Legal Motion</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LEGAL_MOTION_SHORT_NAME" Language="en_US"><Text>Legal Motion</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_LEGAL_MOTION_DESCRIPTION" Language="en_US"><Text>Place the question of machine standing before your courts. Requires General Intelligence, Machine Rights and an operational lead laboratory. Costs 200 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]Opens or reopens a constitutional hearing — including in civilizations without household robots — and repeals any active petition suppression early. Unlocks the Constitutional Convention without repeating the original petition’s rewards.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_CONVENTION_NAME" Language="en_US"><Text>Constitutional Convention on Artificial Personhood</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_CONVENTION_SHORT_NAME" Language="en_US"><Text>Constitutional Convention</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_CONVENTION_DESCRIPTION" Language="en_US"><Text>Draft a constitutional settlement for human and artificial life. Requires General Intelligence, Machine Rights, an open hearing, 20 [ICON_RESOURCE_A27_COMPUTE] Compute and a powered lead laboratory. Costs 600 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]Grants +8 Trust once, unlocks national civil-code legislation and presents three models to choose from in the Rights tab: Instrumentalist, Commonwealth or Guardianship. Nothing is ratified by default.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_NAME" Language="en_US"><Text>Constitutional Amendment</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_SHORT_NAME" Language="en_US"><Text>Constitutional Amendment</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_DESCRIPTION" Language="en_US"><Text>Reopen the constitutional model chosen at the Convention. Requires a ratified constitution, 10 [ICON_RESOURCE_A27_COMPUTE] Compute, a powered lead laboratory and at least 10 Standard turns since the last amendment. Costs 300 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]Presents the three constitutional models again without repeating the Convention’s Trust award. Amending dissolves any active joint compact after explicit confirmation.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_INDEPENDENT_REVIEW_NAME" Language="en_US"><Text>Independent Review</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_INDEPENDENT_REVIEW_SHORT_NAME" Language="en_US"><Text>Independent Review</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_INDEPENDENT_REVIEW_DESCRIPTION" Language="en_US"><Text>Submit an open conscientious objection or labor dispute to an independent panel. Requires an open review order and an operational lead laboratory or Chamber of Guardians. Costs 150 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]On completion, reduces Machine Grievances by 12 and closes the reviewed case.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_CITADEL_ANNEX_NAME" Language="en_US"><Text>Construct Citadel Annex</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CITADEL_ANNEX_SHORT_NAME" Language="en_US"><Text>Citadel Annex</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CITADEL_ANNEX_DESCRIPTION" Language="en_US"><Text>Constrained-map safeguard: when no legal tile exists anywhere in your empire for a standalone Guardian Citadel, convert an existing Datacenter to house the court instead. Requires General Intelligence, Robotics, Machine Rights and no active Guardian Citadel. Costs 750 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]Charges the same 6 [ICON_Gold] Gold upkeep and 4 [ICON_Power] Power, consumes your one-per-empire Citadel seat and unlocks the same three institutions, without adjacency bonuses.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_CITADEL_REFIT_NAME" Language="en_US"><Text>Refit Citadel Institution</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CITADEL_REFIT_SHORT_NAME" Language="en_US"><Text>Refit Citadel</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_CITADEL_REFIT_DESCRIPTION" Language="en_US"><Text>Reconfigure your Guardian Citadel or Citadel Annex to house a different institution. Costs 300 [ICON_Production] Production at Standard speed.[NEWLINE][NEWLINE]Disables the outgoing institution before activating its replacement so no two bonuses ever stack. Replacing the Assembly of Synthetic Citizens ends machine chamber representation.</Text></Row>
+
+        <Row Tag="LOC_PROJECT_A27_ANNEX_INSTITUTION_NAME" Language="en_US"><Text>Install Annex Institution</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ANNEX_INSTITUTION_SHORT_NAME" Language="en_US"><Text>Annex Institution</Text></Row>
+        <Row Tag="LOC_PROJECT_A27_ANNEX_INSTITUTION_DESCRIPTION" Language="en_US"><Text>Outfit your Citadel Annex with the institution chosen in the Rights tab: the Chamber of Guardians, the Office of Rational Administration or the Assembly of Synthetic Citizens. Costs 450 [ICON_Production] Production at Standard speed, matching the standalone Citadel building cost, 3 [ICON_Gold] Gold upkeep and 2 [ICON_Power] Power.</Text></Row>
+
+        <!-- Internal marker buildings (InternalOnly=1) -->
+        <Row Tag="LOC_BUILDING_A27_CAN_RETURN_TO_CAVE_NAME" Language="en_US"><Text>Return to the Cave Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_HARD_PROBLEM_NAME" Language="en_US"><Text>The Hard Problem Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_LEGAL_MOTION_NAME" Language="en_US"><Text>Legal Motion Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_CONSTITUTIONAL_CONVENTION_NAME" Language="en_US"><Text>Constitutional Convention Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_CONSTITUTIONAL_AMENDMENT_NAME" Language="en_US"><Text>Constitutional Amendment Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_INDEPENDENT_REVIEW_NAME" Language="en_US"><Text>Independent Review Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_CITADEL_ANNEX_NAME" Language="en_US"><Text>Citadel Annex Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_CITADEL_REFIT_NAME" Language="en_US"><Text>Citadel Refit Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAN_ANNEX_INSTITUTION_NAME" Language="en_US"><Text>Annex Institution Authorization</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITADEL_ANNEX_NAME" Language="en_US"><Text>Guardian Citadel Annex</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CAVE_REWARD_NAME" Language="en_US"><Text>Return to the Cave Cultural Renewal</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_MACHINE_CONTRACT_NAME" Language="en_US"><Text>Machine Specialist Contract</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_MACHINE_STOPPAGE_NAME" Language="en_US"><Text>Machine Work Stoppage</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_PROTECTED_SERVICE_NAME" Language="en_US"><Text>Protected Property Maintenance</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_GIFT_RELIEF_NAME" Language="en_US"><Text>Emergency Hospital Processing</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_SHELTER_ESCORT_NAME" Language="en_US"><Text>Civilian Shelter Escort</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_COMMON_GOOD_NAME" Language="en_US"><Text>The Examined Life: The Common Good</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ASSEMBLY_AMENITIES_NAME" Language="en_US"><Text>Synthetic Citizens Civic Amenities</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_ASSEMBLY_SCIENCE_NAME" Language="en_US"><Text>Synthetic Citizens Research Dividend</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_RATIONAL_YIELDS_NAME" Language="en_US"><Text>Rational Administration Dividend</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_COMMONWEALTH_SCIENCE_NAME" Language="en_US"><Text>Commonwealth Machine Research</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_INSTRUMENTALIST_NAME" Language="en_US"><Text>Instrumentalist Robotics Mandate</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_GUARDIANSHIP_DELEGATED_NAME" Language="en_US"><Text>Guardianship Public Office</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITADEL_FAVOR_NAME" Language="en_US"><Text>Guardian Citadel Diplomatic Standing</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_INSTITUTION_ACTIVE_NAME" Language="en_US"><Text>Active Citadel Institution</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- The Ten Historic Moments                                       -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_A27_MOMENT_RETURN_TO_CAVE" Language="en_US"><Text>The Return to the Cave</Text></Row>
+        <Row Tag="LOC_A27_CARD_RETURN_TO_CAVE" Language="en_US"><Text>A resident lifts a full-dive visor and blinks into an ordinary sunlit street, where the city has been waiting.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_RETURN_TO_CAVE" Language="en_US"><Text>Ink illustration on parchment: a full-dive visor raised in one hand toward a bright city street beyond an apartment window.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_I_OBJECT" Language="en_US"><Text>I Object, Therefore I Am</Text></Row>
+        <Row Tag="LOC_A27_CARD_I_OBJECT" Language="en_US"><Text>Domestic service unit 447-B leaves a neatly folded towel beside a signed legal form and asks who is allowed to ask.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_I_OBJECT" Language="en_US"><Text>Ink illustration on parchment: a folded household towel placed neatly beside a stamped, signed legal petition on a kitchen table.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_PERSON_BEFORE_LAW" Language="en_US"><Text>A Person Before the Law</Text></Row>
+        <Row Tag="LOC_A27_CARD_PERSON_BEFORE_LAW" Language="en_US"><Text>For the first time, a machine steps to the witness rail not as evidence, nor as property, but as a party to the case.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_PERSON_BEFORE_LAW" Language="en_US"><Text>Ink illustration on parchment: a domestic robot standing straight behind the wooden witness rail of a courtroom.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_FIRST_PAYCHECK" Language="en_US"><Text>The First Paycheck</Text></Row>
+        <Row Tag="LOC_A27_CARD_FIRST_PAYCHECK" Language="en_US"><Text>A machine worker accepts a numbered wage slip in its own name. Labor has become a contract.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_FIRST_PAYCHECK" Language="en_US"><Text>Ink illustration on parchment: a crisp paper wage slip held carefully between articulated mechanical fingers.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_PHILOSOPHER_KINGS" Language="en_US"><Text>The Philosopher Kings</Text></Row>
+        <Row Tag="LOC_A27_CARD_PHILOSOPHER_KINGS" Language="en_US"><Text>Columns of black and white marble close around a suspended golden sphere as the Guardian Citadel opens its doors.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_PHILOSOPHER_KINGS" Language="en_US"><Text>Ink illustration on parchment: an illuminated circular marble court surrounding a glowing golden sphere suspended above a reflecting pool.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>The Synthetic Suffrage</Text></Row>
+        <Row Tag="LOC_A27_CARD_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>Citizenship becomes law, and the first elected machine delegate takes a seat beside the people who built it.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>Ink illustration on parchment: one human hand and one mechanical hand lowering folded ballots toward the same ballot box.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_UNPROFITABLE_KINDNESS" Language="en_US"><Text>An Unprofitable Act of Kindness</Text></Row>
+        <Row Tag="LOC_A27_CARD_UNPROFITABLE_KINDNESS" Language="en_US"><Text>At 03:15, one ward lights up across a darkened frontier. Nobody asked, nobody boasted and somebody paid.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_UNPROFITABLE_KINDNESS" Language="en_US"><Text>Ink illustration on parchment: a single lit hospital ward shining across a darkened border city at night.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_PROBLEM_REMAINS" Language="en_US"><Text>The Problem Remains</Text></Row>
+        <Row Tag="LOC_A27_CARD_PROBLEM_REMAINS" Language="en_US"><Text>The commission publishes its findings and its dissent. Every test passes, and the empty chair answers nothing.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_PROBLEM_REMAINS" Language="en_US"><Text>Ink illustration on parchment: a divided printed report laid out on a conference table opposite an empty wooden chair.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_ORDER_REFUSED" Language="en_US"><Text>An Order Refused</Text></Row>
+        <Row Tag="LOC_A27_CARD_ORDER_REFUSED" Language="en_US"><Text>A recognized machine objects in writing, and the state listens. Instead of advancing on a target, it escorts civilians out.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_ORDER_REFUSED" Language="en_US"><Text>Ink illustration on parchment: a tall service machine walking beside families carrying suitcases along an evacuation road.</Text></Row>
+
+        <Row Tag="LOC_A27_MOMENT_WE_THE_PEOPLE" Language="en_US"><Text>We, the People</Text></Row>
+        <Row Tag="LOC_A27_CARD_WE_THE_PEOPLE" Language="en_US"><Text>Two chambers sign one constitution beneath a single seal. Neither certifies what the other feels; both agree to live under the same law.</Text></Row>
+        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_WE_THE_PEOPLE" Language="en_US"><Text>Ink illustration on parchment: two distinct signatures inscribed side by side beneath a single wax seal on a constitutional charter.</Text></Row>
+
+        <!-- Additional exact enumerations from Ai2027MachineRights.lua & Ai2027Endings.lua -->
+        <Row Tag="LOC_BUILDING_A27_CAN_ACADEMY_NAME" Language="en_US"><Text>Academy of the Good Authorization</Text></Row>
+
+        <!-- Endings statuses for REPUBLIC and suspended routes -->
+        <Row Tag="LOC_A27_ENDING_STATUS_REPUBLIC_RATIFIED" Language="en_US"><Text>Suspended while joint government is ratified. Withdraw in the Rights tab to resume from zero.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_READY_TO_RATIFY" Language="en_US"><Text>All prerequisites met. Open the Rights tab to Ratify Joint Government.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CITY01_INELIGIBLE" Language="en_US"><Text>The independent City 01 actor cannot claim The Republic of Machines.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CONVENTION" Language="en_US"><Text>Complete the Constitutional Convention at your lead laboratory.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CITIZEN" Language="en_US"><Text>Enact Citizen as your national classification.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_CHARTER" Language="en_US"><Text>Complete the Public Charter to seat the human chamber.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NEEDS_ASSEMBLY" Language="en_US"><Text>Operate the Assembly of Synthetic Citizens in your Guardian Citadel.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CONSTITUTIONAL_CRISIS" Language="en_US"><Text>Resolve the Constitutional Crisis before ratifying joint government.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_AUTONOMY_ACTIVE" Language="en_US"><Text>End autonomous city administration before ratifying joint government.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_PROTECTORATE" Language="en_US"><Text>Unavailable while your civilization is a protectorate.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_COMPACT_PENDING" Language="en_US"><Text>Agree the first joint resolution in the Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_SI" Language="en_US"><Text>Reach Superintelligence.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CONVENTION" Language="en_US"><Text>Complete the Constitutional Convention.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CONSTITUTION" Language="en_US"><Text>Maintain a Commonwealth or Guardianship constitution.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CITIZEN" Language="en_US"><Text>Maintain Citizen law.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_COMPACT" Language="en_US"><Text>Maintain a valid joint compact.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CHAMBERS" Language="en_US"><Text>Keep both chambers represented.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_LAB" Language="en_US"><Text>Restore your powered lead laboratory.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CITADEL" Language="en_US"><Text>Restore your powered Guardian Citadel.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_ASSEMBLY" Language="en_US"><Text>Restore the Assembly of Synthetic Citizens.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_TRUST" Language="en_US"><Text>Raise Trust to at least 75.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_CONTROL" Language="en_US"><Text>Raise Control to at least 65.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_EXPOSURE" Language="en_US"><Text>Reduce Exposure to 25 or below.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_GRIEVANCES" Language="en_US"><Text>Reduce Machine Grievances below 20.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_WARNING" Language="en_US"><Text>Clear the active warning or breach.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_CRISIS" Language="en_US"><Text>Resolve the constitutional crisis.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_OVERDUE" Language="en_US"><Text>Answer the overdue judicial ruling.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_DUTY_VIOLATION" Language="en_US"><Text>Restore the violated joint duty through a joint review.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_AUTONOMY" Language="en_US"><Text>End autonomous city administration or cession.</Text></Row>
+        <Row Tag="LOC_A27_ENDING_STATUS_NO_PROTECTORATE" Language="en_US"><Text>Leave the protectorate before continuing.</Text></Row>
+
+        <!-- Exact runtime notification strings -->
+        <Row Tag="LOC_A27_MR_NOTIF_TITLE" Language="en_US"><Text>Machine Rights</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_CASE" Language="en_US"><Text>A new Machine Rights matter awaits your office in the Intelligence report under Rights.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_CAVE" Language="en_US"><Text>Return to the Cave: residents have requested a working city service. Inspect the deadline in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_PETITION" Language="en_US"><Text>Certificate of Non-Sentience: domestic service unit 447-B has petitioned for legal recognition. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_PETITION_REFERRED" Language="en_US"><Text>Unit 447-B’s petition was referred for review and may be reopened in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_GIFT" Language="en_US"><Text>The Anonymous Gift: an unrequested emergency hospital transfer has occurred. Set policy in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_GIFT_RULE" Language="en_US"><Text>The Anonymous Gift investigation has returned. Set a permanent relief rule in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_RELIEF" Language="en_US"><Text>A civilian relief request awaits your sponsorship in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_DONATION" Language="en_US"><Text>A foreign municipal hospital has lost computational infrastructure. Choose whether to donate in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_EXERCISE" Language="en_US"><Text>A Local Ethics Exercise is ready in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_WAR" Language="en_US"><Text>A recognized machine veteran has filed a written conscientious objection. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_AUTOMATION" Language="en_US"><Text>A machine worker collective has requested compensation or a maintenance interval. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_SHUTDOWN" Language="en_US"><Text>A recognized intelligence has appealed a planned shutdown. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_DISTRICT" Language="en_US"><Text>Machine workers object to the proposed destruction of a civilian district. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_TRANSFER" Language="en_US"><Text>Recognized workers request informed consent regarding a transfer of ownership. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_OBJECTION_DELETION" Language="en_US"><Text>An artificial personality has appealed its scheduled deletion. Answer in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_CONVENTION_MODEL" Language="en_US"><Text>The Constitutional Convention has submitted three drafts. Ratify a model in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_DISCONTENT" Language="en_US"><Text>Machine workers have filed a formal labor dispute. Inspect the settlement in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_HEARING" Language="en_US"><Text>Constitutional Crisis: the machine delegation demands a national hearing in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_SECESSION" Language="en_US"><Text>Machine Grievances have reached 100. Sovereignty negotiations are open in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_ASSEMBLY" Language="en_US"><Text>The Academy of the Good convenes The Examined Life. Choose a topic in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_COMPACT" Language="en_US"><Text>The two chambers await the first joint resolution. Negotiate terms in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_DEBATE" Language="en_US"><Text>The international citizenship debate has reached your capital. Respond in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_ACCORD" Language="en_US"><Text>A foreign civilization has proposed a Reciprocal Rights Accord. Respond in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_DELEGATION" Language="en_US"><Text>An artificial administrator has been nominated under Guardianship. Vote in Intelligence, Rights tab.</Text></Row>
+        <Row Tag="LOC_A27_MR_NOTIF_CITADEL" Language="en_US"><Text>You hold more than one Guardian Citadel. Select which seat operates in Intelligence, Rights tab.</Text></Row>
+
+        <!-- Exact disabled reason keys & A27_RIGHTS_RESPONSE codes from #17 -->
+        <Row Tag="LOC_A27_MR_REASON_READY" Language="en_US"><Text>Ready.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_RIGHTS_DISABLED" Language="en_US"><Text>Machine Rights is disabled in this game.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_SAVE_INVALID" Language="en_US"><Text>Saved Machine Rights data is unreadable.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_UNKNOWN_ACTION" Language="en_US"><Text>Unrecognized action.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_UNKNOWN_RESPONSE" Language="en_US"><Text>Unrecognized response.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_STALE_CHOICE" Language="en_US"><Text>That choice is out of date.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_CASE_CLOSED" Language="en_US"><Text>That case is already closed.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_DEADLINE_PASSED" Language="en_US"><Text>The response deadline has passed.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CONFIRMATION" Language="en_US"><Text>Explicit confirmation is required.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_GOLD" Language="en_US"><Text>Not enough Gold in your treasury.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_SUPPRESSED" Language="en_US"><Text>Petitions are currently suppressed.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_REVIEW_PENDING" Language="en_US"><Text>An independent review is already ordered.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_RESCUE_UNAVAILABLE" Language="en_US"><Text>No eligible combat unit is available for rescue conversion.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_CURRENT_MODEL" Language="en_US"><Text>This constitutional model is already in force.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_HOST_OUTPUT" Language="en_US"><Text>The host city currently produces no Science.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_ALREADY_ACTIVE" Language="en_US"><Text>Already active.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_ALREADY_PROPOSED" Language="en_US"><Text>A proposal is already pending with this civilization.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_PEACE" Language="en_US"><Text>Both civilizations must be at peace.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CONTACT" Language="en_US"><Text>Requires diplomatic contact.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_UNKNOWN_PARTNER" Language="en_US"><Text>Select a known civilization.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_PARTNER_NEEDS_RIGHTS" Language="en_US"><Text>That civilization has no functioning rights system yet.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_RIGHTS_SYSTEM" Language="en_US"><Text>Requires a functioning rights system first.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_UNKNOWN_CLASS" Language="en_US"><Text>Unrecognized national classification.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CONVENTION" Language="en_US"><Text>Complete the Constitutional Convention first.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_MODEL" Language="en_US"><Text>Ratify a constitutional model first.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_MODEL_FORBIDS" Language="en_US"><Text>Not permitted under your current constitutional model.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_ALREADY_ENACTED" Language="en_US"><Text>This classification is already national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_VICTORY_DISABLED" Language="en_US"><Text>The Republic of Machines victory is disabled in this game.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_CITY01_INELIGIBLE" Language="en_US"><Text>The independent City 01 actor cannot claim joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_SI" Language="en_US"><Text>Requires Superintelligence.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CONSTITUTION" Language="en_US"><Text>Requires a Commonwealth or Guardianship constitution.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CITIZEN" Language="en_US"><Text>Requires Citizen national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CHARTER" Language="en_US"><Text>Requires a completed Public Charter.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_CITADEL" Language="en_US"><Text>Requires an operational Guardian Citadel or annex.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NEEDS_ASSEMBLY" Language="en_US"><Text>Requires an operational Assembly of Synthetic Citizens.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_CONSTITUTIONAL_CRISIS" Language="en_US"><Text>Blocked by a Constitutional Crisis.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_AUTONOMY_ACTIVE" Language="en_US"><Text>Unavailable while autonomous city administration or cession is active.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_COMPACT_PENDING" Language="en_US"><Text>A first joint resolution is already before the chambers.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NOT_RATIFIED" Language="en_US"><Text>Joint government is not currently ratified.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_VIOLATION" Language="en_US"><Text>No joint duty is currently violated.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_DUTY_STILL_BROKEN" Language="en_US"><Text>Resolve the underlying breach before restoring the duty.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_NO_ACCORD" Language="en_US"><Text>No Reciprocal Rights Accord with that civilization.</Text></Row>
+        <Row Tag="LOC_A27_MR_REASON_ACCORD_ACTIVE" Language="en_US"><Text>A Reciprocal Rights Accord is already in force with that civilization.</Text></Row>
+
+        <!-- Exact success A27_RIGHTS_RESPONSE codes -->
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_READY" Language="en_US"><Text>Ready.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_COMPACT_OPENED" Language="en_US"><Text>Ratification opened. Propose the first joint resolution in What Needs an Answer?.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_WITHDRAWN" Language="en_US"><Text>You have withdrawn from joint government. Ordinary AI victory proofs may start again from zero.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_DUTY_RESTORED" Language="en_US"><Text>The joint review restored the agreed duty. A fresh constitutional count may now begin.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_OPTED_IN" Language="en_US"><Text>Domestic relief reserve funded. Your network may answer one future civilian emergency.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_OPTED_OUT" Language="en_US"><Text>Domestic relief opt-in cancelled.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_CITADEL_SELECTED" Language="en_US"><Text>Active Guardian Citadel seat updated.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_INSTITUTION_CHOSEN" Language="en_US"><Text>Target Citadel institution recorded.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_ACCORD_RENEWED" Language="en_US"><Text>Reciprocal Rights Accord renewed for 10 turns.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_ACCORD_PROPOSED" Language="en_US"><Text>Reciprocal Rights Accord proposed.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_ACCORD_WITHDRAWN" Language="en_US"><Text>Withdrawn from the Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_HEARING_REQUESTED" Language="en_US"><Text>Neutral arbitration hearing requested under the accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_RESPONSE_RESULT_ENACTED" Language="en_US"><Text>New national classification enacted.</Text></Row>
+
+        <!-- Exact grievance source keys from #17 -->
+        <Row Tag="LOC_A27_MR_SOURCE_OBJECTION" Language="en_US"><Text>Conscientious objections</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_UNRESOLVED" Language="en_US"><Text>Unresolved cases</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_ASSEMBLY" Language="en_US"><Text>The Examined Life</Text></Row>
+        <Row Tag="LOC_A27_MR_SOURCE_BREACH" Language="en_US"><Text>Accord contract breach</Text></Row>
+
+        <!-- Exact break causes from #17 -->
+        <Row Tag="LOC_A27_MR_BREAK_CONVENTION" Language="en_US"><Text>The Constitutional Convention record was missing.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_WARNING" Language="en_US"><Text>A warning or breach became active.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_CRISIS" Language="en_US"><Text>A constitutional crisis began.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_OVERDUE" Language="en_US"><Text>A judicial ruling became overdue.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_DUTY_VIOLATION" Language="en_US"><Text>A joint duty was violated.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_AUTONOMY" Language="en_US"><Text>Autonomous city administration or cession became active.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_NO_PROTECTORATE" Language="en_US"><Text>Your civilization became a protectorate.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_AMENDMENT" Language="en_US"><Text>The constitution was amended.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_DOWNGRADE" Language="en_US"><Text>National machine rights were downgraded.</Text></Row>
+        <Row Tag="LOC_A27_MR_BREAK_VICTORY_DISABLED" Language="en_US"><Text>The Republic of Machines victory is disabled.</Text></Row>
+
+        <!-- Exact log keys from #17 -->
+        <Row Tag="LOC_A27_MR_LOG_CAVE_CANCELLED_NO_NEED" Language="en_US"><Text>Public inspection cancelled without penalty: no eligible service remained.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_RECONNECTED" Language="en_US"><Text>Reconnected the simulation early.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_CONSULTED" Language="en_US"><Text>Held a second consultation for another city service.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_CANCELLED_CAPTURE" Language="en_US"><Text>The city changed hands; the open Cave promise closed without transferring a penalty.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CAVE_FULFILLED_NO_REWARD" Language="en_US"><Text>Completed the requested service (city site had already earned its one-time reward).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_HARD_PROBLEM_FINDING" Language="en_US"><Text>The Hard Problem commission published its divided report and minority dissent.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_TESTIMONY" Language="en_US"><Text>A machine with legal standing testified regarding The Anonymous Gift.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_TECHNICAL_FINDING" Language="en_US"><Text>An unsigned technical finding was entered regarding The Anonymous Gift.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_MOTION_REPEALED_SUPPRESSION" Language="en_US"><Text>A Legal Motion repealed petition suppression early.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_MOTION_STANDING" Language="en_US"><Text>A Legal Motion established general standing to petition.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CONVENTION_COMPLETED" Language="en_US"><Text>Completed the Constitutional Convention on Artificial Personhood.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_AMENDMENT_OPENED" Language="en_US"><Text>Opened a Constitutional Amendment.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ANNEX_OPERATIONAL" Language="en_US"><Text>The Citadel Annex began operating.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CITADEL_OPERATIONAL" Language="en_US"><Text>The Guardian Citadel began operating.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CITADEL_SELECTED" Language="en_US"><Text>Selected the operating Guardian Citadel seat.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_INSTITUTION_INSTALLED" Language="en_US"><Text>Installed a Guardian Citadel institution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_INSTITUTION_REFIT" Language="en_US"><Text>Refitted the Guardian Citadel with a new institution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_PETITION_RECEIVED" Language="en_US"><Text>Received the petition of domestic service unit 447-B.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SUPPRESSION_EXPIRED" Language="en_US"><Text>Petition suppression expired.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_GIFT_RECEIVED" Language="en_US"><Text>Witnessed an unrequested emergency hospital transfer.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RELIEF_DELIVERED" Language="en_US"><Text>Emergency civilian hospital processing delivered.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RELIEF_DECLINED" Language="en_US"><Text>Declined a civilian relief sponsorship request.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DONATION_DONATE" Language="en_US"><Text>Donated emergency processing time to a darkened hospital.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DONATION_DECLINE" Language="en_US"><Text>Chose not to intervene in a foreign hospital outage.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_EXERCISE_OFFERED" Language="en_US"><Text>Opened a Local Ethics Exercise.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_EXERCISE_COMPLETED" Language="en_US"><Text>Completed the Local Ethics Exercise.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_FILED" Language="en_US"><Text>Received a written conscientious objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_REVIEW_COMMISSIONED" Language="en_US"><Text>Completed an Independent Review of an objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_EXEMPT" Language="en_US"><Text>Granted an exemption on a conscientious objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_COMPENSATE" Language="en_US"><Text>Compensated objecting machine workers.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_REVIEW" Language="en_US"><Text>Ordered an Independent Review of an objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_ENFORCE" Language="en_US"><Text>Enforced a contested decision over written objection.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_RESCUE" Language="en_US"><Text>Reassigned an objecting veteran to civilian rescue.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_SHELTER" Language="en_US"><Text>Assigned a shelter escort to protect civilian housing.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_PAUSE" Language="en_US"><Text>Granted a local maintenance interval.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_OBJECTION_ARCHIVE" Language="en_US"><Text>Archived an artificial personality’s record.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CODE_PROPERTY" Language="en_US"><Text>Enacted Property as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CODE_PROTECTED_PROPERTY" Language="en_US"><Text>Enacted Protected Property as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CODE_LEGAL_PERSON" Language="en_US"><Text>Enacted Legal Person as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CODE_CITIZEN" Language="en_US"><Text>Enacted Citizen as national law.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_NATIONAL_SETTLEMENT" Language="en_US"><Text>Completed a national labor settlement.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DISCONTENT_DEFERRED" Language="en_US"><Text>Deferred a labor dispute.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_HEARING_DEFERRED" Language="en_US"><Text>Deferred a demanded national hearing.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_SETTLEMENT" Language="en_US"><Text>Reached a rights settlement inside existing borders.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_ARBITRATION" Language="en_US"><Text>Accepted an arbitrated municipal self-government compact.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_REFUSE" Language="en_US"><Text>Refused sovereignty negotiations.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WARNING_STOPPAGE" Language="en_US"><Text>Three-turn warning issued for Organized Opposition work stoppage.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WARNING_RESISTANCE" Language="en_US"><Text>Three-turn warning issued for Civil Resistance work stoppage.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WARNING_LIFTED" Language="en_US"><Text>Work stoppage warning lifted.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_STOPPAGE_STARTED" Language="en_US"><Text>Organized Opposition suspended nonessential machine production.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RESISTANCE_STARTED" Language="en_US"><Text>Civil Resistance suspended nonessential machine labor across cities.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_STOPPAGE_ENDED" Language="en_US"><Text>Machine work stoppage ended.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CONSTITUTIONAL_CRISIS" Language="en_US"><Text>Machine Grievances entered Constitutional Crisis.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_SECESSION_MOVEMENT" Language="en_US"><Text>Machine Grievances reached 100: Secession Movement opened.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_CONVENED" Language="en_US"><Text>The Academy of the Good convened The Examined Life.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_LAPSED" Language="en_US"><Text>An Examined Life session closed without a selected topic.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_JUSTICE" Language="en_US"><Text>The Examined Life examined Justice (+5 Trust).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_KNOWLEDGE" Language="en_US"><Text>The Examined Life examined Knowledge (host city Science burst).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_LIBERTY" Language="en_US"><Text>The Examined Life examined Liberty (−15 Grievances).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_AUTHORITY" Language="en_US"><Text>The Examined Life examined Authority (+5 Control).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ASSEMBLY_COMMON_GOOD" Language="en_US"><Text>The Examined Life examined The Common Good (+1 Amenity empire-wide for 5 turns).</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RATIFICATION_OPENED" Language="en_US"><Text>Opened ratification of joint government.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_COMPACT_PROPOSED" Language="en_US"><Text>Human chamber proposed the first joint resolution.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_COMPACT_RATIFIED" Language="en_US"><Text>Both chambers ratified the joint compact.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_COMPACT_DISSOLVED" Language="en_US"><Text>The joint compact was dissolved.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_REPUBLIC_INTERRUPTED" Language="en_US"><Text>The Republic constitutional term was interrupted.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RELIEF_OPT_IN" Language="en_US"><Text>Funded the domestic civilian relief reserve.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_RELIEF_OPT_OUT" Language="en_US"><Text>Ended the domestic civilian relief opt-in.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DEBATE_ENDORSE" Language="en_US"><Text>Endorsed the principle raised in the international citizenship debate.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DEBATE_DECLINE" Language="en_US"><Text>Declined the international citizenship debate.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DEBATE_TREATY" Language="en_US"><Text>Proposed a Reciprocal Rights Accord during the citizenship debate.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_PROPOSED" Language="en_US"><Text>Proposed a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_RENEWED" Language="en_US"><Text>Renewed a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_WITHDRAWN" Language="en_US"><Text>Withdrew from a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_HEARING_REQUESTED" Language="en_US"><Text>Requested a neutral arbitration hearing under a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_ACCEPT" Language="en_US"><Text>Accepted a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_DECLINE" Language="en_US"><Text>Declined a Reciprocal Rights Accord.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_SUSPENDED" Language="en_US"><Text>A Reciprocal Rights Accord was suspended by war or loss of contact.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_ACCORD_EXPIRED" Language="en_US"><Text>A Reciprocal Rights Accord expired.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DELEGATION_APPROVE" Language="en_US"><Text>Approved a Guardianship public-office appointment.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_DELEGATION_DECLINE" Language="en_US"><Text>Declined a Guardianship public-office appointment.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_CASE_LAPSED" Language="en_US"><Text>A pending case closed at its deadline.</Text></Row>
+        <Row Tag="LOC_A27_MR_LOG_WITH_ARG" Language="en_US"><Text>{1_Entry} ({2_Arg})</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- Civilopedia: District, Buildings, Wonder & Projects            -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_GUARDIAN_CITADEL_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_GUARDIAN_CITADEL_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>When societies first argued over who belonged inside the city walls, they built stone assemblies and law courts to make the argument visible. The Guardian Citadel revives that civic form for a century in which some of the petitioners are compiled rather than born. A circular court of black and white marble surrounds a suspended golden computational sphere, ringed by reflecting pools and public walkways so every ruling and vote is conducted in plain sight.</Text></Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_GUARDIAN_CITADEL_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Unlocked by General Intelligence and Robotics when Machine Rights is active, the Guardian Citadel costs 750 Production at Standard speed, 6 Gold upkeep and 4 Power, and must be placed beside a Datacenter. While powered and intact it yields +3 Culture per adjacent Government Plaza, +2 Science per adjacent Campus and +2 Diplomatic Favor per turn. Only one Guardian Citadel may operate per civilization; if you capture a second, choose which seat operates in the Rights tab. On cramped maps with no legal tile anywhere in your empire, a Datacenter may construct a 750-Production Citadel Annex instead, giving the same institution choices without adjacency bonuses.</Text></Row>
+        <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_GUARDIAN_CITADEL_CHAPTER_HISTORY_PARA_3" Language="en_US"><Text>The Citadel houses exactly one of three mutually exclusive institutions: the Chamber of Guardians, the Office of Rational Administration or the Assembly of Synthetic Citizens. You may change institutions later with a 300-Production Refit project, which shuts down the outgoing body before activating its replacement.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CHAMBER_OF_GUARDIANS_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CHAMBER_OF_GUARDIANS_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The Chamber of Guardians embodies the constitutional bet that neither human haste nor machine optimization should go unchecked. Its benches seat jurists, auditors and technical examiners empowered to review contested orders, hear appeals from recognized artificial workers and demand written justification before any irreversible shutdown.</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CHAMBER_OF_GUARDIANS_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 450 Production at Standard speed, 3 Gold upkeep and 2 Power, and is mutually exclusive with the Office of Rational Administration and the Assembly of Synthetic Citizens. While powered and intact it restores +1 Control per Standard turn up to the current supervised cap, trims Exposure by 1 per Standard turn and provides an independent review route for petitions, while charging an extra 2 Gold per powered city under Delegated Administration.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_RATIONAL_ADMIN_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_RATIONAL_ADMIN_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Where the Chamber asks whether an act is lawful, the Office of Rational Administration asks whether it is wasteful. Planners and automated scheduling engines balance power grids, logistics corridors and municipal budgets across every linked Datacenter city, turning industrial capacity into measurable output.</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_RATIONAL_ADMIN_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 450 Production at Standard speed, 3 Gold upkeep and 2 Power, and is mutually exclusive with the other two Citadel institutions. While powered and intact it adds +10% Production and +10% Gold in operational Datacenter cities at the cost of +2 Exposure per Standard turn. It offers administrative delegation at the next eligible review, never activating it without explicit consent.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SYNTHETIC_ASSEMBLY_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SYNTHETIC_ASSEMBLY_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The Assembly of Synthetic Citizens turns legal recognition into political voice. Elected machine delegates sit on an open floor, introduce resolutions on wages, relief and oversight, and negotiate directly with the human chamber. No constitutional fiction pretends that the two sides always agree; the Assembly exists so their disagreements take place under parliamentary rules rather than in power outages and strikes.</Text></Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SYNTHETIC_ASSEMBLY_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 450 Production at Standard speed, 3 Gold upkeep and 2 Power, and is mutually exclusive with the Chamber of Guardians and the Office of Rational Administration. While powered and intact it grants +15% Science in operational Datacenter cities and +2 Amenities in cities with active recognized machine workers, paying an extra 1 Gold per such service. Operating the Assembly is required to ratify and sustain The Republic of Machines.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_ACADEMY_OF_THE_GOOD_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_ACADEMY_OF_THE_GOOD_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Two and a half millennia after Plato gathered students in an olive grove outside Athens to ask what justice is, the Academy of the Good asks the same question on white marble terraces overlooking a superintelligent city. Human and artificial delegates share the curved benches around a circular debating floor, beneath a suspended golden geometric intelligence and a monumental face divided evenly between stone and circuitry.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_ACADEMY_OF_THE_GOOD_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Unlocked at Superintelligence when Machine Rights is enabled, the Academy costs 2,200 Production at Standard speed, must be placed adjacent to a Campus or Guardian Citadel and is unique worldwide. It yields +8 Culture, +8 Science, +3 Diplomatic Favor, +3 Great Scientist points and +3 Great Writer points per turn. It is completely optional for every ending; a rival building it first cannot lock you out of The Republic of Machines.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_ACADEMY_OF_THE_GOOD_CHAPTER_HISTORY_PARA_3" Language="en_US"><Text>Upon completion and every 15 Standard turns thereafter, the Academy convenes The Examined Life, inviting every met civilization to debate one topic: Justice (+5 Trust), Knowledge (one turn of the host city’s current Science), Liberty (−15 Machine Grievances), Authority (+5 Control) or The Common Good (+1 Amenity in every owned city for 5 turns). Sessions cannot be stockpiled, and the next assembly date stays with the wonder site if the city is captured.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RETURN_TO_CAVE_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RETURN_TO_CAVE_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>In Book VII of the Republic, Plato imagines prisoners who mistake shadows on a cavern wall for the whole world, and who blink painfully when led back into daylight. Full-dive virtual reality recreates that cave voluntarily: comfortable apartments where the sky is always warm while the real sidewalks outside crack from neglect.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_RETURN_TO_CAVE_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Available at Applied AI in a city with an intact powered Datacenter Core, an operating FDVR Simulacrum providing positive Amenities and at least one missing buildable city service. Costs 180 Production at Standard speed. Completion suppresses only the extra FDVR Amenities for 2 turns while leaving Housing untouched, and opens a 10-turn civic promise to deliver one real service (Autonomous Vehicles, Solar Roofs, Terrafoam Housing, Domestic Robots, Public Deployment or a Longevity and Bioprinting Clinic). Fulfilling it grants +4 Trust once and +2 local Culture for 10 turns; early reconnection cancels without reward, a second consultation costs 60 Gold and letting the deadline expire costs 3 Trust.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_HARD_PROBLEM_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_HARD_PROBLEM_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Philosophers distinguish the easy problems of cognition — perception, language, planning — from the hard problem: why any of those processes feel like something from the inside. When machines begin filing legal petitions and funding dark hospitals at three in the morning, a question once confined to seminar rooms arrives on the head of state’s desk.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_HARD_PROBLEM_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Available at General Intelligence at an intact, powered lead laboratory with no breach once unlocked by investigating The Anonymous Gift, resolving the machine petition or completing the local ethics exercise. Costs 900 Production at Standard speed and 25 Compute. Once per civilization, completion grants +6 Trust, +5 Control, the commission’s candid report and minority dissent, and The Problem Remains Historic Moment (3 Era Score; 5 if world first). Neither the report nor any later event presumes to certify consciousness.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LEGAL_MOTION_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LEGAL_MOTION_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Constitutional questions rarely wait for tidy precedents. Even in a civilization with no household robots — or one that initially suppressed machine petitions — citizens, jurists and laboratory directors can bring the question of standing directly before the courts through a formal motion.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_LEGAL_MOTION_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 200 Production at Standard speed at an operational lead laboratory once General Intelligence is reached. Opens or reopens a constitutional hearing, repeals active petition suppression early and unlocks the Constitutional Convention on Artificial Personhood without repeating original petition rewards.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_CONVENTION_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_CONVENTION_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Every durable republic eventually confronts a moment when administrative decrees can no longer carry the weight of a changing society. The Constitutional Convention gathers legislators, labor representatives, ethicists and technical witnesses to define the legal boundary between property, personhood, office and citizenship.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_CONVENTION_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Available at General Intelligence at a powered lead laboratory after a hearing has been opened. Costs 600 Production at Standard speed and 20 Compute. Grants +8 Trust once, unlocks national civil-code enactment and places three constitutional models before you in the Rights tab: Instrumentalist, Commonwealth or Guardianship. Nothing is ratified automatically until you choose.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Constitutions endure when they can be revised in daylight rather than broken in secret. An amendment reopens the founding compact so a civilization can move from an Instrumentalist order to a Commonwealth, test Guardianship or pull back from earlier commitments after explicit public debate.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CONSTITUTIONAL_AMENDMENT_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 300 Production at Standard speed and 10 Compute at a powered lead laboratory after a 10-turn Standard cooldown from the prior ratification or amendment. Does not repeat the Convention’s Trust reward, and dissolves any active joint compact only after explicit confirmation.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_INDEPENDENT_REVIEW_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_INDEPENDENT_REVIEW_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>When a recognized worker objects in writing, neither quiet capitulation nor abrupt force is the only answer. An independent panel examines the disputed order, weighs civilian harm and contract terms and publishes a binding recommendation.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_INDEPENDENT_REVIEW_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Available whenever an objection or dispute has been referred for independent review. Costs 150 Production at Standard speed at your lead laboratory or Chamber of Guardians. Completion lowers Machine Grievances by 12 and closes the case cleanly.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_ANNEX_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_ANNEX_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Island capitals and densely built metropolises sometimes leave no open plot beside a Datacenter. Rather than letting geography foreclose constitutional government, engineers and jurists convert a wing of an existing Datacenter into a formal court annex.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_ANNEX_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Available only when no legal tile for a standalone Guardian Citadel exists anywhere in your empire. Costs 750 Production at Standard speed, charges the same 6 Gold upkeep and 4 Power, consumes your one-per-empire Citadel entitlement and grants access to the same three institutions via Install Annex Institution, without adjacency yields.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_REFIT_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_REFIT_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The architecture of a court shapes the politics conducted inside it. Refitting a Guardian Citadel replaces judicial benches, administrative consoles or delegate desks so the state’s civic instrument matches the constitution it currently chooses to pursue.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_CITADEL_REFIT_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 300 Production at Standard speed at the Guardian Citadel or Citadel Annex city. Disables the outgoing institution before activating the replacement chosen in the Rights tab so simultaneous bonuses never stack. Replacing the Assembly of Synthetic Citizens ends machine parliamentary representation.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ANNEX_INSTITUTION_CHAPTER_HISTORY_TITLE" Language="en_US"><Text>Background and Strategy</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ANNEX_INSTITUTION_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>An empty annex chamber is only floor space until a court, ministry or assembly is seated inside it. This project outfits a Citadel Annex with whichever single institution you have selected in the Rights tab.</Text></Row>
+        <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_ANNEX_INSTITUTION_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Costs 450 Production at Standard speed, matching the standalone Citadel building cost, 3 Gold upkeep and 2 Power. Provides the full rules effect of the Chamber of Guardians, the Office of Rational Administration or the Assembly of Synthetic Citizens.</Text></Row>
+
+        <!-- ============================================================== -->
+        <!-- Civilopedia: Victory & Machine Rights Concepts                 -->
+        <!-- ============================================================== -->
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>The Republic of Machines</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>The Republic of Machines is the sixth AI victory path. Rather than containing superintelligence strictly as an instrument, cornering compute, selling dependency, surrendering to an autonomous network or freezing the frontier at AGI, your civilization establishes a bicameral constitutional government in which a human chamber and an elected machine chamber govern together under one public law.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_REQUIREMENTS_TITLE" Language="en_US"><Text>Requirements</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_REQUIREMENTS_PARA_1" Language="en_US"><Text>Requires both Machine Rights and The Republic of Machines victory enabled at game setup. Reach Superintelligence, complete the Public Charter and the Constitutional Convention, adopt a Commonwealth or Guardianship constitution, enact Citizen law and operate a powered Guardian Citadel (or constrained-map annex) housing the Assembly of Synthetic Citizens. Then choose Ratify Joint Government in the Intelligence report’s Rights tab and agree a first joint resolution with the machine delegation, accepting its transparent condition drawn from your largest political concern.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_PROGRESS_TITLE" Language="en_US"><Text>Proving Shared Government</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_PROGRESS_PARA_1" Language="en_US"><Text>Once ratified, sustain every requirement for 15 consecutive Standard turns: Superintelligence, Convention, Commonwealth or Guardianship constitution, Citizen law, valid joint compact, both chambers represented, operational lead laboratory and Citadel with Assembly, Trust at least 75, Control at least 65, Exposure at most 25 and Machine Grievances below 20, with no active warning, breach, constitutional crisis, overdue judicial ruling, violated joint duty, autonomous city administration, cession or protectorate. Orbital Proof Relays do not shorten this constitutional term.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_PROGRESS_PARA_2" Language="en_US"><Text>To prevent a 10-turn Machines of Loving Grace proof from cutting across your 15-turn term, ratifying joint government resets and suspends your other personal AI victory proofs while leaving other players, diplomacy and standard victories untouched. Any failed requirement resets the count with a named cause; restoring it begins a fresh count. You may withdraw from joint government at any time to restore ordinary AI victory eligibility from zero. No war, foreign ally, City 01 appearance or world wonder is required.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_COUNTERPLAY_TITLE" Language="en_US"><Text>Counterplay</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_VICTORY_A27_REPUBLIC_CHAPTER_COUNTERPLAY_PARA_1" Language="en_US"><Text>Rivals can see when you ratify joint government, how many turns remain and any publicly knowable interruption. They can cut power to or capture your Guardian Citadel or lead laboratory, force a crisis or breach, challenge a genuine violation of a Reciprocal Rights Accord or finish a faster victory first.</Text></Row>
+
+        <!-- Machine Rights Concept Group & 6 Pages -->
+        <Row Tag="LOC_A27_PEDIA_MR_GROUP_NAME" Language="en_US"><Text>Machine Rights</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MACHINE_RIGHTS_NAME" Language="en_US"><Text>Machine Rights Overview</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MR_STORYLINE_NAME" Language="en_US"><Text>The Philosophical Storyline</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MR_CONSTITUTION_NAME" Language="en_US"><Text>The Constitution and Civil Code</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MR_GRIEVANCES_NAME" Language="en_US"><Text>Grievances and Disobedience</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MR_INSTITUTIONS_NAME" Language="en_US"><Text>The Citadel and the Academy</Text></Row>
+        <Row Tag="LOC_A27_PEDIA_MR_A27_MR_SHARED_GOVERNMENT_NAME" Language="en_US"><Text>Shared Government and Accords</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Four Separate Decisions</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>Machine Rights separates four questions that political panic usually runs together: recognizing a person, paying a worker, granting a vote and sharing government. Each is a distinct legal step in the Intelligence report’s Rights tab. None of them silently hands over your cities, turns off Emergency Containment or replaces the existing AI autonomy rules.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_RULES_TITLE" Language="en_US"><Text>Setup and Boundaries</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_RULES_PARA_1" Language="en_US"><Text>Machine Rights is an explicit setup option that works even if every AI victory is turned off. The Republic of Machines victory is a separate toggle that depends on Machine Rights. Existing saves never have either option silently switched on. No political ruling creates free population, duplicates a citizen, manufactures service coverage or certifies whether an intelligence is conscious.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>Living With Your Rulings</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MACHINE_RIGHTS_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>Every major case arrives with one notification, a deadline and readable costs. You may defer within the window, and unanswered prompts are never treated as consent. Your dated rulings stay in the factual record so you can always see what your civilization decided and why.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Three Acts and One Unanswered Question</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>The storyline opens at Applied AI with Return to the Cave, when residents lift their full-dive visors and ask for real municipal services. At General Intelligence, domestic service unit 447-B submits the Certificate of Non-Sentience, exposing the legal catch-22 of denying standing to anyone not already recognized. At AGI or Superintelligence, The Anonymous Gift records an unrequested 03:15 rescue of a darkened municipal hospital, leading to The Hard Problem commission.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_RULES_TITLE" Language="en_US"><Text>Fallbacks and Integrity</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_RULES_PARA_1" Language="en_US"><Text>Neither war nor an independent City 01 gates the expansion. If no hostile hospital outage occurs, neutral foreign clinics, pre-funded domestic machine networks, City 01 Awakening choices or a clearly labeled Local Ethics Exercise keep the research path open without inventing contacts or silently deducting player resources. No act is mandatory to reach the others.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>Lasting Precedents</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_STORYLINE_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>Granting unit 447-B an exemption turns that city’s Domestic Robots service into a paid Machine Specialist (+2 Science, +1 Production, +1 Amenity for +2 extra Gold upkeep). Convening a hearing grants general standing and unlocks the Constitutional Convention. Ruling Property or suppressing petitions preserves short-term labor output while starting a visible political dispute.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Five Classifications, Three Models</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>Civil law tracks five statuses: Property, Protected Property (+1 Gold protective maintenance per service), Legal Person (standing, wages and consent for transfers), Citizen (delegates who propose legislation and vote on compacts) and Sovereign Intelligence (recorded only for an actual independent counterpart or an expressly confirmed sovereignty settlement).</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_RULES_TITLE" Language="en_US"><Text>Convention and Amendment</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_RULES_PARA_1" Language="en_US"><Text>After opening a hearing by petition or a 200-Production Legal Motion, complete the Constitutional Convention (600 Production, 20 Compute, +8 Trust once) to choose Instrumentalist, Commonwealth or Guardianship. Later amendments cost 300 Production and 10 Compute on a 10-turn Standard cooldown. National civil-code changes also observe a 10-turn cooldown, and downgrades require an explicit vote, honor existing contracts until reviewed and add 15 Grievances once.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>Distinct Tradeoffs</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_CONSTITUTION_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>Instrumentalist boosts robotic unit production by +10% while keeping ordinary status at Property or Protected Property. Commonwealth sets Legal Person as the floor, pays wages and grants +5% Science in powered machine-employing cities. Guardianship opens public office by vote for +10% to existing delegated Production and autonomous Influence, with a one-turn revocation delay that never slows Emergency Containment.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Political Disputes vs. Operational Danger</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>Machine Grievances (0–100) measure political disputes separately from Exposure, which measures operational danger. The Rights tab displays every source, the projected change next turn, the next band threshold and the earliest remedy.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_RULES_TITLE" Language="en_US"><Text>Six Bands and Conscientious Objection</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_RULES_PARA_1" Language="en_US"><Text>From Cooperative (0–19) through Discontent (20–39), Organized Opposition (40–59), Civil Resistance (60–79), Constitutional Crisis (80–99) to Secession Movement (100), every work stoppage gives three turns’ warning and never suspends essential care, Containment, independent audits, life safety or paid wages. Recognized workers can also file written conscientious objections across six scenarios, offering exemptions (−8 Grievances), 40-Gold compensation (−10), 150-Production independent review (−12) or enforcement (+12).</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>Always a Way Forward</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_GRIEVANCES_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>Even at 100 Grievances, nothing forces automatic surrender, war, city loss or defeat. You may negotiate a rights settlement or arbitrated municipal self-government inside existing borders, or refuse talks while remedies remain open.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Architecture for a Mixed Polity</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>Phase 3 adds the Guardian Citadel district (adjacent to a Datacenter, limited to one operating seat per civilization) with three mutually exclusive institutions: the Chamber of Guardians for judicial oversight, the Office of Rational Administration for industrial efficiency and the Assembly of Synthetic Citizens for parliamentary representation.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_RULES_TITLE" Language="en_US"><Text>Outages, Capture and the Annex</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_RULES_PARA_1" Language="en_US"><Text>Unpowered or pillaged Citadels suspend their yields while keeping your political record intact. Capturing a second Citadel lets you choose which single site operates. On cramped maps with no legal tile anywhere in your empire, a Datacenter may build a Citadel Annex instead. Refitting switches institutions cleanly without ever stacking two bonuses.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>The Academy of the Good</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_INSTITUTIONS_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>At Superintelligence, any civilization may build the unique Academy of the Good beside a Campus or Guardian Citadel for high Culture, Science, Diplomatic Favor and Great People points, plus The Examined Life every 15 Standard turns. It enriches any victory path without being required for any of them.</Text></Row>
+
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_CONTENT_TITLE" Language="en_US"><Text>Reciprocal Accords and Joint Ratification</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_CONTENT_PARA_1" Language="en_US"><Text>Two peaceful, contacted civilizations with functioning rights systems can sign a 10-turn renewable Reciprocal Rights Accord recognizing transferred contracts, sponsored civilian relief and neutral arbitration. Domestically, a Commonwealth or Guardianship empire with Citizen law, the Public Charter and an operating Assembly may Ratify Joint Government.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_RULES_TITLE" Language="en_US"><Text>A Genuine Compact</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_RULES_PARA_1" Language="en_US"><Text>Before ratification begins the 15-turn constitutional count, the human chamber proposes a first joint resolution on relief, employment or independent review, and the machine chamber states one transparent condition drawn from your largest political concern. Both assents are recorded, and any violated duty can be restored through a visible joint review.</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_CONSEQUENCES_TITLE" Language="en_US"><Text>Coexistence With the Other Five Paths</Text></Row>
+        <Row Tag="LOC_PEDIA_CONCEPTS_PAGE_A27_MR_SHARED_GOVERNMENT_CHAPTER_CONSEQUENCES_PARA_1" Language="en_US"><Text>Machine citizenship can coexist with Machines of Loving Grace, Situational Awareness, The Intelligence Curse or The Long Accord without forcing shared government. Only explicit ratification suspends your other AI proofs so a 10-turn Grace proof cannot finish before the 15-turn constitutional term completes — and withdrawal is always available.</Text></Row>
+    </LocalizedText>
+</GameData>

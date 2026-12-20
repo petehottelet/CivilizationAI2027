@@ -1,5 +1,4 @@
--- The native cinematic owns the camera, queue, quote, input and sound.
--- Present an original 3D construction sequence inside that popup's safe area.
+-- Keep the native wonder title, quote, controls and completion queue.
 local films = {
     BUILDING_A27_COLOSSUS = 1,
     BUILDING_A27_HELIOS_FUSION = 2,
@@ -9,12 +8,21 @@ local films = {
     BUILDING_A27_SVALBARD_VAULT = 6,
     BUILDING_A27_NEO_ARCOLOGY = 7,
     BUILDING_A27_EDEN_BIOSPHERE = 8,
+    BUILDING_A27_ACADEMY_OF_THE_GOOD = 9,
 }
 
+-- Each four-column sheet contains one second of the corresponding film.
+local COLUMNS = 4
+local ACADEMY = films.BUILDING_A27_ACADEMY_OF_THE_GOOD
 local pending, active, title = {}, nil, nil
-local elapsed, last = 0, -1
+local elapsed, last, screenW, screenH = 0, -1, nil, nil
+
+local function stopAudio()
+    if active and active ~= ACADEMY then UI.PlaySound("Stop_A27_Wonder") end
+end
 
 local function release()
+    stopAudio()
     Controls.Theater:SetHide(true)
     if active then Controls.Scene:UnloadTexture() end
     active, elapsed, last = nil, 0, -1
@@ -40,18 +48,28 @@ local function update(dt)
         active = film
     end
     if not active then return end
-    local frame = math.min(159, math.floor(elapsed * 20))
-    elapsed = math.min(8, elapsed + dt)
-    if last == frame then return end
-    local page = math.floor(frame / 20)
-    local x, y = frame % 4 * 832, math.floor(frame % 20 / 4) * 468
-    if last < 0 or math.floor(last / 20) ~= page then
+    local fps, seconds = 24, 14
+    if active == ACADEMY then fps, seconds = 20, 8 end
+    local frame = math.min(fps * seconds - 1, math.floor(elapsed * fps + 0.000001))
+    -- Hold the final image until the native popup is dismissed or replayed.
+    elapsed = math.min(seconds, elapsed + dt)
+    -- Scale the full sheet uniformly, then position the current cell over
+    -- the viewport. Round outwards so neighbouring cells never show at an edge.
+    local width, height = UIManager:GetScreenSizeVal()
+    if last == frame and screenW == width and screenH == height then return end
+    screenW, screenH = width, height
+    local w = math.max(width, math.ceil(height * 16 / 9))
+    local h = math.max(height, math.ceil(width * 9 / 16))
+    local page = math.floor(frame / fps)
+    local cell = frame % fps
+    if last < 0 or math.floor(last / fps) ~= page then
         if last >= 0 then Controls.Scene:UnloadTexture() end
-        local texture = "A27_Reveal_" .. active .. "_" .. page .. ".dds"
-        Controls.Scene:SetTexture(x, y, texture)
-    else
-        Controls.Scene:SetTextureOffsetVal(x, y)
+        Controls.Scene:SetTexture(0, 0, "A27_Reveal_" .. active .. "_" .. page .. ".dds")
     end
+    if last == -1 and active ~= ACADEMY then UI.PlaySound("Play_A27_Wonder_" .. active) end
+    Controls.Scene:SetSizeVal(w * COLUMNS, h * (fps / COLUMNS))
+    Controls.Scene:SetOffsetVal(math.floor((width - w) / 2) - cell % COLUMNS * w,
+                                math.floor((height - h) / 2) - math.floor(cell / COLUMNS) * h)
     last = frame
     Controls.Theater:SetHide(false)
 end
@@ -75,7 +93,7 @@ local function completed(_, _, index, owner, _, percent, pillaged)
 end
 
 local function replay()
-    elapsed = 0
+    release()
 end
 
 Events.WonderCompleted.Add(completed)

@@ -10,12 +10,24 @@ include("Ai2027City01Runtime")
 include("Ai2027Terafab")
 include("Ai2027Wonders")
 include("Ai2027PopCultureUpgrades")
+include("Ai2027MachineRights")
+include("Ai2027MachineRightsRuntime")
 
 local Core = A27Core
 local Stage = Core.STAGES
 local Auto = A27Autonomy
 local Moments = A27Moments
 local Endings, Strategy = A27Endings, A27Strategy
+local MachineRights = A27MachineRights
+local MachineRightsRT = A27MachineRightsRuntime
+
+local function RightsEnabled()
+    return MachineRightsRT ~= nil and MachineRightsRT.IsEnabled()
+end
+
+local function RepublicEnabled()
+    return MachineRightsRT ~= nil and MachineRightsRT.IsRepublicEnabled()
+end
 local Terafab = A27Terafab
 local Wonders = A27Wonders
 local Lookup = A27Text.Lookup
@@ -309,7 +321,9 @@ local function ReadCity(city)
         id = city:GetID(), x = city:GetX(), y = city:GetY(),
         coreBuilt = not machine and HasBuildingAny(city, CENTER),
         population = city:GetPopulation(), center = machine or HasIntact(city, CENTER), powered = powered,
-        transmitter = HasIntact(city, TRANSMITTER),
+        transmitter = HasIntact(city, TRANSMITTER)
+            and HasIntactDistrict(city, "DISTRICT_A27_BROADCAST_ARRAY")
+            and HasIntactDistrict(city, "DISTRICT_A27_DATACENTER"),
         quantumDatacenter = HasIntact(city, QUANTUM_DATACENTER),
         cyberdyne = HasIntact(city, CYBERDYNE_LAB),
         spaceport = HasIntactDistrict(city, "DISTRICT_SPACEPORT"),
@@ -327,6 +341,7 @@ local function ReadCity(city)
         svalbardVault = HasIntact(city, Wonders.SVALBARD_VAULT),
         neoArcology = HasIntact(city, Wonders.NEO_ARCOLOGY),
         replicantPark = HasIntact(city, Wonders.REPLICANT_THEME_PARK),
+        academy = HasIntact(city, Wonders.ACADEMY_OF_THE_GOOD),
         hasSimulacrum = HasIntact(city, "BUILDING_A27_VR_SIMULACRUM"),
         hasDomesticRobots = HasIntact(city, "BUILDING_A27_DOMESTIC_ROBOTS"),
         hasProteinFarm = HasIntactDistrict(city, "DISTRICT_A27_PROTEIN_FARM"),
@@ -428,13 +443,18 @@ local function CityList(player)
 end
 
 local function IsVictoryEnabled(victoryType)
+    if MachineRights and victoryType == MachineRights.VICTORY then
+        return RepublicEnabled()
+    end
     if not Game or not Game.IsVictoryEnabled then return true end
     return Game.IsVictoryEnabled(victoryType) == true
 end
 
 local function AnyAIEndingEnabled()
     for _, route in ipairs(Endings.ORDER) do
-        if IsVictoryEnabled(Endings.VICTORIES[route]) then return true end
+        -- The Republic's constitutional term is exempt from Orbital Proof Relays,
+        -- so check only the routes that relays can shorten or count for AI endings.
+        if route ~= "REPUBLIC" and IsVictoryEnabled(Endings.VICTORIES[route]) then return true end
     end
     return false
 end
@@ -535,6 +555,11 @@ local function Capture(player, state, autonomy, entries)
     context.luminousSphere = wonderEval.hasLuminousSphere == true
     context.svalbardVault = wonderEval.hasSvalbardVault == true
     context.replicantPark = wonderEval.hasReplicantPark == true
+    context.academyOfTheGood = wonderEval.hasAcademyOfTheGood == true
+    local rightsSummary = MachineRightsRT and MachineRightsRT.Summary(player) or nil
+    context.republicRatified = rightsSummary ~= nil and rightsSummary.ratified == true
+    context.machineRightsMoments = MachineRightsRT and MachineRightsRT.Moments(player) or nil
+    if context.republicRatified then context.victoryEnabled = false end
     return context
 end
 
@@ -616,6 +641,8 @@ local function CaptureWorld(ids, settlement)
                 labActive = context.labActive, labPowered = context.labPowered, footprint = context.footprint,
                 verifiedSilicon = context.verifiedSilicon == true,
                 genevaInstitute = context.genevaInstitute == true,
+                rightsEnabled = RightsEnabled(),
+                republic = MachineRightsRT and MachineRightsRT.Summary(player) or nil,
                 gold = player.GetTreasury and player:GetTreasury():GetGoldBalance() or 0,
                 met = {}, wars = {}, runtimeReady = context.runtimeReady}
             local runtimeError = player:GetProperty("A27_RUNTIME_ERROR")
@@ -893,6 +920,12 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
     end
     local canBuildTerafab = fabEval ~= nil and fabEval.ownedFabCount == 0
         and (player:IsHuman() or hasAnyCenter)
+    local mrState, mrWorld, mrCapture = nil, nil, nil
+    if RightsEnabled() then
+        mrState = MachineRightsRT.ReadState(player)
+        mrWorld = MachineRightsRT.ReadWorld()
+        mrCapture = MachineRightsRT.Capture(player, state, autonomy, ending)
+    end
     for _, entry in ipairs(context.cities) do
         local city, info = entry.object, entry.info
         local key = Core.CityKey(info)
@@ -906,6 +939,13 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
             markers = markers, armory = HasIntact(city, "BUILDING_ARMORY"),
             cinema = HasIntact(city, A27PopCultureUpgrades.SYNTHETIC_CINEMA)}
         local lead = Core.SameCity(info, state.lab)
+        local mrCityCtx = nil
+        if mrCapture then
+            mrCityCtx = Core.Copy(mrCapture)
+            for _, item in ipairs(mrCapture.cities or {}) do
+                if item.id == info.id then mrCityCtx.city = item; break end
+            end
+        end
         local projectContext = {
             city = info, turn = context.turn, speed = context.speed,
             unservedAutomatedCities = context.unservedAutomatedCities,
@@ -918,6 +958,10 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
             hasZooOrPreserve = context.hasZooOrPreserve == true,
             compute = computeStockpile,
             rivalHolding = rivalHolding,
+            rightsEnabled = RightsEnabled(),
+            machineRights = mrState,
+            machineRightsWorld = mrWorld,
+            machineRightsContext = mrCityCtx,
         }
         local desired = not player:IsHuman() and Strategy.Project(state, ending, autonomy, projectContext) or nil
         local training = desired and Strategy.TrainingAlongsideAudit(state, ending, projectContext, desired)
@@ -1079,7 +1123,8 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
         if autonomy then
             local autonomous = Auto.IsAutonomous(autonomy, info) and Auto.IsActive(autonomy)
             local origin = Auto.IsOrigin(autonomy, info)
-            ApplyMarker(city, AUTONOMOUS, autonomous)
+            -- This is the transmitter prerequisite. City membership still comes from the network.
+            ApplyMarker(city, AUTONOMOUS, autonomous and info.center and datacenterIntact)
             for tier = 1, 3 do
                 local wanted = autonomous and active and boosts and autonomy.tier == tier
                 ApplyMarker(city, TIER_BUILDINGS[tier], wanted)
@@ -1112,6 +1157,9 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
     if criticalApplied and optionalApplied then
         syncedCities[id] = pending
         if settlement and not final and not writing then settlement[id] = pending end
+    end
+    if RightsEnabled() then
+        MachineRightsRT.SyncPlayer(player, state, autonomy, ending, mrCapture)
     end
     context.runtimeReady = criticalApplied
     return criticalApplied
@@ -1560,6 +1608,11 @@ local function Refresh(playerID, preserveHold, settlement)
                     Wonders.RETURNING_SERIAL}) do
                     if GameInfo.Buildings[marker] then SetBuilding(city, marker, false) end
                 end
+                if MachineRightsRT then
+                    for _, marker in ipairs(MachineRightsRT.ALL_MARKERS) do
+                        if GameInfo.Buildings[marker] then SetBuilding(city, marker, false) end
+                    end
+                end
             end
             local _, nextOwners = Terafab.Reconcile(nil, ReadTerafabOwners(), playerID, cityInfos,
                 Game.GetCurrentGameTurn(), SpeedMultiplier(), true)
@@ -1633,7 +1686,15 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
         or row.BuildingType == A27PopCultureUpgrades.WETWARE_EXCHANGE
         or row.BuildingType == "BUILDING_A27_HOLO_COMPANION"
         or row.BuildingType == "BUILDING_A27_BASELINE_BUREAU"
-        or row.BuildingType == "BUILDING_A27_LONGEVITY_CLINIC") then
+        or row.BuildingType == "BUILDING_A27_LONGEVITY_CLINIC"
+        or row.BuildingType == "BUILDING_A27_DOMESTIC_ROBOTS"
+        or row.BuildingType == "BUILDING_A27_SOLAR_ROOFS"
+        or row.BuildingType == "BUILDING_A27_AUTONOMOUS_VEHICLES"
+        or row.BuildingType == "BUILDING_A27_TERRAFOAM_HOUSING"
+        or row.BuildingType == Wonders.ACADEMY_OF_THE_GOOD
+        or (MachineRights and (row.BuildingType == MachineRights.INSTITUTIONS.CHAMBER
+            or row.BuildingType == MachineRights.INSTITUTIONS.OFFICE
+            or row.BuildingType == MachineRights.INSTITUTIONS.ASSEMBLY))) then
         Refresh(playerID, preserveHold == true)
     end
 end
@@ -2045,13 +2106,24 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         return
     end
     if not Core.PROJECTS[row.ProjectType] and not isAutonomy and not Endings.PROJECTS[row.ProjectType]
-        and not isTerafab then return end
+        and not isTerafab and not (MachineRights and MachineRights.PROJECTS[row.ProjectType]) then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     local city = player:GetCities():FindID(cityID)
     if not city then return end
     local state, autonomy = ReadProgram(player)
     if not state or not autonomy then return end
+    if MachineRights and MachineRights.PROJECTS[row.ProjectType] then
+        if not MachineRightsRT then return end
+        local ending = ReadEnding(player)
+        local applied, nextMain, nextAuto, nextEnd = MachineRightsRT.OnProjectCompleted(
+            player, city, row.ProjectType, state, autonomy, ending)
+        if applied then
+            if nextEnd then player:SetProperty(Endings.PROPERTY, nextEnd) end
+            Finish(player, nextMain or state, nextAuto or autonomy, city:GetX(), city:GetY())
+        end
+        return
+    end
     local context = Capture(player, state, autonomy)
     context.city, context.completed = ReadCity(city), true
     context.playerID = playerID
@@ -2195,6 +2267,22 @@ local function OnAutonomyResponse(playerID, params)
     Finish(player, state, nextAutonomy)
 end
 
+local function OnMachineRightsAction(playerID, params)
+    local player = Players[playerID]
+    if not player or not player:IsAlive() or not player:IsMajor()
+        or (player.IsTurnActive and not player:IsTurnActive())
+        or A27City01Runtime.IsActor(playerID) or type(params) ~= "table" then return end
+    local state, autonomy = ReadProgram(player)
+    local ending = ReadEnding(player)
+    if not state or not autonomy or not ending or not MachineRightsRT then return end
+    local applied, nextMain, nextAuto, nextEnd = MachineRightsRT.OnAction(
+        player, params, state, autonomy, ending)
+    if not applied then return end
+    if nextEnd then player:SetProperty(Endings.PROPERTY, nextEnd) end
+    Finish(player, nextMain or state, nextAuto or autonomy)
+    RefreshAll()
+end
+
 local function OnAutonomyDirective(playerID, params)
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor()
@@ -2240,6 +2328,10 @@ local function CheckRivalHoldBroadcasts(world)
                     elseif route == "CAGE" then
                         hold = record.autonomy.hold or 0
                         required = Auto.RequiredHold(relays, world.speed)
+                    elseif route == "REPUBLIC" then
+                        hold = (record.ending.holds and record.ending.holds.REPUBLIC) or 0
+                        required = MachineRights and MachineRights.RequiredHold(world.speed)
+                            or Endings.Scale(Endings.RULES.republicHold, world.speed)
                     else
                         hold = (record.ending.holds and record.ending.holds[route]) or 0
                         local metrics = record.ending.metrics or {}
@@ -2419,11 +2511,21 @@ local function OnTurnStarted()
             local cities = not loyaltyChanged and opening.players[id].cities or nil
             local context = Capture(player, state, autonomy, cities)
             if program.advance then FundReserve(player, state, autonomy, context) end
+            if program.advance and RightsEnabled() then
+                local ending = ReadEnding(player)
+                state, autonomy, ending = MachineRightsRT.TickPlayer(player, state, autonomy, ending)
+                if ending then player:SetProperty(Endings.PROPERTY, ending) end
+                context = Capture(player, state, autonomy, cities)
+            end
             if not SyncBenefits(player, state, context, autonomy, settlement) then
                 state.hold, state.victory, state.status = 0, false, "RUNTIME_INCOMPLETE"
                 autonomy.hold, autonomy.autopia = 0, false
             elseif program.advance then
-                Core.AdvanceProof(state, context, program.previousHold)
+                if context.republicRatified then
+                    state.hold, state.victory = 0, false
+                else
+                    Core.AdvanceProof(state, context, program.previousHold)
+                end
             end
             local firstExposure = state.exposure >= 100 and not state.easterEggs.exposure100
             if firstExposure then state.easterEggs.exposure100 = true end
@@ -2551,6 +2653,7 @@ local function Initialize()
     GameEvents.A27_AutonomyResponse.Add(Compatible(OnAutonomyResponse))
     GameEvents.A27_AutonomyDirective.Add(Compatible(OnAutonomyDirective))
     GameEvents.A27_EndingAction.Add(Compatible(OnEndingAction))
+    GameEvents.A27_MachineRightsAction.Add(Compatible(OnMachineRightsAction))
     -- Initial synchronization restores the read-only HUD after load without advancing a turn
     -- or wiping an active proof hold before native modifiers re-evaluate.
     RefreshAll(true)

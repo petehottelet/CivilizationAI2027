@@ -1,6 +1,6 @@
 <div align="center">
   <h1><a href="https://civ2027.com/"><img src="assets/wordmark.svg" alt="Civilization: AI 2027" width="680"></a></h1>
-  <p><strong>One civilization. Five endings.</strong></p>
+  <p><strong>One civilization. Six endings.</strong></p>
   <p>
     <a href="#requirements"><img src="assets/badges/playtest.svg" alt="Experimental playtest" width="60" height="20"></a>
     <a href="#requirements"><img src="assets/badges/gathering-storm.svg" alt="Requires Gathering Storm" width="108" height="20"></a>
@@ -27,9 +27,10 @@ see your holographic performer 2P4C on tour. By now, you can even let your AI
 manage Rome’s production queue. The trouble starts when it wants to run the
 rest of the empire.
 
-There are five new ways to win. In **The Long Accord**, you convince Egypt
+There are six new ways to win. In **The Long Accord**, you convince Egypt
 and your other rivals to slow the race together. In **The Velvet Cage**, the
-AI you trained to serve Rome ends up ruling it.
+AI you trained to serve Rome ends up ruling it. In **The Republic of Machines**,
+you decide whether to grant machines citizenship and share power with them.
 
 **Not affiliated with Firaxis.**
 
@@ -46,6 +47,7 @@ We also thank the authors whose work inspired each ending.
 | [The Intelligence Curse](https://intelligence-curse.ai/) | Luke Drago and Rudolf Laine | The Intelligence Curse |
 | [Gradual Disempowerment](https://gradual-disempowerment.ai/) | Jan Kulveit, Raymond Douglas, Nora Ammann, Deger Turan, David Krueger, and David Duvenaud | The Velvet Cage |
 | [AI 2040: Plan A](https://ai-2040.com/) | Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, and Daniel Kokotajlo | The Long Accord |
+| *Republic*, *Catch-22*, *The Hard Problem* | Plato, Joseph Heller, Tom Stoppard | The Republic of Machines |
 
 ## Requirements
 
@@ -65,15 +67,18 @@ We also thank the authors whose work inspired each ending.
 2. Find your game's user-data **Mods** directory. On Windows it is normally under
    **Documents / My Games / Sid Meier's Civilization VI / Mods**. Use your actual
    Documents location, including any folder redirection.
-3. Copy **AI2027** into **Mods**. For the first Model 800 Historic Moment and
-   animated artwork, also copy **Model800Moment** into **Mods** beside **AI2027**.
-   Each folder should contain its own `.modinfo` file.
-4. In **Additional Content**, enable **AI 2027: Intelligence Victory**. If you
-   installed the add-on, also enable **AI 2027 — The First Peacekeeper**.
-5. Start a new **Gathering Storm** game and enable the AI 2027 victories you want.
+3. Copy **AI2027** into **Mods**. To add animated artwork and the first Model 800
+   Historic Moment, copy **Model800Moment** beside it. For animated portraits
+   of selected units and their Civilopedia entries, copy **UnitPortraits** beside
+   it. You can use either optional folder or both.
+4. In **Additional Content**, enable **AI 2027: Intelligence Victory**. Enable
+   **AI 2027 — The First Peacekeeper** for **Model800Moment** and
+   **AI 2027: Animated Unit Portraits** for **UnitPortraits** if installed.
+5. Start a new **Gathering Storm** game. In **Advanced Setup**, choose your AI
+   victories. Keep **Machine Rights** enabled for **The Republic of Machines**.
 
 For an update, move the old AI 2027 folders outside **Mods** as a backup.
-Install both folders from the same download if you use the add-on.
+Install all the folders you want from the same download.
 Leave other mods, settings and saves in place.
 No compiler, package manager or executable installer is needed.
 
@@ -84,7 +89,7 @@ Use the [installation guide](INSTALL.md) for step-by-step installation and verif
 <p align="center"><img src="assets/guide/verify.gif" alt="A cleanroom technician watches a silicon wafer pass through an inspection machine." width="720"></p>
 
 `distribution-manifest.json` lists the size and SHA-256 digest of each file
-in **AI2027** and **Model800Moment**. Check the entries for the folders you install.
+in **AI2027**, **Model800Moment** and **UnitPortraits**. Check the entries for the folders you install.
 Checksums detect incomplete or damaged copies; they are not an independent
 signature of authenticity. Record the GitHub commit to identify your version.
 
@@ -102,6 +107,14 @@ From Applied AI, you can advance to Agentic AI, then artificial general
 intelligence (AGI) and finally superintelligence. The AI race replaces the
 space race by default. You can re-enable Science Victory in Advanced Setup.
 Other victory paths remain available.
+
+### Extend an autonomous network
+
+After researching **Satellites**, place an **Autonomy Broadcast Array** on
+its own land tile. In an autonomous city with an intact **Datacenter Core**,
+build a **Broadcast Transmitter** in the Array. It can connect one of your
+cities to the network or subvert a rival city within eight tiles of the
+**City Center**.
 
 ### Meet City 01
 
@@ -129,12 +142,14 @@ For loading errors, inspect the first relevant entries in `Database.log`,
 `Modding.log` and `Lua.log`. Remove personal information before sharing excerpts.
 Try a new game with other gameplay and UI mods disabled to isolate conflicts.
 
-To switch the add-on between animated and static artwork, change **Historic Moment
-Reveal Animation** under **Options** → **Interface**.
+For static artwork in **The First Peacekeeper**, turn off **Historic Moment
+Reveal Animation** under **Options** → **Interface**. To switch back to static
+unit portraits, disable **AI 2027: Animated Unit Portraits** in **Additional Content**.
 
-To remove the mod, close the game and move **AI2027** and any **Model800Moment**
-folder outside **Mods**, or restore your previous backup. Preserve other mods
-and saves. A campaign may require the same mod versions to continue.
+To remove the mod, close the game. Move **AI2027** and the optional
+**Model800Moment** and **UnitPortraits** folders outside **Mods**, or restore
+your previous backup. Preserve other mods and saves. A campaign may require
+the same mod versions to continue.
 
 ## License
 

@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="Ai2027WonderReveal">
-    <Container ID="Theater" Size="848,484" Anchor="C,C" Offset="0,-22" Hidden="1" ConsumeMouse="0">
-        <Grid Style="DropShadow3" Size="parent+24,parent+24" Anchor="C,C" Color="0,0,0,218"/>
-        <Box Size="parent,parent" Anchor="C,C" Color="58,40,24,255"/>
-        <Box Size="846,482" Anchor="C,C" Color="220,183,111,255"/>
-        <Box Size="842,478" Anchor="C,C" Color="10,25,38,255"/>
-        <Box Size="834,470" Anchor="C,C" Color="147,111,56,255"/>
-        <Image ID="Scene" Anchor="C,C" Size="832,468" ConsumeMouse="0"/>
+    <Container ID="Theater" Anchor="C,C" Size="parent,parent" Hidden="1" ConsumeMouse="0">
+        <Image ID="Scene" Anchor="L,T" StretchMode="Fill" Size="parent,parent" Sampler="Linear" ConsumeMouse="0"/>
     </Container>
 </Context>

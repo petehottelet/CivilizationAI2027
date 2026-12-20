@@ -70,6 +70,12 @@ function S.SyncCity(city)
         desired = S.Bonuses(housing, amenities, current.housing, current.amenities)
         ready = desired ~= nil
         desired = desired or {housing = 0, amenities = 0}
+        -- Return to the Cave suppresses only the additional FDVR Amenities during
+        -- the two-turn public inspection; FDVR Housing and normal upkeep stay intact.
+        local inspection = city:GetProperty("A27_CAVE_INSPECTION")
+        if (tonumber(inspection) or 0) > 0 then
+            desired.amenities = 0
+        end
     end
     -- Remove unwanted bits first; partial writes cannot temporarily overshoot the cap.
     for _, enabled in ipairs({false, true}) do

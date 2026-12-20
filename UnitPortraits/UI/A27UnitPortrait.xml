@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="A27UnitPortrait">
+    <Container ID="Dock" Size="95,95" Hidden="1" ConsumeMouse="0">
+        <Image ID="AnimatedPortrait" Size="95,95" Anchor="C,C" Hidden="1" ConsumeMouse="0"/>
+    </Container>
+</Context>

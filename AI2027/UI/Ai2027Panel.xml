@@ -39,6 +39,10 @@
                         <GridButton ID="TabNetworkSelected" Size="parent,parent" Style="TabButtonSelected"
                                     ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
                     </GridButton>
+                    <GridButton ID="TabRightsButton" Size="70,34" Style="TabButton" String="LOC_A27_TAB_RIGHTS" ToolTip="LOC_A27_TAB_RIGHTS_HELP" Hidden="1">
+                        <GridButton ID="TabRightsSelected" Size="parent,parent" Style="TabButtonSelected"
+                                    ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
+                    </GridButton>
                     <GridButton ID="TabCity01Button" Size="76,34" Style="TabButton" String="LOC_A27_TAB_CITY01">
                         <GridButton ID="TabCity01Selected" Size="parent,parent" Style="TabButtonSelected"
                                     ConsumeMouseButton="0" ConsumeMouseOver="1" Hidden="1"/>
@@ -128,6 +132,16 @@
                                     <Box ID="VictoryCardBarFill_ACCORD" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
                                 </Box>
                                 <Label ID="VictoryCardStat_ACCORD" Anchor="R,C" Offset="12,0" Style="FontNormal14" Align="Right" WrapWidth="120"/>
+                            </GridButton>
+                            <GridButton ID="VictoryCard_REPUBLIC" Size="464,44" Style="SubContainer4" Color="59,62,63,255">
+                                <Box ID="VictoryCardSelect_REPUBLIC" Anchor="C,C" Size="458,38" Color="225,185,78,55" Hidden="1"/>
+                                <Image ID="VictoryCardIcon_REPUBLIC" Anchor="L,C" Offset="8,0" Size="38,38"/>
+                                <Label ID="VictoryCardName_REPUBLIC" Anchor="L,C" Offset="52,0" Style="FontNormal15"
+                                       WrapWidth="168" String="LOC_A27_CARD_SHORT_REPUBLIC"/>
+                                <Box ID="VictoryCardBarTrack_REPUBLIC" Anchor="L,C" Offset="226,0" Size="98,6" Color="20,28,38,220">
+                                    <Box ID="VictoryCardBarFill_REPUBLIC" Anchor="L,C" Size="0,6" Color="90,180,220,255"/>
+                                </Box>
+                                <Label ID="VictoryCardStat_REPUBLIC" Anchor="R,C" Offset="12,0" Style="FontNormal14" Align="Right" WrapWidth="120"/>
                             </GridButton>
                             <GridButton ID="VictoryCard_ZERO_ONE" Size="464,44" Style="SubContainer4" Color="59,62,63,255" Hidden="1" ToolTip="LOC_A27_CITY01_TITLE">
                                 <Image ID="VictoryCardIcon_ZERO_ONE" Anchor="L,C" Offset="8,0" Size="38,38"/>
@@ -271,6 +285,92 @@
                             </Stack>
                         </Stack>
                         <Label ID="City01Response" Style="FontNormal15" WrapWidth="464"/>
+                    </Stack>
+
+                    <!-- Machine Rights -->
+                    <Stack ID="TabRights" Size="464,0" StackGrowth="Bottom" StackPadding="12" Hidden="1">
+                        <!-- 1. What is the law here? -->
+                        <Label ID="RightsLawTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_LAW_TITLE"/>
+                        <Label ID="RightsLawBody" Style="FontNormal15" WrapWidth="464"/>
+                        <Stack ID="RightsCodeRow" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsCodeButton" Size="228,32" Style="ButtonControlBrown"/>
+                            <GridButton ID="RightsEnactButton" Size="118,32" Style="ButtonControlBrown" String="LOC_A27_MR_ENACT_BUTTON"/>
+                            <GridButton ID="RightsEnactCancelButton" Size="102,32" Style="ButtonControlBrown" String="LOC_A27_MR_ENACT_CANCEL" Hidden="1"/>
+                        </Stack>
+                        <Label ID="RightsCodePreview" Style="FontNormal14" Color="235,204,120,255" WrapWidth="464" Hidden="1"/>
+                        <Stack ID="RightsInstitutionRow" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsInstitutionButton" Size="228,32" Style="ButtonControlBrown" ToolTip="LOC_A27_MR_INSTITUTION_HELP" Hidden="1"/>
+                            <GridButton ID="RightsOptInButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_OPT_IN_BUTTON" ToolTip="LOC_A27_MR_OPT_IN_HELP" Hidden="1"/>
+                        </Stack>
+                        <Box Size="464,1" Color="150,150,150,80"/>
+
+                        <!-- 2. What needs an answer? -->
+                        <Label ID="RightsCasesTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_CASES_TITLE"/>
+                        <Stack ID="RightsCaseNavRow" StackGrowth="Right" StackPadding="8" Hidden="1">
+                            <Label ID="RightsCaseCount" Anchor="L,C" Style="FontNormal14" WrapWidth="168"/>
+                            <GridButton ID="RightsCaseNextButton" Size="140,30" Style="ButtonControlBrown" String="LOC_A27_MR_CASE_NEXT"/>
+                            <GridButton ID="RightsCaseFocusButton" Size="140,30" Style="ButtonControlBrown" String="LOC_A27_MR_CASE_FOCUS" Hidden="1"/>
+                        </Stack>
+                        <Label ID="RightsCaseHeader" Style="FontFlair16" Color="235,204,120,255" WrapWidth="464" Hidden="1"/>
+                        <Label ID="RightsCaseBody" Style="FontNormal15" WrapWidth="464"/>
+                        <Label ID="RightsCaseDeadline" Style="FontNormal14" Color="255,185,120,255" WrapWidth="464" Hidden="1"/>
+                        <Label ID="RightsResponseList" Style="FontNormal14" WrapWidth="464" Hidden="1"/>
+                        <Stack ID="RightsResponseButtons" Size="464,0" StackGrowth="Bottom" StackPadding="6" Hidden="1">
+                            <GridButton ID="RightsRespBtn_1" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="RightsRespBtn_2" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="RightsRespBtn_3" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="RightsRespBtn_4" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="RightsRespBtn_5" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                            <GridButton ID="RightsRespBtn_6" Size="464,32" Style="ButtonControlBrown" Hidden="1"/>
+                        </Stack>
+                        <Label ID="RightsActionFeedback" Style="FontNormal14" Color="177,215,177,255" WrapWidth="464" Hidden="1"/>
+                        <Box Size="464,1" Color="150,150,150,80"/>
+
+                        <!-- 3. What will happen next? -->
+                        <Label ID="RightsGrievancesTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_GRIEVANCES_TITLE"/>
+                        <Stack ID="RightsGrievanceGaugeRow" Size="464,0" StackGrowth="Bottom" StackPadding="4">
+                            <Label ID="RightsGrievanceLabel" Style="FontNormal14" WrapWidth="464"/>
+                            <Box ID="RightsGrievanceTrack" Size="464,10" Color="25,35,48,220">
+                                <Box ID="RightsGrievanceFill" Anchor="L,C" Size="0,10" Color="95,190,120,255"/>
+                            </Box>
+                        </Stack>
+                        <Label ID="RightsGrievancesBody" Style="FontNormal14" WrapWidth="464"/>
+                        <Box Size="464,1" Color="150,150,150,80"/>
+
+                        <!-- 4. What did we decide? -->
+                        <Label ID="RightsLogTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_LOG_TITLE"/>
+                        <Label ID="RightsLogBody" Style="FontNormal14" WrapWidth="464"/>
+                        <Box Size="464,1" Color="150,150,150,80"/>
+
+                        <!-- 5. Can we win? -->
+                        <Label ID="RightsRepublicTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_REPUBLIC_TITLE"/>
+                        <Label ID="RightsRepublicSummary" Style="FontNormal15" WrapWidth="464"/>
+                        <Label ID="RightsRepublicChecklist" Style="FontNormal14" WrapWidth="464"/>
+                        <Label ID="RightsRatifyDisclosure" Style="FontNormal14" Color="255,205,130,255" WrapWidth="464" Hidden="1"/>
+                        <Stack ID="RightsRepublicActions" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsRatifyButton" Size="184,32" Style="ButtonControlBrown" String="LOC_A27_MR_RATIFY_BUTTON"/>
+                            <GridButton ID="RightsRatifyCancelButton" Size="96,32" Style="ButtonControlBrown" String="LOC_A27_MR_RATIFY_CANCEL" Hidden="1"/>
+                            <GridButton ID="RightsOpenEndingButton" Size="168,32" Style="ButtonControlBrown" String="LOC_A27_MR_OPEN_ENDING"/>
+                        </Stack>
+                        <Stack ID="RightsRepublicSecondary" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsWithdrawButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_WITHDRAW_BUTTON" Hidden="1"/>
+                            <GridButton ID="RightsDutyReviewButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_DUTY_REVIEW_BUTTON" ToolTip="LOC_A27_MR_DUTY_REVIEW_HELP" Hidden="1"/>
+                        </Stack>
+                        <Box Size="464,1" Color="150,150,150,80"/>
+
+                        <!-- Reciprocal Rights Accords -->
+                        <Label ID="RightsAccordsTitle" Style="WorldRankingsHeader" WrapWidth="464" String="LOC_A27_MR_ACCORDS_TITLE"/>
+                        <Label ID="RightsAccordsBody" Style="FontNormal14" WrapWidth="464"/>
+                        <GridButton ID="RightsAccordPartnerButton" Size="464,32" Style="ButtonControlBrown"/>
+                        <Stack ID="RightsAccordRow1" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsAccordProposeButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_ACCORD_PROPOSE"/>
+                            <GridButton ID="RightsAccordRenewButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_ACCORD_RENEW"/>
+                        </Stack>
+                        <Stack ID="RightsAccordRow2" StackGrowth="Right" StackPadding="8">
+                            <GridButton ID="RightsAccordWithdrawButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_ACCORD_WITHDRAW"/>
+                            <GridButton ID="RightsAccordHearingButton" Size="228,32" Style="ButtonControlBrown" String="LOC_A27_MR_ACCORD_HEARING"/>
+                        </Stack>
+                        <Label ID="RightsFooter" Style="FontNormal14" Color="177,188,198,255" WrapWidth="464" String="LOC_A27_MR_FOOTER"/>
                     </Stack>
 
                     <!-- Race and moments -->

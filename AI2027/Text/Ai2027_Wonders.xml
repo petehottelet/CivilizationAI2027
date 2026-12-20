@@ -9,7 +9,7 @@
             <Text>Megascale AI supercomputer campus. Provides +2 [ICON_Science] Science (+6 [ICON_Science] Science and +4 [ICON_RESOURCE_A27_COMPUTE] Compute per turn when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn. Requires 8 [ICON_Power] Power.[NEWLINE][NEWLINE]While powered, powered Datacenter cities gain +20% [ICON_Production] Production toward the four main AI training projects, and an operational Chip Terafab within 6 tiles supplies +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn. Must be built on flat land adjacent to a Datacenter.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_COLOSSUS_QUOTE" Language="en_US">
-            <Text>"Thus the first ultraintelligent machine is the last invention that man need ever make, provided that the machine is docile enough to tell us how to keep it under control."[NEWLINE]— I. J. Good</Text>
+            <Text>"We created the Machine, to do our will, but we cannot make it do our will now."[NEWLINE]— E. M. Forster, The Machine Stops</Text>
         </Row>
         <Row Tag="LOC_A27_COLOSSUS_BOOST_DESCRIPTION" Language="en_US">
             <Text>+20% [ICON_Production] Production toward Applied AI, Agentic AI, AGI and SI training projects from a powered Colossus Supercluster.</Text>
@@ -41,7 +41,7 @@
             <Text>Provides +4 [ICON_Production] Production, +4 [ICON_Science] Science, and +2 [ICON_GreatEngineer] Great Engineer points per turn. Supplies +12 clean [ICON_Power] Power to this city and all owned cities within 6 tiles.[NEWLINE][NEWLINE]Owned cities within 6 tiles with an intact, powered Datacenter Core also gain +2 [ICON_Production] Production. Must be built on flat land adjacent to an Industrial Zone.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_HELIOS_FUSION_QUOTE" Language="en_US">
-            <Text>"If, indeed, the sub-atomic energy in the stars is being freely used to maintain their great furnaces, it seems to bring a little nearer to fulfillment our dream of controlling this latent power for the well-being of the human race."[NEWLINE]— Arthur Stanley Eddington</Text>
+            <Text>"All the energy we could ever use, forever and forever and forever."[NEWLINE]— Isaac Asimov, The Last Question</Text>
         </Row>
         <Row Tag="LOC_A27_HELIOS_POWER_DESCRIPTION" Language="en_US">
             <Text>+12 clean [ICON_Power] Power supplied by Helios Fusion Reactor within 6 tiles.</Text>
@@ -70,7 +70,7 @@
             <Text>Provides +6 [ICON_Production] Production, +6 [ICON_Gold] Gold, and +1 [ICON_TradeRoute] Trade Route capacity. Grants +50% [ICON_Production] Production toward Orbital Datacenter, Orbital Proof Relay, and Spaceport launch projects.[NEWLINE][NEWLINE]Raises your Orbital Datacenter limit from 3 to 4 and grants 1 free Orbital Datacenter ground station in an eligible Datacenter Core city once per civilization. Must be built on flat land adjacent to a Spaceport.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SPACE_ELEVATOR_QUOTE" Language="en_US">
-            <Text>"The space elevator will be built about fifty years after everyone stops laughing."[NEWLINE]— Arthur C. Clarke</Text>
+            <Text>"Distance is but a relative expression, and must end by being reduced to zero."[NEWLINE]— Jules Verne, From the Earth to the Moon</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_SPACE_ELEVATOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -93,7 +93,7 @@
             <Text>Provides +4 [ICON_Culture] Culture, +2 [ICON_Amenities] Amenities here, and +2 [ICON_Favor] Diplomatic Favor per turn. Grants +2 [ICON_Envoy] Envoys and +10 Trust upon completion (once per civilization).[NEWLINE][NEWLINE]Grants +25% [ICON_Production] Production toward Independent Safety Audits and counts as 1 Verifiable Alignment proof for a Long Accord coalition. Raises Supervised Administration's Control ceiling by +10 (to 70, or 80 with Verified Silicon) and removes 1 extra Exposure per Standard turn. Must be built on flat land adjacent to a Campus.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_GENEVA_INSTITUTE_QUOTE" Language="en_US">
-            <Text>"We had better be quite sure that the purpose put into the machine is the purpose which we really desire."[NEWLINE]— Norbert Wiener</Text>
+            <Text>"I ought to render him happy before I complained of his wickedness."[NEWLINE]— Mary Shelley, Frankenstein</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_GENEVA_INSTITUTE_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>

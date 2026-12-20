@@ -3,9 +3,10 @@ A27Endings = {}
 local E = A27Endings
 local Core = A27Core
 E.PROPERTY = "A27_ENDINGS_V1"
-E.ORDER = {"GRACE", "AWARENESS", "CURSE", "CAGE", "ACCORD"}
+E.ORDER = {"GRACE", "AWARENESS", "CURSE", "CAGE", "ACCORD", "REPUBLIC"}
 E.VICTORIES = {GRACE = "VICTORY_A27_INTELLIGENCE", AWARENESS = "VICTORY_A27_AWARENESS",
-    CURSE = "VICTORY_A27_CURSE", CAGE = "VICTORY_A27_AUTOPIA", ACCORD = "VICTORY_A27_ACCORD"}
+    CURSE = "VICTORY_A27_CURSE", CAGE = "VICTORY_A27_AUTOPIA", ACCORD = "VICTORY_A27_ACCORD",
+    REPUBLIC = "VICTORY_A27_REPUBLIC"}
 E.PROJECTS = {PROJECT_A27_SECURE_COMPUTE = "SECURE", PROJECT_A27_NATIONAL_MANDATE = "MANDATE",
     PROJECT_A27_COMPUTE_EXCHANGE = "EXCHANGE", PROJECT_A27_ACCORD_SECRETARIAT = "SECRETARIAT",
     PROJECT_A27_OPEN_INSPECTION = "INSPECTION", PROJECT_A27_VERIFIABLE_ALIGNMENT = "ALIGNMENT",
@@ -16,14 +17,16 @@ E.RULES = {hold = 12, minHold = 6, maxRelays = 3, relayExposure = 5,
     members = 3, accordShare = 60, research = 6, inspection = 12, verifiedInspection = 18,
     researchPerMember = 3,
     -- A verified City 01 member shortens the Accord's proof period.
-    machineHold = 8}
+    machineHold = 8,
+    -- The Republic of Machines constitutional term is exempt from Orbital Proof Relays.
+    republicHold = 15}
 E.WEIGHTS = {[0] = 0, 1, 2, 4, 8}
 
 function E.NewState()
     return {version = 1, route = "GRACE", secured = {}, mandate = false, exchange = false,
         secretariat = false, provider = -1, contractTurn = -1, sponsor = -1,
         inspected = -1, accordTurn = -1, paidTurn = -1, research = 0, relays = 0,
-        holds = {AWARENESS = 0, CURSE = 0, ACCORD = 0},
+        holds = {AWARENESS = 0, CURSE = 0, ACCORD = 0, REPUBLIC = 0},
         footprints = {}, statuses = {}, metrics = {}, lastTurn = -1, seenTurn = -1,
         seenProjects = {}, winners = {}, boycotts = {}, result = "READY", aiChosen = false}
 end
@@ -43,12 +46,13 @@ function E.Normalize(saved)
             return nil, "ENDINGS_SAVE_INVALID"
         end
     end
-    for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+    for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD", "REPUBLIC"}) do
         local hold = state.holds[route]
         if hold ~= nil and (type(hold) ~= "number" or hold < 0 or hold ~= hold or hold == math.huge) then
             return nil, "ENDINGS_SAVE_INVALID"
         end
     end
+    if state.holds.REPUBLIC == nil then state.holds.REPUBLIC = 0 end
     state.research = math.max(0, math.min(E.RULES.researchPerMember, tonumber(state.research) or 0))
     if saved.relays ~= nil then
         if type(saved.relays) ~= "number" or saved.relays ~= saved.relays
@@ -336,8 +340,27 @@ function E.Evaluate(record, world)
         or metrics.accordShare < E.RULES.accordShare then statuses.ACCORD = "NEEDS_COALITION"
     elseif research < E.RULES.research or researchMembers < 2 then statuses.ACCORD = "NEEDS_RESEARCH"
     else statuses.ACCORD = "HOLD" end
+    -- While Republic joint government is ratified, personal AI proofs are suspended
+    -- so Machines of Loving Grace or other AI routes cannot finish ahead of the 15-turn term.
+    local republicRatified = record.republic and record.republic.ratified == true
+    local republicHold = republicRatified and (record.republic.hold or 0) or 0
+    local republicRequired = E.Scale(E.RULES.republicHold, world.speed)
+    metrics.republicHold = republicRequired
+    if republicRatified then
+        for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+            statuses[route] = "REPUBLIC_RATIFIED"
+        end
+    end
+    if not world.enabled.REPUBLIC then
+        statuses.REPUBLIC = "VICTORY_DISABLED"
+    elseif record.republic then
+        statuses.REPUBLIC = record.republic.status or (republicRatified and "HOLD" or "NEEDS_RATIFICATION")
+    else
+        statuses.REPUBLIC = "RIGHTS_DISABLED"
+    end
     local footprints = {AWARENESS = record.footprint, CURSE = table.concat(clientKeys, ";"),
-        ACCORD = table.concat(memberKeys, ";")}
+        ACCORD = table.concat(memberKeys, ";"),
+        REPUBLIC = republicRatified and ("REPUBLIC:" .. tostring(republicHold)) or ""}
     for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
         if not world.enabled[route] then statuses[route] = "VICTORY_DISABLED" end
     end
@@ -384,6 +407,12 @@ function E.Tick(saved, world, playerID)
         local required = route == "ACCORD" and metrics.accordHold or metrics.holdRequired
         state.winners[route] = statuses[route] == "HOLD" and state.holds[route] >= required
     end
+    -- Republic's authoritative counter lives in Ai2027MachineRights; mirror it here
+    -- without relay reductions so Endings.ORDER evaluation and UI read one shape.
+    local rep = record.republic
+    local repActive = world.enabled.REPUBLIC == true and rep and rep.ratified == true
+    state.holds.REPUBLIC = repActive and (rep.hold or 0) or 0
+    state.winners.REPUBLIC = repActive and rep.winner == true
     state.statuses, state.metrics, state.footprints = statuses, metrics, footprints
     return state, true, "APPLIED"
 end

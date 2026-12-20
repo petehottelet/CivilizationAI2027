@@ -1,6 +1,7 @@
 -- The AI-led path: autonomous cities, network boosts, transmission and AI Autopia.
 -- Gameplay Lua creates and removes the internal markers; nothing here runs on its own.
 INSERT INTO Types (Type, Kind) VALUES
+('DISTRICT_A27_BROADCAST_ARRAY', 'KIND_DISTRICT'),
 ('BUILDING_A27_TRANSMISSION_CENTER', 'KIND_BUILDING'),
 ('BUILDING_A27_AUTONOMOUS', 'KIND_BUILDING'),
 ('BUILDING_A27_AUTONOMY_T1', 'KIND_BUILDING'),
@@ -16,14 +17,28 @@ INSERT INTO Types (Type, Kind) VALUES
 ('ABILITY_A27_NETWORK_SYNC_3', 'KIND_ABILITY'),
 ('VICTORY_A27_AUTOPIA', 'KIND_VICTORY');
 
--- Only autonomous cities with a Datacenter Core can build the transmitter that spreads the network.
+-- Place the towers on a dedicated land tile. The district and its transmitter
+-- share the original 900 production. The transmitter owns the resource costs.
+INSERT INTO Districts
+    (DistrictType, Name, Description, PrereqTech, Cost, RequiresPlacement,
+     RequiresPopulation, OnePerCity, NoAdjacentCity, Aqueduct, InternalOnly, ZOC,
+     CaptureRemovesBuildings, CaptureRemovesCityDefenses, PlunderType, PlunderAmount,
+     MilitaryDomain, CostProgressionModel, CostProgressionParam1, Appeal,
+     Maintenance, CitizenSlots, CityStrengthModifier, AdvisorType)
+VALUES
+    ('DISTRICT_A27_BROADCAST_ARRAY', 'LOC_DISTRICT_A27_BROADCAST_ARRAY_NAME',
+     'LOC_DISTRICT_A27_BROADCAST_ARRAY_DESCRIPTION', 'TECH_SATELLITES', 600, 1,
+     0, 1, 0, 0, 0, 0, 0, 0, 'PLUNDER_SCIENCE', 50, 'NO_DOMAIN',
+     'NO_COST_PROGRESSION', 0, 0, 0, 0, 0, 'ADVISOR_TECHNOLOGY');
+
+-- The autonomous host marker also checks the local Datacenter and its Core.
 INSERT INTO Buildings
     (BuildingType, Name, Description, PrereqTech, PrereqDistrict, Cost, PurchaseYield,
      Maintenance, AdvisorType)
 VALUES
     ('BUILDING_A27_TRANSMISSION_CENTER', 'LOC_BUILDING_A27_TRANSMISSION_CENTER_NAME',
-     'LOC_BUILDING_A27_TRANSMISSION_CENTER_DESCRIPTION', 'TECH_SATELLITES', 'DISTRICT_A27_DATACENTER',
-     900, 'YIELD_GOLD', 8, 'ADVISOR_TECHNOLOGY');
+     'LOC_BUILDING_A27_TRANSMISSION_CENTER_DESCRIPTION', 'TECH_SATELLITES', 'DISTRICT_A27_BROADCAST_ARRAY',
+     300, 'YIELD_GOLD', 8, 'ADVISOR_TECHNOLOGY');
 INSERT INTO Buildings_XP2 (BuildingType, RequiredPower)
 VALUES ('BUILDING_A27_TRANSMISSION_CENTER', 6);
 INSERT INTO Building_YieldChanges (BuildingType, YieldType, YieldChange)

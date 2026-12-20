@@ -23,6 +23,7 @@ local A27_VICTORY_ORDER = {
     "VICTORY_A27_AWARENESS",
     "VICTORY_A27_CURSE",
     "VICTORY_A27_ACCORD",
+    "VICTORY_A27_REPUBLIC",
 }
 
 local A27_VICTORY_SET = {
@@ -31,6 +32,7 @@ local A27_VICTORY_SET = {
     VICTORY_A27_AWARENESS = true,
     VICTORY_A27_CURSE = true,
     VICTORY_A27_ACCORD = true,
+    VICTORY_A27_REPUBLIC = true,
     VICTORY_A27_ZERO_ONE = true,
 }
 
@@ -40,6 +42,7 @@ local A27_ROUTE_ICONS = {
     AWARENESS = "ICON_VICTORY_A27_AWARENESS",
     CURSE = "ICON_VICTORY_A27_CURSE",
     ACCORD = "ICON_VICTORY_A27_ACCORD",
+    REPUBLIC = "ICON_VICTORY_A27_REPUBLIC",
 }
 
 local function PlayerProp(player, name, fallback)
@@ -95,13 +98,15 @@ local function BestPlayerHold(player)
         local state = saved and A27Endings.Normalize(saved)
         if state and state.holds then
             local metrics = state.metrics or {}
-            for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+            for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD", "REPUBLIC"}) do
                 local hold = tonumber(state.holds[route]) or 0
                 if hold > bestHold then
                     bestHold = hold
-                    bestReq = route == "ACCORD"
-                        and (metrics.accordHold or A27Endings.RULES.hold)
-                        or (metrics.holdRequired or A27Endings.RULES.hold)
+                    bestReq = route == "REPUBLIC"
+                        and (metrics.republicHold or A27Endings.RULES.republicHold or 15)
+                        or (route == "ACCORD"
+                            and (metrics.accordHold or A27Endings.RULES.hold)
+                            or (metrics.holdRequired or A27Endings.RULES.hold))
                     bestRoute = route
                 end
             end

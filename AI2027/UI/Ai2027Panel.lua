@@ -238,6 +238,9 @@ local selectedEnding, selectedPartner = 1, nil
 local showMetrics = false
 local pinnedEnding, activeThreatPlot = nil, nil
 local surrenderArmed, cedeArmed = false, false
+local rightsCaseIndex, rightsCodeIndex, rightsPartnerIndex = 1, 1, 1
+local rightsEnactArmed, rightsRatifyArmed, rightsWithdrawArmed = false, false, false
+local rightsConfirmResp, rightsActiveCase = nil, nil
 local activeTab, referenceExpanded = "ENDINGS", false
 local centeredCity01Mode = false
 local lastRefreshSig = nil
@@ -255,6 +258,7 @@ local VICTORY_ICONS = {
     AWARENESS = "ICON_VICTORY_A27_AWARENESS",
     CURSE = "ICON_VICTORY_A27_CURSE",
     ACCORD = "ICON_VICTORY_A27_ACCORD",
+    REPUBLIC = "ICON_VICTORY_A27_REPUBLIC",
     ZERO_ONE = "ICON_VICTORY_A27_ZERO_ONE",
     CITY01 = "ICON_VICTORY_A27_ZERO_ONE",
 }
@@ -352,6 +356,35 @@ local function RouteProgress(player, state, route, speed)
             {clientsReq > 0 and clients >= clientsReq and clientShare >= E.RULES.clientShare,
                 Text("CHECK_CURSE_CLIENTS", clients, clientsReq, clientShare)},
         }
+    elseif route == "REPUBLIC" then
+        local report = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+        local rep = type(report) == "table" and report.republic or nil
+        if type(report) == "table" and report.enabled == false then enabled = false end
+        hold = state and state.holds and (tonumber(state.holds.REPUBLIC) or 0) or (rep and tonumber(rep.hold) or 0)
+        required = math.max(1, (rep and tonumber(rep.required)) or m.republicHold
+            or E.Scale(E.RULES.republicHold or 15, speed))
+        if rep and type(rep.checks) == "table" and #rep.checks > 0 then
+            for _, item in ipairs(rep.checks) do
+                local key = tostring(item.key or "")
+                local label
+                if item.a ~= nil then
+                    label = A27Text.TryLookup("LOC_A27_MR_CHECK_" .. key, item.a, item.b) or Text("MR_CHECK_" .. key, item.a)
+                else
+                    label = Text("MR_CHECK_" .. key)
+                end
+                checks[#checks + 1] = {item.met == true, label}
+            end
+        else
+            checks = {
+                {stage >= Stage.SI, Text("MR_CHECK_SI")},
+                {false, Text("MR_CHECK_CONVENTION")},
+                {false, Text("MR_CHECK_CONSTITUTION")},
+                {false, Text("MR_CHECK_CITIZEN")},
+                {false, Text("MR_CHECK_CITADEL")},
+                {false, Text("MR_CHECK_ASSEMBLY")},
+                {false, Text("MR_CHECK_COMPACT")},
+            }
+        end
     else
         local teams = m.coalitionTeams or 0
         local membersReq = m.membersRequired or 3
@@ -440,6 +473,7 @@ local TAB_PANELS = {
     OVERVIEW = "TabOverview",
     ENDINGS = "TabEndings",
     NETWORK = "TabNetwork",
+    RIGHTS = "TabRights",
     CITY01 = "TabCity01",
     RACE = "TabRace",
 }
@@ -447,20 +481,34 @@ local TAB_BUTTONS = {
     OVERVIEW = "TabOverviewButton",
     ENDINGS = "TabEndingsButton",
     NETWORK = "TabNetworkButton",
+    RIGHTS = "TabRightsButton",
     CITY01 = "TabCity01Button",
     RACE = "TabRaceButton",
 }
 
 -- The native ledge has 448 px between the ribbon edge and the close button.
-local TAB_WIDTHS = {ENDINGS = 102, OVERVIEW = 94, NETWORK = 94, CITY01 = 76, RACE = 74}
+-- Width tables keep total width + 2px gaps in [446, 448] for every visible tab count (4, 5 or 6).
+local TAB_WIDTHS_4 = {ENDINGS = 121, OVERVIEW = 113, NETWORK = 113, RACE = 93}
+local TAB_WIDTHS_5_CITY01 = {ENDINGS = 102, OVERVIEW = 94, NETWORK = 94, CITY01 = 76, RACE = 74}
+local TAB_WIDTHS_5_RIGHTS = {ENDINGS = 98, OVERVIEW = 90, NETWORK = 90, RIGHTS = 84, RACE = 78}
+local TAB_WIDTHS_6 = {ENDINGS = 86, OVERVIEW = 76, NETWORK = 76, RIGHTS = 70, CITY01 = 66, RACE = 64}
 
-local function ApplyTabVisibility(city01Visible)
+local function ApplyTabVisibility(city01Visible, rightsVisible)
     if activeTab == "CITY01" and not city01Visible then activeTab = "ENDINGS" end
+    if activeTab == "RIGHTS" and not rightsVisible then activeTab = "ENDINGS" end
     if Controls.TabCity01Button and Controls.TabCity01Button.SetHide then
         Controls.TabCity01Button:SetHide(not city01Visible)
     end
+    if Controls.TabRightsButton and Controls.TabRightsButton.SetHide then
+        Controls.TabRightsButton:SetHide(not rightsVisible)
+    end
+    local widths = (city01Visible and rightsVisible) and TAB_WIDTHS_6
+        or (rightsVisible and TAB_WIDTHS_5_RIGHTS)
+        or (city01Visible and TAB_WIDTHS_5_CITY01)
+        or TAB_WIDTHS_4
     for key, panelName in pairs(TAB_PANELS) do
-        local selected = activeTab == key
+        local visible = (key ~= "CITY01" or city01Visible) and (key ~= "RIGHTS" or rightsVisible)
+        local selected = visible and activeTab == key
         local panel = Controls[panelName]
         if panel and panel.SetHide then panel:SetHide(not selected) end
         local btn = Controls[TAB_BUTTONS[key]]
@@ -469,10 +517,12 @@ local function ApplyTabVisibility(city01Visible)
         if label and UI and UI.GetColorValueFromHexLiteral then
             label:SetColor(UI.GetColorValueFromHexLiteral(selected and 0xFF331D05 or 0xFFEFE7E1))
         end
-        if btn and btn.SetSizeX then
-            btn:SetSizeX(TAB_WIDTHS[key] + (city01Visible and 0 or 19))
+        if btn and btn.SetSizeX and widths[key] then
+            btn:SetSizeX(widths[key])
         end
-        Controls[panelName .. "Selected"]:SetHide(not selected)
+        if Controls[panelName .. "Selected"] and Controls[panelName .. "Selected"].SetHide then
+            Controls[panelName .. "Selected"]:SetHide(not selected)
+        end
     end
     Controls.TabBar:CalculateSize()
     if Controls.ReferenceSection and Controls.ReferenceSection.SetHide then
@@ -597,11 +647,13 @@ local function CollectActiveHolds(localID, localPlayer, speed, trayOpen)
             end
             if ending and ending.holds then
                 local metrics = ending.metrics or {}
-                for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD"}) do
+                for _, route in ipairs({"AWARENESS", "CURSE", "ACCORD", "REPUBLIC"}) do
                     local hold = tonumber(ending.holds[route]) or 0
                     if hold > 0 then
-                        local req = route == "ACCORD" and (metrics.accordHold or E.RULES.hold)
-                            or (metrics.holdRequired or E.RULES.hold)
+                        local req = route == "REPUBLIC"
+                            and (metrics.republicHold or E.Scale(E.RULES.republicHold or 15, speed))
+                            or (route == "ACCORD" and (metrics.accordHold or E.RULES.hold)
+                                or (metrics.holdRequired or E.RULES.hold))
                         holds[#holds + 1] = {playerID = playerID, civ = civName, route = route,
                             label = Lookup("LOC_" .. E.VICTORIES[route] .. "_NAME"),
                             hold = hold, required = req, remaining = math.max(0, req - hold)}
@@ -688,6 +740,13 @@ local function HasAlertCondition(player, localID, holds)
     local machine = savedMachine and A27City01.Normalize(savedMachine)
     if machine and machine.born >= 0 and not machine.won
         and (machine.target == localID or machine.ascendant) then return true end
+    local rights = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+    if type(rights) == "table" and rights.enabled then
+        if type(rights.cases) == "table" and #rights.cases > 0 then return true end
+        if type(rights.grievances) == "table" and (rights.grievances.warning ~= nil or rights.grievances.stoppage ~= nil) then
+            return true
+        end
+    end
     for _, hold in ipairs(holds) do
         if hold.playerID ~= localID then return true end
     end
@@ -838,6 +897,13 @@ end
 local function DirtySignature(localID, player, holds, details)
     local reserve = player:GetProperty("A27_BACKUP_LAB")
     local timers = {}
+    local rights = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+    if type(rights) == "table" and rights.enabled then
+        if type(rights.cases) == "table" and #rights.cases > 0 then return true end
+        if type(rights.grievances) == "table" and (rights.grievances.warning ~= nil or rights.grievances.stoppage ~= nil) then
+            return true
+        end
+    end
     for _, hold in ipairs(holds) do
         timers[#timers + 1] = table.concat({hold.playerID, hold.route, hold.hold, hold.required}, ":")
     end
@@ -852,6 +918,29 @@ local function DirtySignature(localID, player, holds, details)
         tostring(Property(player, "SITE_REVISION", "")), tostring(Property(player, "BREAK_TURN", -1)),
         tostring(FrontierFunded(player)),
         tostring(pinnedEnding), tostring(surrenderArmed), tostring(cedeArmed),
+        tostring(rightsCaseIndex), tostring(rightsCodeIndex), tostring(rightsPartnerIndex),
+        tostring(rightsEnactArmed), tostring(rightsRatifyArmed), tostring(rightsWithdrawArmed),
+        tostring(rightsConfirmResp), tostring(Property(player, "RIGHTS_RESPONSE", "")),
+        (function()
+            local r = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+            if type(r) ~= "table" then return "mr:nil" end
+            local law = r.law or {}
+            local gr = r.grievances or {}
+            local rep = r.republic or {}
+            return table.concat({
+                "mr", tostring(r.enabled), tostring(r.republicEnabled), tostring(r.turn),
+                tostring(law.classification), tostring(law.constitution), tostring(law.institution),
+                tostring(law.institutionTarget), tostring(law.reliefOptIn), tostring(law.exceptions),
+                tostring(type(r.cases) == "table" and #r.cases or 0),
+                tostring(type(r.cases) == "table" and r.cases[1] and r.cases[1].id or ""),
+                tostring(gr.value), tostring(gr.band), tostring(gr.warning and gr.warning.turns or ""),
+                tostring(type(r.log) == "table" and #r.log or 0),
+                tostring(type(r.accords) == "table" and #r.accords or 0),
+                tostring(rep.ratified), tostring(rep.hold), tostring(rep.status),
+                tostring(rep.compact and rep.compact.resolution or ""),
+                tostring(rep.compact and rep.compact.violated or false),
+            }, ":")
+        end)(),
         tostring(activeTab), tostring(referenceExpanded), displayedConsent, details, table.concat(timers, ","),
         tostring(Property(player, "TERAFAB_VERIFIED", 0)),
         tostring(Property(player, "COVERAGE", 0)), tostring(Property(player, "DEPLOYED_CITIES", 0)),
@@ -1026,6 +1115,538 @@ local function CivName(id)
     return Lookup(PlayerConfigurations[id]:GetCivilizationShortDescription())
 end
 
+local MR_INSTITUTIONS = {"CHAMBER", "OFFICE", "ASSEMBLY"}
+local MR_BAND_NAMES = {
+    [20] = "DISCONTENT", [40] = "ORGANIZED", [60] = "RESISTANCE", [80] = "CRISIS", [100] = "SECESSION",
+}
+
+local function FormatSigned(value)
+    local n = tonumber(value) or 0
+    return n > 0 and ("+" .. tostring(n)) or tostring(n)
+end
+
+local function RightsEffectSummary(resp)
+    local parts = {}
+    if (tonumber(resp.gold) or 0) ~= 0 then
+        local g = tonumber(resp.gold)
+        parts[#parts + 1] = Text("MR_EFFECT_GOLD", g > 0 and ("-" .. tostring(g)) or FormatSigned(-g))
+    end
+    if (tonumber(resp.production) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_PRODUCTION", tostring(resp.production))
+    end
+    if (tonumber(resp.compute) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_COMPUTE", tostring(resp.compute))
+    end
+    if (tonumber(resp.trust) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_TRUST", FormatSigned(resp.trust))
+    end
+    if (tonumber(resp.control) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_CONTROL", FormatSigned(resp.control))
+    end
+    if (tonumber(resp.exposure) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_EXPOSURE", FormatSigned(resp.exposure))
+    end
+    if (tonumber(resp.grievances) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_GRIEVANCES", FormatSigned(resp.grievances))
+    end
+    if (tonumber(resp.favor) or 0) ~= 0 then
+        parts[#parts + 1] = Text("MR_EFFECT_FAVOR", FormatSigned(resp.favor))
+    end
+    if #parts == 0 then return Text("MR_EFFECT_NONE") end
+    return table.concat(parts, " · ")
+end
+
+local function RightsReasonText(key)
+    if not key or key == "" then return Text("MR_REASON_UNAVAILABLE") end
+    return A27Text.TryLookup("LOC_A27_MR_REASON_" .. tostring(key)) or Text("MR_REASON_UNAVAILABLE")
+end
+
+local function RightsResponseLabel(kind, respId)
+    local baseKind = tostring(kind or "")
+    if baseKind == "GIFT_RULE" then baseKind = "GIFT"
+    elseif baseKind:match("^OBJECTION_") then baseKind = "OBJECTION" end
+    return A27Text.TryLookup("LOC_A27_MR_RESPONSE_" .. baseKind .. "_" .. tostring(respId))
+        or A27Text.TryLookup("LOC_A27_MR_RESPONSE_" .. tostring(kind) .. "_" .. tostring(respId))
+        or tostring(respId)
+end
+
+local function RightsResultText(kind, respId)
+    local baseKind = tostring(kind or "")
+    if baseKind == "GIFT_RULE" then baseKind = "GIFT"
+    elseif baseKind:match("^OBJECTION_") then baseKind = "OBJECTION" end
+    return A27Text.TryLookup("LOC_A27_MR_RESULT_" .. baseKind .. "_" .. tostring(respId))
+        or A27Text.TryLookup("LOC_A27_MR_RESULT_" .. tostring(kind) .. "_" .. tostring(respId))
+        or ""
+end
+
+local function RightsCaseTitleAndBody(case, localID)
+    local kind = tostring(case.kind or "")
+    local cityLabel = (case.cityName and case.cityName ~= "") and case.cityName
+        or (case.city ~= nil and case.city >= 0 and CityName(localID, case.city, localID))
+        or Text("AUT_UNKNOWN_CITY")
+    if kind == "CAVE" and case.need then
+        local title = A27Text.TryLookup("LOC_A27_MR_CAVE_" .. tostring(case.need) .. "_TITLE")
+            or Text("MR_CASE_CAVE_TITLE")
+        local body = A27Text.TryLookup("LOC_A27_MR_CAVE_" .. tostring(case.need) .. "_BODY", cityLabel)
+            or Text("MR_CASE_CAVE_BODY", cityLabel)
+        local needName = A27Text.TryLookup("LOC_A27_MR_NEED_" .. tostring(case.need)) or tostring(case.need)
+        body = body .. "[NEWLINE][NEWLINE]" .. Text("MR_CAVE_REQUEST", needName)
+            .. "[NEWLINE]" .. Text("MR_CAVE_TERMS")
+        return title, body
+    end
+    if kind == "GIFT" and case.variant then
+        local title = Text("MR_CASE_GIFT_TITLE")
+        local body = A27Text.TryLookup("LOC_A27_MR_GIFT_" .. tostring(case.variant) .. "_BODY", cityLabel)
+            or Text("MR_CASE_GIFT_BODY", cityLabel)
+        if case.variant ~= "EXERCISE" and case.variant ~= "AWAKENING" then
+            body = body .. "[NEWLINE][NEWLINE]" .. Text("MR_GIFT_RELIEF_TERMS")
+        end
+        return title, body
+    end
+    local title = A27Text.TryLookup("LOC_A27_MR_CASE_" .. kind .. "_TITLE") or Text("MR_CASES_TITLE")
+    local body = A27Text.TryLookup("LOC_A27_MR_CASE_" .. kind .. "_BODY", cityLabel)
+        or A27Text.TryLookup("LOC_A27_MR_CASE_" .. kind .. "_BODY") or ""
+    if kind == "COMPACT" and case.resolution and case.condition then
+        local resName = A27Text.TryLookup("LOC_A27_MR_COMPACT_RESOLUTION_" .. tostring(case.resolution))
+            or tostring(case.resolution)
+        local condName = A27Text.TryLookup("LOC_A27_MR_COMPACT_CONDITION_" .. tostring(case.condition))
+            or tostring(case.condition)
+        body = body .. "[NEWLINE][NEWLINE]" .. Text("MR_COMPACT_SUMMARY", resName, condName)
+    elseif kind:match("^OBJECTION_") then
+        body = body .. "[NEWLINE]" .. Text("MR_OBJECTION_FINAL")
+    end
+    return title, body
+end
+
+local function RightsFeedbackText(code)
+    if not code or code == "" or code == "READY" then return nil end
+    local direct = A27Text.TryLookup("LOC_A27_MR_RESPONSE_RESULT_" .. tostring(code))
+    if direct then return direct end
+    if tostring(code):match("^APPLIED_") then return Text("MR_RESPONSE_RESULT_APPLIED") end
+    if tostring(code):match("^ENACTED_") then return Text("MR_RESPONSE_RESULT_ENACTED") end
+    return A27Text.TryLookup("LOC_A27_MR_REASON_" .. tostring(code)) or Text("MR_RESPONSE_RESULT_APPLIED")
+end
+
+local function RightsLogEntryText(entry)
+    local key = tostring(entry.key or "OTHER")
+    local base = A27Text.TryLookup("LOC_A27_MR_LOG_" .. key)
+    if not base and key:match("_LAPSED$") then
+        base = Text("MR_LOG_CASE_LAPSED")
+    end
+    base = base or Text("MR_LOG_OTHER")
+    if entry.arg ~= nil and tostring(entry.arg) ~= "" then
+        local argStr = tostring(entry.arg)
+        local translated = A27Text.TryLookup("LOC_A27_MR_NEED_" .. argStr)
+            or A27Text.TryLookup("LOC_A27_MR_INSTITUTION_" .. argStr)
+            or A27Text.TryLookup("LOC_A27_MR_BREAK_" .. argStr)
+            or A27Text.TryLookup("LOC_A27_MR_COMPACT_RESOLUTION_" .. argStr)
+            or (tonumber(argStr) and key:match("^ACCORD_") and CivName(tonumber(argStr)))
+            or argStr
+        return Text("MR_LOG_WITH_ARG", base, translated)
+    end
+    return base
+end
+
+local function RightsText(player, localID, speed)
+    local report = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+    if type(report) ~= "table" or report.enabled ~= true then
+        rightsActiveCase = nil
+        rightsEnactArmed, rightsRatifyArmed, rightsWithdrawArmed, rightsConfirmResp = false, false, false, nil
+        return false
+    end
+    local turn = tonumber(report.turn) or (Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0)
+    local law = type(report.law) == "table" and report.law or {}
+    local cases = type(report.cases) == "table" and report.cases or {}
+    local grievances = type(report.grievances) == "table" and report.grievances or {}
+    local log = type(report.log) == "table" and report.log or {}
+    local republic = type(report.republic) == "table" and report.republic or {}
+    local accords = type(report.accords) == "table" and report.accords or {}
+    local partners = type(report.partners) == "table" and report.partners or {}
+
+    -- 1. What is the law here?
+    local classKey = tostring(law.classification or "PROPERTY")
+    local modelKey = tostring(law.constitution or "NONE")
+    local instKey = tostring(law.institution or "NONE")
+    local lawLines = {
+        Text("MR_LAW_CLASS", A27Text.TryLookup("LOC_A27_MR_CLASS_" .. classKey) or Text("MR_CLASS_PROPERTY")),
+        Text("MR_LAW_CONSTITUTION", A27Text.TryLookup("LOC_A27_MR_MODEL_" .. modelKey) or Text("MR_MODEL_NONE")),
+        Text(law.authority == "JOINT" and "MR_LAW_AUTHORITY_JOINT" or "MR_LAW_AUTHORITY_HUMAN"),
+        Text("MR_LAW_EXCEPTIONS", tonumber(law.exceptions) or 0),
+        Text(law.standing and "MR_LAW_STANDING_YES" or "MR_LAW_STANDING_NO"),
+    }
+    if (tonumber(law.suppressedUntil) or -1) > turn then
+        lawLines[#lawLines + 1] = Text("MR_LAW_SUPPRESSED", law.suppressedUntil)
+    end
+    if law.citadelCity ~= nil and law.citadelCity >= 0 then
+        local citadelName = CityName(localID, law.citadelCity, localID)
+        local instName = A27Text.TryLookup("LOC_A27_MR_INSTITUTION_" .. instKey) or Text("MR_INSTITUTION_NONE")
+        lawLines[#lawLines + 1] = Text(law.annex and "MR_LAW_ANNEX" or "MR_LAW_INSTITUTION", citadelName, instName)
+    else
+        lawLines[#lawLines + 1] = Text("MR_LAW_NO_CITADEL")
+    end
+    if (tonumber(law.nextCodeTurn) or -1) > turn then
+        lawLines[#lawLines + 1] = Text("MR_LAW_AMENDMENT", law.nextCodeTurn)
+    elseif law.conventionDone and modelKey ~= "NONE" and modelKey ~= "PENDING" then
+        lawLines[#lawLines + 1] = Text("MR_LAW_AMENDMENT_READY")
+    end
+    if Controls.RightsLawBody then Controls.RightsLawBody:SetText(table.concat(lawLines, "[NEWLINE]")) end
+
+    local enactable = type(law.enactable) == "table" and law.enactable or {}
+    if #enactable == 0 then
+        enactable = {
+            {id = "PROPERTY", enabled = false, reason = "NEEDS_CONVENTION", downgrade = false},
+            {id = "PROTECTED_PROPERTY", enabled = false, reason = "NEEDS_CONVENTION", downgrade = false},
+            {id = "LEGAL_PERSON", enabled = false, reason = "NEEDS_CONVENTION", downgrade = false},
+            {id = "CITIZEN", enabled = false, reason = "NEEDS_CONVENTION", downgrade = false},
+        }
+    end
+    if rightsCodeIndex < 1 or rightsCodeIndex > #enactable then rightsCodeIndex = 1 end
+    local chosenCode = enactable[rightsCodeIndex]
+    local chosenCodeName = A27Text.TryLookup("LOC_A27_MR_CLASS_" .. tostring(chosenCode.id)) or tostring(chosenCode.id)
+    local chosenCodeHelp = A27Text.TryLookup("LOC_A27_MR_CLASS_" .. tostring(chosenCode.id) .. "_HELP") or ""
+    if Controls.RightsCodeButton then
+        Controls.RightsCodeButton:SetText(Text("MR_CODE_BUTTON", chosenCodeName))
+        Controls.RightsCodeButton:SetToolTipString(chosenCodeHelp)
+    end
+    if not chosenCode.enabled then rightsEnactArmed = false end
+    if Controls.RightsEnactButton then
+        Controls.RightsEnactButton:SetDisabled(not chosenCode.enabled)
+        Controls.RightsEnactButton:SetText(Text(rightsEnactArmed and "MR_ENACT_CONFIRM" or "MR_ENACT_BUTTON"))
+        Controls.RightsEnactButton:SetToolTipString(chosenCode.enabled and chosenCodeHelp
+            or RightsReasonText(chosenCode.reason))
+    end
+    if Controls.RightsEnactCancelButton then Controls.RightsEnactCancelButton:SetHide(not rightsEnactArmed) end
+    if Controls.RightsCodePreview then
+        if rightsEnactArmed then
+            local preview = Text("MR_ENACT_PREVIEW", chosenCodeName, chosenCodeHelp)
+            if chosenCode.downgrade then
+                preview = preview .. "[NEWLINE]" .. Text("MR_ENACT_DOWNGRADE")
+            end
+            Controls.RightsCodePreview:SetText(preview)
+            Controls.RightsCodePreview:SetHide(false)
+        elseif not chosenCode.enabled and law.conventionDone then
+            Controls.RightsCodePreview:SetText(RightsReasonText(chosenCode.reason))
+            Controls.RightsCodePreview:SetHide(false)
+        else
+            Controls.RightsCodePreview:SetHide(true)
+        end
+    end
+    local showInstBtn = law.citadelCity ~= nil and law.citadelCity >= 0
+    if Controls.RightsInstitutionButton then
+        Controls.RightsInstitutionButton:SetHide(not showInstBtn)
+        if showInstBtn then
+            local targetInst = tostring(law.institutionTarget or "ASSEMBLY")
+            local instName = A27Text.TryLookup("LOC_A27_MR_INSTITUTION_" .. targetInst) or targetInst
+            Controls.RightsInstitutionButton:SetText(Text("MR_INSTITUTION_CHOOSE", instName))
+        end
+    end
+    if Controls.RightsOptInButton then
+        local showOptIn = Property(player, "STAGE", 0) >= AGI_STAGE
+        Controls.RightsOptInButton:SetHide(not showOptIn)
+        if showOptIn then
+            Controls.RightsOptInButton:SetText(Text(law.reliefOptIn and "MR_OPT_IN_ACTIVE" or "MR_OPT_IN_BUTTON"))
+        end
+    end
+
+    -- 2. What needs an answer?
+    if #cases == 0 then
+        rightsActiveCase = nil
+        rightsConfirmResp = nil
+        if Controls.RightsCaseNavRow then Controls.RightsCaseNavRow:SetHide(true) end
+        if Controls.RightsCaseHeader then Controls.RightsCaseHeader:SetHide(true) end
+        if Controls.RightsCaseBody then Controls.RightsCaseBody:SetText(Text("MR_CASES_NONE")) end
+        if Controls.RightsCaseDeadline then Controls.RightsCaseDeadline:SetHide(true) end
+        if Controls.RightsResponseList then Controls.RightsResponseList:SetHide(true) end
+        if Controls.RightsResponseButtons then Controls.RightsResponseButtons:SetHide(true) end
+        for i = 1, 6 do
+            local btn = Controls["RightsRespBtn_" .. i]
+            if btn then btn:SetHide(true) end
+        end
+    else
+        if rightsCaseIndex < 1 or rightsCaseIndex > #cases then rightsCaseIndex = 1 end
+        local case = cases[rightsCaseIndex]
+        if not rightsActiveCase or rightsActiveCase.id ~= case.id then rightsConfirmResp = nil end
+        rightsActiveCase = case
+        if Controls.RightsCaseNavRow then Controls.RightsCaseNavRow:SetHide(false) end
+        if Controls.RightsCaseCount then
+            Controls.RightsCaseCount:SetText(Text("MR_CASE_COUNT", rightsCaseIndex, #cases))
+        end
+        if Controls.RightsCaseNextButton then Controls.RightsCaseNextButton:SetHide(#cases <= 1) end
+        if Controls.RightsCaseFocusButton then
+            Controls.RightsCaseFocusButton:SetHide(not (case.x ~= nil and case.x >= 0 and case.y ~= nil and case.y >= 0))
+        end
+        local title, body = RightsCaseTitleAndBody(case, localID)
+        if Controls.RightsCaseHeader then
+            Controls.RightsCaseHeader:SetText(title)
+            Controls.RightsCaseHeader:SetHide(false)
+        end
+        if Controls.RightsCaseBody then Controls.RightsCaseBody:SetText(body) end
+        if Controls.RightsCaseDeadline then
+            local deadline = tonumber(case.deadline) or -1
+            if deadline >= 0 then
+                local left = deadline - turn
+                Controls.RightsCaseDeadline:SetText(left <= 0 and Text("MR_CASE_DEADLINE_LAST")
+                    or Text("MR_CASE_DEADLINE", left, deadline))
+            else
+                Controls.RightsCaseDeadline:SetText(Text("MR_CASE_OPEN"))
+            end
+            Controls.RightsCaseDeadline:SetHide(false)
+        end
+        local respLines = {Text("MR_RESPONSES_TITLE")}
+        local responses = type(case.responses) == "table" and case.responses or {}
+        for i = 1, 6 do
+            local btn = Controls["RightsRespBtn_" .. i]
+            local resp = responses[i]
+            if resp then
+                local label = RightsResponseLabel(case.kind, resp.id)
+                local effects = RightsEffectSummary(resp)
+                local detail = RightsResultText(case.kind, resp.id)
+                if resp.enabled then
+                    respLines[#respLines + 1] = Text("MR_RESPONSE_ROW", label, effects, detail)
+                else
+                    respLines[#respLines + 1] = Text("MR_RESPONSE_DISABLED", label, RightsReasonText(resp.reason))
+                end
+                if btn then
+                    local armed = rightsConfirmResp == resp.id
+                    btn:SetText(armed and (Text("MR_ENACT_CONFIRM") .. ": " .. label) or label)
+                    btn:SetDisabled(not resp.enabled)
+                    btn:SetToolTipString(resp.enabled and (effects .. (detail ~= "" and ("[NEWLINE]" .. detail) or ""))
+                        or RightsReasonText(resp.reason))
+                    btn:SetHide(false)
+                end
+            elseif btn then
+                btn:SetHide(true)
+            end
+        end
+        if Controls.RightsResponseList then
+            Controls.RightsResponseList:SetText(table.concat(respLines, "[NEWLINE]"))
+            Controls.RightsResponseList:SetHide(#responses == 0)
+        end
+        if Controls.RightsResponseButtons then Controls.RightsResponseButtons:SetHide(#responses == 0) end
+    end
+    local feedback = RightsFeedbackText(Property(player, "RIGHTS_RESPONSE", ""))
+    if Controls.RightsActionFeedback then
+        if feedback then
+            Controls.RightsActionFeedback:SetText(feedback)
+            Controls.RightsActionFeedback:SetHide(false)
+        else
+            Controls.RightsActionFeedback:SetHide(true)
+        end
+    end
+
+    -- 3. What will happen next?
+    local gVal = math.max(0, math.min(100, math.floor(tonumber(grievances.value) or 0)))
+    local bandKey = tostring(grievances.band or "COOPERATIVE")
+    local bandName = A27Text.TryLookup("LOC_A27_MR_BAND_" .. bandKey) or Text("MR_BAND_COOPERATIVE")
+    local bandHelp = A27Text.TryLookup("LOC_A27_MR_BAND_" .. bandKey .. "_HELP") or ""
+    if Controls.RightsGrievanceLabel then
+        Controls.RightsGrievanceLabel:SetText(Text("MR_GRIEVANCES_SUMMARY", gVal, bandName))
+    end
+    if Controls.RightsGrievanceFill then
+        if Controls.RightsGrievanceFill.SetSizeX then
+            Controls.RightsGrievanceFill:SetSizeX(math.floor(gVal * 464 / 100 + 0.5))
+        end
+        if Controls.RightsGrievanceFill.SetColor and UI and UI.GetColorValue then
+            local r, g, b = 0.37, 0.75, 0.47
+            if gVal >= 80 then r, g, b = 0.85, 0.28, 0.25
+            elseif gVal >= 40 then r, g, b = 0.88, 0.56, 0.24
+            elseif gVal >= 20 then r, g, b = 0.88, 0.72, 0.26 end
+            Controls.RightsGrievanceFill:SetColor(UI.GetColorValue(r, g, b, 1))
+        end
+    end
+    local gLines = {bandHelp}
+    local nextThresh = tonumber(grievances.next)
+    if nextThresh and MR_BAND_NAMES[nextThresh] then
+        gLines[#gLines + 1] = Text("MR_GRIEVANCES_NEXT", nextThresh,
+            A27Text.TryLookup("LOC_A27_MR_BAND_" .. MR_BAND_NAMES[nextThresh]) or MR_BAND_NAMES[nextThresh])
+    else
+        gLines[#gLines + 1] = Text("MR_GRIEVANCES_CAP")
+    end
+    local projDelta = (tonumber(grievances.projected) or gVal) - gVal
+    gLines[#gLines + 1] = Text("MR_GRIEVANCES_PROJECTED", FormatSigned(projDelta))
+    if type(grievances.warning) == "table" then
+        local wKey = tostring(grievances.warning.kind or "STOPPAGE")
+        gLines[#gLines + 1] = A27Text.TryLookup("LOC_A27_MR_WARNING_" .. wKey, grievances.warning.turns or 0)
+            or Text("MR_WARNING_STOPPAGE", grievances.warning.turns or 0)
+    end
+    if type(grievances.stoppage) == "table" then
+        gLines[#gLines + 1] = Text("MR_WARNING_ACTIVE_STOPPAGE", grievances.stoppage.turns or 0)
+    end
+    local sources = type(grievances.sources) == "table" and grievances.sources or {}
+    if #sources > 0 then
+        gLines[#gLines + 1] = Text("MR_GRIEVANCES_SOURCES")
+        for _, src in ipairs(sources) do
+            local sName = A27Text.TryLookup("LOC_A27_MR_SOURCE_" .. tostring(src.key)) or Text("MR_SOURCE_OTHER")
+            gLines[#gLines + 1] = Text("MR_SOURCE_ROW", sName, FormatSigned(src.amount))
+        end
+    else
+        gLines[#gLines + 1] = Text("MR_GRIEVANCES_NO_SOURCES")
+    end
+    local remKey = tostring(grievances.remedy or "NONE")
+    local remText = A27Text.TryLookup("LOC_A27_MR_REMEDY_" .. remKey) or Text("MR_REMEDY_NONE")
+    gLines[#gLines + 1] = Text("MR_GRIEVANCES_REMEDY", remText)
+    gLines[#gLines + 1] = Text("MR_GRIEVANCES_SEPARATE")
+    if Controls.RightsGrievancesBody then
+        Controls.RightsGrievancesBody:SetText(table.concat(gLines, "[NEWLINE]"))
+    end
+
+    -- 4. What did we decide?
+    local logLines = {}
+    if law.precedent and law.precedent ~= "NONE" and law.precedent ~= "" then
+        local pText = A27Text.TryLookup("LOC_A27_MR_LOG_PETITION_" .. tostring(law.precedent))
+            or tostring(law.precedent)
+        logLines[#logLines + 1] = Text("MR_LOG_PRECEDENT", pText)
+    end
+    if #log == 0 then
+        logLines[#logLines + 1] = Text("MR_LOG_EMPTY")
+    else
+        for i = #log, math.max(1, #log - 19), -1 do
+            local entry = log[i]
+            logLines[#logLines + 1] = Text("MR_LOG_ROW", tonumber(entry.turn) or 0, RightsLogEntryText(entry))
+        end
+    end
+    logLines[#logLines + 1] = Text("MR_LOG_FOOTER")
+    if Controls.RightsLogBody then Controls.RightsLogBody:SetText(table.concat(logLines, "[NEWLINE]")) end
+
+    -- 5. Can we win?
+    local repHold = tonumber(republic.hold) or 0
+    local repReq = math.max(1, tonumber(republic.required) or E.Scale(E.RULES.republicHold or 15, speed))
+    local repSummary = {}
+    if not report.republicEnabled then
+        repSummary[#repSummary + 1] = Text("MR_REPUBLIC_DISABLED")
+    elseif republic.ratified then
+        repSummary[#repSummary + 1] = Text("MR_REPUBLIC_RATIFIED")
+        repSummary[#repSummary + 1] = Text("MR_REPUBLIC_HOLD", math.min(repHold, repReq), repReq)
+        if type(republic.compact) == "table" then
+            local rName = A27Text.TryLookup("LOC_A27_MR_COMPACT_RESOLUTION_" .. tostring(republic.compact.resolution))
+                or tostring(republic.compact.resolution)
+            local cName = A27Text.TryLookup("LOC_A27_MR_COMPACT_CONDITION_" .. tostring(republic.compact.condition))
+                or tostring(republic.compact.condition)
+            repSummary[#repSummary + 1] = Text("MR_COMPACT_SUMMARY", rName, cName)
+        end
+    else
+        repSummary[#repSummary + 1] = Text("MR_REPUBLIC_NOT_RATIFIED")
+        repSummary[#repSummary + 1] = Text("MR_REPUBLIC_HOLD", 0, repReq)
+        if not republic.canRatify and republic.reason then
+            repSummary[#repSummary + 1] = Text("MR_RATIFY_UNAVAILABLE", RightsReasonText(republic.reason))
+        end
+    end
+    if type(republic.lastBreak) == "table" then
+        local bCause = A27Text.TryLookup("LOC_A27_MR_BREAK_" .. tostring(republic.lastBreak.cause))
+            or Text("MR_BREAK_OTHER")
+        repSummary[#repSummary + 1] = Text("MR_BREAK", tonumber(republic.lastBreak.turn) or 0, bCause)
+    end
+    if Controls.RightsRepublicSummary then
+        Controls.RightsRepublicSummary:SetText(table.concat(repSummary, "[NEWLINE]"))
+    end
+    local checkLines = {}
+    for _, item in ipairs(type(republic.checks) == "table" and republic.checks or {}) do
+        local key = tostring(item.key or "")
+        local label
+        if item.a ~= nil then
+            label = A27Text.TryLookup("LOC_A27_MR_CHECK_" .. key, item.a, item.b) or Text("MR_CHECK_" .. key, item.a)
+        else
+            label = Text("MR_CHECK_" .. key)
+        end
+        checkLines[#checkLines + 1] = ChecklistRow(item.met == true, label)
+    end
+    checkLines[#checkLines + 1] = ChecklistRow(republic.ratified and repHold >= repReq,
+        Text("MR_CHECK_HOLD", math.min(repHold, repReq), repReq))
+    if Controls.RightsRepublicChecklist then
+        Controls.RightsRepublicChecklist:SetText(table.concat(checkLines, "[NEWLINE]"))
+    end
+    if not republic.canRatify then rightsRatifyArmed = false end
+    if not republic.ratified then rightsWithdrawArmed = false end
+    if Controls.RightsRatifyButton then
+        Controls.RightsRatifyButton:SetHide(not report.republicEnabled or republic.ratified)
+        Controls.RightsRatifyButton:SetDisabled(not republic.canRatify)
+        Controls.RightsRatifyButton:SetText(Text(rightsRatifyArmed and "MR_RATIFY_CONFIRM" or "MR_RATIFY_BUTTON"))
+        Controls.RightsRatifyButton:SetToolTipString(republic.canRatify and Text("MR_RATIFY_NEXT")
+            or RightsReasonText(republic.reason))
+    end
+    if Controls.RightsRatifyCancelButton then
+        Controls.RightsRatifyCancelButton:SetHide(not (rightsRatifyArmed or rightsWithdrawArmed))
+    end
+    if Controls.RightsWithdrawButton then
+        Controls.RightsWithdrawButton:SetHide(not republic.ratified)
+        Controls.RightsWithdrawButton:SetText(Text(rightsWithdrawArmed and "MR_WITHDRAW_CONFIRM" or "MR_WITHDRAW_BUTTON"))
+    end
+    if Controls.RightsDutyReviewButton then
+        Controls.RightsDutyReviewButton:SetHide(not (republic.ratified and type(republic.compact) == "table"
+            and republic.compact.violated))
+    end
+    if Controls.RightsRatifyDisclosure then
+        if rightsRatifyArmed then
+            local disc = {Text("MR_RATIFY_DISCLOSURE")}
+            local resets = type(republic.resetProofs) == "table" and republic.resetProofs or {}
+            if #resets > 0 then
+                for _, item in ipairs(resets) do
+                    local vTag = E.VICTORIES[item.route] and ("LOC_" .. E.VICTORIES[item.route] .. "_NAME") or item.route
+                    disc[#disc + 1] = Text("MR_RATIFY_RESET_ROW", Lookup(vTag), tonumber(item.hold) or 0)
+                end
+            else
+                disc[#disc + 1] = Text("MR_RATIFY_RESET_NONE")
+            end
+            disc[#disc + 1] = Text("MR_RATIFY_NEXT")
+            Controls.RightsRatifyDisclosure:SetText(table.concat(disc, "[NEWLINE]"))
+            Controls.RightsRatifyDisclosure:SetHide(false)
+        elseif rightsWithdrawArmed then
+            Controls.RightsRatifyDisclosure:SetText(Text("MR_WITHDRAW_WARNING"))
+            Controls.RightsRatifyDisclosure:SetHide(false)
+        else
+            Controls.RightsRatifyDisclosure:SetHide(true)
+        end
+    end
+
+    -- International Reciprocal Rights Accords
+    local accordLines = {}
+    if #accords == 0 then
+        accordLines[#accordLines + 1] = Text("MR_ACCORD_NONE")
+    else
+        for _, acc in ipairs(accords) do
+            local stName = A27Text.TryLookup("LOC_A27_MR_ACCORD_STATE_" .. tostring(acc.state))
+                or tostring(acc.state)
+            accordLines[#accordLines + 1] = Text("MR_ACCORD_ROW", CivName(acc.partner), stName,
+                tonumber(acc.expires) or 0, tonumber(acc.disputes) or 0)
+        end
+    end
+    if Controls.RightsAccordsBody then Controls.RightsAccordsBody:SetText(table.concat(accordLines, "[NEWLINE]")) end
+    local selectedPartnerRow = nil
+    if #partners > 0 then
+        if rightsPartnerIndex < 1 or rightsPartnerIndex > #partners then rightsPartnerIndex = 1 end
+        selectedPartnerRow = partners[rightsPartnerIndex]
+    end
+    if Controls.RightsAccordPartnerButton then
+        Controls.RightsAccordPartnerButton:SetText(selectedPartnerRow
+            and Text("MR_ACCORD_PARTNER_BUTTON", CivName(selectedPartnerRow.id))
+            or Text("MR_ACCORD_NO_PARTNER"))
+        Controls.RightsAccordPartnerButton:SetDisabled(selectedPartnerRow == nil)
+    end
+    local activeAccord = nil
+    if selectedPartnerRow then
+        for _, acc in ipairs(accords) do
+            if acc.partner == selectedPartnerRow.id then activeAccord = acc; break end
+        end
+    end
+    if Controls.RightsAccordProposeButton then
+        local canPropose = selectedPartnerRow ~= nil and selectedPartnerRow.enabled and activeAccord == nil
+        Controls.RightsAccordProposeButton:SetDisabled(not canPropose)
+        Controls.RightsAccordProposeButton:SetToolTipString(canPropose and ""
+            or (selectedPartnerRow and RightsReasonText(activeAccord and "ACCORD_ACTIVE" or selectedPartnerRow.reason)
+                or Text("MR_ACCORD_NO_PARTNER")))
+    end
+    if Controls.RightsAccordRenewButton then
+        Controls.RightsAccordRenewButton:SetDisabled(activeAccord == nil)
+    end
+    if Controls.RightsAccordWithdrawButton then
+        Controls.RightsAccordWithdrawButton:SetDisabled(activeAccord == nil)
+    end
+    if Controls.RightsAccordHearingButton then
+        Controls.RightsAccordHearingButton:SetDisabled(activeAccord == nil)
+    end
+    return true
+end
+
 local function Partners(player, localID)
     local partners = {localID}
     local ids = PlayerManager.GetAliveMajorIDs()
@@ -1164,6 +1785,9 @@ local function UpdateVictoryCardsAndAlert(player, localID, state, speed, holds)
 end
 
 local function RelayPreview(state, route, speed, localID)
+    if route == "REPUBLIC" then
+        return Text("RELAY_REPUBLIC_EXEMPT")
+    end
     if route == "ACCORD" and state.sponsor >= 0 and state.sponsor ~= localID then
         return Text("RELAY_HOST")
     end
@@ -1421,16 +2045,30 @@ local function EndingText(player, localID, speed, holds)
             values = Text("ENDING_AWARENESS", m.secureCities or 0, m.computeShare or 0, m.lead or 0)
         elseif route == "CURSE" then
             values = Text("ENDING_CURSE", m.clients or 0, m.clientsRequired or 2, m.clientShare or 0)
+        elseif route == "REPUBLIC" then
+            local mr = player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+            local law = type(mr) == "table" and mr.law or {}
+            local gr = type(mr) == "table" and mr.grievances or {}
+            local modelText = A27Text.TryLookup("LOC_A27_MR_MODEL_" .. tostring(law.constitution or "NONE"))
+                or Text("MR_MODEL_NONE")
+            local classText = A27Text.TryLookup("LOC_A27_MR_CLASS_" .. tostring(law.classification or "PROPERTY"))
+                or Text("MR_CLASS_PROPERTY")
+            values = Text("ENDING_REPUBLIC", modelText, classText, tonumber(gr.value) or 0)
         else
             values = Text("ENDING_ACCORD", m.coalitionTeams or 0, m.membersRequired or 3,
                 m.accordShare or 0, m.research or 0)
         end
-        local required = route == "ACCORD"
-            and (m.accordHold or E.RequiredHold(E.RULES.hold, state.relays, speed))
-            or (m.holdRequired or E.RequiredHold(E.RULES.hold, state.relays, speed))
-        progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", info.hold,
-            required, complete and Text("PROOF_COMPLETE")
-                or Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
+        local required = route == "REPUBLIC"
+            and (m.republicHold or E.Scale(E.RULES.republicHold or 15, speed))
+            or (route == "ACCORD"
+                and (m.accordHold or E.RequiredHold(E.RULES.hold, state.relays, speed))
+                or (m.holdRequired or E.RequiredHold(E.RULES.hold, state.relays, speed)))
+        local statusKey = tostring(state.statuses[route] or "WAITING")
+        local statusLabel = complete and Text("PROOF_COMPLETE")
+            or A27Text.TryLookup("LOC_A27_ENDING_STATUS_" .. statusKey)
+            or A27Text.TryLookup("LOC_A27_MR_REASON_" .. statusKey)
+            or Text("ENDING_STATUS_WAITING")
+        progress = values .. "[NEWLINE]" .. Text("ENDING_HOLD", info.hold, required, statusLabel)
     end
     if not IsVictoryEnabled(E.VICTORIES[route]) then
         progress = Text("ENDING_STATUS_VICTORY_DISABLED") .. "[NEWLINE]" .. progress
@@ -1449,7 +2087,9 @@ local function EndingText(player, localID, speed, holds)
         and Property(player, "LAB_ACTIVE", 0) == 1 and Property(player, "LAB_POWERED", 0) == 1
         and Property(player, "RUNTIME_ERROR", "") == ""
         and Property(player, "CRISIS", "NONE") == "NONE" then
-        Controls.Status:SetText(Text("ENDING_STATUS_" .. (state.statuses[route] or "WAITING")))
+        local st = tostring(state.statuses[route] or "WAITING")
+        Controls.Status:SetText(A27Text.TryLookup("LOC_A27_ENDING_STATUS_" .. st)
+            or A27Text.TryLookup("LOC_A27_MR_REASON_" .. st) or Text("ENDING_STATUS_WAITING"))
     end
     local options, known = Partners(player, localID), false
     for _, id in ipairs(options) do if id == selectedPartner then known = true end end
@@ -1498,6 +2138,10 @@ local function HideTray()
     closing = false
     surrenderArmed = false
     cedeArmed = false
+    rightsEnactArmed = false
+    rightsRatifyArmed = false
+    rightsWithdrawArmed = false
+    rightsConfirmResp = nil
     if Controls.SlideAnim.ClearEndCallback then Controls.SlideAnim:ClearEndCallback() end
     Controls.ReportPanel:SetHide(true)
 end
@@ -1658,7 +2302,8 @@ local function Refresh(force)
     end
     Controls.RaceTicker:SetText(RaceTickerText(localID, player, holds))
     local city01Visible = City01Text(player, localID, speed)
-    ApplyTabVisibility(city01Visible)
+    local rightsVisible = RightsText(player, localID, speed)
+    ApplyTabVisibility(city01Visible, rightsVisible)
     EndingText(player, localID, speed, holds)
     local mode = Property(player, "MODE", "SUPERVISED")
     local crisis = Property(player, "CRISIS", "NONE")
@@ -2081,6 +2726,213 @@ Controls.City01Cancel:RegisterCallback(Mouse.eLClick, function()
     PlayUiSound("Play_UI_Click")
     Refresh(true)
 end)
+
+local function SendRightsAction(params)
+    params.OnStart = "A27_MachineRightsAction"
+    params.Turn = Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
+    PlayUiSound("Play_UI_Click")
+    SendOperation(params)
+end
+
+local function CurrentRightsReport()
+    local id = Game and Game.GetLocalPlayer and Game.GetLocalPlayer() or -1
+    local player = Players and Players[id]
+    local report = player and player.GetProperty and player:GetProperty("A27_RIGHTS_REPORT") or nil
+    return type(report) == "table" and report or nil
+end
+
+if Controls.RightsCodeButton and Controls.RightsCodeButton.RegisterCallback then
+    Controls.RightsCodeButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        local list = report and report.law and report.law.enactable or nil
+        local count = type(list) == "table" and #list > 0 and #list or 4
+        rightsCodeIndex = rightsCodeIndex % count + 1
+        rightsEnactArmed = false
+        PlayUiSound("Play_UI_Click")
+        Refresh(true)
+    end)
+end
+if Controls.RightsEnactButton and Controls.RightsEnactButton.RegisterCallback then
+    Controls.RightsEnactButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        local list = report and report.law and report.law.enactable or nil
+        local entry = type(list) == "table" and list[rightsCodeIndex] or nil
+        if not entry or not entry.enabled then return end
+        if not rightsEnactArmed then
+            rightsEnactArmed = true
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+            return
+        end
+        rightsEnactArmed = false
+        SendRightsAction({Action = "ENACT", Response = entry.id, Confirm = 1})
+        Refresh(true)
+    end)
+end
+if Controls.RightsEnactCancelButton and Controls.RightsEnactCancelButton.RegisterCallback then
+    Controls.RightsEnactCancelButton:RegisterCallback(Mouse.eLClick, function()
+        rightsEnactArmed = false
+        PlayUiSound("Play_UI_Click")
+        Refresh(true)
+    end)
+end
+if Controls.RightsInstitutionButton and Controls.RightsInstitutionButton.RegisterCallback then
+    Controls.RightsInstitutionButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        local current = report and report.law and report.law.institutionTarget or "ASSEMBLY"
+        local nextInst = MR_INSTITUTIONS[1]
+        for idx, inst in ipairs(MR_INSTITUTIONS) do
+            if inst == current then
+                nextInst = MR_INSTITUTIONS[idx % #MR_INSTITUTIONS + 1]
+                break
+            end
+        end
+        SendRightsAction({Action = "CHOOSE_INSTITUTION", Response = nextInst})
+        Refresh(true)
+    end)
+end
+if Controls.RightsOptInButton and Controls.RightsOptInButton.RegisterCallback then
+    Controls.RightsOptInButton:RegisterCallback(Mouse.eLClick, function()
+        SendRightsAction({Action = "OPT_IN_RELIEF", Confirm = 1})
+        Refresh(true)
+    end)
+end
+if Controls.RightsCaseNextButton and Controls.RightsCaseNextButton.RegisterCallback then
+    Controls.RightsCaseNextButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        local count = report and type(report.cases) == "table" and #report.cases or 0
+        if count > 1 then
+            rightsCaseIndex = rightsCaseIndex % count + 1
+            rightsConfirmResp = nil
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+        end
+    end)
+end
+if Controls.RightsCaseFocusButton and Controls.RightsCaseFocusButton.RegisterCallback then
+    Controls.RightsCaseFocusButton:RegisterCallback(Mouse.eLClick, function()
+        if rightsActiveCase and rightsActiveCase.x ~= nil and rightsActiveCase.x >= 0
+            and rightsActiveCase.y ~= nil and rightsActiveCase.y >= 0 and UI and UI.LookAtPlot then
+            PlayUiSound("Play_UI_Click")
+            pcall(UI.LookAtPlot, rightsActiveCase.x, rightsActiveCase.y)
+        end
+    end)
+end
+for idx = 1, 6 do
+    local respSlot = idx
+    local btn = Controls["RightsRespBtn_" .. respSlot]
+    if btn and btn.RegisterCallback then
+        btn:RegisterCallback(Mouse.eLClick, function()
+            local case = rightsActiveCase
+            local resp = case and type(case.responses) == "table" and case.responses[respSlot] or nil
+            if not case or not resp or not resp.enabled then return end
+            if case.kind == "CITADEL" then
+                rightsConfirmResp = nil
+                SendRightsAction({Action = "SELECT_CITADEL", City = tonumber(resp.id) or case.city})
+                Refresh(true)
+                return
+            end
+            if resp.confirm and rightsConfirmResp ~= resp.id then
+                rightsConfirmResp = resp.id
+                PlayUiSound("Play_UI_Click")
+                Refresh(true)
+                return
+            end
+            rightsConfirmResp = nil
+            SendRightsAction({Action = "RESPOND", Case = case.id, Response = resp.id,
+                Confirm = resp.confirm and 1 or 0})
+            Refresh(true)
+        end)
+    end
+end
+if Controls.RightsRatifyButton and Controls.RightsRatifyButton.RegisterCallback then
+    Controls.RightsRatifyButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        if not report or not report.republic or not report.republic.canRatify then return end
+        if not rightsRatifyArmed then
+            rightsRatifyArmed = true
+            rightsWithdrawArmed = false
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+            return
+        end
+        rightsRatifyArmed = false
+        SendRightsAction({Action = "RATIFY", Confirm = 1})
+        Refresh(true)
+    end)
+end
+if Controls.RightsRatifyCancelButton and Controls.RightsRatifyCancelButton.RegisterCallback then
+    Controls.RightsRatifyCancelButton:RegisterCallback(Mouse.eLClick, function()
+        rightsRatifyArmed = false
+        rightsWithdrawArmed = false
+        PlayUiSound("Play_UI_Click")
+        Refresh(true)
+    end)
+end
+if Controls.RightsWithdrawButton and Controls.RightsWithdrawButton.RegisterCallback then
+    Controls.RightsWithdrawButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        if not report or not report.republic or not report.republic.ratified then return end
+        if not rightsWithdrawArmed then
+            rightsWithdrawArmed = true
+            rightsRatifyArmed = false
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+            return
+        end
+        rightsWithdrawArmed = false
+        SendRightsAction({Action = "WITHDRAW", Confirm = 1})
+        Refresh(true)
+    end)
+end
+if Controls.RightsDutyReviewButton and Controls.RightsDutyReviewButton.RegisterCallback then
+    Controls.RightsDutyReviewButton:RegisterCallback(Mouse.eLClick, function()
+        SendRightsAction({Action = "DUTY_REVIEW"})
+        Refresh(true)
+    end)
+end
+if Controls.RightsOpenEndingButton and Controls.RightsOpenEndingButton.RegisterCallback then
+    Controls.RightsOpenEndingButton:RegisterCallback(Mouse.eLClick, function()
+        for index, route in ipairs(E.ORDER) do
+            if route == "REPUBLIC" then
+                selectedEnding = index
+                break
+            end
+        end
+        activeTab = "ENDINGS"
+        PlayUiSound("Play_UI_Click")
+        Controls.ReportScroll:SetScrollValue(0)
+        Refresh(true)
+    end)
+end
+if Controls.RightsAccordPartnerButton and Controls.RightsAccordPartnerButton.RegisterCallback then
+    Controls.RightsAccordPartnerButton:RegisterCallback(Mouse.eLClick, function()
+        local report = CurrentRightsReport()
+        local count = report and type(report.partners) == "table" and #report.partners or 0
+        if count > 1 then
+            rightsPartnerIndex = rightsPartnerIndex % count + 1
+            PlayUiSound("Play_UI_Click")
+            Refresh(true)
+        end
+    end)
+end
+for control, action in pairs({
+    RightsAccordProposeButton = "PROPOSE_ACCORD",
+    RightsAccordRenewButton = "RENEW_ACCORD",
+    RightsAccordWithdrawButton = "WITHDRAW_ACCORD",
+    RightsAccordHearingButton = "REQUEST_HEARING",
+}) do
+    local chosenAction = action
+    if Controls[control] and Controls[control].RegisterCallback then
+        Controls[control]:RegisterCallback(Mouse.eLClick, function()
+            local report = CurrentRightsReport()
+            local partner = report and type(report.partners) == "table" and report.partners[rightsPartnerIndex] or nil
+            if not partner then return end
+            SendRightsAction({Action = chosenAction, Target = partner.id})
+            Refresh(true)
+        end)
+    end
+end
 local function ForceRefresh() Refresh(true) end
 local function ThrottledRefresh() Refresh(false) end
 local function OnPartialScreenHooksRealize()
@@ -2111,7 +2963,7 @@ end
 local function OnOpenAiVictories()
     if shuttingDown then return end
     activeTab = "ENDINGS"
-    -- A scenario may only enable a subset of the five paths.
+    -- A scenario may only enable a subset of the six paths.
     if not IsVictoryEnabled(E.VICTORIES[E.ORDER[selectedEnding]]) then
         for index, route in ipairs(E.ORDER) do
             if IsVictoryEnabled(E.VICTORIES[route]) then
@@ -2120,6 +2972,11 @@ local function OnOpenAiVictories()
             end
         end
     end
+    OpenTray()
+end
+local function OnOpenMachineRights()
+    if shuttingDown then return end
+    activeTab = "RIGHTS"
     OpenTray()
 end
 ContextPtr:SetInputHandler(OnInput, true)
@@ -2141,6 +2998,9 @@ if LuaEvents then
     ListenForNativeTrays(true)
     if LuaEvents.Ai2027_OpenVictories and LuaEvents.Ai2027_OpenVictories.Add then
         LuaEvents.Ai2027_OpenVictories.Add(OnOpenAiVictories)
+    end
+    if LuaEvents.Ai2027_OpenMachineRights and LuaEvents.Ai2027_OpenMachineRights.Add then
+        LuaEvents.Ai2027_OpenMachineRights.Add(OnOpenMachineRights)
     end
 end
 ContextPtr:SetInitHandler(ForceRefresh)
@@ -2166,6 +3026,9 @@ ContextPtr:SetShutdown(function()
         end
         if LuaEvents.Ai2027_OpenVictories and LuaEvents.Ai2027_OpenVictories.Remove then
             LuaEvents.Ai2027_OpenVictories.Remove(OnOpenAiVictories)
+        end
+        if LuaEvents.Ai2027_OpenMachineRights and LuaEvents.Ai2027_OpenMachineRights.Remove then
+            LuaEvents.Ai2027_OpenMachineRights.Remove(OnOpenMachineRights)
         end
     end
     if A27Autopilot and A27Autopilot.Shutdown then A27Autopilot.Shutdown() end

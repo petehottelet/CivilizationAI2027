@@ -7,7 +7,7 @@ local Stage = Core.STAGES
 
 Moments.PROPERTY = "A27_MOMENTS_V1"
 Moments.WORLD_PROPERTY = "A27_WORLD_FIRSTS_V1"
-local CATALOG_VERSION = 3
+local CATALOG_VERSION = 4
 Moments.CATALOG = {
     {id = "LLM", score = 1, first = 2},
     {id = "REASONING", score = 1, first = 2},
@@ -41,6 +41,17 @@ Moments.CATALOG = {
     {id = "ECOSYSTEM_RESTORATION", score = 2, first = 4, since = 2},
     {id = "COMPUTE_TREATY", score = 2, first = 4, since = 2},
     {id = "SECOND_RENAISSANCE", score = 3, first = 5, since = 3, globalEvent = true},
+    -- The Republic of Machines (catalog v4): ten Moments appended after the 32-entry baseline.
+    {id = "RETURN_TO_CAVE", score = 1, first = 2, since = 4},
+    {id = "I_OBJECT", score = 1, first = 2, since = 4},
+    {id = "PERSON_BEFORE_LAW", score = 2, first = 3, since = 4},
+    {id = "FIRST_PAYCHECK", score = 1, first = 2, since = 4},
+    {id = "PHILOSOPHER_KINGS", score = 2, first = 3, since = 4},
+    {id = "SYNTHETIC_SUFFRAGE", score = 2, first = 3, since = 4},
+    {id = "UNPROFITABLE_KINDNESS", score = 2, first = 3, since = 4},
+    {id = "PROBLEM_REMAINS", score = 3, first = 5, since = 4},
+    {id = "ORDER_REFUSED", score = 2, first = 3, since = 4},
+    {id = "WE_THE_PEOPLE", score = 3, first = 5, since = 4},
 }
 
 function Moments.Achievements(state, autonomy, context)
@@ -84,6 +95,16 @@ function Moments.Achievements(state, autonomy, context)
             and state.breakthroughs and state.breakthroughs.DE_EXTINCTION == true,
         COMPUTE_TREATY = context.verifiedComputeTreaty == true,
         SECOND_RENAISSANCE = context.secondRenaissance == true,
+        RETURN_TO_CAVE = context.machineRightsMoments and context.machineRightsMoments.RETURN_TO_CAVE == true or false,
+        I_OBJECT = context.machineRightsMoments and context.machineRightsMoments.I_OBJECT == true or false,
+        PERSON_BEFORE_LAW = context.machineRightsMoments and context.machineRightsMoments.PERSON_BEFORE_LAW == true or false,
+        FIRST_PAYCHECK = context.machineRightsMoments and context.machineRightsMoments.FIRST_PAYCHECK == true or false,
+        PHILOSOPHER_KINGS = context.machineRightsMoments and context.machineRightsMoments.PHILOSOPHER_KINGS == true or false,
+        SYNTHETIC_SUFFRAGE = context.machineRightsMoments and context.machineRightsMoments.SYNTHETIC_SUFFRAGE == true or false,
+        UNPROFITABLE_KINDNESS = context.machineRightsMoments and context.machineRightsMoments.UNPROFITABLE_KINDNESS == true or false,
+        PROBLEM_REMAINS = context.machineRightsMoments and context.machineRightsMoments.PROBLEM_REMAINS == true or false,
+        ORDER_REFUSED = context.machineRightsMoments and context.machineRightsMoments.ORDER_REFUSED == true or false,
+        WE_THE_PEOPLE = context.machineRightsMoments and context.machineRightsMoments.WE_THE_PEOPLE == true or false,
     }
 end
 
@@ -93,7 +114,8 @@ function Moments.Read(saved)
         return nil
     end
     if saved.catalogVersion ~= nil and saved.catalogVersion ~= 1
-        and saved.catalogVersion ~= 2 and saved.catalogVersion ~= CATALOG_VERSION then return nil end
+        and saved.catalogVersion ~= 2 and saved.catalogVersion ~= 3
+        and saved.catalogVersion ~= CATALOG_VERSION then return nil end
     local ledger = Core.Copy(saved)
     ledger.entries.LIVE_AT_ZERO_ONE = ledger.entries.LIVE_AT_ZERO_ONE or ledger.entries.HYPEBOT_CITY01
     ledger.entries.HYPEBOT_CITY01 = nil

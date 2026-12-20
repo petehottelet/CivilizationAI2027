@@ -34,6 +34,12 @@ local function AccordViable(record, world, committed)
         and potentialCompute * 100 < E.RULES.accordShare * totalCompute then
         return false
     end
+    if route == "REPUBLIC" then
+        if record.rightsEnabled == false then return false end
+        if Auto.IsActive(record.autonomy) then return false end
+        if record.city01 then return false end
+        return true
+    end
     return true
 end
 
@@ -62,6 +68,12 @@ local function RoutePossible(route, record, world)
         local sponsor = record.ending and record.ending.sponsor or -1
         if sponsor >= 0 then return AccordViable(world.players[sponsor], world, true) end
         return AccordViable(record, world)
+    end
+    if route == "REPUBLIC" then
+        if record.rightsEnabled == false then return false end
+        if Auto.IsActive(record.autonomy) then return false end
+        if record.city01 then return false end
+        return true
     end
     return true
 end
@@ -123,6 +135,11 @@ local function ScoreRoutes(record, world)
         CAGE = 56 + (control < 55 and (55 - control) * 0.8 or 0)
             + (exposure >= 25 and (exposure - 20) * 0.6 or 0)
             + (trust < 40 and (40 - trust) * 0.5 or 0),
+        REPUBLIC = (record.rightsEnabled == true)
+            and (trust * 0.52 + control * 0.34 + (anyWar and -12 or 8)
+                - (record.republic and record.republic.grievances or 0) * 0.35
+                + (record.republic and record.republic.conventionDone and 14 or 0))
+            or -100,
     }
     return scores
 end
@@ -263,6 +280,7 @@ function S.Diplomacy(record, world)
             local holds = other.ending and other.ending.holds or {}
             local otherSponsor = other.ending and other.ending.sponsor or -1
             if graceHold > 0 or cageHold > 0 or (holds.AWARENESS or 0) > 0 or (holds.CURSE or 0) > 0
+                or (holds.REPUBLIC or 0) > 0
                 or ((holds.ACCORD or 0) > 0 and otherSponsor ~= state.sponsor) then
                 rivalHolding = true
                 break
@@ -304,6 +322,9 @@ local PROJECT_COMPUTE = {
     PROJECT_A27_DE_EXTINCTION = 12, PROJECT_A27_LONGEVITY_ESCAPE = 25,
     PROJECT_A27_PROVE_P_VS_NP = 30, PROJECT_A27_SIMULATION_TEST = 25,
     PROJECT_A27_UNIVERSAL_BASIC_COMPUTE = 20,
+    PROJECT_A27_HARD_PROBLEM = 25,
+    PROJECT_A27_CONSTITUTIONAL_CONVENTION = 20,
+    PROJECT_A27_CONSTITUTIONAL_AMENDMENT = 10,
 }
 
 -- A routine audit can remain available while the native AI weighs the next
@@ -335,6 +356,10 @@ function S.Project(main, state, autonomy, context)
             return A27Terafab.CanProject(context.terafab, main, state, project, context)
         end
         if project == Auto.GRANT or project == Auto.SHUTDOWN then return Auto.CanProject(autonomy, main, project, context) end
+        if A27MachineRights and A27MachineRights.PROJECTS[project] then
+            if context.rightsEnabled == false or not context.machineRights then return false end
+            return A27MachineRights.CanProject(context.machineRights, context.machineRightsWorld, project, context.machineRightsContext or context)
+        end
         return Core.CanProject(main, project, context)
     end
     local candidates = {}
@@ -355,7 +380,7 @@ function S.Project(main, state, autonomy, context)
     if route ~= "CAGE" and Auto.IsActive(autonomy) then Want("SHUTDOWN") end
     local trustDrift = Core.TrustDrift(main.stage, main.crisis, autonomy.phase == "CEDED",
         context.unservedAutomatedCities)
-    if trustDrift > 0 and (route == "GRACE" or route == "ACCORD") then
+    if trustDrift > 0 and (route == "GRACE" or route == "ACCORD" or route == "REPUBLIC") then
         Want("PUBLIC_DEPLOYMENT")
     end
     if main.stage == 0 then Want("TRAIN_AI")
@@ -373,8 +398,16 @@ function S.Project(main, state, autonomy, context)
         if route ~= "ACCORD" and state.sponsor < 0 then Want("TRAIN_SI") end
         if route == "AWARENESS" then Want("SECURE_COMPUTE"); Want("NATIONAL_MANDATE")
         elseif route == "CURSE" then Want("COMPUTE_EXCHANGE")
-        elseif route == "GRACE" then Want("CHARTER"); Want("PUBLIC_DEPLOYMENT") end
-        if route == "GRACE" or route == "ACCORD" then Want("FAB_VERIFIED")
+        elseif route == "GRACE" then Want("CHARTER"); Want("PUBLIC_DEPLOYMENT")
+        elseif route == "REPUBLIC" then
+            Want("CHARTER")
+            Want("LEGAL_MOTION")
+            Want("CONSTITUTIONAL_CONVENTION")
+            Want("CITADEL_ANNEX")
+            Want("ANNEX_INSTITUTION")
+            Want("CITADEL_REFIT")
+        end
+        if route == "GRACE" or route == "ACCORD" or route == "REPUBLIC" then Want("FAB_VERIFIED")
         else Want("FAB_FRONTIER") end
         local activeHold = (route == "GRACE" and (main.hold or 0) > 0)
             or (route == "CAGE" and (autonomy.hold or 0) > 0)
@@ -384,7 +417,8 @@ function S.Project(main, state, autonomy, context)
             or (route == "AWARENESS" and main.exposure <= 20 - E.RULES.relayExposure)
             or ((route == "CURSE" or route == "ACCORD" or route == "CAGE")
                 and main.exposure < Core.LIMITS.warningExposure - E.RULES.relayExposure)
-        if activeHold and exposureRoom and (route ~= "ACCORD" or state.secretariat) then
+        -- Republic's 15-turn constitutional term is exempt from Orbital Proof Relays.
+        if activeHold and exposureRoom and route ~= "REPUBLIC" and (route ~= "ACCORD" or state.secretariat) then
             local base = E.RULES.hold
             if route == "GRACE" then base = Core.LIMITS.hold
             elseif route == "CAGE" then base = Auto.RULES.autopiaHold
@@ -398,10 +432,10 @@ function S.Project(main, state, autonomy, context)
             Want("FAB_FRONTIER")
             Want("RECURSIVE_IMPROVEMENT")
         end
-        -- Only Grace (Trust 70) and the Long Accord (Trust 60) need Trust. Other routes
+        -- Only Grace (Trust 70), Republic (Trust 75) and the Long Accord (Trust 60) need Trust. Other routes
         -- would otherwise keep auditing while automation drift outpaces the +4 per Audit.
-        if lead and (route == "GRACE" or route == "ACCORD")
-            and main.trust < (route == "ACCORD" and 65 or 75) then Want("AUDIT") end
+        if lead and (route == "GRACE" or route == "ACCORD" or route == "REPUBLIC")
+            and main.trust < (route == "ACCORD" and 65 or 78) then Want("AUDIT") end
     end
     -- Secondary cities with Spaceports can launch Orbital Datacenters; idle labs can
     -- compete for breakthrough projects and Historic Moments without delaying core milestones.
@@ -426,12 +460,20 @@ function S.Project(main, state, autonomy, context)
         or (route == "CURSE" and main.stage >= 4 and state.exchange)
         or (route == "CAGE" and main.stage >= 4 and Auto.IsActive(autonomy))
         or (route == "ACCORD" and state.sponsor >= 0 and state.research >= E.RULES.researchPerMember)
+        or (route == "REPUBLIC" and main.stage >= 4 and main.charter)
     if lead and autonomy.phase ~= "CEDED" and (route == "GRACE" or route == "ACCORD")
         and main.stage >= 1 and not (main.protocols and main.protocols.threeLaws)
         and (main.exposure >= 35 or main.trust < 55) then
         Want("THREE_LAWS")
     end
     if routeReady or (not lead and main.stage >= 1) then
+        if context.rightsEnabled and A27MachineRights and context.machineRights then
+            for _, mrProject in ipairs(A27MachineRights.WantedProjects(
+                context.machineRights, context.machineRightsWorld, context.machineRightsContext or context)) do
+                local short = mrProject:gsub("^PROJECT_A27_", "")
+                WantOptional(short)
+            end
+        end
         WantOptional("DEVELOP_LLM")
         WantOptional("PASS_TURING_TEST")
         WantOptional("REASONING_MODELS")
