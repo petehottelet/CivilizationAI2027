@@ -1531,8 +1531,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_datacenter.blp",
-      "size": 11679744,
-      "sha256": "e545374a325386e153c5c5a0466d7b9c354bf9a7658972ccd446f99aad5729aa"
+      "size": 13254656,
+      "sha256": "e8fc01d147fe4dcb5d6c6bd11560b7591ac4d6dd0f16085864c18c6c920a1ee1"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_endoskeleton.blp",
@@ -1616,8 +1616,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_protein_farm.blp",
-      "size": 15196160,
-      "sha256": "b6754dad6eae1b75d33169f2d2f924c40b6d81f60eafef37d047c715f1f22145"
+      "size": 15225344,
+      "sha256": "18d66e0ac054c34e1867df89a406203552e79db5bab013e3c9f4ad594160265a"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_remote_armor.blp",
