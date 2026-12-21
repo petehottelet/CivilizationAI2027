@@ -91,6 +91,66 @@ end}, {__index = engineNotifications})
 
 include("HistoricMoments")
 
+-- The first ship and flight use an era layer. Other large cards that name the
+-- unit use a background. Leave the frame, overlays, caption and award alone.
+local domainFirst = {
+    MOMENT_UNIT_CREATED_FIRST_DOMAIN_SEA = "DOMAIN_SEA",
+    MOMENT_UNIT_CREATED_FIRST_DOMAIN_SEA_IN_WORLD = "DOMAIN_SEA",
+    MOMENT_UNIT_CREATED_FIRST_DOMAIN_AIR = "DOMAIN_AIR",
+    MOMENT_UNIT_CREATED_FIRST_DOMAIN_AIR_IN_WORLD = "DOMAIN_AIR",
+}
+local unitBackground = {
+    MOMENT_UNIT_CREATED_FIRST_REQUIRING_STRATEGIC_IN_WORLD = true,
+    MOMENT_UNIT_HIGH_LEVEL_FIRST = true,
+    MOMENT_FORMATION_ARMY_FIRST_IN_WORLD = true,
+    MOMENT_UNIT_KILLED_UNDERDOG_MILITARY_FORMATION = true,
+    MOMENT_UNIT_KILLED_UNDERDOG_PROMOTIONS = true,
+}
+local drawings = {}
+for _, key in ipairs({
+    "SERVICE_HUMANOID", "HUMANOID_WORKER", "GUARDIAN",
+    "AUTONOMOUS_INFANTRY", "REMOTE_ARMOR", "SENTINEL_DRONE",
+    "ADVANCED_FRAME", "ADVANCED_ARMOR", "PRECISION_DRONE",
+    "PATHFINDER_SCOUT", "AGENTIC_SUBMARINE", "ADVANCED_LOGISTICS_DRONE",
+    "HYPEBOT", "VANGUARD", "SUPPRESSOR",
+    "AUTONOMOUS_ARMOR", "HUNTER_INTERCEPTOR", "T800",
+    "AERIAL_HUNTER_KILLER", "HUNTER_KILLER_TANK", "AGI_SUBMARINE",
+    "COORDINATION_FRAME", "ADAPTIVE_SIEGE", "SI_DRAGON",
+    "SI_SUPPRESSOR", "SI_AUTONOMOUS_ARMOR", "SI_HUNTER_INTERCEPTOR",
+    "SI_AERIAL_HUNTER_KILLER", "SI_HUNTER_KILLER_TANK", "SI_SUBMARINE",
+}) do
+    drawings["UNIT_A27_" .. key] = "A27_First_" .. key .. ".dds"
+end
+
+local drawMoment, drawIllustration = AddMoment, AddIllustration
+local currentMoment
+function AddMoment(data, isNew)
+    local previous = currentMoment
+    currentMoment = data
+    drawMoment(data, isNew)
+    currentMoment = previous
+end
+
+local function unitDrawing(data, domain)
+    for _, entry in ipairs(data.ExtraData or {}) do
+        if entry.DataType == MomentDataTypes.MOMENT_DATA_UNIT and entry.DataValue then
+            local unit = GameInfo.Units[entry.DataValue]
+            if unit and (not domain or unit.Domain == domain) then
+                return drawings[unit.UnitType]
+            end
+        end
+    end
+end
+
+function AddIllustration(instance, texture, dataType, momentType)
+    local domain = domainFirst[momentType]
+    if currentMoment and ((domain and dataType == MomentDataTypes.MOMENT_DATA_PLAYER_ERA)
+        or (not dataType and unitBackground[momentType])) then
+        texture = unitDrawing(currentMoment, domain) or texture
+    end
+    return drawIllustration(instance, texture, dataType, momentType)
+end
+
 local showNativeMoment = ShowNewTimelineMoment
 function ShowNewTimelineMoment(popup)
     -- A hotseat turn may change while the stock screen is waiting in the queue.

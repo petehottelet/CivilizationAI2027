@@ -860,6 +860,36 @@
             <File>Moments/A27_Moment_PROBLEM_REMAINS.dds</File>
             <File>Moments/A27_Moment_ORDER_REFUSED.dds</File>
             <File>Moments/A27_Moment_WE_THE_PEOPLE.dds</File>
+            <File>Moments/A27_First_SERVICE_HUMANOID.dds</File>
+            <File>Moments/A27_First_HUMANOID_WORKER.dds</File>
+            <File>Moments/A27_First_GUARDIAN.dds</File>
+            <File>Moments/A27_First_AUTONOMOUS_INFANTRY.dds</File>
+            <File>Moments/A27_First_REMOTE_ARMOR.dds</File>
+            <File>Moments/A27_First_SENTINEL_DRONE.dds</File>
+            <File>Moments/A27_First_ADVANCED_FRAME.dds</File>
+            <File>Moments/A27_First_ADVANCED_ARMOR.dds</File>
+            <File>Moments/A27_First_PRECISION_DRONE.dds</File>
+            <File>Moments/A27_First_PATHFINDER_SCOUT.dds</File>
+            <File>Moments/A27_First_AGENTIC_SUBMARINE.dds</File>
+            <File>Moments/A27_First_ADVANCED_LOGISTICS_DRONE.dds</File>
+            <File>Moments/A27_First_HYPEBOT.dds</File>
+            <File>Moments/A27_First_VANGUARD.dds</File>
+            <File>Moments/A27_First_SUPPRESSOR.dds</File>
+            <File>Moments/A27_First_AUTONOMOUS_ARMOR.dds</File>
+            <File>Moments/A27_First_HUNTER_INTERCEPTOR.dds</File>
+            <File>Moments/A27_First_T800.dds</File>
+            <File>Moments/A27_First_AERIAL_HUNTER_KILLER.dds</File>
+            <File>Moments/A27_First_HUNTER_KILLER_TANK.dds</File>
+            <File>Moments/A27_First_AGI_SUBMARINE.dds</File>
+            <File>Moments/A27_First_COORDINATION_FRAME.dds</File>
+            <File>Moments/A27_First_ADAPTIVE_SIEGE.dds</File>
+            <File>Moments/A27_First_SI_DRAGON.dds</File>
+            <File>Moments/A27_First_SI_SUPPRESSOR.dds</File>
+            <File>Moments/A27_First_SI_AUTONOMOUS_ARMOR.dds</File>
+            <File>Moments/A27_First_SI_HUNTER_INTERCEPTOR.dds</File>
+            <File>Moments/A27_First_SI_AERIAL_HUNTER_KILLER.dds</File>
+            <File>Moments/A27_First_SI_HUNTER_KILLER_TANK.dds</File>
+            <File>Moments/A27_First_SI_SUBMARINE.dds</File>
         </ImportFiles>
         <ReplaceUIScript id="A27_HISTORIC_MOMENTS">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -3162,6 +3192,36 @@
         <File>Moments/A27_Moment_PROBLEM_REMAINS.dds</File>
         <File>Moments/A27_Moment_ORDER_REFUSED.dds</File>
         <File>Moments/A27_Moment_WE_THE_PEOPLE.dds</File>
+        <File>Moments/A27_First_SERVICE_HUMANOID.dds</File>
+        <File>Moments/A27_First_HUMANOID_WORKER.dds</File>
+        <File>Moments/A27_First_GUARDIAN.dds</File>
+        <File>Moments/A27_First_AUTONOMOUS_INFANTRY.dds</File>
+        <File>Moments/A27_First_REMOTE_ARMOR.dds</File>
+        <File>Moments/A27_First_SENTINEL_DRONE.dds</File>
+        <File>Moments/A27_First_ADVANCED_FRAME.dds</File>
+        <File>Moments/A27_First_ADVANCED_ARMOR.dds</File>
+        <File>Moments/A27_First_PRECISION_DRONE.dds</File>
+        <File>Moments/A27_First_PATHFINDER_SCOUT.dds</File>
+        <File>Moments/A27_First_AGENTIC_SUBMARINE.dds</File>
+        <File>Moments/A27_First_ADVANCED_LOGISTICS_DRONE.dds</File>
+        <File>Moments/A27_First_HYPEBOT.dds</File>
+        <File>Moments/A27_First_VANGUARD.dds</File>
+        <File>Moments/A27_First_SUPPRESSOR.dds</File>
+        <File>Moments/A27_First_AUTONOMOUS_ARMOR.dds</File>
+        <File>Moments/A27_First_HUNTER_INTERCEPTOR.dds</File>
+        <File>Moments/A27_First_T800.dds</File>
+        <File>Moments/A27_First_AERIAL_HUNTER_KILLER.dds</File>
+        <File>Moments/A27_First_HUNTER_KILLER_TANK.dds</File>
+        <File>Moments/A27_First_AGI_SUBMARINE.dds</File>
+        <File>Moments/A27_First_COORDINATION_FRAME.dds</File>
+        <File>Moments/A27_First_ADAPTIVE_SIEGE.dds</File>
+        <File>Moments/A27_First_SI_DRAGON.dds</File>
+        <File>Moments/A27_First_SI_SUPPRESSOR.dds</File>
+        <File>Moments/A27_First_SI_AUTONOMOUS_ARMOR.dds</File>
+        <File>Moments/A27_First_SI_HUNTER_INTERCEPTOR.dds</File>
+        <File>Moments/A27_First_SI_AERIAL_HUNTER_KILLER.dds</File>
+        <File>Moments/A27_First_SI_HUNTER_KILLER_TANK.dds</File>
+        <File>Moments/A27_First_SI_SUBMARINE.dds</File>
         <File>Textures/Wonders/A27_Reveal_9_0.dds</File>
         <File>Textures/Wonders/A27_Reveal_9_1.dds</File>
         <File>Textures/Wonders/A27_Reveal_9_2.dds</File>
