@@ -1623,7 +1623,7 @@ local function TickInstitutions(state, world, ctx, effects)
         OpenCase(state, "DELEGATION", turn, turn + Scale(R.grievance.window, ctx.speed), nil,
             {kind = "APPOINTMENTS"})
     end
-    -- Academy of the Good: The Examined Life convenes at completion and every 15 turns.
+    -- Plato's Academy: The Examined Life convenes at completion and every 15 turns.
     for _, city in ipairs(ctx.cities or {}) do
         if city.academy then
             local key = Key(city)

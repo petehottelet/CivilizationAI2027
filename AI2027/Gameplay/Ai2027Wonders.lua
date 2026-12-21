@@ -1,7 +1,7 @@
 -- Deterministic rules for the nine AI 2027 World Wonders:
 -- Colossus Supercluster, Helios Fusion Reactor, The Space Elevator, The Geneva AI Institute,
 -- The Luminous Sphere, The Svalbard Digital Vault, Sector 04 Pyramid,
--- Replicant Theme Park, and The Academy of the Good. No engine reads or writes belong in this module.
+-- Replicant Theme Park, and Plato's Academy. No engine reads or writes belong in this module.
 A27Wonders = {}
 local W = A27Wonders
 local Core = A27Core

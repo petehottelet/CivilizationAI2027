@@ -109,8 +109,10 @@ INSERT INTO MutuallyExclusiveBuildings (Building, MutuallyExclusiveBuilding) VAL
     ('BUILDING_A27_SYNTHETIC_ASSEMBLY', 'BUILDING_A27_CHAMBER_OF_GUARDIANS'),
     ('BUILDING_A27_SYNTHETIC_ASSEMBLY', 'BUILDING_A27_RATIONAL_ADMIN');
 
--- World wonder: The Academy of the Good. Gameplay grants BUILDING_A27_CAN_ACADEMY
--- to cities of a civilization that has trained Superintelligence.
+-- World wonder: Plato's Academy. Gameplay grants BUILDING_A27_CAN_ACADEMY
+-- to cities of a civilization that has trained Superintelligence. A single
+-- AdjacentDistrict would exclude the alternative, so gameplay and WorldInput
+-- check Campus or Guardian Citadel together via Ai2027AcademyPlacement.
 INSERT INTO Types (Type, Kind) VALUES ('BUILDING_A27_CAN_ACADEMY', 'KIND_BUILDING');
 INSERT INTO Buildings (BuildingType, Name, Description, Cost, PrereqDistrict, InternalOnly)
 VALUES ('BUILDING_A27_CAN_ACADEMY', 'LOC_A27_ELIGIBILITY_MARKER_NAME', 'LOC_A27_MARKER_DESCRIPTION',
@@ -122,7 +124,7 @@ INSERT INTO Buildings
 VALUES
     ('BUILDING_A27_ACADEMY_OF_THE_GOOD', 'LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_NAME',
      'LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_DESCRIPTION', 'TECH_ADVANCED_AI', NULL, 2200,
-     1, 1, 1, 'DISTRICT_CAMPUS',
+     1, 1, 1, NULL,
      'NO_ERA', 0, 0, 'LOC_BUILDING_A27_ACADEMY_OF_THE_GOOD_QUOTE', 'ADVISOR_CULTURE');
 INSERT INTO BuildingPrereqs (Building, PrereqBuilding)
 VALUES ('BUILDING_A27_ACADEMY_OF_THE_GOOD', 'BUILDING_A27_CAN_ACADEMY');

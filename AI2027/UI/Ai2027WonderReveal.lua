@@ -13,12 +13,11 @@ local films = {
 
 -- Each four-column sheet contains one second of the corresponding film.
 local COLUMNS = 4
-local ACADEMY = films.BUILDING_A27_ACADEMY_OF_THE_GOOD
 local pending, active, title = {}, nil, nil
 local elapsed, last, screenW, screenH = 0, -1, nil, nil
 
 local function stopAudio()
-    if active and active ~= ACADEMY then UI.PlaySound("Stop_A27_Wonder") end
+    if active then UI.PlaySound("Stop_A27_Wonder") end
 end
 
 local function release()
@@ -49,7 +48,6 @@ local function update(dt)
     end
     if not active then return end
     local fps, seconds = 24, 14
-    if active == ACADEMY then fps, seconds = 20, 8 end
     local frame = math.min(fps * seconds - 1, math.floor(elapsed * fps + 0.000001))
     -- Hold the final image until the native popup is dismissed or replayed.
     elapsed = math.min(seconds, elapsed + dt)
@@ -66,7 +64,7 @@ local function update(dt)
         if last >= 0 then Controls.Scene:UnloadTexture() end
         Controls.Scene:SetTexture(0, 0, "A27_Reveal_" .. active .. "_" .. page .. ".dds")
     end
-    if last == -1 and active ~= ACADEMY then UI.PlaySound("Play_A27_Wonder_" .. active) end
+    if last == -1 then UI.PlaySound("Play_A27_Wonder_" .. active) end
     Controls.Scene:SetSizeVal(w * COLUMNS, h * (fps / COLUMNS))
     Controls.Scene:SetOffsetVal(math.floor((width - w) / 2) - cell % COLUMNS * w,
                                 math.floor((height - h) / 2) - math.floor(cell / COLUMNS) * h)

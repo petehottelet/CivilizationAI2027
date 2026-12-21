@@ -2,6 +2,7 @@
 -- table, delegates every rule to Ai2027MachineRights and writes back markers, city
 -- properties, treasury/resource adjustments, notifications and the UI read model.
 include("Ai2027MachineRights")
+include("Ai2027AcademyPlacement")
 A27MachineRightsRuntime = {}
 local RT = A27MachineRightsRuntime
 local MR = A27MachineRights
@@ -443,6 +444,57 @@ local function ApplyEffects(player, main, autonomy, ending, effects, world)
     return main, autonomy, ending
 end
 
+-- Only one district fits in the database placement field. Check the same
+-- six neighbors as the map lens, keeping the engine's other site rules.
+local function AcademySite(city, row, owner)
+    local id = city:GetID()
+    local x, y = city:GetX(), city:GetY()
+    for dx = -3, 3 do
+        for dy = -3, 3 do
+            local plot = Map.GetPlotXYWithRangeCheck(x, y, dx, dy, 3)
+            if plot and plot:GetOwner() == owner and plot:GetDistrictType() == -1
+                and A27AcademyPlacement.Adjacent(plot) then
+                local host = Cities.GetPlotPurchaseCity(plot)
+                if host and host:GetID() == id and plot:CanHaveWonder(row.Index, owner, id) then
+                    return plot
+                end
+            end
+        end
+    end
+end
+
+local function CanStartAcademy(city, player)
+    local row = GameInfo.Buildings[MR.ACADEMY]
+    if not row then return false end
+    -- Humans can purchase a neighboring plot from the placement lens.
+    if player:IsHuman() then return true end
+    local queue = city:GetBuildQueue()
+    if queue:HasBuildingBeenPlaced(row.Index) then return true end
+    return AcademySite(city, row, player:GetID()) ~= nil
+end
+
+-- The AI selects plots without using WorldInput. Correct an illegal new
+-- start before any production is spent. Never move finished or saved work.
+local function OnAcademyPlaced(x, y, index, owner, progress)
+    local row = GameInfo.Buildings[MR.ACADEMY]
+    if not row or index ~= row.Index or progress ~= 0 then return end
+    local plot = Map.GetPlot(x, y)
+    if not plot or A27AcademyPlacement.Adjacent(plot) then return end
+    local city = Cities.GetPlotPurchaseCity(plot)
+    if not city or city:GetOwner() ~= owner or city:GetBuildings():HasBuilding(index) then return end
+    local queue = city:GetBuildQueue()
+    if not queue:HasBuildingBeenPlaced(index) then return end
+    queue:RemoveBuilding(index)
+    if not Players[owner]:IsHuman() then
+        local site = AcademySite(city, row, owner)
+        if site then queue:CreateIncompleteBuilding(index, site:GetIndex(), 0) end
+    end
+end
+
+if GameInfo.Buildings[MR.ACADEMY] then
+    Events.BuildingAddedToMap.Add(OnAcademyPlaced)
+end
+
 -- Enforce one active Citadel across queues and builds, and sync every marker,
 -- city property, gift relief marker and the UI read model.
 function RT.SyncPlayer(player, main, autonomy, ending, capturedCtx)
@@ -462,7 +514,9 @@ function RT.SyncPlayer(player, main, autonomy, ending, capturedCtx)
             for pKey, pValue in pairs(props) do
                 if city:GetProperty(pKey) ~= pValue then city:SetProperty(pKey, pValue) end
             end
-            if ctx.enabled and main and main.stage >= Core.STAGES.SI then want[CAN_ACADEMY] = true end
+            if ctx.enabled and main and main.stage >= Core.STAGES.SI and CanStartAcademy(city, player) then
+                want[CAN_ACADEMY] = true
+            end
             -- Active gift relief targeting this city (never stacks with a working clinic).
             local relief = false
             local rec = {owner = id, id = city:GetID(), clinicIntact = Intact(city, CLINIC),

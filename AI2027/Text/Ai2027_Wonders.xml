@@ -9,7 +9,7 @@
             <Text>Megascale AI supercomputer campus. Provides +2 [ICON_Science] Science (+6 [ICON_Science] Science and +4 [ICON_RESOURCE_A27_COMPUTE] Compute per turn when powered) and +2 [ICON_GreatScientist] Great Scientist points per turn. Requires 8 [ICON_Power] Power.[NEWLINE][NEWLINE]While powered, powered Datacenter cities gain +20% [ICON_Production] Production toward the four main AI training projects, and an operational Chip Terafab within 6 tiles supplies +1 [ICON_RESOURCE_A27_COMPUTE] Compute per turn. Must be built on flat land adjacent to a Datacenter.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_COLOSSUS_QUOTE" Language="en_US">
-            <Text>"We created the Machine, to do our will, but we cannot make it do our will now."[NEWLINE]— E. M. Forster, The Machine Stops</Text>
+            <Text>"Can’t see it matters whether paths are protein or platinum."[NEWLINE]— Robert A. Heinlein, The Moon Is a Harsh Mistress</Text>
         </Row>
         <Row Tag="LOC_A27_COLOSSUS_BOOST_DESCRIPTION" Language="en_US">
             <Text>+20% [ICON_Production] Production toward Applied AI, Agentic AI, AGI and SI training projects from a powered Colossus Supercluster.</Text>
@@ -41,7 +41,7 @@
             <Text>Provides +4 [ICON_Production] Production, +4 [ICON_Science] Science, and +2 [ICON_GreatEngineer] Great Engineer points per turn. Supplies +12 clean [ICON_Power] Power to this city and all owned cities within 6 tiles.[NEWLINE][NEWLINE]Owned cities within 6 tiles with an intact, powered Datacenter Core also gain +2 [ICON_Production] Production. Must be built on flat land adjacent to an Industrial Zone.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_HELIOS_FUSION_QUOTE" Language="en_US">
-            <Text>"All the energy we could ever use, forever and forever and forever."[NEWLINE]— Isaac Asimov, The Last Question</Text>
+            <Text>"Now, we are touching the sun."[NEWLINE]— Ray Bradbury, The Golden Apples of the Sun</Text>
         </Row>
         <Row Tag="LOC_A27_HELIOS_POWER_DESCRIPTION" Language="en_US">
             <Text>+12 clean [ICON_Power] Power supplied by Helios Fusion Reactor within 6 tiles.</Text>
@@ -70,7 +70,7 @@
             <Text>Provides +6 [ICON_Production] Production, +6 [ICON_Gold] Gold, and +1 [ICON_TradeRoute] Trade Route capacity. Grants +50% [ICON_Production] Production toward Orbital Datacenter, Orbital Proof Relay, and Spaceport launch projects.[NEWLINE][NEWLINE]Raises your Orbital Datacenter limit from 3 to 4 and grants 1 free Orbital Datacenter ground station in an eligible Datacenter Core city once per civilization. Must be built on flat land adjacent to a Spaceport.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SPACE_ELEVATOR_QUOTE" Language="en_US">
-            <Text>"Distance is but a relative expression, and must end by being reduced to zero."[NEWLINE]— Jules Verne, From the Earth to the Moon</Text>
+            <Text>"He will require to grow accustomed to the sight of the upper world."[NEWLINE]— Plato, Republic VII</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_SPACE_ELEVATOR_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>

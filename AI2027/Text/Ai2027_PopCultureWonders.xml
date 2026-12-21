@@ -6,7 +6,7 @@
             <Text>Faceted micro-LED concert dome. Provides +4 [ICON_Culture] Culture (+4 more when powered), +4 [ICON_Amenities] Amenities, +2 [ICON_GreatMusician] Great Musician points per turn, and +15% empire [ICON_Tourism] Tourism. Requires 4 [ICON_Power] Power.[NEWLINE][NEWLINE]Your 2P4C units gain +25% concert [ICON_Tourism] Tourism and +1 starting promotion when purchased while you own The Luminous Sphere. Must be built on flat land adjacent to an Entertainment Complex.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_LUMINOUS_SPHERE_QUOTE" Language="en_US">
-            <Text>"The Street is always garish and brilliant, like Las Vegas freed from constraints of physics and finance."[NEWLINE]— Neal Stephenson, Snow Crash</Text>
+            <Text>"Back then, the Street was just a necklace of streetlights around a black ball in space."[NEWLINE]— Neal Stephenson, Snow Crash</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_LUMINOUS_SPHERE_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -23,7 +23,7 @@
             <Text>Arctic cold-storage archive preserving seeds, human records, and verified model weights. Provides +4 [ICON_Science] Science, +4 [ICON_Food] Food, and +2 [ICON_Favor] Diplomatic Favor per turn.[NEWLINE][NEWLINE]While owned, relocating your lead laboratory costs -2 Control (instead of -5) and preserves half of your active Intelligence Victory proof period instead of resetting it to zero. Must be built on Tundra, Tundra Hills, Snow, or Snow Hills.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SVALBARD_VAULT_QUOTE" Language="en_US">
-            <Text>"Lines of light ranged in the non-space of the mind, clusters and constellations of data. Like city lights, receding…"[NEWLINE]— William Gibson, Neuromancer</Text>
+            <Text>"We are that strange species that constructs artifacts intended to counter the natural flow of forgetting."[NEWLINE]— William Gibson, Dead Man Sings</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_SVALBARD_VAULT_CHAPTER_HISTORY_TITLE" Language="en_US">
             <Text>Background and Strategy</Text>
@@ -40,7 +40,7 @@
             <Text>Self-contained stepped megastructure rising above the skyline. Provides +8 [ICON_Housing] Housing, +2 [ICON_Amenities] Amenities, +6 [ICON_Production] Production and +3 [ICON_GreatEngineer] Great Engineer points per turn.[NEWLINE][NEWLINE]Upon completion (once per civilization), grants a free FDVR Simulacrum in this city if it has a Datacenter Core (or Domestic Robots if an FDVR Simulacrum is already present). Must be built on flat land adjacent to a Datacenter.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_NEO_ARCOLOGY_QUOTE" Language="en_US">
-            <Text>"Come, let us build a tower, the top of which reaches the sky!"[NEWLINE]— Thea von Harbou, Metropolis</Text>
+            <Text>"It became a steel cave, a tremendous, self-contained cave of steel and concrete."[NEWLINE]— Isaac Asimov, The Caves of Steel</Text>
         </Row>
         <Row Tag="LOC_A27_EVENT_NEO_ARCOLOGY_GRANT" Language="en_US">
             <Text>Sector 04 Pyramid completed: its host city received a free residential AI upgrade.</Text>
@@ -60,7 +60,7 @@
             <Text>Replicant hosts run a frontier town where guests step into the story. Provides +6 [ICON_Gold] Gold, +4 [ICON_Culture] Culture, and +3 [ICON_Amenities] Amenities in this city, and +10% empire [ICON_Tourism] Tourism.[NEWLINE][NEWLINE]Returning Serial grants an additional +10% empire [ICON_Tourism] Tourism while Synthetic Cinema operates in this city. With the Three Laws Protocol active, the park adds +1 Trust per Standard turn outside a breach (combined passive Trust bonuses cap at +2). Must be built on flat Desert or Plains adjacent to an Entertainment Complex.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_QUOTE" Language="en_US">
-            <Text>"The electric things have their lives, too. Paltry as those lives are."[NEWLINE]— Philip K. Dick, Do Androids Dream of Electric Sheep?</Text>
+            <Text>"All we have ever known is a life of human design."[NEWLINE]— Becky Chambers, A Psalm for the Wild-Built</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_EDEN_DE_EXTINCTION_SYNERGY_NAME" Language="en_US">
             <Text>Returning Serial</Text>

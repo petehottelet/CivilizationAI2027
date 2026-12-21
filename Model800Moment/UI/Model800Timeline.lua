@@ -60,10 +60,13 @@ NotificationManager = setmetatable({Find = function(playerID, notificationID)
     }
 end}, {__index = baseNotifications})
 
--- New cards run once. The Model 800 has a transparent light pass over its ink.
--- The other cards replace their ink for six seconds and then settle on the print.
+-- Only new Historic Moment cards use this rate. 1 is original speed, 0 keeps the print.
+local PLAYBACK_RATE = 0.5
+local BRUSH_SECONDS = 1.2 -- Hold the first cell while the native brush uncovers the card.
+local FRAME_COUNT = 64
 local effects = InstanceManager:new("LargeIllustration", "Root")
 local image, elapsed, frame, playing, still, width, height
+local lastTime, frameSeconds
 local function stop()
     if not image then return end
     ContextPtr:ClearUpdate()
@@ -76,12 +79,20 @@ end
 -- The game can dequeue this screen directly when a team wins.
 if Events.TeamVictory and Events.TeamVictory.Add then Events.TeamVictory.Add(stop) end
 
-local function update(dt)
-    -- The native popup may still be waiting behind another window.
-    if not ContextPtr:IsVisible() then return end
-    elapsed = elapsed + dt
-    local index = math.floor(elapsed * 64 / (still and 6 or 4))
-    if index >= 64 or Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") == 0 then
+local function update()
+    -- Waiting in the popup queue must not consume any of the reveal.
+    if not ContextPtr:IsVisible() then
+        lastTime = nil
+        return
+    end
+    local now = UI.GetElapsedTime()
+    if lastTime then
+        -- Discard excess time after a stall instead of racing through missed cells.
+        elapsed = elapsed + math.min(math.max(now - lastTime, 0), frameSeconds / 2)
+    end
+    lastTime = now
+    local index = math.floor(math.max(elapsed, 0) / frameSeconds)
+    if index >= FRAME_COUNT or Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") == 0 then
         if still then
             ContextPtr:ClearUpdate()
             image:UnloadTexture()
@@ -106,6 +117,7 @@ function AddIllustration(instance, texture, dataType, momentType)
     local sheet = A27AnimatedInk[momentType]
     if playing ~= momentType or dataType or not instance.Illustrations
         or (not sheet and momentType ~= kind)
+        or PLAYBACK_RATE <= 0 or not UI or not UI.GetElapsedTime
         or Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") == 0 then
         return drawArt(instance, texture, dataType, momentType)
     end
@@ -118,7 +130,8 @@ function AddIllustration(instance, texture, dataType, momentType)
     image:SetOffsetVal(sheet and 0 or 34, sheet and 12 or 0)
     image:SetTexture(0, 0, sheet or "A27_T800_Activation.dds")
     image:SetHide(false)
-    elapsed, frame = 0, 0
+    frameSeconds = (sheet and 6 or 4) / (FRAME_COUNT * PLAYBACK_RATE)
+    elapsed, frame, lastTime = -BRUSH_SECONDS, 0, nil
     ContextPtr:SetUpdate(update)
 end
 

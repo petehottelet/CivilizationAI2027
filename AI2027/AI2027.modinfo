@@ -345,6 +345,10 @@
             <File>Gameplay/Ai2027PopCultureUpgrades.lua</File>
             <File>Gameplay/Ai2027MachineRights.lua</File>
             <File>Gameplay/Ai2027MachineRightsRuntime.lua</File>
+            <File>Gameplay/Ai2027AcademyPlacement.lua</File>
+            <File>UI/Ai2027WorldInput.lua</File>
+            <File>UI/Ai2027AcademyLens.lua</File>
+            <File>UI/Ai2027PlotInfo.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -804,6 +808,12 @@
             <File>Textures/Wonders/A27_Reveal_9_5.dds</File>
             <File>Textures/Wonders/A27_Reveal_9_6.dds</File>
             <File>Textures/Wonders/A27_Reveal_9_7.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_8.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_9.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_10.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_11.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_12.dds</File>
+            <File>Textures/Wonders/A27_Reveal_9_13.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_8.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_9.dds</File>
             <File>Textures/Wonders/A27_Reveal_8_10.dds</File>
@@ -896,6 +906,22 @@
             <Properties>
                 <LuaContext>HistoricMoments</LuaContext>
                 <LuaReplace>UI/Ai2027HistoricMoments.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_WORLD_INPUT">
+            <Criteria>A27_MACHINE_RIGHTS</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>WorldInput</LuaContext>
+                <LuaReplace>UI/Ai2027WorldInput.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_PLOT_INFO">
+            <Criteria>A27_MACHINE_RIGHTS</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>PlotInfo</LuaContext>
+                <LuaReplace>UI/Ai2027PlotInfo.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
         <ReplaceUIScript id="A27_WORLD_TRACKER">
@@ -3182,6 +3208,10 @@
         <File>Text/Ai2027_MachineRights.xml</File>
         <File>Gameplay/Ai2027MachineRights.lua</File>
         <File>Gameplay/Ai2027MachineRightsRuntime.lua</File>
+        <File>Gameplay/Ai2027AcademyPlacement.lua</File>
+        <File>UI/Ai2027WorldInput.lua</File>
+        <File>UI/Ai2027AcademyLens.lua</File>
+        <File>UI/Ai2027PlotInfo.lua</File>
         <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
         <File>Moments/A27_Moment_I_OBJECT.dds</File>
         <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
@@ -3230,6 +3260,12 @@
         <File>Textures/Wonders/A27_Reveal_9_5.dds</File>
         <File>Textures/Wonders/A27_Reveal_9_6.dds</File>
         <File>Textures/Wonders/A27_Reveal_9_7.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_8.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_9.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_10.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_11.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_12.dds</File>
+        <File>Textures/Wonders/A27_Reveal_9_13.dds</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_academy_of_the_good_Gloss</File>
@@ -3371,5 +3407,7 @@
         <File>Textures/Wonders/A27_Reveal_8_11.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_12.dds</File>
         <File>Textures/Wonders/A27_Reveal_8_13.dds</File>
+        <File>Platforms/Windows/BLPs/a27_helios_fx.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_HeliosRadial</File>
     </Files>
 </Mod>
