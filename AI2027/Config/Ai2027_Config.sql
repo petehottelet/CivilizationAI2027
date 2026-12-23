@@ -9,6 +9,13 @@ UPDATE Queries
 SET SQL = REPLACE(SQL, '1 AS DefaultValue', 'V.EnabledByDefault AS DefaultValue')
 WHERE QueryId = 'Victories';
 
+-- Setup sorts by SortIndex, then by localized name. Keep the stock victories
+-- at 20 and put all AI endings together after them, even as labels change.
+UPDATE Queries
+SET SQL = REPLACE(SQL, '20 AS SortIndex',
+    'CASE WHEN V.VictoryType GLOB ''VICTORY_A27_*'' THEN 30 ELSE 20 END AS SortIndex')
+WHERE QueryId = 'Victories';
+
 INSERT INTO ConfigurationUpdates
     (SourceGroup, SourceId, SourceValue, TargetGroup, TargetId, TargetValue)
 VALUES

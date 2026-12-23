@@ -62,8 +62,10 @@ We also thank the authors whose work inspired each ending.
 
 <p align="center"><img src="assets/guide/install.gif" alt="A researcher slots a blue processor into a tabletop machine, and the core lights up." width="720"></p>
 
-1. Close Civilization VI. Download this repository using **Code → Download ZIP**,
-   or clone it. Extract the download into a temporary folder.
+1. Close Civilization VI. Download **AI2027-IntelligenceVictory-playtest.zip** from
+   the [latest release](https://github.com/petehottelet/CivilizationAI2027/releases/latest),
+   verify its SHA-256 checksum against the release notes or `.sha256` asset, and
+   extract the download into a temporary folder.
 2. Find your game's user-data **Mods** directory. On Windows it is normally under
    **Documents / My Games / Sid Meier's Civilization VI / Mods**. Use your actual
    Documents location, including any folder redirection.

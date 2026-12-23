@@ -445,7 +445,9 @@ function A.Tick(saved, main, context)
         local target = Candidates(state, context)
         if target then
             state.signal = state.signal - A.RULES.infectCost
-            local warningTurns = A.Scale(A.RULES.infectWarning, speed)
+            -- Snapshot the defender's policy at launch. Swapping cards cannot reset a countdown.
+            local extra = not target.own and target.jammed and 2 or 0
+            local warningTurns = A.Scale(A.RULES.infectWarning + extra, speed)
             state.infection = {key = A.Key(target), id = target.id, owner = target.owner,
                 x = target.x, y = target.y, own = target.own == true,
                 due = turn + warningTurns}

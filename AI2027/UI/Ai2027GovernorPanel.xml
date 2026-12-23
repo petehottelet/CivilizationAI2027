@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027GovernorPanel">
+    <Container ID="GovernorDock" Anchor="R,B" Offset="310,246" Size="44,53">
+        <Container ID="GovernorRoot" Size="44,53" Hidden="1">
+            <Button ID="GovernorButton" Size="44,53" Texture="UnitPanel_ActionButton">
+                <Label Anchor="C,C" Offset="0,-3" Style="FontFlair18" String="LOC_A27_GOV_AI"/>
+                <Box ID="GovernorActive" Anchor="C,B" Offset="0,10" Size="19,3" Color="255,213,115,255" Hidden="1"/>
+            </Button>
+            <Grid ID="GovernorMenu" Anchor="R,B" Offset="0,59" Size="354,322"
+                  Style="EventPopupFrame" ConsumeMouse="1" Hidden="1">
+                <Label Anchor="L,T" Offset="20,14" Style="FontFlair18" String="LOC_A27_GOV_TITLE"/>
+                <Label ID="GovernorStage" Anchor="R,T" Offset="54,16" Style="FontNormal14" Color="255,218,145,255"/>
+                <Button ID="GovernorClose" Anchor="R,T" Offset="12,9" Style="CloseButtonSmall" ToolTip="LOC_A27_CLOSE"/>
+                <Label ID="GovernorState" Anchor="L,T" Offset="20,44" Style="FontNormal16" WrapWidth="314"/>
+                <Stack Anchor="L,T" Offset="18,74" StackGrowth="Bottom" Padding="4">
+                    <Stack StackGrowth="Right" Padding="6">
+                        <GridButton ID="GovernorBALANCED" Size="156,32" Style="TabButton" String="LOC_A27_GOV_BALANCED">
+                            <Box ID="SelectedBALANCED" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                        <GridButton ID="GovernorGROWTH" Size="156,32" Style="TabButton" String="LOC_A27_GOV_GROWTH">
+                            <Box ID="SelectedGROWTH" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                    </Stack>
+                    <Stack StackGrowth="Right" Padding="6">
+                        <GridButton ID="GovernorINDUSTRY" Size="156,32" Style="TabButton" String="LOC_A27_GOV_INDUSTRY">
+                            <Box ID="SelectedINDUSTRY" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                        <GridButton ID="GovernorSCIENCE" Size="156,32" Style="TabButton" String="LOC_A27_GOV_SCIENCE">
+                            <Box ID="SelectedSCIENCE" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                    </Stack>
+                    <Stack StackGrowth="Right" Padding="6">
+                        <GridButton ID="GovernorCULTURE" Size="156,32" Style="TabButton" String="LOC_A27_GOV_CULTURE">
+                            <Box ID="SelectedCULTURE" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                        <GridButton ID="GovernorECONOMY" Size="156,32" Style="TabButton" String="LOC_A27_GOV_ECONOMY">
+                            <Box ID="SelectedECONOMY" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                    </Stack>
+                    <Stack StackGrowth="Right" Padding="6">
+                        <GridButton ID="GovernorFAITH" Size="156,32" Style="TabButton" String="LOC_A27_GOV_FAITH">
+                            <Box ID="SelectedFAITH" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                        <GridButton ID="GovernorMILITARY" Size="156,32" Style="TabButton" String="LOC_A27_GOV_MILITARY">
+                            <Box ID="SelectedMILITARY" Anchor="C,B" Offset="0,2" Size="128,3" Color="255,213,115,255" Hidden="1"/>
+                        </GridButton>
+                    </Stack>
+                </Stack>
+                <Label ID="GovernorDetail" Anchor="L,T" Offset="20,224" Style="FontNormal14" WrapWidth="314"/>
+                <GridButton ID="GovernorManual" Anchor="C,B" Offset="0,18" Size="318,32" Style="TabButton"
+                            String="LOC_A27_GOV_STOP" ToolTip="LOC_A27_GOV_STOP_HELP"/>
+            </Grid>
+        </Container>
+    </Container>
+</Context>

@@ -2313,7 +2313,9 @@ local function Refresh(force)
     elseif crisis == "BREACH" then trend = "TREND_BREACH"
     elseif mode == "DELEGATED" and Core.DELEGATED_EXPOSURE[stage] and Property(player, "LAB_ACTIVE", 0) == 1
         and Property(player, "LAB_POWERED", 0) == 1 then trend = "TREND_DELEGATED" end
-    local trendText = Text(trend, Core.DELEGATED_EXPOSURE[stage] or 0, speed)
+    local delegatedExposure = Core.DELEGATED_EXPOSURE[stage] or 0
+    if Property(player, "PAPERCLIP_ECONOMY", 0) == 1 then delegatedExposure = delegatedExposure + 2 end
+    local trendText = Text(trend, delegatedExposure, speed)
     local trustDrift = Property(player, "TRUST_DRIFT", 0)
     if trustDrift > 0 and stage >= Stage.AGENTIC and crisis ~= "BREACH"
         and Property(player, "AUT_PHASE", "NONE") ~= "CEDED" then

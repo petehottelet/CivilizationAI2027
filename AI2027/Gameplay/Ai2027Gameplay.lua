@@ -1,5 +1,6 @@
 -- Gameplay context only. This file owns all game-state writes.
 include("Ai2027Core")
+include("Ai2027Civics")
 include("Ai2027Autonomy")
 include("Ai2027Moments")
 include("Ai2027Endings")
@@ -14,6 +15,7 @@ include("Ai2027MachineRights")
 include("Ai2027MachineRightsRuntime")
 
 local Core = A27Core
+local Civics = A27Civics
 local Stage = Core.STAGES
 local Auto = A27Autonomy
 local Moments = A27Moments
@@ -110,7 +112,7 @@ local SNAPSHOT_PROPERTIES = {
     {"unservedCities", "UNSERVED_CITIES"}, {"trustDrift", "TRUST_DRIFT"},
     {"threeLaws", "THREE_LAWS"}, {"deadInternet", "DEAD_INTERNET"},
     {"neuralLinkExposure", "NEURAL_LINK_EXPOSURE"}, {"wetwareExposure", "WETWARE_EXPOSURE"},
-    {"paperclip", "PAPERCLIP"},
+    {"paperclip", "PAPERCLIP"}, {"paperclipEconomy", "PAPERCLIP_ECONOMY"},
     {"ubcActive", "UBC_ACTIVE"}, {"parkSafeguards", "PARK_SAFEGUARDS"},
     {"svalbardVault", "SVALBARD_VAULT"}, {"passiveTrust", "PASSIVE_TRUST"},
 }
@@ -475,6 +477,7 @@ end
 local function Capture(player, state, autonomy, entries)
     local ending = ReadEnding(player)
     local context = {
+        policies = Civics and Civics.Policies(player) or {},
         turn = Game.GetCurrentGameTurn(), speed = SpeedMultiplier(),
         cityCount = 0, totalPopulation = 0, deployedPopulation = 0, deployedCities = 0,
         unservedAutomatedCities = 0,
@@ -510,7 +513,7 @@ local function Capture(player, state, autonomy, entries)
         if item.hasZooOrPreserve then context.habitatCities = context.habitatCities + 1 end
         if item.center and item.powered then
             if item.hasNeuralLink then context.neuralLinkCities = context.neuralLinkCities + 1 end
-            if item.hasWetware then context.wetwareCities = context.wetwareCities + 1 end
+            if item.hasWetware and not context.policies.CONSENT_BY_DESIGN then context.wetwareCities = context.wetwareCities + 1 end
         end
         if item.cyberdyne and item.hasSimulacrum and item.hasProteinFarm then
             context.cyberTrifecta = true
@@ -612,6 +615,7 @@ local function CaptureAutonomy(playerID, autonomy, context, opening)
                     own = own, distance = distance, population = info.population,
                     center = info.center, powered = info.powered, ownerControl = control,
                     baselineBureau = info.hasBaselineBureau == true,
+                    jammed = not own and owner.jammed,
                 }
             end
         end
@@ -971,6 +975,7 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
         end
         local poweredCenter = info.center and info.powered
         local active = state.stage > Stage.NONE and poweredCenter and state.crisis ~= "BREACH"
+        if Civics then Civics.SyncCity(city, info, active, lead, context.policies, mrState, ApplyMarker) end
         for stage = Stage.AI, Stage.SI do
             local recruitOnline = civPoweredCore
             if stage == Stage.SI then recruitOnline = poweredCenter end
@@ -1408,6 +1413,9 @@ local function Store(player, state, context, autonomy)
         end
     end
     SyncMoments(player, state, context, autonomy)
+    if Civics then
+        Civics.Inspire(player, state, RightsEnabled() and player:GetProperty(MachineRights.PROPERTY))
+    end
 end
 
 local function SendNotification(playerID, bodyTag, channel, titleTag, x, y, ...)
@@ -1585,6 +1593,7 @@ local function StripNonMajorCities()
         if player and player:IsAlive() and not player:IsMajor() and not A27City01Runtime.IsActor(playerID)
             and player.GetCities then
             for _, city in player:GetCities():Members() do
+                if Civics then Civics.Clear(city, SetBuilding) end
                 for _, marker in ipairs(NON_MAJOR_STRIP_MARKERS) do
                     if GameInfo.Buildings[marker] then SetBuilding(city, marker, false) end
                 end
@@ -1600,6 +1609,7 @@ local function Refresh(playerID, preserveHold, settlement)
         if machine and machine:IsAlive() then
             local cityInfos = {}
             for _, city in ipairs(CityList(machine)) do
+                if Civics then Civics.Clear(city, SetBuilding) end
                 cityInfos[#cityInfos + 1] = ReadCity(city)
                 for _, marker in ipairs({Terafab.CAN_BUILD, Terafab.SUPPLY_1, Terafab.SUPPLY_2,
                     Terafab.CORE_DISCOUNT, Terafab.CAN_FRONTIER, Terafab.CAN_VERIFIED,
@@ -2450,7 +2460,8 @@ local function OnTurnStarted()
         local player = Players[id]
         local state, autonomy = ReadProgram(player)
         local cities = ReadCities(player)
-        opening.players[id] = {state = state, autonomy = autonomy, cities = cities}
+        opening.players[id] = {state = state, autonomy = autonomy, cities = cities,
+            jammed = Civics and Civics.Policies(player).SIGNAL_JAMMING or false}
         for _, entry in ipairs(cities) do
             opening.population = opening.population + entry.info.population
         end
@@ -2600,6 +2611,11 @@ local function OnTurnStarted()
         record.main, record.autonomy = ReadProgram(player)
         record.ending = ReadEnding(player)
     end
+    if Civics then
+        for _, id in ipairs(world.ids) do
+            if not A27City01Runtime.IsActor(id) then Civics.Settle(Players[id], world) end
+        end
+    end
     CheckRivalHoldBroadcasts(world)
     local winningTeam = Game.GetWinningTeam()
     if winningTeam ~= nil and winningTeam >= 0 then return end
@@ -2628,6 +2644,19 @@ local function Initialize()
     if not GameInfo.Buildings[CENTER] or not GameInfo.Victories[Core.VICTORY] then
         print("AI 2027: gameplay data missing; runtime was not registered.")
         return
+    end
+    if Civics then
+        local function RefreshPolicies(id)
+            if id and Players[id] then OnCityChanged(id, awaitingFirstTurn) end
+        end
+        if GameEvents.PolicyChanged then GameEvents.PolicyChanged.Add(Compatible(RefreshPolicies)) end
+        if Events.GovernmentPolicyChanged then Events.GovernmentPolicyChanged.Add(Compatible(RefreshPolicies)) end
+        if Events.GovernmentChanged then Events.GovernmentChanged.Add(Compatible(RefreshPolicies)) end
+        if Events.CityProductionChanged then
+            Events.CityProductionChanged.Add(Compatible(function(id)
+                if Players[id] and Civics.Policies(Players[id]).UNMANNED_WARFARE then RefreshPolicies(id) end
+            end))
+        end
     end
     Events.CityProjectCompleted.Add(Compatible(OnProjectCompleted))
     GameEvents.OnGameTurnStarted.Add(Compatible(OnTurnStarted))

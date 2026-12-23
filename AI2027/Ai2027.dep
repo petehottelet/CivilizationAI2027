@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <AssetObjects..GameDependencyData>
     <ID>
         <name text="AI 2027 Intelligence Victory" />
@@ -102,6 +102,12 @@
                 <Element text="a27_remote_armor.blp" />
                 <Element text="a27_humanoid.blp" />
                 <Element text="a27_adaptive_siege.blp" />
+            </PackageDependencies>
+        </Element>
+        <Element>
+            <LibraryName text="VFX" />
+            <PackageDependencies>
+                <Element text="a27_laser_fx.blp" />
             </PackageDependencies>
         </Element>
     </LibraryDependencies>

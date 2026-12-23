@@ -55,6 +55,8 @@
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
+            <File>Data/Ai2027_DarkFactory_Icons.sql</File>
+            <File>Data/Ai2027_Civics_Icons.sql</File>
         </UpdateIcons>
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
             <File>Icons/A27_Symbols_16.dds</File>
@@ -64,6 +66,16 @@
             <File>Icons/A27_Symbols_32.dds</File>
             <File>Icons/A27_Symbols_36.dds</File>
             <File>Icons/A27_Symbols_38.dds</File>
+            <File>Icons/A27_Civics_16.dds</File>
+            <File>Icons/A27_Civics_32.dds</File>
+            <File>Icons/A27_Civics_38.dds</File>
+            <File>Icons/A27_Civics_42.dds</File>
+            <File>Icons/A27_Civics_50.dds</File>
+            <File>Icons/A27_Civics_64.dds</File>
+            <File>Icons/A27_Civics_80.dds</File>
+            <File>Icons/A27_Civics_128.dds</File>
+            <File>Icons/A27_Civics_160.dds</File>
+            <File>Icons/A27_Civics_256.dds</File>
             <File>Icons/A27_Symbols_40.dds</File>
             <File>Icons/A27_Symbols_44.dds</File>
             <File>Icons/A27_Symbols_48.dds</File>
@@ -163,6 +175,24 @@
             <File>Icons/protein-farm-symbol-128.dds</File>
             <File>Icons/protein-farm-symbol-200.dds</File>
             <File>Icons/protein-farm-symbol-256.dds</File>
+            <File>Icons/dark-factory-16.dds</File>
+            <File>Icons/dark-factory-22.dds</File>
+            <File>Icons/dark-factory-24.dds</File>
+            <File>Icons/dark-factory-30.dds</File>
+            <File>Icons/dark-factory-32.dds</File>
+            <File>Icons/dark-factory-36.dds</File>
+            <File>Icons/dark-factory-38.dds</File>
+            <File>Icons/dark-factory-40.dds</File>
+            <File>Icons/dark-factory-44.dds</File>
+            <File>Icons/dark-factory-48.dds</File>
+            <File>Icons/dark-factory-50.dds</File>
+            <File>Icons/dark-factory-64.dds</File>
+            <File>Icons/dark-factory-70.dds</File>
+            <File>Icons/dark-factory-80.dds</File>
+            <File>Icons/dark-factory-95.dds</File>
+            <File>Icons/dark-factory-128.dds</File>
+            <File>Icons/dark-factory-200.dds</File>
+            <File>Icons/dark-factory-256.dds</File>
         </ImportFiles>
     </FrontEndActions>
     <InGameActions>
@@ -272,6 +302,7 @@
             <File>Data/Ai2027_Civilopedia.sql</File>
         </UpdateDatabase>
         <UpdateText id="A27_GAMEPLAY_TEXT">
+            <File>Text/Ai2027_Governor.xml</File>
             <File>Text/Ai2027_ProteinFarm.xml</File>
             <File>Text/Ai2027_MegaBuilding.xml</File>
             <File>Text/Ai2027_SolarRoofs.xml</File>
@@ -294,14 +325,18 @@
             <File>Text/Ai2027_PopCultureWonders.xml</File>
             <File>Text/Ai2027_PopCultureProtocols.xml</File>
             <File>Text/Ai2027_Quantum.xml</File>
+            <File>Text/Ai2027_Civics.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
+            <File>Text/Ai2027_DarkFactory.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
+            <File>Data/Ai2027_DarkFactory_Icons.sql</File>
+            <File>Data/Ai2027_Civics_Icons.sql</File>
         </UpdateIcons>
         <UpdateColors id="A27_CITY01_COLORS">
             <File>Data/Ai2027_City01Colors.sql</File>
@@ -309,6 +344,7 @@
         <ImportFiles id="A27_SCRIPT_IMPORTS">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Gameplay/Ai2027Core.lua</File>
+            <File>Gameplay/Ai2027Civics.lua</File>
             <File>Gameplay/Ai2027ProteinFarm.lua</File>
             <File>Gameplay/Ai2027Simulacrum.lua</File>
             <File>Gameplay/Ai2027AutonomousVehicles.lua</File>
@@ -333,6 +369,10 @@
             <File>UI/Ai2027PatrolPlanner.lua</File>
             <File>UI/Ai2027Planner.lua</File>
             <File>UI/Ai2027Autopilot.lua</File>
+            <File>Gameplay/Ai2027Governor.lua</File>
+            <File>UI/Ai2027GovernorPlanner.lua</File>
+            <File>UI/Ai2027GovernorProduction.lua</File>
+            <File>UI/Ai2027GovernorPanel.lua</File>
             <File>UI/EndGameMenu_Ai2027.lua</File>
             <File>UI/Ai2027WorldRankings.lua</File>
             <File>UI/Ai2027WorldTracker.lua</File>
@@ -349,6 +389,7 @@
             <File>UI/Ai2027WorldInput.lua</File>
             <File>UI/Ai2027AcademyLens.lua</File>
             <File>UI/Ai2027PlotInfo.lua</File>
+            <File>Gameplay/Ai2027DarkFactory.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -378,6 +419,17 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027WonderMap.xml</File>
+        </AddUserInterfaces>
+        <AddGameplayScripts id="A27_GOVERNOR_SCRIPT">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Gameplay/Ai2027GovernorRuntime.lua</File>
+        </AddGameplayScripts>
+        <AddUserInterfaces id="A27_GOVERNOR_PANEL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027GovernorPanel.xml</File>
         </AddUserInterfaces>
         <AddGameplayScripts id="A27_PATROL_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -420,6 +472,16 @@
             <File>Icons/A27_Symbols_32.dds</File>
             <File>Icons/A27_Symbols_36.dds</File>
             <File>Icons/A27_Symbols_38.dds</File>
+            <File>Icons/A27_Civics_16.dds</File>
+            <File>Icons/A27_Civics_32.dds</File>
+            <File>Icons/A27_Civics_38.dds</File>
+            <File>Icons/A27_Civics_42.dds</File>
+            <File>Icons/A27_Civics_50.dds</File>
+            <File>Icons/A27_Civics_64.dds</File>
+            <File>Icons/A27_Civics_80.dds</File>
+            <File>Icons/A27_Civics_128.dds</File>
+            <File>Icons/A27_Civics_160.dds</File>
+            <File>Icons/A27_Civics_256.dds</File>
             <File>Icons/A27_Symbols_40.dds</File>
             <File>Icons/A27_Symbols_44.dds</File>
             <File>Icons/A27_Symbols_48.dds</File>
@@ -519,6 +581,24 @@
             <File>Icons/protein-farm-symbol-128.dds</File>
             <File>Icons/protein-farm-symbol-200.dds</File>
             <File>Icons/protein-farm-symbol-256.dds</File>
+            <File>Icons/dark-factory-16.dds</File>
+            <File>Icons/dark-factory-22.dds</File>
+            <File>Icons/dark-factory-24.dds</File>
+            <File>Icons/dark-factory-30.dds</File>
+            <File>Icons/dark-factory-32.dds</File>
+            <File>Icons/dark-factory-36.dds</File>
+            <File>Icons/dark-factory-38.dds</File>
+            <File>Icons/dark-factory-40.dds</File>
+            <File>Icons/dark-factory-44.dds</File>
+            <File>Icons/dark-factory-48.dds</File>
+            <File>Icons/dark-factory-50.dds</File>
+            <File>Icons/dark-factory-64.dds</File>
+            <File>Icons/dark-factory-70.dds</File>
+            <File>Icons/dark-factory-80.dds</File>
+            <File>Icons/dark-factory-95.dds</File>
+            <File>Icons/dark-factory-128.dds</File>
+            <File>Icons/dark-factory-200.dds</File>
+            <File>Icons/dark-factory-256.dds</File>
         </ImportFiles>
         <UpdateArt id="A27_CYBERDYNE_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -1059,8 +1139,43 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>GuardianCitadel.dep</File>
         </UpdateArt>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_DARK_FACTORY">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>131</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_DarkFactory.sql</File>
+        </UpdateDatabase>
+        <AddGameplayScripts id="A27_DARK_FACTORY_SCRIPT">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>1</LoadOrder>
+            </Properties>
+            <File>Gameplay/Ai2027DarkFactoryRuntime.lua</File>
+        </AddGameplayScripts>
+        <UpdateArt id="A27_DARK_FACTORY_ART">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>DarkFactory.dep</File>
+        </UpdateArt>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_CIVICS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>132</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_Civics.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_CONGRESS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>133</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_Congress.sql</File>
+        </UpdateDatabase>
     </InGameActions>
     <Files>
+        <File>Data/Ai2027_Civics.sql</File>
+        <File>Data/Ai2027_Congress.sql</File>
+        <File>Text/Ai2027_Civics.xml</File>
         <File>Platforms/Windows/Audio/A27_WonderBanks.ini</File>
         <File>Platforms/Windows/Audio/A27_WonderQuotes.bnk</File>
         <File>Data/Ai2027_Glow.sql</File>
@@ -1089,6 +1204,7 @@
         <File>Data/Ai2027_Civilopedia.sql</File>
         <File>Data/Ai2027_Icons.sql</File>
         <File>Gameplay/Ai2027Core.lua</File>
+        <File>Gameplay/Ai2027Civics.lua</File>
         <File>Gameplay/Ai2027Simulacrum.lua</File>
         <File>Gameplay/Ai2027SimulacrumRuntime.lua</File>
         <File>Gameplay/Ai2027Autonomy.lua</File>
@@ -1109,6 +1225,13 @@
         <File>UI/Ai2027PatrolPlanner.lua</File>
         <File>UI/Ai2027Planner.lua</File>
         <File>UI/Ai2027Autopilot.lua</File>
+        <File>Gameplay/Ai2027Governor.lua</File>
+        <File>UI/Ai2027GovernorPlanner.lua</File>
+        <File>UI/Ai2027GovernorProduction.lua</File>
+        <File>UI/Ai2027GovernorPanel.lua</File>
+        <File>Gameplay/Ai2027GovernorRuntime.lua</File>
+        <File>UI/Ai2027GovernorPanel.xml</File>
+        <File>Text/Ai2027_Governor.xml</File>
         <File>UI/Ai2027Panel.xml</File>
         <File>UI/Ai2027WonderReveal.lua</File>
         <File>UI/Ai2027WonderReveal.xml</File>
@@ -1130,6 +1253,16 @@
         <File>Icons/A27_Symbols_32.dds</File>
         <File>Icons/A27_Symbols_36.dds</File>
         <File>Icons/A27_Symbols_38.dds</File>
+        <File>Icons/A27_Civics_16.dds</File>
+        <File>Icons/A27_Civics_32.dds</File>
+        <File>Icons/A27_Civics_38.dds</File>
+        <File>Icons/A27_Civics_42.dds</File>
+        <File>Icons/A27_Civics_50.dds</File>
+        <File>Icons/A27_Civics_64.dds</File>
+        <File>Icons/A27_Civics_80.dds</File>
+        <File>Icons/A27_Civics_128.dds</File>
+        <File>Icons/A27_Civics_160.dds</File>
+        <File>Icons/A27_Civics_256.dds</File>
         <File>Icons/A27_Symbols_40.dds</File>
         <File>Icons/A27_Symbols_44.dds</File>
         <File>Icons/A27_Symbols_48.dds</File>
@@ -1580,8 +1713,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_0_BaseColor_a27_si_hunter_killer_tank_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_1_BaseColor_a27_si_hunter_killer_tank_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_2_BaseColor_a27_si_hunter_killer_tank_material_2_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_3_BaseColor_a27_si_hunter_killer_tank_material_3_TintMask</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_4_BaseColor_a27_si_hunter_killer_tank_material_4_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_suppressor_material_0_BaseColor_a27_si_suppressor_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_armor_material_0_BaseColor_a27_autonomous_armor_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_autonomous_armor_material_1_BaseColor_a27_autonomous_armor_material_1_TintMask</File>
@@ -1766,18 +1897,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_2_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_2_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_2_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_3_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_AO</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_4_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Emissive</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_0_Gloss</File>
@@ -2131,6 +2250,7 @@
         <File>Data/Ai2027_ProteinFarm.sql</File>
         <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
         <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
+        <File>Data/Ai2027_Civics_Icons.sql</File>
         <File>Text/Ai2027_ProteinFarm.xml</File>
         <File>Text/Ai2027_MegaBuilding.xml</File>
         <File>Gameplay/Ai2027ProteinFarm.lua</File>
@@ -3409,5 +3529,127 @@
         <File>Textures/Wonders/A27_Reveal_8_13.dds</File>
         <File>Platforms/Windows/BLPs/a27_helios_fx.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_HeliosRadial</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_arc_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_arc_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_cobalt_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_cobalt_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_filament_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_filament_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_flow_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_flow_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_induction_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_induction_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_violet_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_violet_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_filament_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_filament_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_filament_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_filament_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_filament_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RedLaserGlow</File>
+        <File>Platforms/Windows/BLPs/a27_laser_fx.blp</File>
+        <File>Data/Ai2027_DarkFactory.sql</File>
+        <File>Data/Ai2027_DarkFactory_Icons.sql</File>
+        <File>Text/Ai2027_DarkFactory.xml</File>
+        <File>Gameplay/Ai2027DarkFactory.lua</File>
+        <File>Gameplay/Ai2027DarkFactoryRuntime.lua</File>
+        <File>Icons/dark-factory-16.dds</File>
+        <File>Icons/dark-factory-22.dds</File>
+        <File>Icons/dark-factory-24.dds</File>
+        <File>Icons/dark-factory-30.dds</File>
+        <File>Icons/dark-factory-32.dds</File>
+        <File>Icons/dark-factory-36.dds</File>
+        <File>Icons/dark-factory-38.dds</File>
+        <File>Icons/dark-factory-40.dds</File>
+        <File>Icons/dark-factory-44.dds</File>
+        <File>Icons/dark-factory-48.dds</File>
+        <File>Icons/dark-factory-50.dds</File>
+        <File>Icons/dark-factory-64.dds</File>
+        <File>Icons/dark-factory-70.dds</File>
+        <File>Icons/dark-factory-80.dds</File>
+        <File>Icons/dark-factory-95.dds</File>
+        <File>Icons/dark-factory-128.dds</File>
+        <File>Icons/dark-factory-200.dds</File>
+        <File>Icons/dark-factory-256.dds</File>
+        <File>DarkFactory.dep</File>
+        <File>ArtDefs/DarkFactoryDistricts.artdef</File>
+        <File>ArtDefs/DarkFactoryLandmarks.artdef</File>
+        <File>ArtDefs/DarkFactoryStrategicView.artdef</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Burned_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Deck_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Skirt_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Surface_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Unworked_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Deck_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Skirt_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Surface_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Unworked_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/a27_dark_factory.blp</File>
+        <File>Platforms/Windows/BLPs/a27_dark_factory_sprites.blp</File>
     </Files>
 </Mod>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_CIVIC_A27_ALGORITHMIC_SOCIETY_NAME" Language="en_US"><Text>Algorithmic Society</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_ALGORITHMIC_SOCIETY_DESCRIPTION" Language="en_US"><Text>Who controls the algorithms that govern everyday life? Unlocks Competitive Research and Consent by Design.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_A27_ALGORITHMIC_SOCIETY" Language="en_US"><Text>Train Agentic AI.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_LONGDESC_A27_ALGORITHMIC_SOCIETY" Language="en_US"><Text>Your first agents can act on behalf of others. Citizens want to know who set their instructions.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_ALGORITHMIC_SOCIETY_QUOTE" Language="en_US"><Text>“The council voted seven to two to publish the algorithm. Then it voted nine to zero to publish the names of the people who wrote it.”[NEWLINE]— Minutes of the First Algorithmic Assembly</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_ALGORITHMIC_SOCIETY_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>When a city used a model to assign public housing, each applicant received a number. A tenant asked which mistake had cost her a room. Nobody at the housing office could answer. The next election turned on a simple demand. Anyone who could deny a person a home had to explain why.</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_ALGORITHMIC_SOCIETY_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>Competitive Research funds laboratories outside the lead city. Consent by Design lets residents use a Wetware Exchange without selling their memories.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_POST_WORK_SOCIETY_NAME" Language="en_US"><Text>Post-Work Society</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_POST_WORK_SOCIETY_DESCRIPTION" Language="en_US"><Text>What happens when human labor becomes optional? Unlocks The Fifteen-Hour Week.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_A27_POST_WORK_SOCIETY" Language="en_US"><Text>Automate two factories.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_LONGDESC_A27_POST_WORK_SOCIETY" Language="en_US"><Text>Two automated factories have opened a debate about how to share the time saved by machines.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_POST_WORK_SOCIETY_QUOTE" Language="en_US"><Text>“The first thing we built with all that spare time was a place to dance.”[NEWLINE]— Inscription at the old assembly hall</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_POST_WORK_SOCIETY_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>In 1930 John Maynard Keynes imagined that a fifteen-hour working week might one day meet ordinary material needs. The machines eventually arrived. The shorter week still had to be negotiated. In some cities former shift workers opened night schools, raised children together or spent the long afternoons rehearsing a play.</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_POST_WORK_SOCIETY_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>The Fifteen-Hour Week trades some automation output for leisure. An active automated city gives up 2 Production and gains 3 Culture and 1 Amenity. A power loss or breach suspends both sides of the exchange.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_MACHINE_PERSONHOOD_NAME" Language="en_US"><Text>Machine Personhood</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_MACHINE_PERSONHOOD_DESCRIPTION" Language="en_US"><Text>Who qualifies as a person? Unlocks The Rights of Minds. Civil status remains a separate legal decision.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_A27_MACHINE_PERSONHOOD" Language="en_US"><Text>Answer a machine petition or file a legal motion.</Text></Row>
+        <Row Tag="LOC_BOOST_TRIGGER_LONGDESC_A27_MACHINE_PERSONHOOD" Language="en_US"><Text>A machine has gained a hearing. Legislators must decide whose testimony the law can accept.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_MACHINE_PERSONHOOD_QUOTE" Language="en_US"><Text>“I am listed twice in the record. Once as evidence and once as a witness.”[NEWLINE]— Testimony before the Committee on Standing</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_MACHINE_PERSONHOOD_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>The machine could enter a contract on behalf of its owner. Could it sign one on its own behalf? Courts had already recognized companies as legal persons. The harder question was what a machine could demand from its maker, and which obligations it could accept in return.</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_MACHINE_PERSONHOOD_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>The Rights of Minds rewards active employment contracts. Research alone never grants citizenship. The Constitutional Convention, civil code and joint government still require their own decisions.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_PUBLIC_COMPUTE_NAME" Language="en_US"><Text>Public Compute</Text></Row>
+        <Row Tag="LOC_POLICY_A27_PUBLIC_COMPUTE_DESCRIPTION" Language="en_US"><Text>+25% [ICON_Production] Production toward Deploy Public Intelligence. Each powered Datacenter Core costs 2 additional [ICON_Gold] Gold per turn.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_GRID_RESILIENCE_NAME" Language="en_US"><Text>Grid Resilience</Text></Row>
+        <Row Tag="LOC_POLICY_A27_GRID_RESILIENCE_DESCRIPTION" Language="en_US"><Text>Solar Roofs supply 2 additional [ICON_Power] Power in cities with a Datacenter, even during a power shortage.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_FIFTEEN_HOUR_WEEK_NAME" Language="en_US"><Text>The Fifteen-Hour Week</Text></Row>
+        <Row Tag="LOC_POLICY_A27_FIFTEEN_HOUR_WEEK_DESCRIPTION" Language="en_US"><Text>Cities with active AI automation exchange 2 [ICON_Production] Production for 3 [ICON_Culture] Culture and 1 [ICON_Amenities] Amenity.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_COMMERCIAL_CLOUD_NAME" Language="en_US"><Text>Commercial Cloud</Text></Row>
+        <Row Tag="LOC_POLICY_A27_COMMERCIAL_CLOUD_DESCRIPTION" Language="en_US"><Text>International Trade Routes from cities with powered Datacenter Cores earn +3 [ICON_Gold] Gold each. At settlement, each route to a paying client of your Compute Exchange earns another 3 [ICON_Gold] Gold.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_SOVEREIGN_STACK_NAME" Language="en_US"><Text>Sovereign Stack</Text></Row>
+        <Row Tag="LOC_POLICY_A27_SOVEREIGN_STACK_DESCRIPTION" Language="en_US"><Text>+25% [ICON_Production] Production toward Secure Compute Site and Reconstitute Lead Laboratory.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_SIGNAL_JAMMING_NAME" Language="en_US"><Text>Signal Jamming</Text></Row>
+        <Row Tag="LOC_POLICY_A27_SIGNAL_JAMMING_DESCRIPTION" Language="en_US"><Text>New enemy Autonomy Broadcast Array transmissions targeting your cities give 5 turns of warning instead of 3 at Standard speed. Existing countdowns do not change.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_UNMANNED_WARFARE_NAME" Language="en_US"><Text>Unmanned Warfare</Text></Row>
+        <Row Tag="LOC_POLICY_A27_UNMANNED_WARFARE_DESCRIPTION" Language="en_US"><Text>Each robotic combat unit receives a maintenance rebate of up to 2 [ICON_Gold] Gold per turn. Cities training robotic combat units lose 1 [ICON_Amenities] Amenity during production.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_INTERNATIONAL_INSPECTORS_NAME" Language="en_US"><Text>International Inspectors</Text></Row>
+        <Row Tag="LOC_POLICY_A27_INTERNATIONAL_INSPECTORS_DESCRIPTION" Language="en_US"><Text>+25% [ICON_Production] Production toward Open Compute Inspection and Verifiable Alignment Research.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_HUMAN_APPEAL_NAME" Language="en_US"><Text>Human Appeal</Text></Row>
+        <Row Tag="LOC_POLICY_A27_HUMAN_APPEAL_DESCRIPTION" Language="en_US"><Text>+25% [ICON_Production] Production toward Restore Supervised Administration. With Machine Rights enabled, the bonus also applies to File a Legal Motion and Independent Review.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_RIGHTS_OF_MINDS_NAME" Language="en_US"><Text>The Rights of Minds</Text></Row>
+        <Row Tag="LOC_POLICY_A27_RIGHTS_OF_MINDS_DESCRIPTION" Language="en_US"><Text>+1 [ICON_Favor] Diplomatic Favor per turn for each city employing recognized machine workers under an active contract, up to +5 per civilization.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_COMPETITIVE_RESEARCH_NAME" Language="en_US"><Text>Competitive Research</Text></Row>
+        <Row Tag="LOC_POLICY_A27_COMPETITIVE_RESEARCH_DESCRIPTION" Language="en_US"><Text>Each city with a powered Datacenter Core outside the lead laboratory city gains +4 [ICON_Science] Science at a cost of 3 [ICON_Gold] Gold per turn.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_CONSENT_BY_DESIGN_NAME" Language="en_US"><Text>Consent by Design</Text></Row>
+        <Row Tag="LOC_POLICY_A27_CONSENT_BY_DESIGN_DESCRIPTION" Language="en_US"><Text>Wetware Exchanges give up their 4 [ICON_Gold] Gold income and stop generating Exposure. They retain their Culture and Amenities. Upkeep continues.</Text></Row>
+        <Row Tag="LOC_POLICY_A27_PAPERCLIP_ECONOMY_NAME" Language="en_US"><Text>The Paperclip Economy</Text></Row>
+        <Row Tag="LOC_POLICY_A27_PAPERCLIP_ECONOMY_DESCRIPTION" Language="en_US"><Text>+20% [ICON_Production] Production in cities with powered Datacenter Cores.[NEWLINE]BUT those cities lose 2 [ICON_Amenities] Amenities and active Delegated Administration generates 2 additional Exposure per Standard turn.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_WEAPONS_NAME" Language="en_US"><Text>Autonomous Weapons Convention</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_WEAPONS_A" Language="en_US"><Text>The chosen civilization receives −20% [ICON_Production] Production toward robotic combat units.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_WEAPONS_B" Language="en_US"><Text>The chosen civilization receives +20% [ICON_Production] Production toward robotic combat units.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_COMPUTE_NAME" Language="en_US"><Text>International Compute Treaty</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_COMPUTE_A" Language="en_US"><Text>The chosen civilization receives +25% [ICON_Production] Production toward Open Compute Inspection.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_COMPUTE_B" Language="en_US"><Text>The chosen civilization receives +25% [ICON_Production] Production toward Secure Compute Site.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_RIGHTS_NAME" Language="en_US"><Text>Declaration of Synthetic Rights</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_RIGHTS_A" Language="en_US"><Text>The chosen civilization earns +2 [ICON_Favor] Diplomatic Favor per turn while its national law recognizes machines as Legal Persons or Citizens.</Text></Row>
+        <Row Tag="LOC_WC_RES_A27_RIGHTS_B" Language="en_US"><Text>The chosen civilization receives +25% [ICON_Production] Production toward File a Legal Motion and Constitutional Amendment.</Text></Row>
+    </LocalizedText>
+</GameData>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_A27_GOV_AI" Language="en_US"><Text>AI</Text></Row>
+        <Row Tag="LOC_A27_GOV_TITLE" Language="en_US"><Text>City Governor</Text></Row>
+        <Row Tag="LOC_A27_GOV_STAGE_2" Language="en_US"><Text>Agentic AI</Text></Row>
+        <Row Tag="LOC_A27_GOV_STAGE_3" Language="en_US"><Text>AGI</Text></Row>
+        <Row Tag="LOC_A27_GOV_STAGE_4" Language="en_US"><Text>Superintelligence</Text></Row>
+        <Row Tag="LOC_A27_GOV_HELP_2" Language="en_US"><Text>Chooses each build based on local needs, time to finish and your priority.</Text></Row>
+        <Row Tag="LOC_A27_GOV_HELP_3" Language="en_US"><Text>Also looks one build ahead, weighing what each district or building could unlock.</Text></Row>
+        <Row Tag="LOC_A27_GOV_HELP_4" Language="en_US"><Text>Looks two builds ahead and checks which nearby cities would gain a regional benefit.</Text></Row>
+        <Row Tag="LOC_A27_GOV_BALANCED" Language="en_US"><Text>Balanced</Text></Row>
+        <Row Tag="LOC_A27_GOV_GROWTH" Language="en_US"><Text>Growth</Text></Row>
+        <Row Tag="LOC_A27_GOV_INDUSTRY" Language="en_US"><Text>Industry</Text></Row>
+        <Row Tag="LOC_A27_GOV_SCIENCE" Language="en_US"><Text>Science</Text></Row>
+        <Row Tag="LOC_A27_GOV_CULTURE" Language="en_US"><Text>Culture</Text></Row>
+        <Row Tag="LOC_A27_GOV_ECONOMY" Language="en_US"><Text>Economy</Text></Row>
+        <Row Tag="LOC_A27_GOV_FAITH" Language="en_US"><Text>Faith</Text></Row>
+        <Row Tag="LOC_A27_GOV_MILITARY" Language="en_US"><Text>Military</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_BALANCED" Language="en_US"><Text>Balance growth, production and other yields.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_GROWTH" Language="en_US"><Text>Favor Food and Housing to grow the city.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_INDUSTRY" Language="en_US"><Text>Favor Production and industrial infrastructure.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_SCIENCE" Language="en_US"><Text>Favor Science, Campuses and research buildings.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_CULTURE" Language="en_US"><Text>Favor Culture and Theater Squares.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_ECONOMY" Language="en_US"><Text>Favor Gold, Commercial Hubs and Harbors.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_FAITH" Language="en_US"><Text>Favor Faith and Holy Sites.</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIP_MILITARY" Language="en_US"><Text>Favor military infrastructure and train land units when local forces are thin.</Text></Row>
+        <Row Tag="LOC_A27_GOV_OPEN" Language="en_US"><Text>City Governor[NEWLINE]Choose a priority for this city. Your queue comes first. The governor makes no purchases and grants no Autonomy.</Text></Row>
+        <Row Tag="LOC_A27_GOV_OFF" Language="en_US"><Text>Choose a priority to automate this city.</Text></Row>
+        <Row Tag="LOC_A27_GOV_ON" Language="en_US"><Text>Automated · {1_Focus}</Text></Row>
+        <Row Tag="LOC_A27_GOV_STOP" Language="en_US"><Text>Stop automation</Text></Row>
+        <Row Tag="LOC_A27_GOV_STOP_HELP" Language="en_US"><Text>Return to manual production. Keep all current orders.</Text></Row>
+        <Row Tag="LOC_A27_GOV_EMPTY" Language="en_US"><Text>The governor picks a build when the queue is empty. You keep control of purchases.</Text></Row>
+        <Row Tag="LOC_A27_GOV_QUEUE" Language="en_US"><Text>Your queue comes first. Automation resumes when the last order finishes.</Text></Row>
+        <Row Tag="LOC_A27_GOV_PENDING" Language="en_US"><Text>Saving this city’s priority…</Text></Row>
+        <Row Tag="LOC_A27_GOV_TIMEOUT" Language="en_US"><Text>The change was not confirmed. Try again.</Text></Row>
+        <Row Tag="LOC_A27_GOV_WAIT" Language="en_US"><Text>Checking available production…</Text></Row>
+        <Row Tag="LOC_A27_GOV_NONE" Language="en_US"><Text>No suitable build or safe district site. Choose production manually for now.</Text></Row>
+        <Row Tag="LOC_A27_GOV_ERROR" Language="en_US"><Text>Could not issue an order. Choose production manually this turn.</Text></Row>
+        <Row Tag="LOC_A27_GOV_NETWORK" Language="en_US"><Text>The AI Network controls this city.</Text></Row>
+        <Row Tag="LOC_A27_GOV_SUSPENDED" Language="en_US"><Text>Governor paused. Stopping it here leaves network control unchanged.</Text></Row>
+        <Row Tag="LOC_A27_GOV_LAST" Language="en_US"><Text>Last choice · {1_Build}</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_PRIORITY" Language="en_US"><Text>Supports the city’s priority.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_CHAIN" Language="en_US"><Text>Opens a valuable follow-up build.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_DEFENSE" Language="en_US"><Text>Responds to a visible enemy.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_POWER" Language="en_US"><Text>Helps restore power.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_FOOD" Language="en_US"><Text>Addresses a food shortage.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_HOUSING" Language="en_US"><Text>Adds needed housing.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_AMENITIES" Language="en_US"><Text>Addresses an amenities shortage.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_REGION" Language="en_US"><Text>Serves nearby cities.</Text></Row>
+        <Row Tag="LOC_A27_GOV_REASON_REPAIR" Language="en_US"><Text>Restores damaged infrastructure.</Text></Row>
+        <Row Tag="LOC_A27_GOV_CANCELLED" Language="en_US"><Text>Pick a replacement now, or leave it to the governor next turn.</Text></Row>
+    </LocalizedText>
+</GameData>

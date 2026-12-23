@@ -1,0 +1,152 @@
+-- Native GameplayScript adapter for the Dark Factory district.
+include("Ai2027DarkFactory")
+local D = A27DarkFactory
+local syncing = false
+
+local function RefreshCity(playerID, cityID)
+    if syncing or playerID == nil or cityID == nil then return end
+    syncing = true
+    local ok = pcall(D.SyncCity, playerID, cityID)
+    syncing = false
+    if not ok then print("A27_DARK_FACTORY: city sync error") end
+end
+
+local function RefreshPlayer(playerID)
+    if syncing or playerID == nil then return end
+    local player = Players[playerID]
+    if not player then return end
+    syncing = true
+    local ok = pcall(function()
+        D.PrunePlayerLedger(playerID)
+        if player:IsAlive() and player:IsMajor() and player.GetCities then
+            local cities = {}
+            for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
+            table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
+            for _, city in ipairs(cities) do D.SyncCity(playerID, city:GetID()) end
+        end
+    end)
+    syncing = false
+    if not ok then print("A27_DARK_FACTORY: player sync error") end
+end
+
+local function RefreshAll()
+    if syncing then return end
+    local ids = PlayerManager.GetAliveMajorIDs()
+    table.sort(ids)
+    for _, id in ipairs(ids) do RefreshPlayer(id) end
+end
+
+local function OnDistrictChanged(playerID, _, cityID)
+    if playerID ~= nil then
+        local player = Players[playerID]
+        local cities = player and player.GetCities and player:GetCities()
+        if cityID ~= nil and cities and cities:FindID(cityID) then
+            RefreshCity(playerID, cityID)
+        else
+            RefreshPlayer(playerID)
+        end
+    else
+        RefreshAll()
+    end
+end
+
+local function OnDistrictPillageChanged(playerID)
+    if playerID ~= nil then
+        RefreshPlayer(playerID)
+    else
+        RefreshAll()
+    end
+end
+
+local function OnCoreBuildingEvent(playerID, cityID, buildingIndex)
+    local row = GameInfo.Buildings and GameInfo.Buildings[buildingIndex]
+    if row and row.BuildingType == D.CORE then
+        if cityID ~= nil then
+            RefreshCity(playerID, cityID)
+        else
+            RefreshPlayer(playerID)
+        end
+    end
+end
+
+local function OnBuildingChanged(_, _, buildingIndex, playerID)
+    OnCoreBuildingEvent(playerID, nil, buildingIndex)
+end
+
+local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
+    if playerID ~= nil then
+        OnCoreBuildingEvent(playerID, nil, buildingIndex)
+        return
+    end
+    if x ~= nil and y ~= nil and Map and Map.GetPlot then
+        local plot = Map.GetPlot(x, y)
+        local owner = plot and plot.GetOwner and plot:GetOwner()
+        if owner ~= nil and owner >= 0 then
+            local city = Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+            if city and city.GetOwner and city:GetOwner() == owner then
+                RefreshCity(owner, city:GetID())
+                return
+            end
+            RefreshPlayer(owner)
+            return
+        end
+    end
+    RefreshAll()
+end
+
+local function OnDistrictBuildProgressChanged(playerID, _, cityID, _, _, _, _, arg8, arg9)
+    local percent = arg9 ~= nil and arg9 or arg8
+    if percent ~= nil and tonumber(percent) and tonumber(percent) < 100 then return end
+    OnDistrictChanged(playerID, nil, cityID)
+end
+
+local function OnCityRemoved(playerID, cityID)
+    if syncing then return end
+    syncing = true
+    local ok = pcall(function()
+        if playerID ~= nil and cityID ~= nil then
+            D.DeleteCityState(playerID, cityID)
+        end
+        if playerID ~= nil then D.PrunePlayerLedger(playerID) end
+    end)
+    syncing = false
+    if not ok then print("A27_DARK_FACTORY: city removal sync error") end
+end
+
+local function OnCityConquered(newPlayerID, oldPlayerID)
+    if oldPlayerID ~= nil then RefreshPlayer(oldPlayerID) end
+    if newPlayerID ~= nil then RefreshPlayer(newPlayerID) end
+end
+
+local function OnCityPowerChanged(playerID, cityID)
+    if playerID ~= nil and cityID ~= nil then
+        RefreshCity(playerID, cityID)
+    elseif playerID ~= nil then
+        RefreshPlayer(playerID)
+    end
+end
+
+if GameInfo.Districts and GameInfo.Districts[D.DISTRICT]
+        and GameInfo.Buildings and GameInfo.Buildings[D.CORE] then
+    GameEvents.OnGameTurnStarted.Add(RefreshAll)
+    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(OnDistrictChanged) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(OnDistrictChanged) end
+    if Events.DistrictBuildProgressChanged then
+        Events.DistrictBuildProgressChanged.Add(OnDistrictBuildProgressChanged)
+    end
+    if GameEvents.DistrictPillageStateChanged then
+        GameEvents.DistrictPillageStateChanged.Add(OnDistrictPillageChanged)
+    end
+    if Events.DistrictPillaged then Events.DistrictPillaged.Add(OnDistrictChanged) end
+    GameEvents.BuildingConstructed.Add(OnCoreBuildingEvent)
+    GameEvents.BuildingPillageStateChanged.Add(OnCoreBuildingEvent)
+    Events.BuildingChanged.Add(OnBuildingChanged)
+    Events.BuildingAddedToMap.Add(OnBuildingChanged)
+    Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
+    Events.CityAddedToMap.Add(RefreshPlayer)
+    Events.CityRemovedFromMap.Add(OnCityRemoved)
+    Events.CityTransfered.Add(RefreshAll)
+    if GameEvents.CityConquered then GameEvents.CityConquered.Add(OnCityConquered) end
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityPowerChanged) end
+    RefreshAll()
+end

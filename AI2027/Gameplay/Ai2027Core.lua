@@ -622,7 +622,10 @@ function Core.AdvanceProgram(saved, context)
                 if state.mode == "DELEGATED" and Core.DELEGATED_EXPOSURE[state.stage]
                     and context.labActive and context.labPowered then
                     state.control = math.max(0, state.control - 1)
+                    -- The Dark Age policy compounds risk even with the Paperclip safety test.
+                    local economy = context.policies and context.policies.PAPERCLIP_ECONOMY
                     local gain = Core.DELEGATED_EXPOSURE[state.stage] - (paperclip and 1 or 0)
+                        + (economy and 2 or 0)
                     state.exposure = math.min(100, state.exposure + math.max(1, gain))
                 else
                     local cap = context.verifiedSilicon and Core.LIMITS.verifiedControlCap
@@ -788,6 +791,7 @@ function Core.Snapshot(state, context)
         neuralLinkExposure = neuralExposure,
         wetwareExposure = wetwareExposure,
         paperclip = (state.breakthroughs and state.breakthroughs.PAPERCLIP) and 1 or 0,
+        paperclipEconomy = (context.policies and context.policies.PAPERCLIP_ECONOMY) and 1 or 0,
         ubcActive = (state.breakthroughs and state.breakthroughs.UBC and context.labActive
             and context.labPowered and state.crisis ~= "BREACH") and 1 or 0,
         parkSafeguards = ParkSafeguardsActive(state, context) and 1 or 0,
