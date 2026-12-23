@@ -3651,5 +3651,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Unworked_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/a27_dark_factory.blp</File>
         <File>Platforms/Windows/BLPs/a27_dark_factory_sprites.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RaiderGlow</File>
+        <File>Platforms/Windows/BLPs/a27_raider_fx.blp</File>
     </Files>
 </Mod>

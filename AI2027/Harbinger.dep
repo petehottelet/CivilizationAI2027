@@ -42,5 +42,11 @@
 				<Element text="a27_harbinger.blp"/>
 			</PackageDependencies>
 		</Element>
+		<Element>
+			<LibraryName text="VFX"/>
+			<PackageDependencies>
+				<Element text="a27_raider_fx.blp"/>
+			</PackageDependencies>
+		</Element>
 	</LibraryDependencies>
 </AssetObjects..GameDependencyData>
