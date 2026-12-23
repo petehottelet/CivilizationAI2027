@@ -1682,7 +1682,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_adaptive_siege.blp",
       "size": 684032,
-      "sha256": "1ac90aa001165288affaeac4561a3710401e17564bfc74cd0a90fe68ab3edccf"
+      "sha256": "06aefb32dec7c854a3250ecb50c4b5712a2988a9257ec5b632a0ec099fbe48f4"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_adi_swarm.blp",
@@ -1701,8 +1701,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_aerial_hunter_killer.blp",
-      "size": 750080,
-      "sha256": "283b41a56a5ee14fe797e6912678691ecfa57a6f9e8b13ec80e0f4e0d0d93eaf"
+      "size": 751616,
+      "sha256": "0cc60db8f932b06b6811428974f4071c5b07e86fa1e7c29c1270eacfcf206659"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_agentic_submarine.blp",
@@ -1757,7 +1757,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_endoskeleton.blp",
       "size": 703488,
-      "sha256": "a1a257396395ab1874f0baf87528fc698683c1cff23a75aafbcc50fbb59727a9"
+      "sha256": "1ce0a338390be4638d6616572ab03872a3c27c56b4db6ab60aea097cb0df8664"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_glow_coordination_frame.blp",
@@ -1782,7 +1782,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_harbinger.blp",
       "size": 601600,
-      "sha256": "c61ca72b97d7309acec4e8d7f51edf21638efde8fee0a6f166413045aa06e73c"
+      "sha256": "772edec06b27960474aabbc22ab5be2b87f8b35db8e4d57ddc2b757d2f8017f5"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_helios_fx.blp",
@@ -1802,12 +1802,12 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_hunter_killer_tank.blp",
       "size": 616960,
-      "sha256": "713674877efdeb592512dc1647da9df096c125e2e1ffb74fbf37f010d9b3916c"
+      "sha256": "9770b328adfc1ca7381ac7059a73663e2c64e9b4a7f1488e4273ba9c7a2e46c7"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_laser_fx.blp",
-      "size": 199168,
-      "sha256": "ae682fff5096f471dd720d7a8cc541b0d0fd20a8879d3f4188d91fefdc666b5d"
+      "size": 264704,
+      "sha256": "ed929ff39981ed75b5830cdad76abed484ddcc1cdbd8377cf330453431672efc"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_logistics.blp",
@@ -1867,12 +1867,12 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_aerial_hunter_killer.blp",
       "size": 773632,
-      "sha256": "9aba204cc5188b0ac9b98df280bca9b637c2a665c23d8d8d3be02551f6478f70"
+      "sha256": "c64efb498c2c35fa757d3a66d6d165d6e6ea236803207d6f0ae2491b00ad2aa3"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_autonomous_armor.blp",
       "size": 848384,
-      "sha256": "2483cb8dac2331116cda0765586e2b4b544d3498d33782a0470867025f829909"
+      "sha256": "3d2c3e0909f74e8d211af496b2831823e1e395acf38e022b9098f438f79aa92c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_hunter_interceptor.blp",
@@ -1882,17 +1882,17 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_hunter_killer_tank.blp",
       "size": 795136,
-      "sha256": "fbc3b81e184178b4c85a7350849292f3f57c8b4001ef4ce4095478e9ab2babd4"
+      "sha256": "75969c631567e8c6a4ee74abe7c5278c3c27b3ccec9d6e568c9882e8041c2dce"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_submarine.blp",
       "size": 608256,
-      "sha256": "0d4a55b70b139eb79ccb4823504872498d630809b4f00c30b5de8b77dc515b95"
+      "sha256": "c98968a6bc66133f3d7937975d628bf31ff456ab0b8b27eb1caafbea4c05cf1d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_si_suppressor.blp",
       "size": 637952,
-      "sha256": "c82a66bff81ca6c759ca0efa76df05559b1751437a2f89e02fefc132a2becdac"
+      "sha256": "49356660666f4dacb01572f57468890b85c8f1d205b6664e39dc830fe40fa430"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_suppressor.blp",
