@@ -1206,6 +1206,14 @@
 									<m_TemplateName text="Units"/>
 									<m_ParamName text="SpecificTargets022"/>
 								</Element>
+								<Element class="AssetObjects..ArtDefReferenceValue">
+									<m_ElementName text="GDR_Combat"/>
+									<m_RootCollectionName text="MemberCombat"/>
+									<m_ArtDefPath text="Units.artdef"/>
+									<m_CollectionIsLocked>true</m_CollectionIsLocked>
+									<m_TemplateName text="Units"/>
+									<m_ParamName text="SpecificTargets023"/>
+								</Element>
 							</m_Values>
 							<m_ParamName text="SpecificTargets"/>
 						</Element>
