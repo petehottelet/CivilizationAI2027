@@ -4754,7 +4754,7 @@
                                         <m_Fields>
                                             <m_Values>
                                                 <Element class="AssetObjects..FloatValue">
-                                                    <m_fValue>0.666667</m_fValue>
+                                                    <m_fValue>0.450000</m_fValue>
                                                     <m_ParamName text="Scale" />
                                                 </Element>
                                                 <Element class="AssetObjects..BoolValue">
@@ -5111,7 +5111,7 @@
                                         <m_Fields>
                                             <m_Values>
                                                 <Element class="AssetObjects..FloatValue">
-                                                    <m_fValue>0.666667</m_fValue>
+                                                    <m_fValue>0.450000</m_fValue>
                                                     <m_ParamName text="Scale" />
                                                 </Element>
                                                 <Element class="AssetObjects..BoolValue">
