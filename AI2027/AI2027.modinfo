@@ -3581,6 +3581,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RedLaserGlow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_BlueLightningBoltTex</File>
         <File>Platforms/Windows/BLPs/a27_laser_fx.blp</File>
         <File>Data/Ai2027_DarkFactory.sql</File>
         <File>Data/Ai2027_DarkFactory_Icons.sql</File>
