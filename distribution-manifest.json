@@ -1806,8 +1806,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_laser_fx.blp",
-      "bytes": 325632,
-      "sha256": "e076debdf209ca376115b4e6b64f5d597a1f320225f4a1557d6481228c087093"
+      "bytes": 443392,
+      "sha256": "4a96ce252e3764680354e2b071f78953bf557592168211d463bcab3665e45c39"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_logistics.blp",
@@ -1927,7 +1927,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_zero_one_archon.blp",
       "bytes": 867840,
-      "sha256": "59506ffdf1b48d125973899e28b2fd3816ed89b976910bd4dd629c11a3b3a1d2"
+      "sha256": "1b2d5f94c0aa0e240c4e53774d07068886902da53185347354685a960f3e3740"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_2p4c_Death",
@@ -4001,8 +4001,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Attack",
-      "bytes": 32256,
-      "sha256": "ec03a55c7e70f87fb4f35fb5b8de4833a88128d9f48fe4cee3ef87c73f41e3d1"
+      "bytes": 30720,
+      "sha256": "6bb86ff6a2f17edc917ddf2844441eaf3cd5b548fe9d8fa51ad596d8c5dbc5df"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_zero_one_archon_Death",
