@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <AssetObjects..ArtDefSet>
     <m_Version>
         <major>4</major>
@@ -4516,7 +4516,7 @@
                                         <m_Fields>
                                             <m_Values>
                                                 <Element class="AssetObjects..FloatValue">
-                                                    <m_fValue>0.720000</m_fValue>
+                                                    <m_fValue>0.576000</m_fValue>
                                                     <m_ParamName text="Scale" />
                                                 </Element>
                                                 <Element class="AssetObjects..BoolValue">
@@ -6018,7 +6018,7 @@
                             <m_ParamName text="Movement" />
                         </Element>
                         <Element class="AssetObjects..ArtDefReferenceValue">
-                            <m_ElementName text="WarriorCombat" />
+                            <m_ElementName text="A27_Fire_vanguard" />
                             <m_RootCollectionName text="MemberCombat" />
                             <m_ArtDefPath text="Units.artdef" />
                             <m_CollectionIsLocked>true</m_CollectionIsLocked>
@@ -11909,6 +11909,159 @@
                 </m_Fields>
                 <m_ChildCollections />
                 <m_Name text="A27_Fire_si_suppressor" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>50.000000</m_fValue>
+                            <m_ParamName text="Speed" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>3.410000</m_fValue>
+                            <m_ParamName text="Radius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>8.000000</m_fValue>
+                            <m_ParamName text="PathTurnDist" />
+                        </Element>
+                        <Element class="AssetObjects..IntValue">
+                            <m_nValue>360</m_nValue>
+                            <m_ParamName text="TurnRate" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="NoDamage" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="NoAttack" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="DiesLast" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="A27_vanguard_InfantryAttack" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="CombatAttack" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="A27_vanguard_InfantryHeroAttack" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="HeroAttack" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="DefensiveAttack" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="MaxSmallMoveDistance" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="CombatAttack_1" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="A27_vanguard_InfantryHeroAttack_NonBiped" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="Units" />
+                            <m_ParamName text="HeroAttack_1" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="DefensiveAttack_1" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="UsesTurnAnims" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsNaval" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="VehicleTurnRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="CombatRunStopTime" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>true</m_bValue>
+                            <m_ParamName text="NoFormup" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="CombatAttack_2" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="CombatRunStartTime" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="CombatAttack_3" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="CombatAttack_4" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="DefensiveAttack_2" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="" />
+                            <m_RootCollectionName text="CombatAttack" />
+                            <m_ArtDefPath text="Units.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="DefensiveAttack_3" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections />
+                <m_Name text="A27_Fire_vanguard" />
                 <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
             </Element>
         </Element>
@@ -19258,6 +19411,792 @@
                 </m_Fields>
                 <m_ChildCollections />
                 <m_Name text="A27_si_suppressor_MachineGunAirAttack" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>240</m_fValue>
+                            <m_ParamName text="ProjectileSpeed" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_1" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_2" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_3" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_4" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_5" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>150.000000</m_fValue>
+                            <m_ParamName text="Range" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="Offset" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="HasMomentum" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_6" />
+                        </Element>
+                        <Element class="AssetObjects..CollectionValue">
+                            <m_eObjectType>INVALID</m_eObjectType>
+                            <m_eValueType>ARTDEF_REF</m_eValueType>
+                            <m_Values />
+                            <m_ParamName text="SpecificTargets" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>140.000000</m_fValue>
+                            <m_ParamName text="BlastRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="BulletSpread" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsNavalRam" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_7" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_8" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_9" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_10" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_11" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_12" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>true</m_bValue>
+                            <m_ParamName text="KillType_13" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_14" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_15" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_16" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_17" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_18" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_19" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_20" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_21" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_22" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_23" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_24" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_25" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_26" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_27" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_28" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Bullet_Hit" />
+                            <m_RootCollectionName text="MaterialVFX" />
+                            <m_ArtDefPath text="VFX.artdef" />
+                            <m_CollectionIsLocked>false</m_CollectionIsLocked>
+                            <m_TemplateName text="VFX" />
+                            <m_ParamName text="VFXImpact" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="TorpedoTurnRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="AttackArc" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsBroadside" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="ProjectileGravity" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ProjectileAcceleration" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="AlignImpactWithWorld" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="CanInterceptProjectiles" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ImpactRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="InterceptRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="BoomerangAcceleration" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections />
+                <m_Name text="A27_vanguard_InfantryAttack" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>240</m_fValue>
+                            <m_ParamName text="ProjectileSpeed" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_1" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_2" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_3" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_4" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_5" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>4.000000</m_fValue>
+                            <m_ParamName text="Range" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="Offset" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="HasMomentum" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_6" />
+                        </Element>
+                        <Element class="AssetObjects..CollectionValue">
+                            <m_eObjectType>INVALID</m_eObjectType>
+                            <m_eValueType>ARTDEF_REF</m_eValueType>
+                            <m_Values />
+                            <m_ParamName text="SpecificTargets" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="BlastRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="BulletSpread" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsNavalRam" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_7" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_8" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_9" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_10" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_11" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_12" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_13" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>true</m_bValue>
+                            <m_ParamName text="KillType_14" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_15" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_16" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_17" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_18" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_19" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_20" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_21" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_22" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_23" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_24" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_25" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_26" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_27" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_28" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Bullet_Hit" />
+                            <m_RootCollectionName text="MaterialVFX" />
+                            <m_ArtDefPath text="VFX.artdef" />
+                            <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                            <m_TemplateName text="" />
+                            <m_ParamName text="VFXImpact" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="TorpedoTurnRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="AttackArc" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsBroadside" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="ProjectileGravity" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ProjectileAcceleration" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="AlignImpactWithWorld" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="CanInterceptProjectiles" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ImpactRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="InterceptRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="BoomerangAcceleration" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections />
+                <m_Name text="A27_vanguard_InfantryHeroAttack" />
+                <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+            </Element>
+            <Element>
+                <m_Fields>
+                    <m_Values>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>240</m_fValue>
+                            <m_ParamName text="ProjectileSpeed" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_1" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_2" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_3" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_4" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_5" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>40.000000</m_fValue>
+                            <m_ParamName text="Range" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="Offset" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="HasMomentum" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_6" />
+                        </Element>
+                        <Element class="AssetObjects..CollectionValue">
+                            <m_eObjectType>INVALID</m_eObjectType>
+                            <m_eValueType>ARTDEF_REF</m_eValueType>
+                            <m_Values>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="TankCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets001" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="CavalryCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets002" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="ArtilleryCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets003" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="AntiAir" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets004" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="AT_RocketeerCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets005" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="AT_SupportCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets006" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="BombardCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets007" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="CatapultCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets008" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="HelicopterCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets009" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="MechanizedInfantryVehicleCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets010" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="ModernArmor" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets011" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="RocketArtilleryCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets012" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="SAMCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets013" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="SiegeTowerCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets014" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="HeavyChariotCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets015" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="MaryannuChariotCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets016" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="KnightCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets017" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="MachineGunCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets018" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="SakaHorseArcherCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets019" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="ImmortalCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets020" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="tinyRobotCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets021" />
+                                </Element>
+                                <Element class="AssetObjects..ArtDefReferenceValue">
+                                    <m_ElementName text="VaruCombat" />
+                                    <m_RootCollectionName text="MemberCombat" />
+                                    <m_ArtDefPath text="Units.artdef" />
+                                    <m_CollectionIsLocked>true</m_CollectionIsLocked>
+                                    <m_TemplateName text="Units" />
+                                    <m_ParamName text="SpecificTargets022" />
+                                </Element>
+                            </m_Values>
+                            <m_ParamName text="SpecificTargets" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="BlastRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="BulletSpread" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsNavalRam" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_7" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_8" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_9" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_10" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_11" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_12" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>true</m_bValue>
+                            <m_ParamName text="KillType_13" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_14" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_15" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_16" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_17" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_18" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_19" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_20" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_21" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_22" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_23" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_24" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_25" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_26" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_27" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="KillType_28" />
+                        </Element>
+                        <Element class="AssetObjects..ArtDefReferenceValue">
+                            <m_ElementName text="Bullet_Hit" />
+                            <m_RootCollectionName text="MaterialVFX" />
+                            <m_ArtDefPath text="VFX.artdef" />
+                            <m_CollectionIsLocked>false</m_CollectionIsLocked>
+                            <m_TemplateName text="VFX" />
+                            <m_ParamName text="VFXImpact" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="TorpedoTurnRadius" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="AttackArc" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="IsBroadside" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0</m_fValue>
+                            <m_ParamName text="ProjectileGravity" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ProjectileAcceleration" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="AlignImpactWithWorld" />
+                        </Element>
+                        <Element class="AssetObjects..BoolValue">
+                            <m_bValue>false</m_bValue>
+                            <m_ParamName text="CanInterceptProjectiles" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="ImpactRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="InterceptRatio" />
+                        </Element>
+                        <Element class="AssetObjects..FloatValue">
+                            <m_fValue>0.000000</m_fValue>
+                            <m_ParamName text="BoomerangAcceleration" />
+                        </Element>
+                    </m_Values>
+                </m_Fields>
+                <m_ChildCollections />
+                <m_Name text="A27_vanguard_InfantryHeroAttack_NonBiped" />
                 <m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
             </Element>
         </Element>

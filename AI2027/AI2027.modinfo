@@ -3653,5 +3653,12 @@
         <File>Platforms/Windows/BLPs/a27_dark_factory_sprites.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RaiderGlow</File>
         <File>Platforms/Windows/BLPs/a27_raider_fx.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_vanguard_material_3_BaseColor_a27_vanguard_material_3_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Normal1</File>
     </Files>
 </Mod>
