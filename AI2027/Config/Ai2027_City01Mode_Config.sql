@@ -75,3 +75,22 @@ INSERT INTO ParameterDependencies (
 ) VALUES (
     'A27_City01_Hero', 'Game', 'GAMEMODE_A27_CITY01', 'Equals', 1
 );
+
+-- GameModeItems entry for Create Game's hover placard, preventing fallback to stale
+-- Apocalypse meteor tooltip/art and displaying City 01: Awakening's Overseer & Archon card.
+INSERT INTO GameModeItems (
+    GameModeType, Name, Description, Icon,
+    UnitIcon, UnitDescription, UnitName,
+    Portrait, Background, SortIndex
+) VALUES (
+    'GAMEMODE_A27_CITY01',
+    'LOC_GAMEMODE_A27_CITY01_NAME',
+    'LOC_GAMEMODE_A27_CITY01_DESCRIPTION',
+    'ICON_GAMEMODE_A27_CITY01',
+    'ICON_UNIT_A27_ZERO_ONE_ARCHON',
+    'LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION',
+    'LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME',
+    'A27_Leader_Overseer.dds',
+    'A27_Leader_Overseer_BG.dds',
+    10
+);

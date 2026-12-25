@@ -63,21 +63,57 @@
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_City01Governors.xml</File>
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
-            <File>Data/Ai2027_City01Mode_Icons.sql</File>
             <File>Data/Ai2027_Mechagodzilla_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
+            <File>Data/Ai2027_City01Governors_Icons.sql</File>
+        </UpdateIcons>
+        <UpdateIcons id="A27_CITY01_MODE_FRONTEND_ICONS">
+            <Properties>
+                <LoadOrder>100</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_City01Mode_Icons.sql</File>
         </UpdateIcons>
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
             <File>Moments/A27_Moment_NETWORK.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
+            <File>Textures/A27_Leader_Overseer_BG.dds</File>
+            <File>Textures/A27_Governor_Aegis.dds</File>
+            <File>Textures/A27_Governor_Nexus.dds</File>
+            <File>Textures/A27_Governor_Heurist.dds</File>
+            <File>Textures/A27_Governor_Forge.dds</File>
+            <File>Textures/A27_Governor_Terra.dds</File>
+            <File>Textures/A27_Governor_Ledger.dds</File>
+            <File>Textures/A27_Governor_Synth.dds</File>
+            <File>Icons/A27_GameMode_City01_32.dds</File>
+            <File>Icons/A27_GameMode_City01_38.dds</File>
+            <File>Icons/A27_GameMode_City01_44.dds</File>
+            <File>Icons/A27_GameMode_City01_45.dds</File>
+            <File>Icons/A27_GameMode_City01_50.dds</File>
+            <File>Icons/A27_GameMode_City01_64.dds</File>
+            <File>Icons/A27_GameMode_City01_256.dds</File>
+            <File>Icons/A27_Overseer_Leader_32.dds</File>
+            <File>Icons/A27_Overseer_Leader_45.dds</File>
+            <File>Icons/A27_Overseer_Leader_48.dds</File>
+            <File>Icons/A27_Overseer_Leader_50.dds</File>
+            <File>Icons/A27_Overseer_Leader_55.dds</File>
+            <File>Icons/A27_Overseer_Leader_64.dds</File>
+            <File>Icons/A27_Overseer_Leader_80.dds</File>
+            <File>Icons/A27_Overseer_Leader_256.dds</File>
+            <File>Icons/A27_Governors_32.dds</File>
+            <File>Icons/A27_Governors_64.dds</File>
+            <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
+            <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
+            <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
+            <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
             <File>Icons/A27_Symbols_16.dds</File>
             <File>Icons/A27_Symbols_22.dds</File>
             <File>Icons/A27_Symbols_24.dds</File>
@@ -226,6 +262,10 @@
             <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
             <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
         </ImportFiles>
+        <ImportFiles id="A27_FRONTEND_UI">
+            <File>UI/FrontEnd/MainMenu.lua</File>
+            <File>UI/FrontEnd/AdvancedSetup.lua</File>
+        </ImportFiles>
     </FrontEndActions>
     <InGameActions>
         <UpdateDatabase id="A27_GAMEPLAY_DATA">
@@ -359,6 +399,7 @@
             <File>Text/Ai2027_Quantum.xml</File>
             <File>Text/Ai2027_Civics.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_City01Governors.xml</File>
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_DarkFactory.xml</File>
@@ -366,11 +407,17 @@
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
-            <File>Data/Ai2027_City01Mode_Icons.sql</File>
             <File>Data/Ai2027_Mechagodzilla_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
+            <File>Data/Ai2027_City01Governors_Icons.sql</File>
+        </UpdateIcons>
+        <UpdateIcons id="A27_CITY01_MODE_GAMEPLAY_ICONS">
+            <Properties>
+                <LoadOrder>100</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_City01Mode_Icons.sql</File>
         </UpdateIcons>
         <UpdateColors id="A27_CITY01_COLORS">
             <File>Data/Ai2027_City01Colors.sql</File>
@@ -409,6 +456,7 @@
             <File>UI/Ai2027GovernorPanel.lua</File>
             <File>UI/EndGameMenu_Ai2027.lua</File>
             <File>UI/Ai2027WorldRankings.lua</File>
+            <File>UI/Ai2027RobotGovernorsPanel.lua</File>
             <File>UI/Ai2027WorldTracker.lua</File>
             <File>UI/Ai2027ResearchChooser.lua</File>
             <File>UI/Ai2027TechTree.lua</File>
@@ -651,6 +699,27 @@
             <File>Icons/A27_Mechagodzilla_Symbol_24.dds</File>
             <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
             <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
+            <File>Icons/A27_GameMode_City01_32.dds</File>
+            <File>Icons/A27_GameMode_City01_38.dds</File>
+            <File>Icons/A27_GameMode_City01_44.dds</File>
+            <File>Icons/A27_GameMode_City01_45.dds</File>
+            <File>Icons/A27_GameMode_City01_50.dds</File>
+            <File>Icons/A27_GameMode_City01_64.dds</File>
+            <File>Icons/A27_GameMode_City01_256.dds</File>
+            <File>Icons/A27_Overseer_Leader_32.dds</File>
+            <File>Icons/A27_Overseer_Leader_45.dds</File>
+            <File>Icons/A27_Overseer_Leader_48.dds</File>
+            <File>Icons/A27_Overseer_Leader_50.dds</File>
+            <File>Icons/A27_Overseer_Leader_55.dds</File>
+            <File>Icons/A27_Overseer_Leader_64.dds</File>
+            <File>Icons/A27_Overseer_Leader_80.dds</File>
+            <File>Icons/A27_Overseer_Leader_256.dds</File>
+            <File>Icons/A27_Governors_32.dds</File>
+            <File>Icons/A27_Governors_64.dds</File>
+            <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
+            <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
+            <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
+            <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
         </ImportFiles>
         <UpdateArt id="A27_CYBERDYNE_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -957,6 +1026,8 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>UI/CivilopediaPage_Ai2027Moments.lua</File>
             <File>UI/Ai2027HistoricMoments.lua</File>
+            <File>UI/Ai2027TechCivicCompletedPopup.lua</File>
+            <File>UI/Ai2027EraCompletePopup.lua</File>
             <File>Moments/A27_Moment_LLM.dds</File>
             <File>Moments/A27_Moment_REASONING.dds</File>
             <File>Moments/A27_Moment_LONG_AGENTS.dds</File>
@@ -993,6 +1064,14 @@
             <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
             <File>Textures/A27_Hook_Intelligence.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
+            <File>Textures/A27_Leader_Overseer_BG.dds</File>
+            <File>Textures/A27_Governor_Aegis.dds</File>
+            <File>Textures/A27_Governor_Nexus.dds</File>
+            <File>Textures/A27_Governor_Heurist.dds</File>
+            <File>Textures/A27_Governor_Forge.dds</File>
+            <File>Textures/A27_Governor_Terra.dds</File>
+            <File>Textures/A27_Governor_Ledger.dds</File>
+            <File>Textures/A27_Governor_Synth.dds</File>
             <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
             <File>Moments/A27_Moment_I_OBJECT.dds</File>
             <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
@@ -1041,6 +1120,22 @@
                 <LuaReplace>UI/Ai2027HistoricMoments.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
+        <ReplaceUIScript id="A27_TECH_CIVIC_COMPLETED_POPUP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>TechCivicCompletedPopup</LuaContext>
+                <LuaReplace>UI/Ai2027TechCivicCompletedPopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_ERA_COMPLETE_POPUP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>EraCompletePopup</LuaContext>
+                <LuaReplace>UI/Ai2027EraCompletePopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
         <ReplaceUIScript id="A27_WORLD_INPUT">
             <Criteria>A27_MACHINE_RIGHTS</Criteria>
             <Properties>
@@ -1087,6 +1182,14 @@
                 <LoadOrder>200</LoadOrder>
                 <LuaContext>WorldRankings</LuaContext>
                 <LuaReplace>UI/Ai2027WorldRankings.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_ROBOT_GOVERNORS_PANEL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>GovernorPanel</LuaContext>
+                <LuaReplace>UI/Ai2027RobotGovernorsPanel.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
         <UpdateArt id="A27_WONDERS_ART">
@@ -1230,6 +1333,13 @@
                 <LoadOrder>134</LoadOrder>
             </Properties>
             <File>Data/Ai2027_Mechagodzilla.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_CITY01_GOVERNORS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>135</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_City01Governors.sql</File>
         </UpdateDatabase>
         <UpdateArt id="A27_MECHAGODZILLA_ART">
             <Properties>
@@ -3748,5 +3858,42 @@
         <File>Platforms/Windows/BLPs/a27_city01_fx.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningGlow</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningBoltTex</File>
+        <File>Textures/A27_Leader_Overseer_BG.dds</File>
+        <File>Icons/A27_GameMode_City01_32.dds</File>
+        <File>Icons/A27_GameMode_City01_38.dds</File>
+        <File>Icons/A27_GameMode_City01_44.dds</File>
+        <File>Icons/A27_GameMode_City01_45.dds</File>
+        <File>Icons/A27_GameMode_City01_50.dds</File>
+        <File>Icons/A27_GameMode_City01_64.dds</File>
+        <File>Icons/A27_GameMode_City01_256.dds</File>
+        <File>Icons/A27_Overseer_Leader_32.dds</File>
+        <File>Icons/A27_Overseer_Leader_45.dds</File>
+        <File>Icons/A27_Overseer_Leader_48.dds</File>
+        <File>Icons/A27_Overseer_Leader_50.dds</File>
+        <File>Icons/A27_Overseer_Leader_55.dds</File>
+        <File>Icons/A27_Overseer_Leader_64.dds</File>
+        <File>Icons/A27_Overseer_Leader_80.dds</File>
+        <File>Icons/A27_Overseer_Leader_256.dds</File>
+        <File>UI/FrontEnd/MainMenu.lua</File>
+        <File>UI/FrontEnd/AdvancedSetup.lua</File>
+        <File>UI/Ai2027TechCivicCompletedPopup.lua</File>
+        <File>UI/Ai2027EraCompletePopup.lua</File>
+        <File>Data/Ai2027_City01Governors.sql</File>
+        <File>Data/Ai2027_City01Governors_Icons.sql</File>
+        <File>Text/Ai2027_City01Governors.xml</File>
+        <File>UI/Ai2027RobotGovernorsPanel.lua</File>
+        <File>Textures/A27_Governor_Aegis.dds</File>
+        <File>Textures/A27_Governor_Nexus.dds</File>
+        <File>Textures/A27_Governor_Heurist.dds</File>
+        <File>Textures/A27_Governor_Forge.dds</File>
+        <File>Textures/A27_Governor_Terra.dds</File>
+        <File>Textures/A27_Governor_Ledger.dds</File>
+        <File>Textures/A27_Governor_Synth.dds</File>
+        <File>Icons/A27_Governors_32.dds</File>
+        <File>Icons/A27_Governors_64.dds</File>
+        <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
+        <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
+        <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
+        <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
     </Files>
 </Mod>

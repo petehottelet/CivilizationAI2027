@@ -1188,19 +1188,21 @@ local function BootstrapCity01(humanID)
     player:SetProperty(Core.PROPERTY, coreState)
     player:SetProperty(Auto.PROPERTY, Auto.NewState())
     player:SetProperty(Endings.PROPERTY, Endings.NewState())
-    player:SetProperty("A27_STAGE", Core.STAGES.AGI)
+    player:SetProperty("A27_STAGE", Core.STAGES.SI)
     player:SetProperty(M.PLAYER_PROPERTY, 1)
-    SyncStageMarkers(player, Core.STAGES.AGI)
+    SyncStageMarkers(player, Core.STAGES.SI)
+    SetBuilding(city, WAR_FOUNDRY, true)
 
     local hero = SelectedHero()
     local heroUnit = M.HeroUnitType(hero)
     for _, unitName in ipairs(M.CITY01_UNITS) do
         SpawnUnit(humanID, unitName, city:GetX(), city:GetY(), 2)
     end
-    -- Grant the player's chosen City 01 starting Hero unit for free on Turn 1,
+    -- Grant the player's chosen City 01 starting Archon form for free on Turn 1,
     -- or defer until the player chooses Sapien vs. Kaiju in the Turn-1 modal.
-    local promptHero = GameConfiguration and GameConfiguration.GetValue
-        and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT") == 1
+    local promptVal = GameConfiguration and GameConfiguration.GetValue
+        and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT")
+    local promptHero = promptVal == true or promptVal == 1 or promptVal == "1"
     if promptHero and Game and Game.SetProperty then
         Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
     else
@@ -1312,6 +1314,142 @@ local function ClearTransferredFoundries()
     end
 end
 
+local function CityHasActiveProduction(city)
+    if not city or not city.GetBuildQueue then return false end
+    local queue = city:GetBuildQueue()
+    if not queue then return false end
+    if queue.CurrentlyBuilding then
+        local ok, current = pcall(queue.CurrentlyBuilding, queue)
+        if ok and type(current) == "string" and current ~= "" and current ~= "NONE" then
+            return true, current
+        end
+    end
+    if queue.GetCurrentProductionTypeHash then
+        local ok, hash = pcall(queue.GetCurrentProductionTypeHash, queue)
+        if ok and tonumber(hash) and tonumber(hash) ~= 0 then
+            return true, hash
+        end
+    end
+    return false, nil
+end
+
+local function PlotOwningCity(player, plot)
+    if not player or not plot then return nil end
+    if Cities and type(Cities) == "table" and Cities.GetPlotPurchaseCity then
+        local ok, c = pcall(Cities.GetPlotPurchaseCity, plot)
+        if ok and c and c.GetOwner and c:GetOwner() == player:GetID() then return c end
+    end
+    local px, py = plot:GetX(), plot:GetY()
+    if plot.GetCityID then
+        local ok, cid = pcall(plot.GetCityID, plot)
+        if ok and cid and cid >= 0 and player.GetCities then
+            local found = player:GetCities():FindID(cid)
+            if found then return found end
+        end
+    end
+    local nearest, nearestDist = nil, math.huge
+    for _, city in ipairs(Cities(player)) do
+        if city:GetX() == px and city:GetY() == py then return city end
+        local d = Map and Map.GetPlotDistance and Map.GetPlotDistance(px, py, city:GetX(), city:GetY()) or 99
+        if d <= 3 and d < nearestDist then
+            nearest, nearestDist = city, d
+        end
+    end
+    return nearest
+end
+
+local function IsActiveConstructionTile(city, plot, currentItem)
+    if not city or not plot then return false end
+    local px, py = plot:GetX(), plot:GetY()
+    -- City Center supervises any active item in the city's build queue.
+    if (plot.IsCity and plot:IsCity()) or (px == city:GetX() and py == city:GetY()) then
+        return true
+    end
+    -- Incomplete district on this tile.
+    local dType = plot.GetDistrictType and plot:GetDistrictType() or -1
+    if dType and dType >= 0 and city.GetDistricts then
+        local districts = city:GetDistricts()
+        if districts and districts.Members then
+            for _, dist in districts:Members() do
+                local matchPos = dist.GetX and dist.GetY and dist:GetX() == px and dist:GetY() == py
+                local matchType = dist.GetType and dist:GetType() == dType
+                if (matchPos or matchType) and dist.IsComplete and not dist:IsComplete() then
+                    return true
+                end
+            end
+        end
+        if plot.IsDistrictComplete and not plot:IsDistrictComplete() then
+            return true
+        end
+    end
+    -- Wonder under construction on this tile.
+    if plot.GetWonderType then
+        local okW, wType = pcall(plot.GetWonderType, plot)
+        if okW and wType and wType >= 0 then
+            local complete = plot.IsWonderComplete and plot:IsWonderComplete()
+            if not complete then return true end
+        end
+    end
+    if type(currentItem) == "string" and GameInfo and GameInfo.Buildings then
+        local bRow = GameInfo.Buildings[currentItem]
+        if bRow and bRow.IsWonder and plot.GetBuildingType then
+            local okB, bIdx = pcall(plot.GetBuildingType, plot)
+            if okB and bIdx == bRow.Index then return true end
+        end
+    end
+    return false
+end
+
+local function ApplyOverseerConstructionBoost(player)
+    if not player or not player:IsAlive() or not Map or not Map.GetPlot then return 0 end
+    local overseerRow = GameInfo and GameInfo.Units and GameInfo.Units[M.OVERSEER_UNIT]
+    if not overseerRow then return 0 end
+    local turn = Turn()
+    local playerID = player:GetID()
+    local totalGranted = 0
+    for _, unit in ipairs(Units(player)) do
+        if unit.GetType and unit:GetType() == overseerRow.Index then
+            local boostKey = "A27_OVERSEER_BOOST_" .. tostring(unit:GetID())
+            local lastTurn = Game and Game.GetProperty and Game:GetProperty(boostKey)
+            if lastTurn ~= turn then
+                local plot = Map.GetPlot(unit:GetX(), unit:GetY())
+                if plot and plot:GetOwner() == playerID then
+                    local city = PlotOwningCity(player, plot)
+                    local active, currentItem = CityHasActiveProduction(city)
+                    if city and active and IsActiveConstructionTile(city, plot, currentItem) then
+                        local prodYield = 0
+                        if city.GetYield and YieldTypes and YieldTypes.PRODUCTION ~= nil then
+                            local okY, yVal = pcall(city.GetYield, city, YieldTypes.PRODUCTION)
+                            if okY and tonumber(yVal) then prodYield = tonumber(yVal) end
+                        end
+                        local bonus = M.OverseerProductionBonus(prodYield)
+                        local queue = city:GetBuildQueue()
+                        if queue and queue.AddProgress then
+                            pcall(queue.AddProgress, queue, bonus)
+                            if Game and Game.SetProperty then
+                                Game:SetProperty(boostKey, turn)
+                            end
+                            totalGranted = totalGranted + bonus
+                            if Game and Game.AddWorldViewText then
+                                pcall(
+                                    Game.AddWorldViewText,
+                                    0,
+                                    "+" .. tostring(bonus) .. " [ICON_Production] Overseer",
+                                    plot:GetX(),
+                                    plot:GetY(),
+                                    0
+                                )
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return totalGranted
+end
+R.ApplyOverseerConstructionBoost = ApplyOverseerConstructionBoost
+
 function R.Reconcile()
     if busy or not IsModeEnabled() then return end
     local state = Saved()
@@ -1341,6 +1479,7 @@ function R.Reconcile()
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
         if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
     end
+    ApplyOverseerConstructionBoost(player)
     if foundryUnlocked and not state.siNotified then
         state.siNotified = true
         Save(state)

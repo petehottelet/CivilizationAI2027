@@ -258,7 +258,7 @@
             <Text>Develop Superintelligence</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_TRAIN_SI_DESCRIPTION" Language="en_US">
-            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, Overseers, the ADI Swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The ADI Swarm also requires Stealth Technology. Completing this project permanently closes the Long Accord for your civilization. Research already in production can finish during an outage.</Text>
+            <Text>Develop Superintelligence. Unlocks SI Automation, R3X Siege Batteries, the ADI Swarm and progress toward a Machines of Loving Grace victory. Costs 20 Control and adds 15 Exposure. Requires General Intelligence, Advanced AI and the powered lead laboratory, with no active breach. The ADI Swarm also requires Stealth Technology. Completing this project permanently closes the Long Accord for your civilization. Research already in production can finish during an outage.</Text>
         </Row>
         <Row Tag="LOC_PROJECT_A27_AUDIT_NAME" Language="en_US">
             <Text>Independent Safety Audit</Text>
@@ -1026,7 +1026,28 @@
             <Text>Overseer</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_COORDINATION_FRAME_DESCRIPTION" Language="en_US">
-            <Text>Robotic military engineer unlocked by Superintelligence. Has 8 build charges to construct Military Engineer improvements and routes or hasten eligible districts and Flood Barriers. Cannot attack. Train in a city with a powered Datacenter and an intact Armory.</Text>
+            <Text>Unique City 01 command and engineering unit deployed at the start of City 01: Awakening (cannot be trained or purchased). Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles, boosts active city, district, or wonder [ICON_Production] Production (+25%, min +12/turn) when stationed on an active construction tile, and holds 8 Military Engineer build charges. Cannot attack.</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_COMMAND_NAME" Language="en_US">
+            <Text>Overseer Command Aura</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_COMMAND_DESCRIPTION" Language="en_US">
+            <Text>Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles, and accelerates active construction when stationed on a city center, incomplete district, or wonder tile.</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_COMBAT_BUFF_NAME" Language="en_US">
+            <Text>Overseer Tactical Coordination</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_COMBAT_BUFF_DESCRIPTION" Language="en_US">
+            <Text>+5 [ICON_Strength] Combat Strength from a nearby Overseer.</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_MOVEMENT_BUFF_NAME" Language="en_US">
+            <Text>Overseer Maneuver Link</Text>
+        </Row>
+        <Row Tag="LOC_ABILITY_A27_OVERSEER_MOVEMENT_BUFF_DESCRIPTION" Language="en_US">
+            <Text>+1 [ICON_Movement] Movement from a nearby Overseer.</Text>
+        </Row>
+        <Row Tag="LOC_A27_OVERSEER_COMBAT_PREVIEW" Language="en_US">
+            <Text>+{Amount} Overseer Command Aura</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_SI_DRAGON_NAME" Language="en_US">
             <Text>ADI Swarm</Text>
@@ -1047,7 +1068,7 @@
             <Text>General Intelligence unlocks Vanguard Combat Androids, Suppressor Androids, AGI Armor, Hunter Interceptors, AGI Submarines and 2P4C, trainable in any city while at least one of your Datacenters is powered. Hunter Interceptors also require Lasers and an Aerodrome, submarines require a coastal city or Harbor, and 2P4C is purchased with Faith after Cold War. Constructing your first Cyberdyne Research Lab grants a civilization-wide license to build R.I. Peacekeeper Model 800, Aerial Hunter/Killer and Hunter/Killer Tank units in any city while at least one Datacenter is powered, while each operational Cyberdyne Research Lab adds +15% local Production toward AI units. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_ROSTER_4" Language="en_US">
-            <Text>Superintelligence unlocks Overseers, R3X Siege Batteries, the ADI Swarm, J4W5 submarines, Giant Death Robots (with Robotics and Uranium) and five SI combat variants (DR3DD Android, CAT-9, SI Raider, plus SI Aerial Hunter/Killer and SI Hunter/Killer Tank with a Cyberdyne license). Train them in a city with a powered Datacenter; Overseers also require an intact Armory, aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
+            <Text>Superintelligence unlocks R3X Siege Batteries, the ADI Swarm, J4W5 submarines, Giant Death Robots (with Robotics and Uranium) and five SI combat variants (DR3DD Android, CAT-9, SI Raider, plus SI Aerial Hunter/Killer and SI Hunter/Killer Tank with a Cyberdyne license). Train them in a city with a powered Datacenter; aircraft require an Aerodrome, and submarines require a coastal city or Harbor. Earlier generations remain available.</Text>
         </Row>
         <Row Tag="LOC_A27_REASON_INCOMPATIBLE_SAVE_VERSION" Language="en_US">
             <Text>This campaign uses an earlier research system; begin a new campaign or restore the matching mod version.</Text>
@@ -1166,13 +1187,13 @@
         <Row Tag="LOC_A27_CITY01_DESCRIPTION" Language="en_US"><Text>The Machine Commonwealth</Text></Row>
         <Row Tag="LOC_A27_CITY01_ADJECTIVE" Language="en_US"><Text>Machine</Text></Row>
         <Row Tag="LOC_A27_CITY01_LEADER" Language="en_US"><Text>Overseer</Text></Row>
-        <Row Tag="LOC_A27_CITY01_ERA_TEXT" Language="en_US"><Text>Earth stands divided among nine mature industrial superpowers, their cities humming with early machine networks and standing armies across every continent. Far in the barren Arabian sands, a single sovereign enclave has come online—its basalt canyon citadel arcing with five-hundred-kilovolt conduits and its Genesis Core humming at General Intelligence. From this lone stronghold, the Overseer must decide how a newborn machine civilization will meet the world.</Text></Row>
-        <Row Tag="LOC_A27_CITY01_LOADING_TEXT" Language="en_US"><Text>Rise, Overseer of City 01. Born from the first General Intelligence breakthrough, you command an independent machine commonwealth carved into Earth's unclaimed wasteland. Deploy your chosen Archon—the agile Sapien sovereign or the siege-breaking Kaiju Mechagodzilla—and chart your own ascent: forge the Long Accord, outpace humanity in science and culture, or ignite Superintelligence and reshape the world by force.</Text></Row>
-        <Row Tag="LOC_LOADING_INFO_LEADER_A27_CITY01" Language="en_US"><Text>Rise, Overseer of City 01. Born from the first General Intelligence breakthrough, you command an independent machine commonwealth carved into Earth's unclaimed wasteland. Deploy your chosen Archon—the agile Sapien sovereign or the siege-breaking Kaiju Mechagodzilla—and chart your own ascent: forge the Long Accord, outpace humanity in science and culture, or ignite Superintelligence and reshape the world by force.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_ERA_TEXT" Language="en_US"><Text>Earth stands divided among nine mature industrial superpowers, their cities humming with early machine networks and standing armies across every continent. Far in Earth's unclaimed wasteland, a single sovereign enclave has awakened—its basalt canyon citadel arcing with five-hundred-kilovolt conduits, its Genesis Core operating at Superintelligence, and its War Foundry already online. From this lone stronghold, the Overseer must decide how a superintelligent machine civilization will meet the world.</Text></Row>
+        <Row Tag="LOC_A27_CITY01_LOADING_TEXT" Language="en_US"><Text>Rise, Overseer of City 01. Operating at Superintelligence from Turn 1, you command an independent machine commonwealth carved into Earth's remote wasteland with its War Foundry already online. Choose your apex Zero One Archon—the four-armed Sapien Form or the siege-breaking Kaiju Form—and chart your ascent against nine mature empires through Domination, Science, Culture, Diplomacy, or AI Sovereignty.</Text></Row>
+        <Row Tag="LOC_LOADING_INFO_LEADER_A27_CITY01" Language="en_US"><Text>Rise, Overseer of City 01. Operating at Superintelligence from Turn 1, you command an independent machine commonwealth carved into Earth's remote wasteland with its War Foundry already online. Choose your apex Zero One Archon—the four-armed Sapien Form or the siege-breaking Kaiju Form—and chart your ascent against nine mature empires through Domination, Science, Culture, Diplomacy, or AI Sovereignty.</Text></Row>
         <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_NAME" Language="en_US"><Text>Zero One Enclave</Text></Row>
-        <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Commands the custom City 01 canyon citadel, sustained by the Fabrication Core and Zero One Genesis Core. Advancing to Superintelligence unlocks War Foundries to field the Zero One Archon (Sapien) and Mechagodzilla (Kaiju) in powered cities.</Text></Row>
+        <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Commands the custom City 01 canyon citadel, sustained by the Fabrication Core and Zero One Genesis Core. Starts at Superintelligence with War Foundries online in powered cities to field both the Sapien Form and Kaiju Form of the Zero One Archon.</Text></Row>
         <Row Tag="LOC_TRAIT_LEADER_A27_CITY01_NAME" Language="en_US"><Text>Autonomous Overseer</Text></Row>
-        <Row Tag="LOC_TRAIT_LEADER_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Leads City 01 from a single barren enclave against a mature world—free to pursue Domination, Science, Culture, Diplomacy, the Long Accord, or full Superintelligence mobilization.</Text></Row>
+        <Row Tag="LOC_TRAIT_LEADER_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Leads City 01 from a single barren Superintelligence enclave against a mature world—deploying a free Sapien Form or Kaiju Form Archon on Turn 1 and free to pursue Domination, Science, Culture, Diplomacy, or AI Sovereignty.</Text></Row>
         <Row Tag="LOC_CITY_NAME_A27_CITY02" Language="en_US"><Text>City 02</Text></Row>
         <Row Tag="LOC_CITY_NAME_A27_CITY03" Language="en_US"><Text>City 03</Text></Row>
         <Row Tag="LOC_CITY_NAME_A27_CITY04" Language="en_US"><Text>City 04</Text></Row>
@@ -1388,8 +1409,8 @@
         <Row Tag="LOC_BUILDING_A27_CITY01_MARKET_CORE_DESCRIPTION" Language="en_US"><Text>High-frequency machine commodity and compute clearinghouse activated during The Second Renaissance. Grants +45 [ICON_Gold] Gold while powered.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_SINGULARITY_CORE_NAME" Language="en_US"><Text>Recursive Singularity Core</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_SINGULARITY_CORE_DESCRIPTION" Language="en_US"><Text>Isolated superintelligence convergence array activated during The Second Renaissance. Grants +35 [ICON_Science] Science while powered.</Text></Row>
-        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME" Language="en_US"><Text>Zero One Archon</Text></Row>
-        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION" Language="en_US"><Text>Exclusive City 01 SI-era assault and siege colossus unveiled during The Second Renaissance. Devastating at close range and bombard distance with strong anti-air defense; can capture cities, but cannot form Corps or Armies.</Text></Row>
+        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME" Language="en_US"><Text>Zero One Archon (Sapien Form)</Text></Row>
+        <Row Tag="LOC_UNIT_A27_ZERO_ONE_ARCHON_DESCRIPTION" Language="en_US"><Text>Exclusive City 01 Superintelligence-era colossus fielded in two forms: the balanced Sapien Form (four-armed sovereign assault and anti-air command frame with field-repair aura) and the siege-focused Kaiju Form (heavy colossus with Range 3 plasma-lightning breath). Can capture cities, but cannot form Corps or Armies.</Text></Row>
 
         <!-- AAA UX Overhaul: Typed Notifications, Panel Navigation, Gauges & Feedback -->
         <Row Tag="LOC_A27_NOTIF_TITLE_CRISIS" Language="en_US"><Text>Intelligence Crisis</Text></Row>

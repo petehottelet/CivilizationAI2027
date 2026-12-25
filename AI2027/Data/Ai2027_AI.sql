@@ -56,7 +56,6 @@ INSERT INTO AiFavoredItems (ListType, Item, Favored, Value) VALUES
 ('A27_MajorUnits', 'UNIT_A27_ADVANCED_ARMOR', 1, 30),
 ('A27_MajorUnits', 'UNIT_A27_PRECISION_DRONE', 1, 30),
 ('A27_MajorUnits', 'UNIT_A27_HUNTER_INTERCEPTOR', 1, 30),
-('A27_MajorUnits', 'UNIT_A27_COORDINATION_FRAME', 1, 20),
 ('A27_MajorUnits', 'UNIT_A27_SI_DRAGON', 1, 40),
 ('A27_MajorUnits', 'UNIT_A27_AERIAL_HUNTER_KILLER', 1, 30),
 ('A27_MajorUnits', 'UNIT_A27_HUNTER_KILLER_TANK', 1, 35),

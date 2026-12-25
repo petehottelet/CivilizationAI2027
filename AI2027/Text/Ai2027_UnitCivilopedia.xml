@@ -323,13 +323,13 @@
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its engineers can prepare. The Overseer turns advanced planning toward the unglamorous work of routes, fortifications and infrastructure. Its unsettling appearance conceals a practical assignment: make the ground useful to everyone who follows.</Text>
+            <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its commanders and engineers can prepare. Deployed exclusively as City 01's unique starting command unit in City 01: Awakening, the Overseer coordinates both front-line formations and active construction sites with superintelligent precision.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Use six movement, four sight and eight construction charges to build infrastructure much faster than a conventional Military Engineer. It follows Military Engineer construction and district or Flood Barrier acceleration rules and is neither a Builder nor a Medic. It cannot attack, so escort it while building near a front.</Text>
+            <Text>Strategy[NEWLINE]Project a Great General-style command aura (+5 Combat Strength and +1 Movement to friendly military units within 2 tiles), station it on a City Center, incomplete District, or Wonder under construction to add +25% city Production (minimum +12/turn) to the active build queue, or spend its 8 charges under Military Engineer construction and district or Flood Barrier acceleration rules. It is neither a Builder nor a Medic and cannot attack, so escort it near a front.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Requires SI and an intact Armory; train in a city with a powered Datacenter and an intact Armory. Requires Aluminum to construct, but consumes none per turn.</Text>
+            <Text>Recruitment[NEWLINE]Unique City 01: Awakening starting unit; cannot be trained or purchased in regular or Awakening campaigns.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_SUBTITLE" Language="en_US">
             <Text>SI: Anti-GDR laser siege</Text>
@@ -465,6 +465,21 @@
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Exclusive to City 01 after reaching Superintelligence during full Ascendancy mobilization, when its Zero One War Foundry is online. Human civilizations cannot train or purchase this unit. Costs 1,600 Production, 16 Gold per turn, and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_SUBTITLE" Language="en_US">
+            <Text>SI: City 01 siege kaiju colossus</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>SI: City 01 siege kaiju colossus[NEWLINE][NEWLINE]Forged inside City 01's deepest War Foundries as the siege-breaking Kaiju Form of the Zero One Archon, this heavy colossus trades the Sapien Form's tactical speed, long-range telemetry, and field-repair networks for sheer structural devastation.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Strategy[NEWLINE]Destruction-focused Kaiju Form of the Zero One Archon with 165 Combat, 160 Ranged, and 185 Bombard strength at Range 3 plasma-lightning breath, 105 Anti-Air, 3 Movement, and 3 Sight. Gains +10 Combat Strength when attacking, +17 vs. District Defenses, and full damage against City Walls via its Atomic Destruction Core.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_3" Language="en_US">
+            <Text>Recruitment[NEWLINE]Selectable as City 01's free starting Archon form in City 01: Awakening, and trainable in powered City 01 War Foundries at Superintelligence. Costs 1,700 Production, 18 Gold per turn, and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
         </Row>
     </LocalizedText>
 </GameData>

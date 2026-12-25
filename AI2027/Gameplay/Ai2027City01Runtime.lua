@@ -11,7 +11,7 @@ local busy = false
 local scopedWorldCache = nil
 local scopedWorldActive = false
 
-local function IsCity01ModeActive()
+local function IsAwakeningMode()
     if Game and Game.GetProperty and Game:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
         return true
     end
@@ -21,6 +21,11 @@ local function IsCity01ModeActive()
             return true
         end
     end
+    return false
+end
+
+local function IsCity01ModeActive()
+    if IsAwakeningMode() then return true end
     if PlayerManager and PlayerManager.GetAliveMajorIDs then
         for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
             local player = Players and Players[id]
@@ -955,10 +960,133 @@ function R.Award()
         Game.SetWinningTeam(team, victory.Index)
     end
 end
+-- Custom single-player Overseer (CIVILIZATION_A27_CITY01) experience outside
+-- City 01: Awakening mode:
+--   1. Starting Warrior/Scout -> robotic scout (UNIT_A27_PATHFINDER_SCOUT).
+--   2. First founded city (capital) receives BUILDING_A27_CITY01_NODE (2x Canyon
+--      Citadel model) + BUILDING_A27_CITY01_REACTOR (+6 free Power).
+--   3. Applied & Agentic tier robot units trainable by default from Turn 1, with
+--      built-in Compute + Aluminum allowance without needing a Datacenter.
+local CUSTOM_START_TECHS = {
+    "TECH_COMPUTERS",
+    "TECH_TELECOMMUNICATIONS",
+    "TECH_ADVANCED_FLIGHT",
+}
+
+local function SyncCustomCity01Player(playerID)
+    if IsAwakeningMode() then return false end
+    if not R.IsActor(playerID) then return false end
+    local player = Players and Players[playerID]
+    if not player or not player:IsAlive() or not (player.IsHuman and player:IsHuman()) then
+        return false
+    end
+
+    -- One-time Turn-1 setup: unlock Applied + Agentic robot techs, Agentic AI
+    -- stage, starting Compute/Aluminum buffer, and swap starting Warrior/Scout
+    -- into a robotic scout (UNIT_A27_PATHFINDER_SCOUT).
+    local initKey = "A27_CITY01_CUSTOM_INIT_" .. tostring(playerID)
+    local initialized = Game and Game.GetProperty and Game:GetProperty(initKey) == 1
+    if not initialized then
+        local units = {}
+        if player.GetUnits then
+            local uApi = player:GetUnits()
+            if uApi and uApi.Members then
+                for _, u in uApi:Members() do units[#units + 1] = u end
+            end
+        end
+        local cities = Cities(player)
+        if #units > 0 or #cities > 0 then
+            local techs = player.GetTechs and player:GetTechs()
+            if techs and techs.SetTech and GameInfo and GameInfo.Technologies then
+                for _, tName in ipairs(CUSTOM_START_TECHS) do
+                    local row = GameInfo.Technologies[tName]
+                    if row then pcall(techs.SetTech, techs, row.Index, true) end
+                end
+            end
+            local resApi = player.GetResources and player:GetResources()
+            if resApi and resApi.ChangeResourceAmount and GameInfo and GameInfo.Resources then
+                local compRow = GameInfo.Resources.RESOURCE_A27_COMPUTE
+                if compRow then pcall(resApi.ChangeResourceAmount, resApi, compRow.Index, 12) end
+                local alumRow = GameInfo.Resources.RESOURCE_ALUMINUM
+                if alumRow then pcall(resApi.ChangeResourceAmount, resApi, alumRow.Index, 20) end
+            end
+            local main = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
+            if not main or main.stage < Core.STAGES.AGENTIC then
+                local st = main or Core.NewState()
+                st.stage = Core.STAGES.AGENTIC
+                st.breakthroughs = st.breakthroughs or {}
+                st.breakthroughs.LLM = true
+                st.breakthroughs.REASONING = true
+                st.status = "NEEDS_AGI"
+                st.message = "STAGE_2"
+                player:SetProperty(Core.PROPERTY, st)
+                player:SetProperty("A27_STAGE", Core.STAGES.AGENTIC)
+            end
+            local scoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_PATHFINDER_SCOUT
+            local warriorRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_WARRIOR
+            local humanScoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_SCOUT
+            if scoutRow and UnitManager and UnitManager.InitUnitValidPlot then
+                for _, u in ipairs(units) do
+                    local uType = u.GetType and u:GetType()
+                    if (warriorRow and uType == warriorRow.Index)
+                        or (humanScoutRow and uType == humanScoutRow.Index) then
+                        local ux, uy = u:GetX(), u:GetY()
+                        if UnitManager.Kill then pcall(UnitManager.Kill, u) end
+                        pcall(UnitManager.InitUnitValidPlot, playerID, scoutRow.Index, ux, uy, 1)
+                    end
+                end
+            end
+            if Game and Game.SetProperty then Game:SetProperty(initKey, 1) end
+        end
+    end
+
+    -- Ensure the first founded city (capital) receives the City 01 Canyon Citadel
+    -- model (BUILDING_A27_CITY01_NODE) + Reactor (+6 free Power), and every City 01
+    -- city keeps Applied + Agentic robot recruitment online by default.
+    local cities = Cities(player)
+    if #cities > 0 then
+        local hasNode = false
+        for _, city in ipairs(cities) do
+            if Intact(city, NODE) then hasNode = true; break end
+        end
+        if not hasNode then
+            local capital = (player.GetCities and player:GetCities().GetCapitalCity
+                and player:GetCities():GetCapitalCity()) or cities[1]
+            if capital then
+                Building(capital, NODE, true)
+                Building(capital, REACTOR, true)
+            end
+        end
+        for _, city in ipairs(cities) do
+            Building(city, "BUILDING_A27_RECRUIT_AI", true)
+            Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
+            Building(city, "BUILDING_A27_LOCAL_AI", true)
+        end
+    end
+    return true
+end
+
+function R.SyncCustomOverseer()
+    if IsAwakeningMode() then return end
+    if not PlayerManager or not PlayerManager.GetAliveMajorIDs then return end
+    for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+        SyncCustomCity01Player(id)
+    end
+end
+
+local function OnCustomCityAdded(playerID)
+    SyncCustomCity01Player(playerID)
+end
+
 GameEvents.A27_City01Action.Add(R.Action)
 for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfered",
     "CityRemovedFromMap", "DiplomacyDeclareWar"}) do
     if Events[name] then Events[name].Add(R.Observe) end
 end
+if Events and Events.CityAddedToMap then Events.CityAddedToMap.Add(OnCustomCityAdded) end
+if GameEvents and GameEvents.OnGameTurnStarted then
+    GameEvents.OnGameTurnStarted.Add(R.SyncCustomOverseer)
+end
 GameEvents.BuildingPillageStateChanged.Add(R.Observe)
+R.SyncCustomOverseer()
 return R

@@ -21,6 +21,9 @@ M.HERO_NAME_KEYS = {
     MECHAGODZILLA = "LOC_A27_CITY01_HERO_MECHAGODZILLA_NAME",
 }
 M.CORE_BUILDING = "BUILDING_A27_CITY01_MODE_CORE"
+M.OVERSEER_UNIT = "UNIT_A27_COORDINATION_FRAME"
+M.OVERSEER_PRODUCTION_PERCENT = 25
+M.OVERSEER_PRODUCTION_MIN = 12
 
 -- Barren terrain preference weights for spawning City 01 in unclaimed wastelands
 -- (remote deserts and sub-zero Arctic snow/tundra are weighted equally).
@@ -161,8 +164,9 @@ M.RULES = {
 }
 
 -- Late-game endpoints (prerequisites granted recursively by the runtime adapter).
--- City 01 reaches Robotics (AGI era) while leaving Advanced AI (SI) to research.
+-- City 01 awakens directly at Superintelligence (Advanced AI + Robotics unlocked).
 M.CITY01_TECHS = {
+    "TECH_ADVANCED_AI",
     "TECH_ROBOTICS",
     "TECH_TELECOMMUNICATIONS",
     "TECH_SATELLITES",
@@ -223,6 +227,7 @@ M.LATE_CIVICS = {
 }
 
 M.CITY01_UNITS = {
+    "UNIT_A27_COORDINATION_FRAME",
     "UNIT_A27_VANGUARD",
     "UNIT_A27_SUPPRESSOR",
     "UNIT_A27_HUMANOID_WORKER",
@@ -303,6 +308,12 @@ end
 
 function M.HeroNameKey(hero)
     return M.HERO_NAME_KEYS[M.NormalizeHero(hero)]
+end
+
+function M.OverseerProductionBonus(cityBaseProduction)
+    local base = math.max(0, tonumber(cityBaseProduction) or 0)
+    local scaled = math.floor(base * M.OVERSEER_PRODUCTION_PERCENT / 100 + 0.5)
+    return math.max(M.OVERSEER_PRODUCTION_MIN, scaled)
 end
 
 function M.NewState()
@@ -527,10 +538,10 @@ function M.ChooseBarrenSite(sites, randFn)
     return nil, 0
 end
 
--- Build City 01's starting AI 2027 program state: AGI (Stage 3) with pre-AGI software chain complete.
+-- Build City 01's starting AI 2027 program state: Superintelligence (Stage 4) online on Turn 1.
 function M.BuildCity01CoreState(origin)
     local state = Core.NewState()
-    state.stage = Core.STAGES.AGI
+    state.stage = Core.STAGES.SI
     state.control = 70
     state.trust = 65
     state.exposure = 15
@@ -543,8 +554,8 @@ function M.BuildCity01CoreState(origin)
         LONG_AGENTS = true,
         SOFTWARE_FACTORY = true,
     }
-    state.status = "NEEDS_SI"
-    state.message = "STAGE_3"
+    state.status = "NEEDS_CHARTER"
+    state.message = "STAGE_4"
     return state
 end
 
@@ -590,6 +601,7 @@ function M.RecordBootstrap(saved, playerID, origin, turn, rivalCount, cityStateC
     state.rivalCount = math.max(0, math.floor(tonumber(rivalCount) or 0))
     state.cityStateCount = math.max(0, math.floor(tonumber(cityStateCount) or 0))
     state.hero = M.NormalizeHero(hero)
+    state.siNotified = true
     state.status = "ACTIVE"
     return state, true, "BOOTSTRAPPED"
 end
