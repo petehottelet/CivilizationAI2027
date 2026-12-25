@@ -23,7 +23,7 @@
             <Text>After Robotics, automate a Factory or its unique replacement once per city in the Industrial Zone. Construction costs 560 Production at Standard speed and 8 Compute. The line uses 3 Power and costs 4 Gold per turn. It needs no local Datacenter Core. A blackout or damage to either building suspends the benefits.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>The city gains 2 Amenities. Every 2 citizens add 1 Gold, up to 10 Gold. At 16 citizens that leaves 4 Gold per turn after upkeep. The Amenities count toward the FDVR Simulacrum's usual capped bonus. Even a city that already owns every household upgrade keeps these benefits.</Text>
+            <Text>The city gains 2 Amenities. Every 2 citizens add 1 Gold, up to 10 Gold. At 16 citizens that leaves 4 Gold per turn after upkeep. The Amenities count toward Full-Dive VR's usual capped bonus. Even a city that already owns every household upgrade keeps these benefits.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_DARK_FACTORIES_CHAPTER_HISTORY_PARA_4" Language="en_US">
             <Text>Automate first to gain +100% Production toward Domestic Robots, Autonomous Vehicles, Solar Roofs and Terrafoam Housing here. At 40 Production per turn with no other bonuses, Domestic Robots take 5 turns instead of 10. Their Datacenter Core requirement and 6 Compute cost still apply. Gold purchases, military units and wonders receive no discount.</Text>
@@ -61,7 +61,7 @@
             <Text>The lot between the bakery and the railway curves twice in thirty meters. For years nobody could fit a house on it. Then a 3D printer followed the bends, laying down ribbons of mineral foam. The kitchen fits in the narrow end. At the wide end, three front doors open onto a courtyard that smells of fresh bread.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_TERRAFOAM_HOUSING_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>After Computers, build Terrafoam Housing once per city in the City Center for 360 Production at Standard speed and 2 Gold per turn. Its 4 Housing requires no Datacenter, Compute or Power. A powered FDVR Simulacrum adds 1 more Housing from these homes unless it has already reached its +6 Housing cap. During a blackout, the physical homes still provide their full 4 Housing.</Text>
+            <Text>After Computers, build Terrafoam Housing once per city in the City Center for 360 Production at Standard speed and 2 Gold per turn. Its 4 Housing requires no Datacenter, Compute or Power. Powered Full-Dive VR adds 1 more Housing from these homes unless it has already reached its +6 Housing cap. During a blackout, the physical homes still provide their full 4 Housing.</Text>
         </Row>
 
         <Row Tag="LOC_BUILDING_A27_ELECTRIC_SHEEP_NAME" Language="en_US">
@@ -118,7 +118,7 @@
             <Text>At six o'clock, three neighbors tune their televisions to the same channel. In one apartment a presenter in a black suit reads the football scores. Next door he wears a white dinner jacket and introduces a string quartet. Across the hall he adjusts his white bow tie and delivers the weather forecast. By morning each neighbor swears the others missed the best part.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_HYPER_PERSONALIZED_FEED_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>After researching Computers, build the Feed in a Datacenter with a Datacenter Core for 360 Production at Standard speed and 4 Compute. It uses 1 Power and costs 2 Gold per turn. While the city has power and both buildings are intact, the Feed supplies 4 Culture and 1 Amenity. The Amenity counts toward the FDVR Simulacrum bonus in the same city.</Text>
+            <Text>After researching Computers, build the Feed in a Datacenter with a Datacenter Core for 360 Production at Standard speed and 4 Compute. It uses 1 Power and costs 2 Gold per turn. While the city has power and both buildings are intact, the Feed supplies 4 Culture and 1 Amenity. The Amenity counts toward the Full-Dive VR bonus in the same city.</Text>
         </Row>
 
         <Row Tag="LOC_BUILDING_A27_SYNTHETIC_CINEMA_NAME" Language="en_US">
@@ -207,7 +207,7 @@
             <Text>San Junipero Node</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_SAN_JUNIPERO_DESCRIPTION" Language="en_US">
-            <Text>Cloud afterlife upgrade to the Full-Dive Virtual Reality (FDVR) Simulacrum. While intact with the Simulacrum and Datacenter Core powered, provides +4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith, and +1 [ICON_Amenities] Amenity locally, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one node is active. Requires Telecommunications, FDVR Simulacrum, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
+            <Text>Cloud afterlife upgrade to Full-Dive VR. While intact with Full-Dive VR and the Datacenter Core powered, provides +4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith, and +1 [ICON_Amenities] Amenity locally, plus a non-stacking +5% empire [ICON_Tourism] Tourism while at least one node is active. Requires Telecommunications, Full-Dive VR, 8 [ICON_RESOURCE_A27_COMPUTE] Compute, 4 [ICON_Gold] Gold upkeep, and 2 [ICON_Power] Power.</Text>
         </Row>
         <Row Tag="LOC_A27_SAN_JUNIPERO_SERVICE_DESCRIPTION" Language="en_US">
             <Text>+4 [ICON_Culture] Culture, +4 [ICON_Faith] Faith, +1 [ICON_Amenities] Amenity, and a non-stacking +5% empire [ICON_Tourism] Tourism bonus supplied by this city's powered San Junipero Node.</Text>
@@ -216,10 +216,10 @@
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SAN_JUNIPERO_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>Behind climate-controlled vault doors, rows of obsidian server blades blink in quiet amber and cyan rhythm, hosting an eternal coastal town where uploaded minds meet under neon boardwalk skies. What began as nostalgic therapy inside the FDVR Simulacrum becomes a permanent cloud sanctuary that draws pilgrims, artists and philosophers from across the globe.</Text>
+            <Text>Behind climate-controlled vault doors, rows of obsidian server blades blink in quiet amber and cyan rhythm, hosting an eternal coastal town where uploaded minds meet under neon boardwalk skies. What began as nostalgic therapy inside Full-Dive VR becomes a permanent cloud sanctuary that draws pilgrims, artists and philosophers from across the globe.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_SAN_JUNIPERO_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Unlocked by Telecommunications in a Datacenter that already has an FDVR Simulacrum for 520 Production at Standard speed, 8 Compute, 4 Gold upkeep and 2 Power. While the node, Simulacrum and Datacenter Core remain intact and powered, it grants +4 Culture, +4 Faith and +1 Amenity (which feeds into FDVR's capped bonus), plus a non-stacking +5% empire Tourism bonus while at least one node is active.</Text>
+            <Text>Unlocked by Telecommunications in a Datacenter that already has Full-Dive VR for 520 Production at Standard speed, 8 Compute, 4 Gold upkeep and 2 Power. While the node, Full-Dive VR and the Datacenter Core remain intact and powered, it grants +4 Culture, +4 Faith and +1 Amenity (which feeds into Full-Dive VR's capped bonus), plus a non-stacking +5% empire Tourism bonus while at least one node is active.</Text>
         </Row>
 
         <Row Tag="LOC_BUILDING_A27_BASELINE_BUREAU_NAME" Language="en_US">

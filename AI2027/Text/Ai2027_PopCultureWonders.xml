@@ -37,7 +37,7 @@
 
         <Row Tag="LOC_BUILDING_A27_NEO_ARCOLOGY_NAME" Language="en_US"><Text>Sector 04 Pyramid</Text></Row>
         <Row Tag="LOC_BUILDING_A27_NEO_ARCOLOGY_DESCRIPTION" Language="en_US">
-            <Text>Self-contained stepped megastructure rising above the skyline. Provides +8 [ICON_Housing] Housing, +2 [ICON_Amenities] Amenities, +6 [ICON_Production] Production and +3 [ICON_GreatEngineer] Great Engineer points per turn.[NEWLINE][NEWLINE]Upon completion (once per civilization), grants a free FDVR Simulacrum in this city if it has a Datacenter Core (or Domestic Robots if an FDVR Simulacrum is already present). Must be built on flat land adjacent to a Datacenter.</Text>
+            <Text>Self-contained stepped megastructure rising above the skyline. Provides +8 [ICON_Housing] Housing, +2 [ICON_Amenities] Amenities, +6 [ICON_Production] Production and +3 [ICON_GreatEngineer] Great Engineer points per turn.[NEWLINE][NEWLINE]Upon completion (once per civilization), grants a free Full-Dive VR in this city if it has a Datacenter Core (or Domestic Robots if Full-Dive VR is already present). Must be built on flat land adjacent to a Datacenter.</Text>
         </Row>
         <Row Tag="LOC_BUILDING_A27_NEO_ARCOLOGY_QUOTE" Language="en_US">
             <Text>"It became a steel cave, a tremendous, self-contained cave of steel and concrete."[NEWLINE]— Isaac Asimov, The Caves of Steel</Text>
@@ -52,7 +52,7 @@
             <Text>An amber-lit avenue runs between the entrance towers of Sector 04 Pyramid. Behind its sloping walls, homes, workshops and transit lines form a city under one roof.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_BUILDING_A27_NEO_ARCOLOGY_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Unlocked by Robotics and built on flat land adjacent to a Datacenter for 1,680 Production at Standard speed. Supplies +8 Housing, +2 Amenities, +6 Production and +3 Great Engineer points per turn, and grants a free FDVR Simulacrum (or Domestic Robots if FDVR is already built) in its host city when a Datacenter Core is present.</Text>
+            <Text>Unlocked by Robotics and built on flat land adjacent to a Datacenter for 1,680 Production at Standard speed. Supplies +8 Housing, +2 Amenities, +6 Production and +3 Great Engineer points per turn, and grants a free Full-Dive VR (or Domestic Robots if Full-Dive VR is already built) in its host city when a Datacenter Core is present.</Text>
         </Row>
 
         <Row Tag="LOC_BUILDING_A27_EDEN_BIOSPHERE_NAME" Language="en_US"><Text>Replicant Theme Park</Text></Row>

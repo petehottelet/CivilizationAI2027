@@ -16,28 +16,52 @@
   </RequiredGameArtIDs>
   <SystemDependencies>
     <Element>
+      <ConsumerName text="Cultures" />
+      <ArtDefDependencyPaths>
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+    <Element>
       <ConsumerName text="Landmarks" />
       <ArtDefDependencyPaths>
-        <Element text="City01Buildings.artdef" />
-        <Element text="City01Landmarks.artdef" />
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+        <Element text="Buildings.artdef" />
+        <Element text="Landmarks.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies>
         <Element text="TileBase" />
+        <Element text="VFX" />
       </LibraryDependencies>
       <LoadsLibraries>true</LoadsLibraries>
     </Element>
   </SystemDependencies>
   <ArtDefDependencies>
     <Element>
-      <ArtDefPath text="City01Buildings.artdef" />
+      <ArtDefPath text="Civilizations.artdef" />
       <ArtDefDependencyPaths>
-        <Element text="City01Buildings.artdef" />
+        <Element text="Civilizations.artdef" />
       </ArtDefDependencyPaths>
     </Element>
     <Element>
-      <ArtDefPath text="City01Landmarks.artdef" />
+      <ArtDefPath text="Cultures.artdef" />
       <ArtDefDependencyPaths>
-        <Element text="City01Landmarks.artdef" />
+        <Element text="Cultures.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="Buildings.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="Buildings.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="Landmarks.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="Landmarks.artdef" />
       </ArtDefDependencyPaths>
     </Element>
   </ArtDefDependencies>
@@ -46,6 +70,12 @@
       <LibraryName text="TileBase" />
       <PackageDependencies>
         <Element text="a27_city01.blp" />
+      </PackageDependencies>
+    </Element>
+    <Element>
+      <LibraryName text="VFX" />
+      <PackageDependencies>
+        <Element text="a27_city01_fx.blp" />
       </PackageDependencies>
     </Element>
   </LibraryDependencies>

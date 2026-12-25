@@ -21,8 +21,8 @@ INSERT INTO Leaders (LeaderType, Name, InheritFrom, SceneLayers) VALUES
 ('LEADER_A27_CITY01', 'LOC_A27_CITY01_LEADER', 'LEADER_DEFAULT', 0);
 INSERT INTO DiplomacyInfo (Type, BackgroundImage) VALUES
 ('LEADER_A27_CITY01', 'A27_Moment_NETWORK.dds');
-INSERT INTO LoadingInfo (LeaderType, ForegroundImage, BackgroundImage, LeaderText, PlayDawnOfManAudio) VALUES
-('LEADER_A27_CITY01', 'A27_Leader_Overseer.dds', 'A27_Moment_NETWORK.dds', 'LOC_A27_CITY01_LOADING_TEXT', 0);
+INSERT INTO LoadingInfo (LeaderType, ForegroundImage, BackgroundImage, EraText, LeaderText, PlayDawnOfManAudio) VALUES
+('LEADER_A27_CITY01', 'A27_Leader_Overseer.dds', 'A27_Moment_NETWORK.dds', 'LOC_A27_CITY01_ERA_TEXT', 'LOC_A27_CITY01_LOADING_TEXT', 0);
 INSERT INTO CivilizationLeaders (CivilizationType, LeaderType, CapitalName) VALUES
 ('CIVILIZATION_A27_CITY01', 'LEADER_A27_CITY01', 'LOC_A27_CITY01_NAME');
 INSERT INTO CityNames (CivilizationType, CityName) VALUES
@@ -87,10 +87,19 @@ INSERT INTO BuildingModifiers (BuildingType, ModifierId)
 SELECT 'BUILDING_A27_CITY01_DIPLOMACY', 'A27_CITY01_BAN_' || DiplomaticActionType
 FROM DiplomaticActions WHERE DiplomaticActionType LIKE 'DIPLOACTION%WAR%';
 
+-- Use Firaxis's Ethiopia Old God Obelisk pattern (InternalOnly=0, UnlocksFromEffect=1,
+-- BuildingReplaces=BUILDING_MONUMENT) so non-Overseer Awakening-mode cities and colonies
+-- swap Monument -> Fabrication Core cleanly on DIS_CTY_Monument_CP without opening it to
+-- normal build queues.
+INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost,
+    InternalOnly, UnlocksFromEffect, Maintenance, Housing, Entertainment) VALUES
+('BUILDING_A27_CITY01_NODE', 'LOC_BUILDING_A27_CITY01_NODE_NAME',
+ 'LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION', 'DISTRICT_CITY_CENTER', 60, 0, 1, 0, 12, 8);
+INSERT INTO BuildingReplaces (CivUniqueBuildingType, ReplacesBuildingType) VALUES
+('BUILDING_A27_CITY01_NODE', 'BUILDING_MONUMENT');
+
 INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost,
     InternalOnly, Maintenance, Housing, Entertainment) VALUES
-('BUILDING_A27_CITY01_NODE', 'LOC_BUILDING_A27_CITY01_NODE_NAME',
- 'LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1, 0, 12, 8),
 ('BUILDING_A27_CITY01_REACTOR', 'LOC_BUILDING_A27_CITY01_REACTOR_NAME',
  'LOC_BUILDING_A27_CITY01_REACTOR_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1, 4, 0, 0),
 ('BUILDING_A27_CITY01_EMBASSY', 'LOC_BUILDING_A27_CITY01_EMBASSY_NAME',

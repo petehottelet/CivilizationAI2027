@@ -10,7 +10,38 @@ INSERT INTO Parameters (
     'Ruleset', 'RULESET_EXPANSION_2', 'GameMode_A27_City01',
     'LOC_GAMEMODE_A27_CITY01_NAME', 'LOC_GAMEMODE_A27_CITY01_DESCRIPTION',
     'bool', 0, 'Game', 'GAMEMODE_A27_CITY01', 'GameModes', 1, 0,
-    1, 0, 0, 0, 0, 110
+    1, 0, 0, 0, 0, 1
+);
+
+-- Enabling City 01: Awakening in Create Game automatically presets True Start
+-- Location Earth Huge, Huge map size, No Turn Limit (disabling Score Victory),
+-- the AI 2027 Race Preset, and the Turn-1 Sapien/Kaiju Archon choice modal
+-- while keeping every setting customizable (Static = 0).
+INSERT INTO ConfigurationUpdates (
+    Key1, Key2, SourceGroup, SourceId, SourceValue,
+    TargetGroup, TargetId, TargetValue, Hash, Static
+) VALUES
+(
+    'Ruleset', 'RULESET_EXPANSION_2', 'Game', 'GAMEMODE_A27_CITY01', 1,
+    'Map', 'MAP_SCRIPT',
+    '{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLWorldMapHuge_XP2.Civ6Map',
+    0, 0
+),
+(
+    'Ruleset', 'RULESET_EXPANSION_2', 'Game', 'GAMEMODE_A27_CITY01', 1,
+    'Map', 'MAP_SIZE', 'MAPSIZE_HUGE', 1, 0
+),
+(
+    'Ruleset', 'RULESET_EXPANSION_2', 'Game', 'GAMEMODE_A27_CITY01', 1,
+    'Game', 'GAME_TURN_LIMIT', 'TURNLIMIT_NONE', 1, 0
+),
+(
+    'Ruleset', 'RULESET_EXPANSION_2', 'Game', 'GAMEMODE_A27_CITY01', 1,
+    'Game', 'A27_RACE_PRESET', 1, 0, 0
+),
+(
+    'Ruleset', 'RULESET_EXPANSION_2', 'Game', 'GAMEMODE_A27_CITY01', 1,
+    'Game', 'A27_CITY01_HERO_PROMPT', 1, 0, 0
 );
 
 -- Starting Hero selector shown whenever City 01: Awakening is enabled.

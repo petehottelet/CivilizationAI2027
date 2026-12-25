@@ -84,7 +84,14 @@ local function Building(city, name, desired)
         buildings:RemoveBuilding(row.Index)
         has = false
     end
-    if desired and not has then city:GetBuildQueue():CreateBuilding(row.Index)
+    if desired and not has then
+        if name == NODE then
+            local monument = GameInfo.Buildings and GameInfo.Buildings.BUILDING_MONUMENT
+            if monument and buildings:HasBuilding(monument.Index) then
+                buildings:RemoveBuilding(monument.Index)
+            end
+        end
+        city:GetBuildQueue():CreateBuilding(row.Index)
     elseif not desired and has then buildings:RemoveBuilding(row.Index) end
     return buildings:HasBuilding(row.Index) == desired
         and (not desired or not buildings.IsPillaged or not buildings:IsPillaged(row.Index))

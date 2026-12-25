@@ -60,12 +60,6 @@
         <UpdateColors id="A27_FRONTEND_COLORS">
             <File>Data/Ai2027_City01Colors.sql</File>
         </UpdateColors>
-        <ReplaceUIScript id="A27_MAIN_MENU">
-            <Properties>
-                <LuaContext>MainMenu</LuaContext>
-                <LuaReplace>UI/Ai2027MainMenu.lua</LuaReplace>
-            </Properties>
-        </ReplaceUIScript>
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
@@ -2640,17 +2634,9 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_yellow_paint_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_pf_yellow_paint_metal</File>
         <File>City01.dep</File>
-        <File>ArtDefs/City01Buildings.artdef</File>
-        <File>ArtDefs/City01Landmarks.artdef</File>
         <File>Platforms/Windows/BLPs/a27_city01.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_amber_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_amber_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_blue_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_blue_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_copper_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_copper_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dark_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dark_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_graphite_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_graphite_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_paving_burned_color_null</File>
@@ -2667,19 +2653,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_amber_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_amber_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ao</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blue_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blue_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blue_emission</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blue_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blue_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_copper_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_copper_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_copper_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_copper_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_graphite_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_graphite_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_graphite_gloss</File>
@@ -3149,7 +3122,6 @@
         <File>Data/Ai2027_City01Mode_Icons.sql</File>
         <File>Gameplay/Ai2027City01Mode.lua</File>
         <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
-        <File>UI/Ai2027MainMenu.lua</File>
         <File>UI/Ai2027ArchonChoice.xml</File>
         <File>UI/Ai2027ArchonChoice.lua</File>
         <File>Text/Ai2027_City01Mode.xml</File>
@@ -3607,8 +3579,6 @@
         <File>Textures/Wonders/A27_Reveal_8_13.dds</File>
         <File>Platforms/Windows/BLPs/a27_helios_fx.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_HeliosRadial</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_arc_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_arc_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_cobalt_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_cobalt_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_filament_burned_color_null</File>
@@ -3619,13 +3589,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_induction_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_violet_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_violet_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_emission</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_arc_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_emission</File>
@@ -3653,11 +3616,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_emission</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_emission</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_violet_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_RedLaserGlow</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_BlueLightningBoltTex</File>
         <File>Platforms/Windows/BLPs/a27_laser_fx.blp</File>
@@ -3779,5 +3737,16 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_basalt_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_basalt_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_metal</File>
+        <File>ArtDefs/Civilizations.artdef</File>
+        <File>ArtDefs/Cultures.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_city01_fx.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningGlow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningBoltTex</File>
     </Files>
 </Mod>

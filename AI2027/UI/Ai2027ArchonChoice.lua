@@ -1,5 +1,7 @@
 -- Turn-1 presentation modal letting the City 01: Awakening player choose
 -- between Sapien Form (Zero One Archon) and Kaiju Form (Mechagodzilla).
+local submitted = false
+
 local function IsPending()
     if not Game or not Game.GetProperty then return false end
     if Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then return false end
@@ -10,12 +12,16 @@ local function IsPending()
 end
 
 local function Refresh()
+    local pending = IsPending()
+    if not pending then submitted = false end
     if Controls and Controls.Root then
-        Controls.Root:SetHide(not IsPending())
+        Controls.Root:SetHide(not pending or submitted)
     end
 end
 
 local function SelectHero(hero)
+    if submitted then return end
+    submitted = true
     if Controls and Controls.Root then
         Controls.Root:SetHide(true)
     end
@@ -40,6 +46,7 @@ local function Initialize()
     end
     if Events then
         if Events.LoadGameViewStateDone then Events.LoadGameViewStateDone.Add(Refresh) end
+        if Events.LocalPlayerTurnBegin then Events.LocalPlayerTurnBegin.Add(Refresh) end
         if Events.TurnBegin then Events.TurnBegin.Add(Refresh) end
     end
     if GameEvents and GameEvents.OnGameTurnStarted then

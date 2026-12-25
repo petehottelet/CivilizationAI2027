@@ -319,5 +319,14 @@
         <Row Tag="LOC_PEDIA_WONDERS_PAGE_PROJECT_A27_VERIFIABLE_ALIGNMENT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>Each member can contribute three proofs; the coalition needs six from at least two members. Research also renews the contributor's inspection. Maintain verified membership and enough world compute for the full proof period, and use the Intelligence report to identify missing research or expiring verification.</Text>
         </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_NODE_CHAPTER_HISTORY_TITLE" Language="en_US">
+            <Text>Background and Strategy</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_NODE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+            <Text>The Fabrication Core is the sovereign industrial and computational heart of City 01. Built into the basalt canyon beneath the citadel's towering conduits, it coordinates autonomous assembly, closed-loop compute, and power distribution across the machine enclave.</Text>
+        </Row>
+        <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_NODE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+            <Text>Established automatically in City 01 settlements rather than queued normally, the Fabrication Core replaces the city's Monument and delivers substantial Gold, Production, Housing, Amenities, and powered Science. Keeping it intact and powered sustains City 01's industrial network and War Foundries.</Text>
+        </Row>
     </LocalizedText>
 </GameData>

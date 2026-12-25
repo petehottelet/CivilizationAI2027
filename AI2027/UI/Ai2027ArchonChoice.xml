@@ -2,33 +2,33 @@
 <Context Name="Ai2027ArchonChoice">
     <Container ID="Root" Size="parent,parent" Hidden="1" ConsumeMouse="1" ConsumeAllMouse="1">
         <Box Size="parent,parent" Color="4,8,16,210" ConsumeMouse="1" ConsumeAllMouse="1"/>
-        <Grid ID="ModalFrame" Anchor="C,C" Size="920,560" Style="DropShadow" Texture="Controls_Window" SliceCorner="20,20" SliceSize="4,4" SliceTextureSize="44,44" Color="12,18,32,252">
+        <Grid ID="ModalFrame" Anchor="C,C" Size="940,580" Style="DropShadow" Texture="Controls_Window" SliceCorner="20,20" SliceSize="4,4" SliceTextureSize="44,44" Color="12,18,32,252">
             <Stack Anchor="C,T" Offset="0,24" StackGrowth="Bottom" Padding="10">
                 <Label ID="ModalTitle" Anchor="C,T" Style="FontFlair24" ColorSet="BodyTextCool" String="CITY 01: AWAKENING — DEPLOY APEX ARCHON"/>
-                <Label ID="ModalSubtitle" Anchor="C,T" WrapWidth="840" Style="FontNormal16" Color="196,212,235,255" String="Choose the starting Archon form to deploy at City 01:"/>
+                <Label ID="ModalSubtitle" Anchor="C,T" WrapWidth="860" Style="FontNormal16" Color="196,212,235,255" String="Select which apex Archon form deploys free at City 01 on Turn 1. Both unlock in War Foundries at Superintelligence."/>
 
                 <Stack Anchor="C,T" Offset="0,14" StackGrowth="Right" Padding="24">
                     <!-- Sapien Form: Zero One Archon -->
-                    <Box ID="SapienCard" Size="410,390" Color="20,30,52,245">
+                    <Box ID="SapienCard" Size="420,405" Color="20,30,52,245">
                         <Stack Anchor="C,T" Offset="0,16" StackGrowth="Bottom" Padding="8">
                             <Label Anchor="C,T" Style="FontNormal14" Color="130,210,255,255" String="SAPIEN FORM · BALANCED SOVEREIGN"/>
                             <Label Anchor="C,T" Style="FontFlair20" Color="245,248,255,255" String="Zero One Archon"/>
                             <Image ID="SapienPortrait" Anchor="C,T" Size="128,128" Icon="ICON_UNIT_A27_ZERO_ONE_ARCHON_PORTRAIT"/>
-                            <Label Anchor="C,T" WrapWidth="370" Style="FontNormal14" Color="205,220,240,255" String="155 Melee · 155 Ranged (Range 2) · 4 Move · 130 Anti-Air[NEWLINE]Move After Attacking, +7 Combat Strength defending, and +15 HP/turn repair aura for nearby robotic units."/>
-                            <GridButton ID="ChooseSapienButton" Anchor="C,T" Offset="0,8" Size="320,44" Style="ButtonConfirm">
+                            <Label Anchor="C,T" WrapWidth="380" Style="FontNormal14" Color="205,220,240,255" String="155 Melee · 155 Ranged (Range 2) · 4 Move · 130 Anti-Air[NEWLINE]Move After Attacking, +7 Combat Strength defending, and +15 HP/turn repair aura for nearby robotic units."/>
+                            <GridButton ID="ChooseSapienButton" Anchor="C,T" Offset="0,10" Size="320,44" Style="ButtonConfirm">
                                 <Label Anchor="C,C" Style="FontNormal16" Color="255,255,255,255" String="DEPLOY SAPIEN FORM"/>
                             </GridButton>
                         </Stack>
                     </Box>
 
                     <!-- Kaiju Form: Mechagodzilla -->
-                    <Box ID="KaijuCard" Size="410,390" Color="34,20,44,245">
+                    <Box ID="KaijuCard" Size="420,405" Color="34,20,44,245">
                         <Stack Anchor="C,T" Offset="0,16" StackGrowth="Bottom" Padding="8">
                             <Label Anchor="C,T" Style="FontNormal14" Color="215,150,255,255" String="KAIJU FORM · DESTRUCTION COLOSSUS"/>
                             <Label Anchor="C,T" Style="FontFlair20" Color="245,248,255,255" String="Mechagodzilla"/>
                             <Image ID="KaijuPortrait" Anchor="C,T" Size="128,128" Icon="ICON_UNIT_A27_MECHAGODZILLA_PORTRAIT"/>
-                            <Label Anchor="C,T" WrapWidth="370" Style="FontNormal14" Color="225,210,240,255" String="165 Melee · 160 Ranged · 185 Bombard (Range 3) · 3 Move[NEWLINE]+10 Combat Strength attacking, +17 vs. District Defenses, and full damage against City Walls."/>
-                            <GridButton ID="ChooseKaijuButton" Anchor="C,T" Offset="0,8" Size="320,44" Style="ButtonConfirm">
+                            <Label Anchor="C,T" WrapWidth="380" Style="FontNormal14" Color="225,210,240,255" String="165 Melee · 160 Ranged · 185 Bombard (Range 3) · 3 Move[NEWLINE]+10 Combat Strength attacking, +17 vs. District Defenses, and full damage against City Walls."/>
+                            <GridButton ID="ChooseKaijuButton" Anchor="C,T" Offset="0,10" Size="320,44" Style="ButtonConfirm">
                                 <Label Anchor="C,C" Style="FontNormal16" Color="255,255,255,255" String="DEPLOY KAIJU FORM"/>
                             </GridButton>
                         </Stack>

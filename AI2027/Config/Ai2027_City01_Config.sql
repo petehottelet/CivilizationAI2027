@@ -16,7 +16,8 @@ INSERT INTO Players (
     LeaderAbilityDescription,
     LeaderAbilityIcon,
     Portrait,
-    PortraitBackground
+    PortraitBackground,
+    SortIndex
 ) VALUES (
     'Players:Expansion2_Players',
     'CIVILIZATION_A27_CITY01',
@@ -32,7 +33,8 @@ INSERT INTO Players (
     'LOC_TRAIT_LEADER_A27_CITY01_DESCRIPTION',
     'ICON_LEADER_A27_OVERSEER',
     'A27_Leader_Overseer.dds',
-    'A27_Moment_NETWORK.dds'
+    'A27_Moment_NETWORK.dds',
+    10
 );
 
 INSERT INTO PlayerItems (
@@ -57,9 +59,28 @@ INSERT INTO PlayerItems (
     'Players:Expansion2_Players',
     'CIVILIZATION_A27_CITY01',
     'LEADER_A27_CITY01',
+    'UNIT_A27_MECHAGODZILLA',
+    'ICON_UNIT_A27_MECHAGODZILLA',
+    'LOC_UNIT_A27_MECHAGODZILLA_NAME',
+    'LOC_UNIT_A27_MECHAGODZILLA_DESCRIPTION',
+    15
+), (
+    'Players:Expansion2_Players',
+    'CIVILIZATION_A27_CITY01',
+    'LEADER_A27_CITY01',
     'BUILDING_A27_CITY01_WAR_FOUNDRY',
     'ICON_BUILDING_A27_CITY01_WAR_FOUNDRY',
     'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME',
     'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_DESCRIPTION',
     20
 );
+
+-- Register Overseer (City 01) on Firaxis's True Start Location Earth maps in an
+-- unclaimed Arabian Empty Quarter desert enclave (Huge plot 4758 = 78,36; Standard plot 2738 = 50,32).
+INSERT OR IGNORE INTO MapLeaders (Map, LeaderType) VALUES
+('{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLWorldMapHuge_XP2.Civ6Map', 'LEADER_A27_CITY01'),
+('{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLEarthStandard_XP2.Civ6Map', 'LEADER_A27_CITY01');
+
+INSERT OR IGNORE INTO MapStartPositions (Map, Plot, Type, Value) VALUES
+('{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLWorldMapHuge_XP2.Civ6Map', 4758, 'LEADER', 'LEADER_A27_CITY01'),
+('{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLEarthStandard_XP2.Civ6Map', 2738, 'LEADER', 'LEADER_A27_CITY01');

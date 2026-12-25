@@ -62,10 +62,19 @@
       <Text>City 01's founding core has been lost. Reclaim your origin enclave to restore full War Foundry mobilization, or finish the campaign through any remaining cities and victory paths.</Text>
     </Row>
     <Row Tag="LOC_A27_MAIN_MENU_CITY01" Language="en_US">
-      <Text>City 01: Awakening</Text>
+      <Text>Play City 01: Awakening</Text>
     </Row>
     <Row Tag="LOC_A27_MAIN_MENU_CITY01_TT" Language="en_US">
-      <Text>Launch directly into City 01: Awakening as the Overseer of City 01 (Gathering Storm, no turn limit).</Text>
+      <Text>Choose a difficulty and launch into City 01: Awakening as the Overseer on True Start Location Earth Huge against nine mature real-world empires, with Turn-1 Sapien vs. Kaiju Archon selection and all victory paths open.</Text>
+    </Row>
+    <Row Tag="LOC_A27_MAIN_MENU_CITY01_DIFF_TT" Language="en_US">
+      <Text>Launch City 01: Awakening as Overseer on True Start Location Earth Huge against nine mature real-world superpowers (no turn limit, all victory paths enabled).</Text>
+    </Row>
+    <Row Tag="LOC_A27_MAIN_MENU_CITY01_CUSTOMIZE" Language="en_US">
+      <Text>Customize Awakening Setup...</Text>
+    </Row>
+    <Row Tag="LOC_A27_MAIN_MENU_CITY01_CUSTOMIZE_TT" Language="en_US">
+      <Text>Open Create Game pre-populated with Overseer, True Start Location Earth Huge, nine real-world rivals, and City 01: Awakening so you can adjust difficulty, game speed, or opponents before starting.</Text>
     </Row>
   </LocalizedText>
 </GameData>

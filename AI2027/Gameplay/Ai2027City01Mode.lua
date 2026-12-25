@@ -22,14 +22,115 @@ M.HERO_NAME_KEYS = {
 }
 M.CORE_BUILDING = "BUILDING_A27_CITY01_MODE_CORE"
 
--- Barren terrain preference weights for spawning City 01 in unclaimed wastelands.
+-- Barren terrain preference weights for spawning City 01 in unclaimed wastelands
+-- (remote deserts and sub-zero Arctic snow/tundra are weighted equally).
 M.BARREN_TERRAINS = {
     TERRAIN_DESERT = 45,
     TERRAIN_DESERT_HILLS = 45,
-    TERRAIN_SNOW = 40,
-    TERRAIN_SNOW_HILLS = 40,
-    TERRAIN_TUNDRA = 35,
-    TERRAIN_TUNDRA_HILLS = 35,
+    TERRAIN_SNOW = 45,
+    TERRAIN_SNOW_HILLS = 45,
+    TERRAIN_TUNDRA = 40,
+    TERRAIN_TUNDRA_HILLS = 40,
+}
+
+-- Verified remote barren and polar spawn enclaves on Firaxis's True Start Location Earth maps.
+-- Each site is passable land with generous buildable neighbors (>= 12-18 in rings 1-2) and far
+-- from all 9 TSL rival capitals; one is chosen per match via Game.GetRandNum on Turn 1.
+M.TSL_EARTH_ENCLAVES = {
+    HUGE = {
+        mapMatch = "TSLWorldMapHuge_XP2",
+        width = 130,
+        height = 66,
+        sites = {
+            {
+                id = "ARABIAN_DESERT",
+                name = "Arabian Empty Quarter",
+                x = 78,
+                y = 36,
+                plot = 4758,
+                terrain = "TERRAIN_DESERT",
+            },
+            {
+                id = "ARCTIC_SIBERIA",
+                name = "Arctic Siberia",
+                x = 116,
+                y = 62,
+                plot = 8176,
+                terrain = "TERRAIN_SNOW",
+            },
+            {
+                id = "CANADIAN_ARCTIC",
+                name = "Canadian High Arctic",
+                x = 22,
+                y = 59,
+                plot = 7692,
+                terrain = "TERRAIN_SNOW",
+            },
+            {
+                id = "AUSTRALIAN_OUTBACK",
+                name = "Australian Outback",
+                x = 108,
+                y = 18,
+                plot = 2448,
+                terrain = "TERRAIN_DESERT",
+            },
+            {
+                id = "DEEP_SAHARA",
+                name = "Deep Sahara",
+                x = 62,
+                y = 36,
+                plot = 4742,
+                terrain = "TERRAIN_DESERT",
+            },
+        },
+    },
+    STANDARD = {
+        mapMatch = "TSLEarthStandard_XP2",
+        width = 84,
+        height = 54,
+        sites = {
+            {
+                id = "ARABIAN_DESERT",
+                name = "Arabian Empty Quarter",
+                x = 50,
+                y = 32,
+                plot = 2738,
+                terrain = "TERRAIN_DESERT",
+            },
+            {
+                id = "ARCTIC_SIBERIA",
+                name = "Arctic Siberia",
+                x = 69,
+                y = 50,
+                plot = 4269,
+                terrain = "TERRAIN_TUNDRA",
+            },
+            {
+                id = "CANADIAN_ARCTIC",
+                name = "Canadian High Arctic",
+                x = 14,
+                y = 51,
+                plot = 4298,
+                terrain = "TERRAIN_SNOW",
+            },
+            {
+                id = "AUSTRALIAN_OUTBACK",
+                name = "Australian Outback",
+                x = 70,
+                y = 14,
+                plot = 1246,
+                terrain = "TERRAIN_DESERT",
+            },
+            {
+                id = "DEEP_SAHARA",
+                name = "Deep Sahara",
+                x = 37,
+                y = 30,
+                plot = 2557,
+                terrain = "TERRAIN_DESERT",
+            },
+        },
+    },
 }
 
 M.RULES = {
@@ -39,23 +140,24 @@ M.RULES = {
     city01Aluminum = 80,
     city01Oil = 20,
     city01Uranium = 20,
-    rivalMinCities = 4,
-    rivalMaxCities = 6,
-    rivalCapitalPop = 14,
-    rivalSatellitePop = 9,
-    rivalGold = 1200,
-    rivalCompute = 20,
-    rivalAluminum = 30,
-    rivalOil = 80,
-    rivalCoal = 20,
-    rivalUranium = 15,
-    cityStatePop = 9,
+    rivalMinCities = 5,
+    rivalMaxCities = 7,
+    rivalCapitalPop = 16,
+    rivalSatellitePop = 11,
+    rivalGold = 1800,
+    rivalCompute = 30,
+    rivalAluminum = 45,
+    rivalOil = 100,
+    rivalCoal = 30,
+    rivalUranium = 20,
+    cityStatePop = 10,
     minCitySpacing = 4,
+    city01BufferDistance = 6,
     preferredBarrenDistance = 6,
     minBuildableNeighbors = 4,
     preferredBuildableNeighbors = 6,
     rivalMinExpansionDist = 4,
-    rivalMaxExpansionDist = 11,
+    rivalMaxExpansionDist = 14,
 }
 
 -- Late-game endpoints (prerequisites granted recursively by the runtime adapter).
@@ -132,9 +234,36 @@ M.RIVAL_UNITS = {
     "UNIT_MECHANIZED_INFANTRY",
     "UNIT_MECHANIZED_INFANTRY",
     "UNIT_MODERN_ARMOR",
+    "UNIT_MODERN_ARMOR",
     "UNIT_ROCKET_ARTILLERY",
+    "UNIT_MOBILE_SAM",
+    "UNIT_A27_REMOTE_ARMOR",
+    "UNIT_A27_GUARDIAN",
+    "UNIT_A27_SENTINEL_DRONE",
     "UNIT_BUILDER",
     "UNIT_BUILDER",
+}
+
+M.RIVAL_AGENTIC_UNITS = {
+    "UNIT_A27_ADVANCED_ARMOR",
+    "UNIT_A27_PRECISION_DRONE",
+    "UNIT_A27_AUTONOMOUS_INFANTRY",
+}
+
+M.RIVAL_SATELLITE_UNITS = {
+    "UNIT_MODERN_ARMOR",
+    "UNIT_ROCKET_ARTILLERY",
+    "UNIT_A27_REMOTE_ARMOR",
+    "UNIT_A27_AUTONOMOUS_INFANTRY",
+}
+
+M.RIVAL_NAVAL_UNITS = {
+    "UNIT_NUCLEAR_SUBMARINE",
+    "UNIT_MISSILE_CRUISER",
+}
+
+M.RIVAL_AIR_UNITS = {
+    "UNIT_JET_FIGHTER",
 }
 
 M.CITY_STATE_UNITS = {
@@ -229,8 +358,8 @@ function M.TargetRivalCities(plotCount, majorCount)
     local plots = tonumber(plotCount) or 2600
     local majors = math.max(1, tonumber(majorCount) or 6)
     local plotsPerMajor = plots / majors
-    if plotsPerMajor >= 650 then return M.RULES.rivalMaxCities end
-    if plotsPerMajor >= 420 then return 5 end
+    if plotsPerMajor >= 620 then return M.RULES.rivalMaxCities end
+    if plotsPerMajor >= 450 then return 6 end
     return M.RULES.rivalMinCities
 end
 
@@ -244,9 +373,9 @@ end
 function M.RivalCityPopulation(isCapital, cityIndex, playerID)
     local salt = ((tonumber(playerID) or 0) * 3 + (tonumber(cityIndex) or 1) * 5) % 5
     if isCapital then
-        return 12 + salt -- 12..16
+        return 14 + salt -- 14..18
     end
-    return 7 + salt -- 7..11
+    return 9 + salt -- 9..13
 end
 
 function M.IsBarrenTerrain(terrainType)
@@ -329,17 +458,71 @@ function M.ScoreBarrenSite(site, tier)
         - (site.resources or 0) * 8
 end
 
-function M.ChooseBarrenSite(sites)
+function M.GetTSLEnclavePool(mapScript)
+    if type(mapScript) ~= "string" or mapScript == "" then return nil end
+    for _, key in ipairs({"HUGE", "STANDARD"}) do
+        local pool = M.TSL_EARTH_ENCLAVES[key]
+        if pool and string.find(mapScript, pool.mapMatch, 1, true) then
+            return pool
+        end
+    end
+    return nil
+end
+
+function M.ChooseTSLEnclave(candidates, randFn)
+    if type(candidates) ~= "table" or #candidates == 0 then return nil end
+    if #candidates == 1 or type(randFn) ~= "function" then
+        return candidates[1]
+    end
+    local roll = tonumber(randFn(#candidates)) or 0
+    local idx = (math.abs(math.floor(roll)) % #candidates) + 1
+    return candidates[idx]
+end
+
+function M.ChooseBarrenSite(sites, randFn)
     for tier = 1, 4 do
-        local best, bestScore
+        local scored = {}
+        local bestScore
         for _, site in ipairs(sites or {}) do
             local score = M.ScoreBarrenSite(site, tier)
-            if score and (not best or score > bestScore
-                or (score == bestScore and (site.index or 0) < (best.index or 0))) then
-                best, bestScore = site, score
+            if score then
+                scored[#scored + 1] = {site = site, score = score}
+                if not bestScore or score > bestScore then
+                    bestScore = score
+                end
             end
         end
-        if best then return best, tier end
+        if bestScore then
+            table.sort(scored, function(a, b)
+                if a.score ~= b.score then return a.score > b.score end
+                return (a.site.index or 0) < (b.site.index or 0)
+            end)
+            if type(randFn) ~= "function" then
+                return scored[1].site, tier
+            end
+            local pool = {}
+            local threshold = bestScore - 18
+            for _, entry in ipairs(scored) do
+                if entry.score < threshold then break end
+                local distinct = true
+                for _, kept in ipairs(pool) do
+                    local dx = math.abs((entry.site.x or 0) - (kept.x or 0))
+                    local dy = math.abs((entry.site.y or 0) - (kept.y or 0))
+                    if math.max(dx, dy) < 8 then
+                        distinct = false
+                        break
+                    end
+                end
+                if distinct then
+                    pool[#pool + 1] = entry.site
+                    if #pool >= 5 then break end
+                end
+            end
+            if #pool <= 1 then return scored[1].site, tier end
+            local roll = tonumber(randFn(#pool)) or 0
+            local pick = (math.abs(math.floor(roll)) % #pool) + 1
+            return pool[pick], tier
+        end
     end
     return nil, 0
 end

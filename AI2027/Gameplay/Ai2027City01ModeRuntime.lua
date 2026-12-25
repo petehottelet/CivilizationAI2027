@@ -115,6 +115,12 @@ local function SetBuilding(city, name, desired)
         has = false
     end
     if desired and not has then
+        if name == NODE then
+            local monument = GameInfo.Buildings.BUILDING_MONUMENT
+            if monument and buildings:HasBuilding(monument.Index) then
+                pcall(buildings.RemoveBuilding, buildings, monument.Index)
+            end
+        end
         local queue = city:GetBuildQueue()
         if queue and queue.CreateBuilding then
             pcall(queue.CreateBuilding, queue, row.Index)
@@ -215,6 +221,31 @@ local function SpawnUnit(playerID, unitName, x, y, range)
     if not row or not UnitManager or not UnitManager.InitUnitValidPlot then return nil end
     local ok, unit = pcall(UnitManager.InitUnitValidPlot, playerID, row.Index, x, y, range or 2)
     return ok and unit or nil
+end
+
+local function SpawnNavalUnit(playerID, unitName, cx, cy)
+    if not Map or not Map.GetPlot then return nil end
+    for dx = -2, 2 do
+        for dy = -2, 2 do
+            local plot = Map.GetPlot(cx + dx, cy + dy)
+            if plot and plot:IsWater() and not plot:IsImpassable() then
+                local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
+                if dist >= 1 and dist <= 2 then
+                    return SpawnUnit(playerID, unitName, plot:GetX(), plot:GetY(), 1)
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function ModernRoadIndex()
+    if not GameInfo or not GameInfo.Routes then return nil end
+    local modern = GameInfo.Routes.ROUTE_MODERN_ROAD
+    if modern then return modern.Index end
+    local industrial = GameInfo.Routes.ROUTE_INDUSTRIAL_ROAD
+    if industrial then return industrial.Index end
+    return nil
 end
 
 local function KillUnit(unit)
@@ -383,9 +414,12 @@ local function FarmableTerrain(plot)
 end
 
 local function ImproveTerritory(city, playerID)
-    if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType or not Map or not Map.GetPlot then
+    if not Map or not Map.GetPlot then
         return
     end
+    local canImprove = ImprovementBuilder and ImprovementBuilder.SetImprovementType
+    local canRoad = RouteBuilder and RouteBuilder.SetRouteType
+    local roadIdx = canRoad and ModernRoadIndex() or nil
     local mineRow = GameInfo and GameInfo.Improvements and GameInfo.Improvements.IMPROVEMENT_MINE
     local farmRow = GameInfo and GameInfo.Improvements and GameInfo.Improvements.IMPROVEMENT_FARM
     local cx, cy = city:GetX(), city:GetY()
@@ -393,12 +427,15 @@ local function ImproveTerritory(city, playerID)
         for dy = -2, 2 do
             local plot = Map.GetPlot(cx + dx, cy + dy)
             if plot and plot:GetOwner() == playerID and not plot:IsWater() and not plot:IsImpassable()
-                and not plot:IsNaturalWonder()
-                and (not plot.IsCity or not plot:IsCity())
-                and (not plot.GetDistrictType or plot:GetDistrictType() < 0)
-                and (not plot.GetImprovementType or plot:GetImprovementType() < 0) then
+                and not plot:IsNaturalWonder() then
                 local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
-                if dist >= 1 and dist <= 2 then
+                if roadIdx and dist >= 0 and dist <= 1 then
+                    pcall(RouteBuilder.SetRouteType, plot, roadIdx)
+                end
+                if canImprove and dist >= 1 and dist <= 2
+                    and (not plot.IsCity or not plot:IsCity())
+                    and (not plot.GetDistrictType or plot:GetDistrictType() < 0)
+                    and (not plot.GetImprovementType or plot:GetImprovementType() < 0) then
                     local hasResource = plot.GetResourceCount and plot:GetResourceCount() > 0
                     local imp = nil
                     if hasResource then
@@ -423,16 +460,28 @@ local function AllCitiesOnMap(excludeStart)
     for _, id in ipairs(ids) do
         local p = Players[id]
         if p then
+            local isMajor = p.IsMajor and p:IsMajor() or false
             local cities = Cities(p)
             for _, city in ipairs(cities) do
-                list[#list + 1] = {id = city:GetID(), x = city:GetX(), y = city:GetY(), owner = id}
+                list[#list + 1] = {
+                    id = city:GetID(),
+                    x = city:GetX(),
+                    y = city:GetY(),
+                    owner = id,
+                    isMajor = isMajor,
+                }
             end
             -- Protect unfounded starts while the first capitals are being placed.
             local settler = GameInfo.Units.UNIT_SETTLER
             if id ~= excludeStart and #cities == 0 and settler then
                 for _, unit in ipairs(Units(p)) do
                     if unit:GetType() == settler.Index then
-                        list[#list + 1] = {x = unit:GetX(), y = unit:GetY(), owner = id}
+                        list[#list + 1] = {
+                            x = unit:GetX(),
+                            y = unit:GetY(),
+                            owner = id,
+                            isMajor = isMajor,
+                        }
                         break
                     end
                 end
@@ -520,19 +569,23 @@ local function CheckFoundLegal(player, x, y)
     return true
 end
 
-local function FindRivalExpansionPlot(player, capital, occupied)
+local function FindRivalExpansionPlot(player, capital, occupied, city01Origin)
     local capX, capY = capital:GetX(), capital:GetY()
     local capPlot = Map.GetPlot(capX, capY)
     local capArea = capPlot and capPlot.GetArea and capPlot:GetArea() or nil
     local candidates = {}
     local radius = M.RULES.rivalMaxExpansionDist
+    local buffer = M.RULES.city01BufferDistance or 6
     for dx = -radius, radius do
         for dy = -radius, radius do
             local plot = Map.GetPlot(capX + dx, capY + dy)
             if plot and plot:GetOwner() < 0 and not plot:IsWater() and not plot:IsImpassable()
                 and not plot:IsNaturalWonder() then
-                local capDist = Map.GetPlotDistance(capX, capY, plot:GetX(), plot:GetY())
-                if capDist >= M.RULES.rivalMinExpansionDist and capDist <= radius then
+                local px, py = plot:GetX(), plot:GetY()
+                local capDist = Map.GetPlotDistance(capX, capY, px, py)
+                local farFromCity01 = not city01Origin
+                    or Map.GetPlotDistance(city01Origin.x, city01Origin.y, px, py) >= buffer
+                if capDist >= M.RULES.rivalMinExpansionDist and capDist <= radius and farFromCity01 then
                     local metrics = GatherPlotMetrics(plot, occupied, capX, capY, capArea)
                     if metrics then
                         metrics.legal = CheckFoundLegal(player, metrics.x, metrics.y)
@@ -543,6 +596,23 @@ local function FindRivalExpansionPlot(player, capital, occupied)
         end
     end
     return M.ChooseRivalSite(candidates)
+end
+
+local function NextRand(maxExclusive, reason)
+    if not maxExclusive or maxExclusive <= 1 then return 0 end
+    if Game and Game.GetRandNum then
+        local ok, value = pcall(Game.GetRandNum, maxExclusive, reason or "City 01 Enclave")
+        if ok and type(value) == "number" then
+            return math.abs(math.floor(value)) % maxExclusive
+        end
+    end
+    if GameConfiguration and GameConfiguration.GetValue then
+        local ok, seed = pcall(GameConfiguration.GetValue, "GAME_SYNC_RANDOM_SEED")
+        if ok and type(seed) == "number" then
+            return math.abs(math.floor(seed)) % maxExclusive
+        end
+    end
+    return 0
 end
 
 local function FindBarrenCity01Plot(player, occupied)
@@ -558,7 +628,9 @@ local function FindBarrenCity01Plot(player, occupied)
             end
         end
     end
-    return M.ChooseBarrenSite(candidates)
+    return M.ChooseBarrenSite(candidates, function(n)
+        return NextRand(n, "City 01 Barren Enclave")
+    end)
 end
 
 local function RemoveStartingSettlers(player)
@@ -594,7 +666,7 @@ local function EnsureInitialCity(player)
     return nil
 end
 
-local function EquipRivalCity(city, playerID, isCapital, cityIndex)
+local function EquipRivalCity(city, playerID, isCapital, cityIndex, aiStage)
     local targetPop = M.RivalCityPopulation(isCapital, cityIndex, playerID)
     if city:GetPopulation() < targetPop then
         city:ChangePopulation(targetPop - city:GetPopulation())
@@ -607,20 +679,37 @@ local function EquipRivalCity(city, playerID, isCapital, cityIndex)
     }) do
         SetBuilding(city, building, true)
     end
+    if isCapital or cityIndex <= 3 then
+        SetBuilding(city, "BUILDING_A27_TERRAFOAM_HOUSING", true)
+    end
     if PlaceDistrict(city, playerID, "DISTRICT_INDUSTRIAL_ZONE", false) then
         SetBuilding(city, "BUILDING_WORKSHOP", true)
         SetBuilding(city, "BUILDING_FACTORY", true)
         SetBuilding(city, "BUILDING_FOSSIL_FUEL_POWER_PLANT", true)
+        if isCapital or cityIndex <= 3 then
+            SetBuilding(city, "BUILDING_A27_DARK_FACTORIES", true)
+        end
     end
-    if isCapital or cityIndex <= 2 then
+    if isCapital or cityIndex <= 3 then
         if PlaceDistrict(city, playerID, DATACENTER_DISTRICT, false) then
             SetBuilding(city, COMPUTE_CENTER, true)
+            SetBuilding(city, "BUILDING_A27_AUTONOMOUS_VEHICLES", true)
+            SetBuilding(city, "BUILDING_A27_DOMESTIC_ROBOTS", true)
+            if isCapital or cityIndex % 2 == 0 then
+                SetBuilding(city, "BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE", true)
+            end
+            if isCapital and (tonumber(aiStage) or 1) >= 2 then
+                SetBuilding(city, "BUILDING_A27_CYBERDYNE_LAB", true)
+            end
         end
     end
     if PlaceDistrict(city, playerID, "DISTRICT_CAMPUS", false) then
         SetBuilding(city, "BUILDING_LIBRARY", true)
         SetBuilding(city, "BUILDING_UNIVERSITY", true)
         SetBuilding(city, "BUILDING_RESEARCH_LAB", true)
+        if isCapital or cityIndex <= 2 then
+            SetBuilding(city, "BUILDING_A27_LONGEVITY_CLINIC", true)
+        end
     end
     if isCapital or cityIndex % 2 == 1 then
         if PlaceDistrict(city, playerID, "DISTRICT_COMMERCIAL_HUB", false) then
@@ -629,7 +718,50 @@ local function EquipRivalCity(city, playerID, isCapital, cityIndex)
             SetBuilding(city, "BUILDING_STOCK_EXCHANGE", true)
         end
     end
+    local hasHarbor = false
+    if PlaceDistrict(city, playerID, "DISTRICT_HARBOR", true) then
+        hasHarbor = true
+        SetBuilding(city, "BUILDING_LIGHTHOUSE", true)
+        SetBuilding(city, "BUILDING_SHIPYARD", true)
+        SetBuilding(city, "BUILDING_SEAPORT", true)
+    end
+    local hasAerodrome = false
+    if isCapital or cityIndex == 2 then
+        if PlaceDistrict(city, playerID, "DISTRICT_AERODROME", false) then
+            hasAerodrome = true
+            SetBuilding(city, "BUILDING_HANGAR", true)
+            SetBuilding(city, "BUILDING_AIRPORT", true)
+        end
+    end
+    if isCapital or cityIndex == 3 then
+        if PlaceDistrict(city, playerID, "DISTRICT_ENCAMPMENT", false) then
+            SetBuilding(city, "BUILDING_BARRACKS", true)
+            SetBuilding(city, "BUILDING_ARMORY", true)
+            SetBuilding(city, "BUILDING_MILITARY_ACADEMY", true)
+        end
+    end
+    if isCapital or cityIndex % 2 == 0 then
+        if PlaceDistrict(city, playerID, "DISTRICT_ENTERTAINMENT_COMPLEX", false) then
+            SetBuilding(city, "BUILDING_ARENA", true)
+            SetBuilding(city, "BUILDING_ZOO", true)
+            SetBuilding(city, "BUILDING_STADIUM", true)
+            if isCapital then
+                SetBuilding(city, "BUILDING_A27_ELECTRIC_SHEEP", true)
+            end
+        end
+    end
+    if isCapital or cityIndex == 4 then
+        if PlaceDistrict(city, playerID, "DISTRICT_THEATER", false) then
+            SetBuilding(city, "BUILDING_AMPHITHEATER", true)
+            SetBuilding(city, "BUILDING_MUSEUM_ART", true)
+            SetBuilding(city, "BUILDING_BROADCAST_CENTER", true)
+            if isCapital then
+                SetBuilding(city, "BUILDING_A27_SYNTHETIC_CINEMA", true)
+            end
+        end
+    end
     ImproveTerritory(city, playerID)
+    return hasHarbor, hasAerodrome
 end
 
 local function SyncStageMarkers(player, stage)
@@ -656,7 +788,7 @@ local function SyncStageMarkers(player, stage)
     end
 end
 
-local function BootstrapRivals(humanID)
+local function BootstrapRivals(humanID, city01Origin)
     local majorIDs = PlayerManager.GetAliveMajorIDs()
     table.sort(majorIDs)
     local rivals = {}
@@ -676,9 +808,10 @@ local function BootstrapRivals(humanID)
         local capital = EnsureInitialCity(player)
         if capital then
             established = established + 1
+            local stage = M.RivalAIStage(rank)
             occupied[#occupied + 1] = {id = capital:GetID(), x = capital:GetX(), y = capital:GetY(), owner = id}
             while #Cities(player) < targetCities do
-                local site = FindRivalExpansionPlot(player, capital, occupied)
+                local site = FindRivalExpansionPlot(player, capital, occupied, city01Origin)
                 if not site then break end
                 local colony = player:GetCities():Create(site.x, site.y)
                 if not colony then break end
@@ -686,8 +819,29 @@ local function BootstrapRivals(humanID)
             end
             RemoveStartingSettlers(player)
             local rivalCities = Cities(player)
+            local navalSpawned = false
             for idx, city in ipairs(rivalCities) do
-                EquipRivalCity(city, id, city:GetID() == capital:GetID(), idx)
+                local isCap = city:GetID() == capital:GetID()
+                local hasHarbor, hasAerodrome = EquipRivalCity(city, id, isCap, idx, stage)
+                if not isCap then
+                    SpawnUnit(id, "UNIT_MECHANIZED_INFANTRY", city:GetX(), city:GetY(), 2)
+                    local supportList = M.RIVAL_SATELLITE_UNITS or {}
+                    if #supportList > 0 then
+                        local pick = supportList[((idx - 1) % #supportList) + 1]
+                        SpawnUnit(id, pick, city:GetX(), city:GetY(), 2)
+                    end
+                end
+                if hasHarbor and not navalSpawned then
+                    navalSpawned = true
+                    for _, ship in ipairs(M.RIVAL_NAVAL_UNITS or {}) do
+                        SpawnNavalUnit(id, ship, city:GetX(), city:GetY())
+                    end
+                end
+                if hasAerodrome then
+                    for _, air in ipairs(M.RIVAL_AIR_UNITS or {}) do
+                        SpawnUnit(id, air, city:GetX(), city:GetY(), 1)
+                    end
+                end
             end
             if player.GetTreasury and player:GetTreasury() then
                 player:GetTreasury():ChangeGoldBalance(M.RULES.rivalGold)
@@ -700,7 +854,11 @@ local function BootstrapRivals(humanID)
             for _, unitName in ipairs(M.RIVAL_UNITS) do
                 SpawnUnit(id, unitName, capital:GetX(), capital:GetY(), 3)
             end
-            local stage = M.RivalAIStage(rank)
+            if stage >= 2 then
+                for _, unitName in ipairs(M.RIVAL_AGENTIC_UNITS or {}) do
+                    SpawnUnit(id, unitName, capital:GetX(), capital:GetY(), 3)
+                end
+            end
             local coreState = M.BuildRivalCoreState(stage, Info(capital))
             player:SetProperty(Core.PROPERTY, coreState)
             player:SetProperty(Auto.PROPERTY, Auto.NewState())
@@ -826,6 +984,144 @@ local function CityPowered(city)
     return (tonumber(grid) or 0) > 0 or (tonumber(center) or 0) > 0 or (tonumber(node) or 0) > 0
 end
 
+local function CurrentMapScript()
+    if not MapConfiguration then return nil end
+    if MapConfiguration.GetScript then
+        local ok, script = pcall(MapConfiguration.GetScript)
+        if ok and type(script) == "string" and script ~= "" then
+            return script
+        end
+    end
+    if MapConfiguration.GetValue then
+        local ok, script = pcall(MapConfiguration.GetValue, "MAP_SCRIPT")
+        if ok and type(script) == "string" and script ~= "" then
+            return script
+        end
+    end
+    return nil
+end
+
+local function DetectTSLEnclavePool()
+    local byScript = M.GetTSLEnclavePool(CurrentMapScript())
+    if byScript then return byScript end
+    if not Map or not Map.GetPlotCount or not Map.GetPlot then return nil end
+    local plotCount = Map.GetPlotCount()
+    for _, key in ipairs({"HUGE", "STANDARD"}) do
+        local pool = M.TSL_EARTH_ENCLAVES[key]
+        if pool and plotCount == pool.width * pool.height then
+            local matched = true
+            for _, enclave in ipairs(pool.sites) do
+                local plot = Map.GetPlot(enclave.x, enclave.y)
+                if not plot or TerrainTypeName(plot) ~= enclave.terrain then
+                    matched = false
+                    break
+                end
+            end
+            if matched then return pool end
+        end
+    end
+    return nil
+end
+
+local function HasOpenNeighbor(x, y, playerID)
+    if not Map or not Map.GetPlot then return false end
+    for dx = -2, 2 do
+        for dy = -2, 2 do
+            local neighbor = Map.GetPlot(x + dx, y + dy)
+            if neighbor and not neighbor:IsWater() and OpenPlot(neighbor)
+                and (neighbor:GetOwner() < 0 or neighbor:GetOwner() == playerID) then
+                local dist = Map.GetPlotDistance(x, y, neighbor:GetX(), neighbor:GetY())
+                if dist >= 1 and dist <= 2 then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+local function ChooseTSLCity01Plot(player, humanID, oldCities, occupied)
+    if not Map or not Map.GetPlot then return nil end
+    local pool = DetectTSLEnclavePool()
+    if not pool then return nil end
+    local minSpacing = M.RULES.minCitySpacing or 4
+    local majorBuffer = M.RULES.city01BufferDistance or 6
+    local valid = {}
+    for _, enclave in ipairs(pool.sites) do
+        local plot = Map.GetPlot(enclave.x, enclave.y)
+        if plot and not plot:IsWater() then
+            local existingCity = nil
+            for _, c in ipairs(oldCities) do
+                if c:GetX() == enclave.x and c:GetY() == enclave.y then
+                    existingCity = c
+                    break
+                end
+            end
+            local owner = plot:GetOwner()
+            if (existingCity ~= nil or (OpenPlot(plot) and owner < 0))
+                and HasOpenNeighbor(enclave.x, enclave.y, humanID) then
+                local blocked = false
+                for _, other in ipairs(occupied) do
+                    if other.owner ~= humanID then
+                        local dist = Map.GetPlotDistance(enclave.x, enclave.y, other.x, other.y)
+                        local required = other.isMajor and majorBuffer or minSpacing
+                        if dist < required then
+                            blocked = true
+                            break
+                        end
+                    end
+                end
+                if not blocked and (existingCity ~= nil or CheckFoundLegal(player, enclave.x, enclave.y)) then
+                    valid[#valid + 1] = {
+                        id = enclave.id,
+                        name = enclave.name,
+                        x = enclave.x,
+                        y = enclave.y,
+                        existingCity = existingCity,
+                    }
+                end
+            end
+        end
+    end
+    return M.ChooseTSLEnclave(valid, function(n)
+        return NextRand(n, "City 01 TSL Enclave")
+    end)
+end
+
+local function PreservedBarrenStartPlot(player, oldCities, oldUnits, occupied)
+    if not Map or not Map.GetPlot then return nil end
+    local candidates = {}
+    for _, c in ipairs(oldCities) do
+        candidates[#candidates + 1] = {x = c:GetX(), y = c:GetY(), existingCity = c}
+    end
+    local settlerRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_SETTLER
+    for _, u in ipairs(oldUnits) do
+        if not settlerRow or (u.GetType and u:GetType() == settlerRow.Index) then
+            candidates[#candidates + 1] = {x = u:GetX(), y = u:GetY()}
+        end
+    end
+    for _, cand in ipairs(candidates) do
+        local plot = Map.GetPlot(cand.x, cand.y)
+        local tName = TerrainTypeName(plot)
+        if plot and not plot:IsWater() and M.BARREN_TERRAINS[tName] then
+            if cand.existingCity then
+                return {x = cand.x, y = cand.y, existingCity = cand.existingCity}
+            end
+            local tooClose = false
+            for _, other in ipairs(occupied) do
+                if Map.GetPlotDistance(cand.x, cand.y, other.x, other.y) < M.RULES.minCitySpacing then
+                    tooClose = true
+                    break
+                end
+            end
+            if not tooClose and CheckFoundLegal(player, cand.x, cand.y) then
+                return {x = cand.x, y = cand.y}
+            end
+        end
+    end
+    return nil
+end
+
 local function BootstrapCity01(humanID)
     local player = Players[humanID]
     if not player or not player:IsAlive() then return nil end
@@ -836,10 +1132,14 @@ local function BootstrapCity01(humanID)
     local oldCities = Cities(player)
 
     local occupied = AllCitiesOnMap(humanID)
-    local site = FindBarrenCity01Plot(player, occupied)
+    -- On True Start Location Earth maps, roll among curated remote/cold/barren enclaves;
+    -- on custom maps, keep a barren start or relocate to a remote desert/arctic wasteland.
+    local site = ChooseTSLCity01Plot(player, humanID, oldCities, occupied)
+        or PreservedBarrenStartPlot(player, oldCities, oldUnits, occupied)
+        or FindBarrenCity01Plot(player, occupied)
     if not site then return nil, "NO_SITE" end
 
-    local city = player:GetCities():Create(site.x, site.y)
+    local city = site.existingCity or player:GetCities():Create(site.x, site.y)
     if not city then return nil, "CREATE_FAILED" end
     if city:GetX() ~= site.x or city:GetY() ~= site.y or city:GetOwner() ~= humanID then
         return nil, "WRONG_ORIGIN"
@@ -859,6 +1159,9 @@ local function BootstrapCity01(humanID)
         return nil, "LAB_UNAVAILABLE"
     end
     city:SetProperty("A27_AWAKENING_ORIGIN", 1)
+    if site.id and Game and Game.SetProperty then
+        Game:SetProperty("A27_CITY01_ENCLAVE", site.id)
+    end
     SetBuilding(city, "BUILDING_WALLS", true)
     SetBuilding(city, "BUILDING_CASTLE", true)
 
@@ -940,7 +1243,7 @@ function R.Bootstrap()
     local ok, nextState, recorded, reason = pcall(function()
         local origin, failureReason, hero = BootstrapCity01(humanID)
         if not origin then return nil, false, failureReason end
-        local rivalCount = BootstrapRivals(humanID)
+        local rivalCount = BootstrapRivals(humanID, origin)
         local cityStateCount = BootstrapCityStates()
         return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount, hero)
     end)
