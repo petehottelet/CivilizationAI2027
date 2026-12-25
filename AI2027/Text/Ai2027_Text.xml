@@ -666,7 +666,7 @@
             <Text>Hunter/Killer Tank</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_HUNTER_KILLER_TANK_DESCRIPTION" Language="en_US">
-            <Text>Autonomous heavy cavalry unlocked by General Intelligence, Robotics, and a Cyberdyne manufacturing license. Fast, heavily armored assault unit capable of capturing cities. Train in any city while at least one of your Datacenters is powered.</Text>
+            <Text>Autonomous heavy cavalry unlocked by General Intelligence, Robotics, and a Cyberdyne manufacturing license. Hunts human forces (+10 [ICON_Strength] Combat Strength vs. biological human land units). Fast, heavily armored assault unit capable of capturing cities. Train in any city while at least one of your Datacenters is powered.</Text>
         </Row>
         <Row Tag="LOC_A27_STATUS_RUNTIME_INCOMPLETE" Language="en_US">
             <Text>The Intelligence Initiative could not update. Victory progress is paused. Save in a separate slot, then reload the game before continuing.</Text>

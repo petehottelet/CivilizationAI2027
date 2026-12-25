@@ -346,8 +346,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_Medical.sql",
-      "size": 4297,
-      "sha256": "40d294044918037245c64bb39d15109b3e9d0afdbeaa4a7ecb3fe167f8fa3c1f"
+      "size": 4414,
+      "sha256": "a719c96b8a47e1de76696d63b953fcaa7d9da6755bd01a5dbb2af398cc0ddff9"
     },
     {
       "path": "AI2027/Data/Ai2027_MegaBuilding.sql",
@@ -11806,8 +11806,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_SIUnits.xml",
-      "size": 4418,
-      "sha256": "569cb1a475982cee2b5db4d504f178f8614713504c2a685ac7077ae822f4e4ba"
+      "size": 4481,
+      "sha256": "9f812c1a5fba1ff1090afe4028ee5710216ba4f7a095be53d6430e0922c41833"
     },
     {
       "path": "AI2027/Text/Ai2027_SolarRoofs.xml",
@@ -11826,13 +11826,13 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 172732,
-      "sha256": "3d783b4bfcc2bca4611aa1ec01d6563282bc8de133b4b66064c0a71fe050d37f"
+      "size": 172822,
+      "sha256": "b1e0c173218d94d48f2a05449c47efb77d2f838a72bcbb1b0b56d5a3e87f324a"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
-      "size": 55941,
-      "sha256": "c301c54856738b00af1e07e3ba62535984b1c966512102fbd87177a7dcc14505"
+      "size": 56218,
+      "sha256": "f7df8e0ef27d6d9b97a416b70b64f25a74607b60ebb63c7e6ca75f9d55102d99"
     },
     {
       "path": "AI2027/Text/Ai2027_VictoryCivilopedia.xml",
