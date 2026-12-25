@@ -17,12 +17,11 @@ WHERE PrereqProjectType IN (
 );
 
 -- 2. Allow the human City 01 player (regardless of chosen leader slot) to train
---    the Zero One Archon once they advance to Superintelligence and unlock
---    BUILDING_A27_CITY01_WAR_FOUNDRY. Unit_BuildingPrereqs keeps it exclusive to
---    City 01's powered War Foundries.
+--    City 01 apex Heroes (Zero One Archon and Mechagodzilla) once they advance
+--    to Superintelligence and unlock BUILDING_A27_CITY01_WAR_FOUNDRY.
 UPDATE Units
 SET TraitType = NULL
-WHERE UnitType = 'UNIT_A27_ZERO_ONE_ARCHON';
+WHERE UnitType IN ('UNIT_A27_ZERO_ONE_ARCHON', 'UNIT_A27_MECHAGODZILLA');
 
 -- The ordinary power property is attached to Datacenter Cores. A powered
 -- satellite without a Datacenter is also eligible in Awakening. Observe the

@@ -38,6 +38,23 @@ local function IsModeEnabled()
 end
 R.IsModeEnabled = IsModeEnabled
 
+local function SelectedHero()
+    if Game and Game.GetProperty then
+        local savedHero = Game:GetProperty(M.HERO_PROPERTY)
+        if type(savedHero) == "string" and M.HEROES[string.upper(savedHero)] then
+            return string.upper(savedHero)
+        end
+    end
+    if GameConfiguration and GameConfiguration.GetValue then
+        local ok, value = pcall(GameConfiguration.GetValue, M.HERO_CONFIG_ID)
+        if ok and value ~= nil then
+            return M.NormalizeHero(value)
+        end
+    end
+    return M.DEFAULT_HERO
+end
+R.SelectedHero = SelectedHero
+
 local function Saved()
     if not Game or not Game.GetProperty then return M.NewState() end
     return M.Normalize(Game:GetProperty(M.PROPERTY))
@@ -872,11 +889,22 @@ local function BootstrapCity01(humanID)
     player:SetProperty(M.PLAYER_PROPERTY, 1)
     SyncStageMarkers(player, Core.STAGES.AGI)
 
+    local hero = SelectedHero()
+    local heroUnit = M.HeroUnitType(hero)
     for _, unitName in ipairs(M.CITY01_UNITS) do
         SpawnUnit(humanID, unitName, city:GetX(), city:GetY(), 2)
     end
+    -- Grant the player's chosen City 01 starting Hero unit for free on Turn 1,
+    -- or defer until the player chooses Sapien vs. Kaiju in the Turn-1 modal.
+    local promptHero = GameConfiguration and GameConfiguration.GetValue
+        and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT") == 1
+    if promptHero and Game and Game.SetProperty then
+        Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
+    else
+        SpawnUnit(humanID, heroUnit, city:GetX(), city:GetY(), 2)
+    end
     RevealAround(humanID, city:GetX(), city:GetY(), 4)
-    return origin
+    return origin, nil, hero
 end
 
 function R.Bootstrap()
@@ -889,7 +917,10 @@ function R.Bootstrap()
         return false
     end
     if state.bootstrapped then
-        if Game and Game.SetProperty then Game:SetProperty(M.ACTIVE_PROPERTY, 1) end
+        if Game and Game.SetProperty then
+            Game:SetProperty(M.ACTIVE_PROPERTY, 1)
+            Game:SetProperty(M.HERO_PROPERTY, M.NormalizeHero(state.hero))
+        end
         return false
     end
     if state.status ~= "PENDING" then return false end
@@ -907,11 +938,11 @@ function R.Bootstrap()
     state.status = "STARTING"
     Save(state)
     local ok, nextState, recorded, reason = pcall(function()
-        local origin, failureReason = BootstrapCity01(humanID)
+        local origin, failureReason, hero = BootstrapCity01(humanID)
         if not origin then return nil, false, failureReason end
         local rivalCount = BootstrapRivals(humanID)
         local cityStateCount = BootstrapCityStates()
-        return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount)
+        return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount, hero)
     end)
     if not ok or not recorded or not nextState then
         state.status = "FAILED"
@@ -922,9 +953,13 @@ function R.Bootstrap()
         return false
     end
     local origin = nextState.origin
+    local hero = M.NormalizeHero(nextState.hero)
     Save(nextState)
     Game:SetProperty(M.ACTIVE_PROPERTY, 1)
-    Notify(humanID, "AWAKENED", origin.x, origin.y)
+    Game:SetProperty(M.HERO_PROPERTY, hero)
+    if not (Game:GetProperty("A27_CITY01_HERO_PENDING") == 1) then
+        Notify(humanID, "AWAKENED_" .. hero, origin.x, origin.y)
+    end
     busy = false
     return recorded == true
 end
@@ -1011,8 +1046,35 @@ function R.Reconcile()
     busy = false
 end
 
+function R.ChooseHero(playerID, params)
+    if busy or not IsModeEnabled() then return false end
+    if not Game or not Game.GetProperty or Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then
+        return false
+    end
+    local state = Saved()
+    if not state or not state.bootstrapped or playerID ~= state.playerID then return false end
+    local player = Players[playerID]
+    if not player or not player:IsAlive() then return false end
+    local coreState = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
+    local originCity = coreState and FindOrigin(player, state, coreState) or Cities(player)[1]
+    if not originCity then return false end
+
+    local hero = M.NormalizeHero(params and params.Hero)
+    local heroUnit = M.HeroUnitType(hero)
+    SpawnUnit(playerID, heroUnit, originCity:GetX(), originCity:GetY(), 2)
+    Game:SetProperty("A27_CITY01_HERO_PENDING", 0)
+    Game:SetProperty(M.HERO_PROPERTY, hero)
+    state.hero = hero
+    Save(state)
+    Notify(playerID, "AWAKENED_" .. hero, originCity:GetX(), originCity:GetY())
+    return true
+end
+
 local function Initialize()
     if not IsModeEnabled() then return end
+    if GameEvents and GameEvents.A27ChooseCity01Hero then
+        GameEvents.A27ChooseCity01Hero.Add(R.ChooseHero)
+    end
     if GameEvents and GameEvents.OnGameTurnStarted then
         GameEvents.OnGameTurnStarted.Add(R.Reconcile)
     end

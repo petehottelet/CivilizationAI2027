@@ -982,6 +982,12 @@ local function City01Text(player, localID, speed)
         local modeState = A27City01Mode and A27City01Mode.Normalize(savedMode) or savedMode
         local rivals = modeState and modeState.rivalCount or 0
         local cityStates = modeState and modeState.cityStateCount or 0
+        local heroCode = (modeState and modeState.hero)
+            or (Game.GetProperty and Game:GetProperty("A27_CITY01_MODE_HERO"))
+            or "ARCHON"
+        local heroKey = A27City01Mode and A27City01Mode.HeroNameKey
+            and A27City01Mode.HeroNameKey(heroCode) or "LOC_A27_CITY01_HERO_ARCHON_NAME"
+        local heroLabel = A27Text and A27Text.Lookup and A27Text.Lookup(heroKey) or heroCode
         local stage = Property(player, "STAGE", 0)
         local originOwned = true
         if modeState and modeState.origin and player.GetCities then
@@ -992,9 +998,9 @@ local function City01Text(player, localID, speed)
         if not originOwned then
             Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_ORIGIN_LOST"))
         elseif stage >= Stage.SI then
-            Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_SI", rivals))
+            Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_SI", rivals, heroLabel))
         else
-            Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_AGI", rivals, cityStates))
+            Controls.City01Status:SetText(Text("CITY01_MODE_STATUS_AGI", rivals, cityStates, heroLabel))
         end
         return true
     end

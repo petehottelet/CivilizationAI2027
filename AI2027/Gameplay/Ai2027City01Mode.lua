@@ -8,7 +8,18 @@ M.VERSION = 1
 M.PROPERTY = "A27_CITY01_MODE_V1"
 M.ACTIVE_PROPERTY = "A27_CITY01_MODE_ACTIVE"
 M.PLAYER_PROPERTY = "A27_CITY01_MODE_PLAYER"
+M.HERO_PROPERTY = "A27_CITY01_MODE_HERO"
 M.CONFIG_ID = "GAMEMODE_A27_CITY01"
+M.HERO_CONFIG_ID = "A27_CITY01_HERO"
+M.DEFAULT_HERO = "ARCHON"
+M.HEROES = {
+    ARCHON = "UNIT_A27_ZERO_ONE_ARCHON",
+    MECHAGODZILLA = "UNIT_A27_MECHAGODZILLA",
+}
+M.HERO_NAME_KEYS = {
+    ARCHON = "LOC_A27_CITY01_HERO_ARCHON_NAME",
+    MECHAGODZILLA = "LOC_A27_CITY01_HERO_MECHAGODZILLA_NAME",
+}
 M.CORE_BUILDING = "BUILDING_A27_CITY01_MODE_CORE"
 
 -- Barren terrain preference weights for spawning City 01 in unclaimed wastelands.
@@ -149,6 +160,22 @@ function M.Key(city)
     return tostring(city.x) .. ":" .. tostring(city.y)
 end
 
+function M.NormalizeHero(value)
+    if type(value) == "string" then
+        local upper = string.upper(value)
+        if M.HEROES[upper] then return upper end
+    end
+    return M.DEFAULT_HERO
+end
+
+function M.HeroUnitType(hero)
+    return M.HEROES[M.NormalizeHero(hero)]
+end
+
+function M.HeroNameKey(hero)
+    return M.HERO_NAME_KEYS[M.NormalizeHero(hero)]
+end
+
 function M.NewState()
     return {
         version = M.VERSION,
@@ -158,6 +185,7 @@ function M.NewState()
         origin = nil,
         rivalCount = 0,
         cityStateCount = 0,
+        hero = M.DEFAULT_HERO,
         siNotified = false,
         status = "PENDING",
     }
@@ -171,6 +199,13 @@ function M.Normalize(saved)
     local state = Copy(saved)
     if state.siNotified == nil then state.siNotified = false end
     if state.status == nil then state.status = state.bootstrapped and "ACTIVE" or "PENDING" end
+    if state.hero == nil then
+        state.hero = M.DEFAULT_HERO
+    elseif type(state.hero) ~= "string" or not M.HEROES[string.upper(state.hero)] then
+        return nil, "INCOMPATIBLE"
+    else
+        state.hero = string.upper(state.hero)
+    end
     if type(state.bootstrapped) ~= "boolean" or type(state.siNotified) ~= "boolean"
         or type(state.status) ~= "string" then
         return nil, "INCOMPATIBLE"
@@ -357,7 +392,7 @@ function M.WarFoundryAllowed(modeState, coreState, originOwned, originPowered, c
 end
 
 -- Record initial world bootstrap idempotently.
-function M.RecordBootstrap(saved, playerID, origin, turn, rivalCount, cityStateCount)
+function M.RecordBootstrap(saved, playerID, origin, turn, rivalCount, cityStateCount, hero)
     local state, failure = M.Normalize(saved)
     if not state then return nil, false, failure end
     if state.bootstrapped then return state, false, "ALREADY_BOOTSTRAPPED" end
@@ -371,6 +406,7 @@ function M.RecordBootstrap(saved, playerID, origin, turn, rivalCount, cityStateC
     state.turn = tonumber(turn) or 0
     state.rivalCount = math.max(0, math.floor(tonumber(rivalCount) or 0))
     state.cityStateCount = math.max(0, math.floor(tonumber(cityStateCount) or 0))
+    state.hero = M.NormalizeHero(hero)
     state.status = "ACTIVE"
     return state, true, "BOOTSTRAPPED"
 end

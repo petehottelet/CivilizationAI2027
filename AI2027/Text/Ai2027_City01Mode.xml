@@ -5,7 +5,25 @@
       <Text>City 01: Awakening</Text>
     </Row>
     <Row Tag="LOC_GAMEMODE_A27_CITY01_DESCRIPTION" Language="en_US">
-      <Text>Lead City 01, a remote enclave with General Intelligence and a powered Datacenter. Rival empires already have cities and labs. Stay at AGI to pursue the Long Accord, or develop Superintelligence and unlock the Zero One Archon.</Text>
+      <Text>Lead City 01 as the Overseer, starting in a remote enclave with General Intelligence, a powered Datacenter, and your choice of starting Archon (Sapien Zero One Archon or Kaiju Mechagodzilla). Select Overseer (City 01) as your leader. Stay at AGI to pursue the Long Accord, or develop Superintelligence to mobilize War Foundries.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_NAME" Language="en_US">
+      <Text>City 01 Starting Hero</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_DESCRIPTION" Language="en_US">
+      <Text>Choose which apex Hero unit deploys for free at City 01 on Turn 1: the well-rounded Zero One Archon (Sapien) or the destruction-focused Mechagodzilla (Kaiju).</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_ARCHON_NAME" Language="en_US">
+      <Text>Zero One Archon (Sapien)</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_ARCHON_DESCRIPTION" Language="en_US">
+      <Text>Balanced sovereign colossus: 4 Movement, 4 Sight, 130 Anti-Air, Move After Attacking, +7 Combat Strength when defending, and +15 HP/turn repair aura for itself and adjacent robotic land units.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_MECHAGODZILLA_NAME" Language="en_US">
+      <Text>Mechagodzilla (Kaiju)</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_HERO_MECHAGODZILLA_DESCRIPTION" Language="en_US">
+      <Text>Destruction-focused kaiju colossus: 165 Melee, 160 Ranged, 185 Bombard at Range 3, +10 Combat Strength when attacking, +17 vs. District Defenses, and full damage against City Walls. Slower (3 Movement, 3 Sight, 105 Anti-Air).</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_MODE_CORE_NAME" Language="en_US">
       <Text>Zero One Genesis Core</Text>
@@ -20,22 +38,34 @@
       <Text>City 01 could not establish its starting lab. Restart with more land or fewer civilizations. This map will not repeat setup.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_NOTICE_AWAKENED" Language="en_US">
-      <Text>City 01 begins with General Intelligence. To pursue the Long Accord, stay at AGI. To advance, research Advanced AI and complete Develop Superintelligence at your powered lead laboratory.</Text>
+      <Text>City 01 begins with General Intelligence and its free starting Hero. To pursue the Long Accord, stay at AGI. To advance, research Advanced AI and complete Develop Superintelligence at your powered lead laboratory.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_NOTICE_AWAKENED_ARCHON" Language="en_US">
+      <Text>City 01 begins with General Intelligence and a free Zero One Archon (well-rounded sovereign). Stay at AGI to pursue the Long Accord, or research Advanced AI and complete Develop Superintelligence to mobilize War Foundries.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_MODE_NOTICE_AWAKENED_MECHAGODZILLA" Language="en_US">
+      <Text>City 01 begins with General Intelligence and a free Mechagodzilla (destruction colossus). Stay at AGI to pursue the Long Accord, or research Advanced AI and complete Develop Superintelligence to mobilize War Foundries.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_NOTICE_SI" Language="en_US">
-      <Text>City 01 has reached Superintelligence. Keep the founding core powered to unlock War Foundries and the Zero One Archon in powered cities. The Long Accord is now closed.</Text>
+      <Text>City 01 has reached Superintelligence. Keep the founding core powered to unlock War Foundries, the Zero One Archon, and Mechagodzilla in powered cities. The Long Accord is now closed.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_PANEL_TITLE" Language="en_US">
       <Text>CITY 01: AWAKENING</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_STATUS_AGI" Language="en_US">
-      <Text>City 01 begins with General Intelligence.[NEWLINE]Starting rival empires  {1_Rivals}    ·    City-states  {2_CityStates}[NEWLINE][NEWLINE]Stay at AGI to pursue the Long Accord. To unlock War Foundries and the Zero One Archon, research Advanced AI and complete Develop Superintelligence at your powered lead laboratory. Advancing rules out the Long Accord.</Text>
+      <Text>City 01 begins with General Intelligence.[NEWLINE]Starting Hero  {3_Hero}    ·    Rival empires  {1_Rivals}    ·    City-states  {2_CityStates}[NEWLINE][NEWLINE]Stay at AGI to pursue the Long Accord. To unlock War Foundries, research Advanced AI and complete Develop Superintelligence at your powered lead laboratory. Advancing rules out the Long Accord.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_STATUS_SI" Language="en_US">
-      <Text>City 01 has reached Superintelligence.[NEWLINE]Starting rival empires  {1_Rivals}[NEWLINE][NEWLINE]Keep the founding core powered to operate War Foundries and build the Zero One Archon in powered cities. The Long Accord requires AGI and is now closed.</Text>
+      <Text>City 01 has reached Superintelligence.[NEWLINE]Starting Hero  {2_Hero}    ·    Rival empires  {1_Rivals}[NEWLINE][NEWLINE]Keep the founding core powered to operate War Foundries and build the Zero One Archon or Mechagodzilla in powered cities. The Long Accord requires AGI and is now closed.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_STATUS_ORIGIN_LOST" Language="en_US">
       <Text>City 01's founding core has been lost. Reclaim your origin enclave to restore full War Foundry mobilization, or finish the campaign through any remaining cities and victory paths.</Text>
+    </Row>
+    <Row Tag="LOC_A27_MAIN_MENU_CITY01" Language="en_US">
+      <Text>City 01: Awakening</Text>
+    </Row>
+    <Row Tag="LOC_A27_MAIN_MENU_CITY01_TT" Language="en_US">
+      <Text>Launch directly into City 01: Awakening as the Overseer of City 01 (Gathering Storm, no turn limit).</Text>
     </Row>
   </LocalizedText>
 </GameData>

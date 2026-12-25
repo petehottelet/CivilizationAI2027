@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_UNIT_A27_MECHAGODZILLA_NAME" Language="en_US">
+      <Text>Mechagodzilla</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_A27_MECHAGODZILLA_DESCRIPTION" Language="en_US">
+      <Text>City 01 destruction-focused kaiju colossus. Slower and less agile against air than the Zero One Archon, but unleashes a Range 3 combined plasma-laser and fractal lightning mouth blast with overwhelming siege power (+10 [ICON_Strength] Combat Strength when attacking, +17 [ICON_Strength] vs. District Defenses, and full damage against City Walls).</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_A27_ARCHON_SOVEREIGN_NAME" Language="en_US">
+      <Text>Sovereign Aegis</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_A27_ARCHON_SOVEREIGN_DESCRIPTION" Language="en_US">
+      <Text>Well-rounded command chassis: can move after attacking, gains +7 [ICON_Strength] Combat Strength when defending, and repairs itself and adjacent friendly robotic land units by +15 HP per turn.</Text>
+    </Row>
+    <Row Tag="LOC_A27_ARCHON_DEFENSE_PREVIEW" Language="en_US">
+      <Text>+{Amount} Sovereign Aegis (Defending)</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_A27_MECHAGODZILLA_DESTRUCTION_NAME" Language="en_US">
+      <Text>Atomic Destruction Core</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_A27_MECHAGODZILLA_DESTRUCTION_DESCRIPTION" Language="en_US">
+      <Text>Destruction-focused mouth energy blast: +10 [ICON_Strength] Combat Strength when attacking, +17 [ICON_Strength] Combat Strength against District Defenses, and deals full damage directly to City Walls.</Text>
+    </Row>
+    <Row Tag="LOC_A27_MECHAGODZILLA_ATTACK_PREVIEW" Language="en_US">
+      <Text>+{Amount} Atomic Destruction Core (Attacking)</Text>
+    </Row>
+    <Row Tag="LOC_A27_MECHAGODZILLA_DISTRICT_PREVIEW" Language="en_US">
+      <Text>+{Amount} Atomic Destruction Core (vs. District Defenses)</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>Forged inside City 01's deepest War Foundries as the siege counterpart to the Zero One Archon, Mechagodzilla trades tactical speed, long-range telemetry, and field-repair networks for sheer structural devastation. Clad in matte obsidian ceramic armor and brushed titanium plates over a luminous sternum reactor, the kaiju colossus anchors a bipedal combat frame with a counterbalanced armored tail.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_2" Language="en_US">
+      <Text>With 165 Combat Strength, 160 Ranged Strength, and 185 Bombard Strength out to Range 3, Mechagodzilla channels its sternum core through its articulated jaw into a combined plasma-laser and fractal lightning mouth blast. Its Atomic Destruction Core grants +10 Combat Strength when attacking, +17 Combat Strength against District Defenses, and full damage directly against City Walls, making it City 01's premier instrument for breaking fortified capitals.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

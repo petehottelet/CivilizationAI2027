@@ -21,6 +21,16 @@ local function IsCity01ModeActive()
             return true
         end
     end
+    if PlayerManager and PlayerManager.GetAliveMajorIDs then
+        for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+            local player = Players and Players[id]
+            local cfg = PlayerConfigurations and PlayerConfigurations[id]
+            if player and player.IsHuman and player:IsHuman()
+                and cfg and cfg.GetCivilizationTypeName and cfg:GetCivilizationTypeName() == M.CIV then
+                return true
+            end
+        end
+    end
     return false
 end
 

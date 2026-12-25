@@ -45,20 +45,45 @@
                 <LoadOrder>101</LoadOrder>
             </Properties>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_MENU_BACKGROUND_CONFIG">
+            <File>Config/Ai2027_MenuBackground.sql</File>
+            <Properties>
+                <LoadOrder>102</LoadOrder>
+            </Properties>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_CITY01_LEADER_CONFIG">
+            <File>Config/Ai2027_City01_Config.sql</File>
+            <Properties>
+                <LoadOrder>103</LoadOrder>
+            </Properties>
+        </UpdateDatabase>
+        <UpdateColors id="A27_FRONTEND_COLORS">
+            <File>Data/Ai2027_City01Colors.sql</File>
+        </UpdateColors>
+        <ReplaceUIScript id="A27_MAIN_MENU">
+            <Properties>
+                <LuaContext>MainMenu</LuaContext>
+                <LuaReplace>UI/Ai2027MainMenu.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
         <UpdateText id="A27_CONFIGURATION_TEXT">
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
+            <File>Data/Ai2027_Mechagodzilla_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
         </UpdateIcons>
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
+            <File>Moments/A27_Moment_NETWORK.dds</File>
+            <File>Textures/A27_Leader_Overseer.dds</File>
             <File>Icons/A27_Symbols_16.dds</File>
             <File>Icons/A27_Symbols_22.dds</File>
             <File>Icons/A27_Symbols_24.dds</File>
@@ -193,6 +218,19 @@
             <File>Icons/dark-factory-128.dds</File>
             <File>Icons/dark-factory-200.dds</File>
             <File>Icons/dark-factory-256.dds</File>
+            <File>Textures/UI/A27_Shell_Logo.dds</File>
+            <File>Platforms/Windows/Movies/A27_FrontEndBackground.bk2</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_38.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_50.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_70.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_95.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_200.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_256.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_16.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_22.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_24.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
         </ImportFiles>
     </FrontEndActions>
     <InGameActions>
@@ -327,6 +365,7 @@
             <File>Text/Ai2027_Quantum.xml</File>
             <File>Text/Ai2027_Civics.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
+            <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_DarkFactory.xml</File>
         </UpdateText>
@@ -334,6 +373,7 @@
             <File>Data/Ai2027_Icons.sql</File>
             <File>Data/Ai2027_ProteinFarm_Icons.sql</File>
             <File>Data/Ai2027_City01Mode_Icons.sql</File>
+            <File>Data/Ai2027_Mechagodzilla_Icons.sql</File>
             <File>Data/Ai2027_MegaBuilding_Icons.sql</File>
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
@@ -463,6 +503,13 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027GlowPanel.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_CITY01_ARCHON_CHOICE">
+            <Criteria>A27_CITY01_MODE</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027ArchonChoice.xml</File>
         </AddUserInterfaces>
         <ImportFiles id="A27_GAMEPLAY_ICON_TEXTURES">
             <File>Icons/A27_Symbols_16.dds</File>
@@ -599,6 +646,17 @@
             <File>Icons/dark-factory-128.dds</File>
             <File>Icons/dark-factory-200.dds</File>
             <File>Icons/dark-factory-256.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_38.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_50.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_70.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_95.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_200.dds</File>
+            <File>Icons/A27_Mechagodzilla_Portrait_256.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_16.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_22.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_24.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
+            <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
         </ImportFiles>
         <UpdateArt id="A27_CYBERDYNE_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -940,6 +998,7 @@
             <File>Textures/A27_EndGame_ZeroOne.dds</File>
             <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
             <File>Textures/A27_Hook_Intelligence.dds</File>
+            <File>Textures/A27_Leader_Overseer.dds</File>
             <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
             <File>Moments/A27_Moment_I_OBJECT.dds</File>
             <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
@@ -1171,6 +1230,20 @@
             </Properties>
             <File>Data/Ai2027_Congress.sql</File>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_MECHAGODZILLA">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>134</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_Mechagodzilla.sql</File>
+        </UpdateDatabase>
+        <UpdateArt id="A27_MECHAGODZILLA_ART">
+            <Properties>
+                <LoadOrder>1010</LoadOrder>
+            </Properties>
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Mechagodzilla.dep</File>
+        </UpdateArt>
     </InGameActions>
     <Files>
         <File>Data/Ai2027_Civics.sql</File>
@@ -3037,6 +3110,7 @@
         <File>Textures/A27_EndGame_ZeroOne.dds</File>
         <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
         <File>Textures/A27_Hook_Intelligence.dds</File>
+        <File>Textures/A27_Leader_Overseer.dds</File>
         <File>ZeroOneArchon.dep</File>
         <File>ArtDefs/ZeroOneArchon.artdef</File>
         <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>
@@ -3069,11 +3143,15 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_Wonder_replicant_theme_park_Opacity</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_Wonder_replicant_theme_park_BaseColor_null</File>
         <File>Config/Ai2027_City01Mode_Config.sql</File>
+        <File>Config/Ai2027_City01_Config.sql</File>
         <File>Data/Ai2027_City01Mode.sql</File>
         <File>Data/Ai2027_City01ModeRules.sql</File>
         <File>Data/Ai2027_City01Mode_Icons.sql</File>
         <File>Gameplay/Ai2027City01Mode.lua</File>
         <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
+        <File>UI/Ai2027MainMenu.lua</File>
+        <File>UI/Ai2027ArchonChoice.xml</File>
+        <File>UI/Ai2027ArchonChoice.lua</File>
         <File>Text/Ai2027_City01Mode.xml</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_blue_BaseColor_a27_coordination_frame_material_0_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_coordination_frame_material_0_glow_green_BaseColor_a27_coordination_frame_material_0_TintMask</File>
@@ -3661,5 +3739,45 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Metalness</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_vanguard_material_3_Normal1</File>
+        <File>Config/Ai2027_MenuBackground.sql</File>
+        <File>Textures/UI/A27_Shell_Logo.dds</File>
+        <File>Platforms/Windows/Movies/A27_FrontEndBackground.bk2</File>
+        <File>Data/Ai2027_Mechagodzilla.sql</File>
+        <File>Data/Ai2027_Mechagodzilla_Icons.sql</File>
+        <File>Text/Ai2027_Mechagodzilla.xml</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_38.dds</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_50.dds</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_70.dds</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_95.dds</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_200.dds</File>
+        <File>Icons/A27_Mechagodzilla_Portrait_256.dds</File>
+        <File>Icons/A27_Mechagodzilla_Symbol_16.dds</File>
+        <File>Icons/A27_Mechagodzilla_Symbol_22.dds</File>
+        <File>Icons/A27_Mechagodzilla_Symbol_24.dds</File>
+        <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
+        <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
+        <File>Mechagodzilla.dep</File>
+        <File>ArtDefs/Mechagodzilla.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_mechagodzilla_archon.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Attack</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Fortify</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Hit</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Victory</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_mechagodzilla_archon_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_mechagodzilla_archon_material_0_BaseColor_a27_mechagodzilla_archon_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_mechagodzilla_archon_material_0_Normal1</File>
     </Files>
 </Mod>
