@@ -70,10 +70,13 @@
       <LibraryName text="TileBase" />
       <PackageDependencies>
         <Element text="a27_city01.blp" />
+        <Element text="a27_city01_stage1.blp" />
+        <Element text="a27_city01_stage2.blp" />
         <Element text="a27_city01_crown.blp" />
         <Element text="a27_city01_spire.blp" />
         <Element text="a27_city01_gate.blp" />
         <Element text="a27_city01_halo.blp" />
+        <Element text="a27_city01_districts.blp" />
       </PackageDependencies>
     </Element>
     <Element>

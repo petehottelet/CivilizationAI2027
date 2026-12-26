@@ -3,6 +3,8 @@
 A27City01Runtime = {}
 local R, M, Core, E = A27City01Runtime, A27City01, A27Core, A27Endings
 local NODE, REACTOR = "BUILDING_A27_CITY01_NODE", "BUILDING_A27_CITY01_REACTOR"
+local STAGE_1 = "BUILDING_A27_CITY01_STAGE_1"
+local STAGE_2 = "BUILDING_A27_CITY01_STAGE_2"
 local COLONY_VARIANTS = {
     "BUILDING_A27_CITY01_COLONY_CROWN",
     "BUILDING_A27_CITY01_COLONY_SPIRE",
@@ -547,6 +549,8 @@ local function SetupCity(city, number)
     -- through Crown, Spire, Gate, and Halo variants.
     Building(city, NODE, true)
     Building(city, REACTOR, true)
+    Building(city, STAGE_1, false)
+    Building(city, STAGE_2, false)
     if number == 1 then
         for _, variant in ipairs(COLONY_VARIANTS) do Building(city, variant, false) end
         Building(city, DIPLOMACY, true)
@@ -1614,10 +1618,44 @@ local function SyncCustomCity01Player(playerID)
         Building(city, COLONY_VARIANTS[idx], true)
     end
 
-    -- Ensure the first founded city (capital = City 01) receives the base City 01
-    -- skyline (BUILDING_A27_CITY01_NODE + Reactor, never a colony variant), while
-    -- every subsequent machine city (City 02+) receives NODE + Reactor + a rotating
-    -- Crown/Spire/Gate/Halo skyline variant.
+    local function CountCompletedDistricts(city)
+        if not city or not city.GetDistricts then return 0 end
+        local api = city:GetDistricts()
+        if not api or not api.Members then return 0 end
+        local ccRow = GameInfo and GameInfo.Districts and GameInfo.Districts.DISTRICT_CITY_CENTER
+        local wRow = GameInfo and GameInfo.Districts and GameInfo.Districts.DISTRICT_WONDER
+        local count = 0
+        for _, dist in api:Members() do
+            local dType = dist.GetType and dist:GetType()
+            local isSpecial = (ccRow == nil or dType ~= ccRow.Index)
+                and (wRow == nil or dType ~= wRow.Index)
+            local complete = (not dist.IsComplete) or dist:IsComplete()
+            if isSpecial and complete then count = count + 1 end
+        end
+        return count
+    end
+
+    local function CustomCapitalStage(city)
+        local pop = (city and city.GetPopulation and tonumber(city:GetPopulation())) or 1
+        local dists = CountCompletedDistricts(city)
+        local stage = 1
+        if pop >= 10 or dists >= 4 then
+            stage = 3
+        elseif pop >= 5 or dists >= 2 then
+            stage = 2
+        end
+        local prevVal = city and city.GetProperty and city:GetProperty("A27_CITY01_CAPITAL_STAGE")
+        local prev = tonumber(prevVal) or 0
+        if prev > stage then stage = prev end
+        if city and city.SetProperty then city:SetProperty("A27_CITY01_CAPITAL_STAGE", stage) end
+        return stage
+    end
+
+    -- Ensure the first founded city (capital = City 01) visually grows from
+    -- Stage 1 Outpost (Pop 1-4) -> Stage 2 Metropolis (Pop 5-9 or 2+ districts)
+    -- -> Stage 3 Full City 01 Canyon Citadel (Pop 10+ or 4+ districts) in Custom Games,
+    -- never receiving a colony variant; subsequent machine cities (City 02+) receive
+    -- NODE + Reactor + a rotating Crown/Spire/Gate/Halo skyline variant.
     local cities = Cities(player)
     if #cities > 0 then
         local capital = (player.GetCities and player:GetCities().GetCapitalCity
@@ -1626,11 +1664,16 @@ local function SyncCustomCity01Player(playerID)
             Building(capital, NODE, true)
             Building(capital, REACTOR, true)
             for _, variant in ipairs(COLONY_VARIANTS) do Building(capital, variant, false) end
+            local stage = CustomCapitalStage(capital)
+            Building(capital, STAGE_1, stage == 1)
+            Building(capital, STAGE_2, stage == 2)
         end
         for _, city in ipairs(cities) do
             if city ~= capital then
                 Building(city, NODE, true)
                 Building(city, REACTOR, true)
+                Building(city, STAGE_1, false)
+                Building(city, STAGE_2, false)
                 EnsureColonyVariant(city, playerID)
             end
             Building(city, "BUILDING_A27_RECRUIT_AI", true)
@@ -1710,6 +1753,10 @@ if Events and Events.CityAddedToMap then Events.CityAddedToMap.Add(OnCustomCityA
 if Events and Events.BuildingAddedToMap then Events.BuildingAddedToMap.Add(OnCity01BuildingAdded) end
 if Events and Events.CityTileOwnershipChanged then
     Events.CityTileOwnershipChanged.Add(OnCustomTileOwnershipChanged)
+end
+if Events and Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnCustomCityAdded) end
+if Events and Events.DistrictBuildProgressChanged then
+    Events.DistrictBuildProgressChanged.Add(OnCustomCityAdded)
 end
 if Events and Events.UnitMoved then Events.UnitMoved.Add(R.OnOverseerUnitMoved) end
 if Events and Events.UnitChargesChanged then Events.UnitChargesChanged.Add(R.OnOverseerChargesChanged) end

@@ -1302,6 +1302,10 @@
         <Row Tag="LOC_A27_CITY01_NOTICE_ENDED" Language="en_US"><Text>City 01 has lost its founding city. Its network and global administration attempt have ended.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_NODE_NAME" Language="en_US"><Text>Fabrication Core</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION" Language="en_US"><Text>City 01's industrial and computational center. Produces 24 [ICON_Gold] Gold and 12 [ICON_Production] Production. Requires 6 [ICON_Power] Power for its additional 20 [ICON_Science] Science. Powered machine capacity generates Fabrication for growth and expansion.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_STAGE_1_NAME" Language="en_US"><Text>City 01 Outpost Core</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_STAGE_1_DESCRIPTION" Language="en_US"><Text>Initial six-tower ring-plinth skyline for City 01 in a Custom Game. Expands automatically as City 01 grows.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_STAGE_2_NAME" Language="en_US"><Text>City 01 Metropolis Grid</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_STAGE_2_DESCRIPTION" Language="en_US"><Text>Mid-stage thirteen-tower machine metropolis skyline for City 01 in a Custom Game. Expands into the full Canyon Citadel at Population 10 or 4 completed districts.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_CROWN_NAME" Language="en_US"><Text>Crown Skyline Grid</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_CROWN_DESCRIPTION" Language="en_US"><Text>Architectural blueprint for a machine colony: twelve equal supertall towers ringing an open reactor plaza.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_SPIRE_NAME" Language="en_US"><Text>Spire Skyline Grid</Text></Row>

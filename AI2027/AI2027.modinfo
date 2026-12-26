@@ -6191,5 +6191,8 @@
         <File>Motion/A27_LiveArt_9_38.dds</File>
         <File>Motion/A27_LiveArt_9_50.dds</File>
         <File>Motion/A27_LiveArt_9_80.dds</File>
+        <File>Platforms/Windows/BLPs/a27_city01_districts.blp</File>
+        <File>Platforms/Windows/BLPs/a27_city01_stage1.blp</File>
+        <File>Platforms/Windows/BLPs/a27_city01_stage2.blp</File>
     </Files>
 </Mod>

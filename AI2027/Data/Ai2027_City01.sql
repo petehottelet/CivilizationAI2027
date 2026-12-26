@@ -6,6 +6,8 @@ INSERT INTO Types (Type, Kind) VALUES
 ('LEADER_A27_CITY01', 'KIND_LEADER'),
 ('TRAIT_A27_CITY01', 'KIND_TRAIT'),
 ('BUILDING_A27_CITY01_NODE', 'KIND_BUILDING'),
+('BUILDING_A27_CITY01_STAGE_1', 'KIND_BUILDING'),
+('BUILDING_A27_CITY01_STAGE_2', 'KIND_BUILDING'),
 ('BUILDING_A27_CITY01_COLONY_CROWN', 'KIND_BUILDING'),
 ('BUILDING_A27_CITY01_COLONY_SPIRE', 'KIND_BUILDING'),
 ('BUILDING_A27_CITY01_COLONY_GATE', 'KIND_BUILDING'),
@@ -143,6 +145,16 @@ INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost,
     InternalOnly, Maintenance, Housing, Entertainment) VALUES
 ('BUILDING_A27_CITY01_NODE', 'LOC_BUILDING_A27_CITY01_NODE_NAME',
  'LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1, 0, 12, 8);
+
+-- Art-only skyline growth markers for City 01 in Custom Single-Player Games:
+-- Stage 1 (compact 6-tower outpost) -> Stage 2 (13-tower metropolis) -> Stage 3 (full
+-- 23-tower + E. Canyon Ring citadel when both stage markers are removed).
+INSERT INTO Buildings (BuildingType, Name, Description, PrereqDistrict, Cost,
+    InternalOnly) VALUES
+('BUILDING_A27_CITY01_STAGE_1', 'LOC_BUILDING_A27_CITY01_STAGE_1_NAME',
+ 'LOC_BUILDING_A27_CITY01_STAGE_1_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1),
+('BUILDING_A27_CITY01_STAGE_2', 'LOC_BUILDING_A27_CITY01_STAGE_2_NAME',
+ 'LOC_BUILDING_A27_CITY01_STAGE_2_DESCRIPTION', 'DISTRICT_CITY_CENTER', -1, 1);
 
 -- Art-only skyline markers granted exclusively to machine cities founded after City 01
 -- (City 02 and later). City 01 itself always retains its original base skyline.
