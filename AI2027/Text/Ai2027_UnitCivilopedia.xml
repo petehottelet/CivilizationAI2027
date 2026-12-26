@@ -323,13 +323,13 @@
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its commanders and engineers can prepare. Deployed exclusively as City 01's unique starting command unit in City 01: Awakening, the Overseer coordinates both front-line formations and active construction sites with superintelligent precision.</Text>
+            <Text>SI: Military engineering[NEWLINE][NEWLINE]An army's reach is often set by what its commanders and engineers can prepare. Automatically deployed on Turn 1 whenever you lead the Machine Empire (City 01) in a Custom Game or City 01: Awakening, the Overseer coordinates both front-line formations and active work sites with superintelligent precision.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Project a Great General-style command aura (+5 Combat Strength and +1 Movement to friendly military units within 2 tiles), station it on a City Center, incomplete District, or Wonder under construction to add +25% city Production (minimum +12/turn) to the active build queue, or spend its 8 charges under Military Engineer construction and district or Flood Barrier acceleration rules. It is neither a Builder nor a Medic and cannot attack, so escort it near a front.</Text>
+            <Text>Strategy[NEWLINE]Project a Great General-style command aura (+5 Combat Strength and +1 Movement to friendly military units within 2 tiles), stand on a City Center, incomplete District, incomplete Wonder, or tile with a friendly Construction Humanoid or Builder to accelerate active construction (+25% city Production, minimum +12/turn) and boost workers on the tile (+1 Movement and +15 HP repair), or spend its 4 Military Engineer build charges (which recharge back to 4 after 10 turns instead of consuming the unit permanently). It cannot attack, so escort it near a front.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_COORDINATION_FRAME_CHAPTER_HISTORY_PARA_3" Language="en_US">
-            <Text>Recruitment[NEWLINE]Unique City 01: Awakening starting unit; cannot be trained or purchased in regular or Awakening campaigns.</Text>
+            <Text>Recruitment[NEWLINE]Machine Empire exclusive: automatically granted on Turn 1 when playing as City 01 in a Custom Game or City 01: Awakening. Cannot be trained or purchased.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ADAPTIVE_SIEGE_SUBTITLE" Language="en_US">
             <Text>SI: Anti-GDR laser siege</Text>

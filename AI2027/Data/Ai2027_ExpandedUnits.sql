@@ -32,7 +32,7 @@ UPDATE Units SET Cost=700, Maintenance=8, Combat=100, BaseMoves=3, PrereqTech='T
 UPDATE Units SET Cost=740, Maintenance=9, Combat=102, BaseMoves=4, PrereqTech='TECH_TELECOMMUNICATIONS', StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_ADVANCED_ARMOR';
 UPDATE Units SET Cost=740, Maintenance=8, Combat=95, Bombard=125, Range=15, CanCapture=0, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_PRECISION_DRONE';
 UPDATE Units SET Cost=715, Maintenance=10, Combat=115, RangedCombat=115, Range=7, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_HUNTER_INTERCEPTOR';
-UPDATE Units SET Cost=400, Maintenance=4, BaseMoves=6, BaseSightRange=4, BuildCharges=8, PrereqTech='TECH_ADVANCED_AI', StrategicResource='RESOURCE_ALUMINUM', CanTrain=0, MustPurchase=0, PurchaseYield=NULL WHERE UnitType='UNIT_A27_COORDINATION_FRAME';
+UPDATE Units SET Cost=400, Maintenance=4, BaseMoves=6, BaseSightRange=4, BuildCharges=4, PrereqTech='TECH_ADVANCED_AI', StrategicResource='RESOURCE_ALUMINUM', CanTrain=0, MustPurchase=0, PurchaseYield=NULL WHERE UnitType='UNIT_A27_COORDINATION_FRAME';
 UPDATE Units SET Cost=1200, Maintenance=14, Combat=110, Bombard=140, StrategicResource='RESOURCE_ALUMINUM' WHERE UnitType='UNIT_A27_SI_DRAGON';
 -- Cyberdyne vehicles become available with Robotics (AGI) once the civilization holds a Cyberdyne license.
 -- The gunship retains Helicopter hover/light-cavalry rules, not airbase missions.

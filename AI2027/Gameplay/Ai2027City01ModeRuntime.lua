@@ -1408,21 +1408,42 @@ end
 
 local function ApplyOverseerConstructionBoost(player)
     if not player or not player:IsAlive() or not Map or not Map.GetPlot then return 0 end
+    if A27City01Runtime and A27City01Runtime.ProcessOverseerTurn then
+        local prod = A27City01Runtime.ProcessOverseerTurn(player)
+        return prod
+    end
     local overseerRow = GameInfo and GameInfo.Units and GameInfo.Units[M.OVERSEER_UNIT]
     if not overseerRow then return 0 end
     local turn = Turn()
     local playerID = player:GetID()
+    local allUnits = Units(player)
     local totalGranted = 0
-    for _, unit in ipairs(Units(player)) do
+    local workerRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_HUMANOID_WORKER
+    local builderRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_BUILDER
+    for _, unit in ipairs(allUnits) do
         if unit.GetType and unit:GetType() == overseerRow.Index then
             local boostKey = "A27_OVERSEER_BOOST_" .. tostring(unit:GetID())
             local lastTurn = Game and Game.GetProperty and Game:GetProperty(boostKey)
             if lastTurn ~= turn then
-                local plot = Map.GetPlot(unit:GetX(), unit:GetY())
+                local ux, uy = unit:GetX(), unit:GetY()
+                local plot = Map.GetPlot(ux, uy)
+                local hasWorker = false
+                for _, other in ipairs(allUnits) do
+                    local ot = other.GetType and other:GetType()
+                    if other ~= unit and other:GetX() == ux and other:GetY() == uy
+                        and ((workerRow and ot == workerRow.Index) or (builderRow and ot == builderRow.Index)) then
+                        hasWorker = true
+                        if UnitManager and UnitManager.ChangeMovesRemaining then
+                            pcall(UnitManager.ChangeMovesRemaining, other, 1)
+                        elseif other.ChangeMovesRemaining then
+                            pcall(other.ChangeMovesRemaining, other, 1)
+                        end
+                    end
+                end
                 if plot and plot:GetOwner() == playerID then
                     local city = PlotOwningCity(player, plot)
                     local active, currentItem = CityHasActiveProduction(city)
-                    if city and active and IsActiveConstructionTile(city, plot, currentItem) then
+                    if city and active and (IsActiveConstructionTile(city, plot, currentItem) or hasWorker) then
                         local prodYield = 0
                         if city.GetYield and YieldTypes and YieldTypes.PRODUCTION ~= nil then
                             local okY, yVal = pcall(city.GetYield, city, YieldTypes.PRODUCTION)

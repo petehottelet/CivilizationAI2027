@@ -22,6 +22,8 @@ M.HERO_NAME_KEYS = {
 }
 M.CORE_BUILDING = "BUILDING_A27_CITY01_MODE_CORE"
 M.OVERSEER_UNIT = "UNIT_A27_COORDINATION_FRAME"
+M.OVERSEER_MAX_CHARGES = 4
+M.OVERSEER_RECHARGE_TURNS = 10
 M.OVERSEER_PRODUCTION_PERCENT = 25
 M.OVERSEER_PRODUCTION_MIN = 12
 
@@ -314,6 +316,15 @@ function M.OverseerProductionBonus(cityBaseProduction)
     local base = math.max(0, tonumber(cityBaseProduction) or 0)
     local scaled = math.floor(base * M.OVERSEER_PRODUCTION_PERCENT / 100 + 0.5)
     return math.max(M.OVERSEER_PRODUCTION_MIN, scaled)
+end
+
+function M.OverseerRechargeReadyTurn(spentTurn)
+    return math.floor(tonumber(spentTurn) or 0) + M.OVERSEER_RECHARGE_TURNS
+end
+
+function M.OverseerChargesReady(currentTurn, readyTurn)
+    if readyTurn == nil then return false end
+    return (tonumber(currentTurn) or 0) >= tonumber(readyTurn)
 end
 
 function M.NewState()

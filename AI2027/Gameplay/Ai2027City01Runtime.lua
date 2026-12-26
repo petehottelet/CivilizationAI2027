@@ -987,6 +987,428 @@ local CUSTOM_START_TECHS = {
     "TECH_ADVANCED_FLIGHT",
 }
 
+local OVERSEER_UNIT = "UNIT_A27_COORDINATION_FRAME"
+local OVERSEER_MAX_CHARGES = 4
+local OVERSEER_RECHARGE_TURNS = 10
+local OVERSEER_PRODUCTION_PERCENT = 25
+local OVERSEER_PRODUCTION_MIN = 12
+local OVERSEER_WORKER_MOVE_BONUS = 1
+local OVERSEER_WORKER_HEAL = 15
+
+local function OverseerRow()
+    return GameInfo and GameInfo.Units and GameInfo.Units[OVERSEER_UNIT] or nil
+end
+
+local function PlayerUnits(player)
+    local list = {}
+    if not player or not player.GetUnits then return list end
+    local api = player:GetUnits()
+    if api and api.Members then
+        for _, u in api:Members() do list[#list + 1] = u end
+    end
+    return list
+end
+
+local function UnitCharges(unit)
+    if not unit or not unit.GetBuildCharges then return OVERSEER_MAX_CHARGES end
+    local ok, charges = pcall(unit.GetBuildCharges, unit)
+    return (ok and type(charges) == "number") and charges or OVERSEER_MAX_CHARGES
+end
+
+local function OverseerStateKey(playerID)
+    return "A27_OVERSEER_STATE_" .. tostring(playerID)
+end
+
+local function ReadOverseerState(playerID)
+    local raw = Game and Game.GetProperty and Game:GetProperty(OverseerStateKey(playerID))
+    if type(raw) == "table" then return raw end
+    return {}
+end
+
+local function SaveOverseerState(playerID, state)
+    if Game and Game.SetProperty then
+        Game:SetProperty(OverseerStateKey(playerID), state)
+    end
+end
+
+local function FindOverseerUnits(player)
+    local row = OverseerRow()
+    if not row or not player then return {} end
+    local found = {}
+    for _, u in ipairs(PlayerUnits(player)) do
+        if u.GetType and u:GetType() == row.Index then
+            found[#found + 1] = u
+        end
+    end
+    return found
+end
+
+local function IsFriendlyWorker(unit)
+    if not unit or not unit.GetType or not GameInfo or not GameInfo.Units then return false end
+    local t = unit:GetType()
+    local hw = GameInfo.Units.UNIT_A27_HUMANOID_WORKER
+    local vb = GameInfo.Units.UNIT_BUILDER
+    return (hw and t == hw.Index) or (vb and t == vb.Index)
+end
+
+local function OverseerProdBonus(cityProdYield)
+    local base = math.max(0, tonumber(cityProdYield) or 0)
+    local scaled = math.floor(base * OVERSEER_PRODUCTION_PERCENT / 100 + 0.5)
+    return math.max(OVERSEER_PRODUCTION_MIN, scaled)
+end
+
+local function OverseerOwningCity(player, plot)
+    if not player or not plot then return nil end
+    local px, py = plot:GetX(), plot:GetY()
+    if plot.GetCityID then
+        local ok, cid = pcall(plot.GetCityID, plot)
+        if ok and cid and cid >= 0 and player.GetCities then
+            local found = player:GetCities():FindID(cid)
+            if found then return found end
+        end
+    end
+    local nearest, bestDist = nil, math.huge
+    for _, city in ipairs(Cities(player)) do
+        if city:GetX() == px and city:GetY() == py then return city end
+        local d = Map and Map.GetPlotDistance and Map.GetPlotDistance(px, py, city:GetX(), city:GetY()) or 99
+        if d <= 3 and d < bestDist then
+            nearest, bestDist = city, d
+        end
+    end
+    return nearest
+end
+
+local function OverseerCityActiveBuild(city)
+    if not city or not city.GetBuildQueue then return false, nil end
+    local queue = city:GetBuildQueue()
+    if not queue then return false, nil end
+    local current = nil
+    if queue.CurrentlyBuilding then
+        local ok, item = pcall(queue.CurrentlyBuilding, queue)
+        if ok and item and item ~= "" and item ~= "NONE" then current = item end
+    end
+    if not current and queue.CurrentProduction then
+        local ok, item = pcall(queue.CurrentProduction, queue)
+        if ok and item and item ~= "" and item ~= "NONE" then current = item end
+    end
+    if not current and queue.GetCurrentProductionTypeHash then
+        local ok, hash = pcall(queue.GetCurrentProductionTypeHash, queue)
+        if ok and hash and hash ~= 0 then current = hash end
+    end
+    return current ~= nil, current
+end
+
+local function IsOverseerConstructionTile(city, plot, currentItem)
+    if not city or not plot then return false end
+    local px, py = plot:GetX(), plot:GetY()
+    if (plot.IsCity and plot:IsCity()) or (px == city:GetX() and py == city:GetY()) then
+        return true
+    end
+    local dType = plot.GetDistrictType and plot:GetDistrictType() or -1
+    if dType and dType >= 0 and city.GetDistricts then
+        local districts = city:GetDistricts()
+        if districts and districts.Members then
+            for _, dist in districts:Members() do
+                local matchPos = dist.GetX and dist.GetY and dist:GetX() == px and dist:GetY() == py
+                local matchType = dist.GetType and dist:GetType() == dType
+                if (matchPos or matchType) and dist.IsComplete and not dist:IsComplete() then
+                    return true
+                end
+            end
+        end
+        if plot.IsDistrictComplete and not plot:IsDistrictComplete() then
+            return true
+        end
+    end
+    if plot.GetWonderType then
+        local okW, wType = pcall(plot.GetWonderType, plot)
+        if okW and wType and wType >= 0 then
+            local complete = plot.IsWonderComplete and plot:IsWonderComplete()
+            if not complete then return true end
+        end
+    end
+    if type(currentItem) == "string" and GameInfo and GameInfo.Buildings then
+        local bRow = GameInfo.Buildings[currentItem]
+        if bRow and bRow.IsWonder and plot.GetBuildingType then
+            local okB, bIdx = pcall(plot.GetBuildingType, plot)
+            if okB and bIdx == bRow.Index then return true end
+        end
+    end
+    return false
+end
+
+local function SyncOverseerTracking(player)
+    if not player or not player:IsAlive() then return nil end
+    local pid = player:GetID()
+    local state = ReadOverseerState(pid)
+    local units = FindOverseerUnits(player)
+    if #units > 0 then
+        local u = units[1]
+        local charges = UnitCharges(u)
+        state.unitID = u.GetID and u:GetID() or state.unitID
+        state.x, state.y = u:GetX(), u:GetY()
+        state.charges = charges
+        state.damage = u.GetDamage and u:GetDamage() or 0
+        state.killedInCombat = false
+        state.awaitingRespawn = false
+        if charges < OVERSEER_MAX_CHARGES and state.rechargeReadyTurn == nil then
+            state.rechargeReadyTurn = Turn() + OVERSEER_RECHARGE_TURNS
+        elseif charges >= OVERSEER_MAX_CHARGES then
+            state.rechargeReadyTurn = nil
+        end
+        SaveOverseerState(pid, state)
+    end
+    return state
+end
+
+function R.OnOverseerUnitMoved(playerID, unitID, x, y)
+    local player = Players and Players[playerID]
+    local row = OverseerRow()
+    if not player or not row or not player.GetUnits then return end
+    local u = player:GetUnits():FindID(unitID)
+    if not u or not u.GetType or u:GetType() ~= row.Index then return end
+    local state = ReadOverseerState(playerID)
+    state.unitID = unitID
+    state.x = x or u:GetX()
+    state.y = y or u:GetY()
+    state.charges = UnitCharges(u)
+    state.damage = u.GetDamage and u:GetDamage() or 0
+    state.killedInCombat = false
+    SaveOverseerState(playerID, state)
+end
+
+function R.OnOverseerUnitKilled(killedPlayerID, killedUnitID)
+    local state = ReadOverseerState(killedPlayerID)
+    if state.unitID and state.unitID == killedUnitID then
+        state.killedInCombat = true
+        state.awaitingRespawn = false
+        SaveOverseerState(killedPlayerID, state)
+    end
+end
+
+function R.OnOverseerChargesChanged(playerID, unitID, newCharges, oldCharges)
+    local player = Players and Players[playerID]
+    local row = OverseerRow()
+    if not player or not row or not player.GetUnits then return end
+    local u = player:GetUnits():FindID(unitID)
+    if not u or not u.GetType or u:GetType() ~= row.Index then return end
+    local state = ReadOverseerState(playerID)
+    local turn = Turn()
+    local charges = tonumber(newCharges) or UnitCharges(u)
+    state.unitID = unitID
+    state.x, state.y = u:GetX(), u:GetY()
+    state.charges = charges
+    state.damage = u.GetDamage and u:GetDamage() or 0
+    state.killedInCombat = false
+    if charges < OVERSEER_MAX_CHARGES and state.rechargeReadyTurn == nil then
+        state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
+    end
+    if charges <= 0 then
+        state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
+        state.awaitingRespawn = true
+        if Game and Game.AddWorldViewText then
+            pcall(Game.AddWorldViewText, 0,
+                "Overseer: Recharging (" .. tostring(OVERSEER_RECHARGE_TURNS) .. " turns)",
+                state.x, state.y, 0)
+        end
+    end
+    SaveOverseerState(playerID, state)
+end
+
+function R.OnOverseerUnitRemoved(playerID, unitID)
+    local state = ReadOverseerState(playerID)
+    if not state.unitID or state.unitID ~= unitID then return end
+    if state.killedInCombat then return end
+    -- Civ VI C++ consumes a Military Engineer when its last build charge reaches 0.
+    -- Preserve the Overseer by putting it on the 10-turn recharge cooldown instead of losing it.
+    if state.awaitingRespawn or (tonumber(state.charges) or OVERSEER_MAX_CHARGES) <= 1 then
+        state.awaitingRespawn = true
+        state.charges = 0
+        if state.rechargeReadyTurn == nil then
+            state.rechargeReadyTurn = Turn() + OVERSEER_RECHARGE_TURNS
+        end
+        SaveOverseerState(playerID, state)
+    end
+end
+
+function R.RechargeOverseer(player)
+    if not player or not player:IsAlive() then return false end
+    local row = OverseerRow()
+    if not row then return false end
+    local pid = player:GetID()
+    local turn = Turn()
+    local state = ReadOverseerState(pid)
+    local units = FindOverseerUnits(player)
+
+    -- Case 1: Overseer was consumed by spending its final (4th) build charge -> redeploy after 10 turns.
+    if #units == 0 and state.awaitingRespawn then
+        if state.rechargeReadyTurn ~= nil and turn >= state.rechargeReadyTurn then
+            local sx, sy = state.x, state.y
+            local cap = player.GetCities and player:GetCities():GetCapitalCity()
+            if sx == nil or sy == nil then
+                if cap then sx, sy = cap:GetX(), cap:GetY() else return false end
+            end
+            local spawned = nil
+            if UnitManager and UnitManager.InitUnitValidPlot then
+                local ok, u = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, sx, sy, 1)
+                if ok and u then spawned = u end
+                if not spawned and cap then
+                    local ok2, u2 = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, cap:GetX(), cap:GetY(), 2)
+                    if ok2 and u2 then spawned = u2 end
+                end
+            end
+            if spawned then
+                state.unitID = spawned.GetID and spawned:GetID() or nil
+                state.x, state.y = spawned:GetX(), spawned:GetY()
+                state.charges = OVERSEER_MAX_CHARGES
+                state.awaitingRespawn = false
+                state.rechargeReadyTurn = nil
+                state.killedInCombat = false
+                SaveOverseerState(pid, state)
+                if Game and Game.AddWorldViewText then
+                    pcall(Game.AddWorldViewText, 0, "+4 Build Charges (Overseer Recharged)",
+                        state.x, state.y, 0)
+                end
+                return true
+            end
+        end
+        return false
+    end
+
+    -- Case 2: Overseer is on the map with spent charges (< 4) -> restore to 4 after 10 turns.
+    if #units > 0 then
+        local u = units[1]
+        local charges = UnitCharges(u)
+        state.unitID = u.GetID and u:GetID() or state.unitID
+        state.x, state.y = u:GetX(), u:GetY()
+        state.charges = charges
+        state.awaitingRespawn = false
+        if charges < OVERSEER_MAX_CHARGES then
+            if state.rechargeReadyTurn == nil then
+                state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
+                SaveOverseerState(pid, state)
+                return false
+            end
+            if turn >= state.rechargeReadyTurn then
+                local ux, uy = u:GetX(), u:GetY()
+                local dmg = u.GetDamage and u:GetDamage() or 0
+                local refreshed = false
+                if u.ChangeBuildCharges then
+                    local ok = pcall(u.ChangeBuildCharges, u, OVERSEER_MAX_CHARGES - charges)
+                    if ok and UnitCharges(u) >= OVERSEER_MAX_CHARGES then
+                        refreshed = true
+                    end
+                end
+                if not refreshed and UnitManager and UnitManager.Kill and UnitManager.InitUnitValidPlot then
+                    -- Mark killedInCombat=false & awaitingRespawn=false before intentional in-place refresh.
+                    state.unitID = nil
+                    SaveOverseerState(pid, state)
+                    pcall(UnitManager.Kill, u)
+                    local ok, nu = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, ux, uy, 0)
+                    if ok and nu then
+                        if dmg > 0 and nu.SetDamage then pcall(nu.SetDamage, nu, dmg) end
+                        state.unitID = nu.GetID and nu:GetID() or nil
+                        state.x, state.y = nu:GetX(), nu:GetY()
+                        refreshed = true
+                    end
+                end
+                if refreshed then
+                    state.charges = OVERSEER_MAX_CHARGES
+                    state.rechargeReadyTurn = nil
+                    SaveOverseerState(pid, state)
+                    if Game and Game.AddWorldViewText then
+                        pcall(Game.AddWorldViewText, 0, "+4 Build Charges (Overseer Recharged)",
+                            state.x, state.y, 0)
+                    end
+                    return true
+                end
+            end
+        else
+            state.rechargeReadyTurn = nil
+            SaveOverseerState(pid, state)
+        end
+    end
+    return false
+end
+
+function R.ApplyOverseerTileBoost(player)
+    if not player or not player:IsAlive() or not Map or not Map.GetPlot then return 0, 0 end
+    local units = FindOverseerUnits(player)
+    if #units == 0 then return 0, 0 end
+    local turn = Turn()
+    local pid = player:GetID()
+    local allUnits = PlayerUnits(player)
+    local totalProd, totalWorkers = 0, 0
+
+    for _, overseer in ipairs(units) do
+        local oid = overseer.GetID and overseer:GetID() or 0
+        local prodBoostKey = "A27_OVERSEER_BOOST_" .. tostring(oid)
+        local workerBoostKey = "A27_OVERSEER_WBOOST_" .. tostring(oid)
+        local lastProdTurn = Game and Game.GetProperty and Game:GetProperty(prodBoostKey)
+        local lastWorkerTurn = Game and Game.GetProperty and Game:GetProperty(workerBoostKey)
+        local ox, oy = overseer:GetX(), overseer:GetY()
+        local plot = Map.GetPlot(ox, oy)
+
+        -- 1. Accelerate friendly Construction Humanoids / Builders on the Overseer's tile.
+        local hasTileWorker = false
+        for _, w in ipairs(allUnits) do
+            if w ~= overseer and IsFriendlyWorker(w) and w:GetX() == ox and w:GetY() == oy then
+                hasTileWorker = true
+                if lastWorkerTurn ~= turn then
+                    if UnitManager and UnitManager.ChangeMovesRemaining then
+                        pcall(UnitManager.ChangeMovesRemaining, w, OVERSEER_WORKER_MOVE_BONUS)
+                    elseif w.ChangeMovesRemaining then
+                        pcall(w.ChangeMovesRemaining, w, OVERSEER_WORKER_MOVE_BONUS)
+                    end
+                    if w.GetDamage and w.ChangeDamage and w:GetDamage() > 0 then
+                        pcall(w.ChangeDamage, w, -OVERSEER_WORKER_HEAL)
+                    end
+                    totalWorkers = totalWorkers + 1
+                end
+            end
+        end
+        if hasTileWorker and lastWorkerTurn ~= turn and Game and Game.SetProperty then
+            Game:SetProperty(workerBoostKey, turn)
+        end
+
+        -- 2. Accelerate active city / district / wonder construction (or worker-occupied owned tiles).
+        if lastProdTurn ~= turn and plot and plot:GetOwner() == pid then
+            local city = OverseerOwningCity(player, plot)
+            local active, currentItem = OverseerCityActiveBuild(city)
+            if city and active and (IsOverseerConstructionTile(city, plot, currentItem) or hasTileWorker) then
+                local prodYield = 0
+                if city.GetYield and YieldTypes and YieldTypes.PRODUCTION ~= nil then
+                    local okY, yVal = pcall(city.GetYield, city, YieldTypes.PRODUCTION)
+                    if okY and tonumber(yVal) then prodYield = tonumber(yVal) end
+                end
+                local bonus = OverseerProdBonus(prodYield)
+                local queue = city:GetBuildQueue()
+                if queue and queue.AddProgress then
+                    pcall(queue.AddProgress, queue, bonus)
+                    totalProd = totalProd + bonus
+                    if Game and Game.SetProperty then
+                        Game:SetProperty(prodBoostKey, turn)
+                    end
+                    if Game and Game.AddWorldViewText then
+                        pcall(Game.AddWorldViewText, 0,
+                            "+" .. tostring(bonus) .. " [ICON_Production] Overseer",
+                            ox, oy, 0)
+                    end
+                end
+            end
+        end
+    end
+    return totalProd, totalWorkers
+end
+
+function R.ProcessOverseerTurn(player)
+    if not player or not player:IsAlive() then return 0, 0, false end
+    local recharged = R.RechargeOverseer(player)
+    SyncOverseerTracking(player)
+    local prod, workers = R.ApplyOverseerTileBoost(player)
+    return prod, workers, recharged
+end
+
 local function SyncCustomCity01Player(playerID)
     if IsAwakeningMode() then return false end
     if not R.IsActor(playerID) then return false end
@@ -996,18 +1418,13 @@ local function SyncCustomCity01Player(playerID)
     end
 
     -- One-time Turn-1 setup: unlock Applied + Agentic robot techs, Agentic AI
-    -- stage, starting Compute/Aluminum buffer, and swap starting Warrior/Scout
-    -- into a robotic scout (UNIT_A27_PATHFINDER_SCOUT).
+    -- stage, starting Compute/Aluminum buffer, swap starting Warrior/Scout
+    -- into a robotic scout (UNIT_A27_PATHFINDER_SCOUT), and deploy the unique
+    -- starting Overseer unit (UNIT_A27_COORDINATION_FRAME).
     local initKey = "A27_CITY01_CUSTOM_INIT_" .. tostring(playerID)
     local initialized = Game and Game.GetProperty and Game:GetProperty(initKey) == 1
     if not initialized then
-        local units = {}
-        if player.GetUnits then
-            local uApi = player:GetUnits()
-            if uApi and uApi.Members then
-                for _, u in uApi:Members() do units[#units + 1] = u end
-            end
-        end
+        local units = PlayerUnits(player)
         local cities = Cities(player)
         if #units > 0 or #cities > 0 then
             local techs = player.GetTechs and player:GetTechs()
@@ -1036,6 +1453,12 @@ local function SyncCustomCity01Player(playerID)
                 player:SetProperty(Core.PROPERTY, st)
                 player:SetProperty("A27_STAGE", Core.STAGES.AGENTIC)
             end
+            local spawnX, spawnY = nil, nil
+            if #cities > 0 then
+                spawnX, spawnY = cities[1]:GetX(), cities[1]:GetY()
+            elseif #units > 0 then
+                spawnX, spawnY = units[1]:GetX(), units[1]:GetY()
+            end
             local scoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_PATHFINDER_SCOUT
             local warriorRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_WARRIOR
             local humanScoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_SCOUT
@@ -1050,9 +1473,19 @@ local function SyncCustomCity01Player(playerID)
                     end
                 end
             end
+            -- Automatically grant the unique starting Overseer unit on Turn 1.
+            local overseerRow = OverseerRow()
+            if overseerRow and spawnX ~= nil and spawnY ~= nil
+                and #FindOverseerUnits(player) == 0
+                and UnitManager and UnitManager.InitUnitValidPlot then
+                pcall(UnitManager.InitUnitValidPlot, playerID, overseerRow.Index, spawnX, spawnY, 1)
+            end
             if Game and Game.SetProperty then Game:SetProperty(initKey, 1) end
         end
     end
+
+    -- Process Overseer 10-turn build-charge recharge and tile construction/worker boosts.
+    R.ProcessOverseerTurn(player)
 
     local function HasAnyColonyVariant(city)
         local buildings = city and city.GetBuildings and city:GetBuildings()
@@ -1119,6 +1552,10 @@ for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfe
     if Events[name] then Events[name].Add(R.Observe) end
 end
 if Events and Events.CityAddedToMap then Events.CityAddedToMap.Add(OnCustomCityAdded) end
+if Events and Events.UnitMoved then Events.UnitMoved.Add(R.OnOverseerUnitMoved) end
+if Events and Events.UnitChargesChanged then Events.UnitChargesChanged.Add(R.OnOverseerChargesChanged) end
+if Events and Events.UnitRemovedFromMap then Events.UnitRemovedFromMap.Add(R.OnOverseerUnitRemoved) end
+if Events and Events.UnitKilledInCombat then Events.UnitKilledInCombat.Add(R.OnOverseerUnitKilled) end
 if GameEvents and GameEvents.OnGameTurnStarted then
     GameEvents.OnGameTurnStarted.Add(R.SyncCustomOverseer)
 end

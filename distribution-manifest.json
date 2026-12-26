@@ -337,7 +337,7 @@
     {
       "path": "AI2027/Data/Ai2027_ExpandedUnits.sql",
       "size": 9896,
-      "sha256": "eba874d08f8bcca23c8b22c5a61f3598a5175cb1149e630a9871bad3d4798a22"
+      "sha256": "959552920e30fea154b2c045cef52cbada3aeaac640f8396e5f0e8ddcd63451b"
     },
     {
       "path": "AI2027/Data/Ai2027_Glow.sql",
@@ -501,18 +501,18 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01Mode.lua",
-      "size": 19601,
-      "sha256": "c0347a4dbcfcbf5694b3c1b70b1fa9229bab119fdb46d9266c94e531b1a9c524"
+      "size": 19958,
+      "sha256": "e87408e6c5bc5a984724913b4bd747792f109b0a13e0cd192fe77a7fe63eee0d"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01ModeRuntime.lua",
-      "size": 64078,
-      "sha256": "e1368ac6e72c4d9b23137ab7535b219d39e53d359de50c642667f2931375b67c"
+      "size": 65265,
+      "sha256": "ade20af705b2d94221bdd978e13c79b673d4a3ace35d7a65d8c9c4f8d923f31e"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01Runtime.lua",
-      "size": 56606,
-      "sha256": "f1bffac96628a0be4757b3490c39199e3f3f6ab6ca7e561c3a1a59a55c528979"
+      "size": 75405,
+      "sha256": "ea60b6a304694102ac0dc3f44bed1ab7ded99184f4bbb7386069ed0641ae04e6"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Civics.lua",
@@ -12251,8 +12251,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_City01Mode.xml",
-      "size": 6719,
-      "sha256": "8085965725de29fb49adcfb1f65168494584d92b98df0e0e8072a3981f2c6ffc"
+      "size": 6740,
+      "sha256": "8ca288e168320a68efa94d0c9f212b84a4b24880d59145f99a26a21589c1fcd3"
     },
     {
       "path": "AI2027/Text/Ai2027_Civics.xml",
@@ -12366,13 +12366,13 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 174155,
-      "sha256": "5e912ec46af87c8ef9545636fc6b88a309d38fd0c297aa1f3ac0169d08c0a08a"
+      "size": 174406,
+      "sha256": "3e8e47b61fe6a58a0e80b32605104577a975c3bdc71b2b89e94edc294d83e507"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
-      "size": 56218,
-      "sha256": "f7df8e0ef27d6d9b97a416b70b64f25a74607b60ebb63c7e6ca75f9d55102d99"
+      "size": 56382,
+      "sha256": "7ad7afa5d1e454241f52872cbaba96772044488e5ee69c8522583aeae29ff76a"
     },
     {
       "path": "AI2027/Text/Ai2027_VictoryCivilopedia.xml",
