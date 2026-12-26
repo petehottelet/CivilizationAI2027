@@ -356,6 +356,25 @@ local function GrantCivics(player, civicList)
     end
 end
 
+local function GrantMachineConsensusGovernment(player)
+    local culture = player and player.GetCulture and player:GetCulture()
+    if not culture then return false end
+    local govCivic = GameInfo and GameInfo.Civics and GameInfo.Civics.CIVIC_A27_MACHINE_CONSENSUS
+    if govCivic and culture.SetCivic and (not culture.HasCivic or not culture:HasCivic(govCivic.Index)) then
+        pcall(culture.SetCivic, culture, govCivic.Index, true)
+    end
+    local govRow = GameInfo and GameInfo.Governments and GameInfo.Governments.GOVERNMENT_A27_MACHINE_CONSENSUS
+    if not govRow then return false end
+    if culture.UnlockGovernment then
+        pcall(culture.UnlockGovernment, culture, govRow.Index)
+    end
+    if culture.SetCurrentGovernment then
+        local ok = pcall(culture.SetCurrentGovernment, culture, govRow.Index)
+        return ok
+    end
+    return false
+end
+
 local function GrantResource(player, resourceName, amount)
     local row = GameInfo and GameInfo.Resources and GameInfo.Resources[resourceName]
     local resources = row and player.GetResources and player:GetResources()
@@ -475,6 +494,14 @@ local function CanPlaceArcLineOnPlot(plot, playerID, cx, cy)
     return true
 end
 
+local function PlotDistance(cx, cy, px, py)
+    if Map and Map.GetPlotDistance then
+        return Map.GetPlotDistance(cx, cy, px, py)
+    end
+    local dx, dy = px - cx, py - cy
+    return math.floor((math.abs(dx) + math.abs(dy) + math.abs(dx + dy)) / 2)
+end
+
 local function PlaceOuterArcLine(city, playerID)
     if not city or not Map or not Map.GetPlot or not Map.GetAdjacentPlot then return 0, 0 end
     if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType then return 0, 0 end
@@ -489,11 +516,10 @@ local function PlaceOuterArcLine(city, playerID)
             local plot = Map.GetPlot(cx + dx, cy + dy)
             if plot and plot:GetOwner() == playerID then
                 local px, py = plot:GetX(), plot:GetY()
-                local inRange = (not Map.GetPlotDistance)
-                    or Map.GetPlotDistance(cx, cy, px, py) <= 5
-                if inRange then
+                local dist = PlotDistance(cx, cy, px, py)
+                if dist >= 1 and dist <= 5 then
                     local imp = plot.GetImprovementType and plot:GetImprovementType() or -1
-                    local frontier = IsOuterLandFrontier(plot, playerID)
+                    local frontier = dist >= 2 and IsOuterLandFrontier(plot, playerID)
                     if imp == arcIdx and not frontier then
                         pcall(ImprovementBuilder.SetImprovementType, plot, -1, noPlayer)
                         retracted = retracted + 1
@@ -1480,6 +1506,53 @@ local function PreservedBarrenStartPlot(player, oldCities, oldUnits, occupied)
     return nil
 end
 
+local function ClearStaleSpawnFog(playerID, originX, originY, oldSites)
+    if not oldSites or #oldSites == 0 or not Map or not Map.GetPlot then return 0 end
+    local vis = PlayersVisibility and PlayersVisibility[playerID]
+    local mapMgr = nil
+    if WorldBuilder and WorldBuilder.MapManager then
+        local okMgr, mgr = pcall(WorldBuilder.MapManager)
+        if okMgr and mgr then mapMgr = mgr end
+    end
+    if not mapMgr and (not vis or not vis.SetRevealed) then return 0 end
+    local cleared, seen = 0, {}
+    for _, site in ipairs(oldSites) do
+        local ox, oy = site.x, site.y
+        if ox ~= nil and oy ~= nil and PlotDistance(originX, originY, ox, oy) > 6 then
+            for dx = -5, 5 do
+                for dy = -5, 5 do
+                    local plot = Map.GetPlot(ox + dx, oy + dy)
+                    if plot then
+                        local idx = plot:GetIndex()
+                        if not seen[idx] then
+                            seen[idx] = true
+                            local px, py = plot:GetX(), plot:GetY()
+                            if PlotDistance(originX, originY, px, py) > 6 then
+                                local revealed = (not vis) or (not vis.IsRevealed)
+                                    or vis:IsRevealed(px, py)
+                                if revealed then
+                                    local hid = false
+                                    if mapMgr and mapMgr.SetRevealed then
+                                        local ok, res = pcall(mapMgr.SetRevealed, mapMgr, plot, false, playerID)
+                                        if ok and res ~= false then hid = true end
+                                    end
+                                    if not hid and vis and vis.SetRevealed then
+                                        local ok = pcall(vis.SetRevealed, vis, idx, false)
+                                        if ok then hid = true end
+                                    end
+                                    if hid then cleared = cleared + 1 end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return cleared
+end
+R.ClearStaleSpawnFog = ClearStaleSpawnFog
+
 local function BootstrapCity01(humanID)
     local player = Players[humanID]
     if not player or not player:IsAlive() then return nil end
@@ -1488,6 +1561,13 @@ local function BootstrapCity01(humanID)
     -- player is never left with 0 cities and 0 settlers during relocation.
     local oldUnits = Units(player)
     local oldCities = Cities(player)
+    local oldSites = {}
+    for _, u in ipairs(oldUnits) do
+        if u.GetX and u.GetY then oldSites[#oldSites + 1] = {x = u:GetX(), y = u:GetY()} end
+    end
+    for _, c in ipairs(oldCities) do
+        if c.GetX and c.GetY then oldSites[#oldSites + 1] = {x = c:GetX(), y = c:GetY()} end
+    end
 
     local occupied = AllCitiesOnMap(humanID)
     -- On True Start Location Earth maps, roll among curated remote/cold/barren enclaves;
@@ -1506,10 +1586,13 @@ local function BootstrapCity01(humanID)
     if city:GetPopulation() < M.RULES.city01Population then
         city:ChangePopulation(M.RULES.city01Population - city:GetPopulation())
     end
-    ExpandBorders(city, humanID, 1)
+    -- Claim a full Ring-2 enclave around the 100-Pop Superintelligence Citadel so
+    -- Datacenters sit comfortably inside the Ring-2 outer Arc Line perimeter.
+    ExpandBorders(city, humanID, 2)
 
     GrantTechs(player, M.CITY01_TECHS)
     GrantCivics(player, M.LATE_CIVICS)
+    GrantMachineConsensusGovernment(player)
     if not SetBuilding(city, NODE, true) or not SetBuilding(city, REACTOR, true)
         or not SetBuilding(city, MODE_CORE, true)
         or not PlaceDistrict(city, humanID, DATACENTER_DISTRICT, false)
@@ -1533,6 +1616,8 @@ local function BootstrapCity01(humanID)
             end
         end
     end
+    -- Re-hide stale fog-of-war revealed at the default Turn-1 spawn before relocation.
+    ClearStaleSpawnFog(humanID, city:GetX(), city:GetY(), oldSites)
 
     if player.GetTreasury and player:GetTreasury() then
         player:GetTreasury():ChangeGoldBalance(M.RULES.city01Gold)

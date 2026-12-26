@@ -27,6 +27,17 @@ function ViewMain(data)
         A27City01Names.TranslateControlTooltip(Controls.FoodCheck)
     end
 
+    if RealizeYield3WayCheck and YieldTypes and YieldTypes.FAITH ~= nil
+        and data.YieldFilters and data.FaithPerTurnToolTip then
+        RealizeYield3WayCheck(
+            data.YieldFilters[YieldTypes.FAITH],
+            YieldTypes.FAITH,
+            A27City01Names.TranslateText(data.FaithPerTurnToolTip)
+        )
+    elseif Controls and Controls.FaithCheck then
+        A27City01Names.TranslateControlTooltip(Controls.FaithCheck)
+    end
+
     if Controls then
         for _, key in ipairs({ "CurrentProductionName", "ProductionNowLabel" }) do
             local label = Controls[key]
@@ -38,7 +49,17 @@ function ViewMain(data)
                 end
             end
         end
-        A27City01Names.TranslateControlTooltip(Controls.GrowthTurnsBar)
-        A27City01Names.TranslateControlTooltip(Controls.GrowthTurnsBarSmall)
+        for _, key in ipairs({
+            "GrowthTurnsBar",
+            "GrowthTurnsBarSmall",
+            "AmenitiesButton",
+            "AmenitiesNum",
+            "HousingButton",
+            "HousingNum",
+            "CitizensButton",
+            "PopulationNumber",
+        }) do
+            A27City01Names.TranslateControlTooltip(Controls[key])
+        end
     end
 end

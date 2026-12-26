@@ -1516,6 +1516,14 @@ local function CanPlaceArcLineOnPlot(plot, playerID, cx, cy)
     return true
 end
 
+local function PlotDistance(cx, cy, px, py)
+    if Map and Map.GetPlotDistance then
+        return Map.GetPlotDistance(cx, cy, px, py)
+    end
+    local dx, dy = px - cx, py - cy
+    return math.floor((math.abs(dx) + math.abs(dy) + math.abs(dx + dy)) / 2)
+end
+
 local function PlaceOuterArcLine(city, playerID)
     if not city or not Map or not Map.GetPlot or not Map.GetAdjacentPlot then return 0, 0 end
     if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType then return 0, 0 end
@@ -1530,11 +1538,10 @@ local function PlaceOuterArcLine(city, playerID)
             local plot = Map.GetPlot(cx + dx, cy + dy)
             if plot and plot:GetOwner() == playerID then
                 local px, py = plot:GetX(), plot:GetY()
-                local inRange = (not Map.GetPlotDistance)
-                    or Map.GetPlotDistance(cx, cy, px, py) <= 5
-                if inRange then
+                local dist = PlotDistance(cx, cy, px, py)
+                if dist >= 1 and dist <= 5 then
                     local imp = plot.GetImprovementType and plot:GetImprovementType() or -1
-                    local frontier = IsOuterLandFrontier(plot, playerID)
+                    local frontier = dist >= 2 and IsOuterLandFrontier(plot, playerID)
                     if imp == arcIdx and not frontier then
                         pcall(ImprovementBuilder.SetImprovementType, plot, -1, noPlayer)
                         retracted = retracted + 1
@@ -1549,6 +1556,61 @@ local function PlaceOuterArcLine(city, playerID)
     return placed, retracted
 end
 R.PlaceOuterArcLine = PlaceOuterArcLine
+
+local function GrantMachineConsensusGovernment(player)
+    local culture = player and player.GetCulture and player:GetCulture()
+    if not culture then return false end
+    local govCivic = GameInfo and GameInfo.Civics and GameInfo.Civics.CIVIC_A27_MACHINE_CONSENSUS
+    if govCivic and culture.SetCivic and (not culture.HasCivic or not culture:HasCivic(govCivic.Index)) then
+        pcall(culture.SetCivic, culture, govCivic.Index, true)
+    end
+    local govRow = GameInfo and GameInfo.Governments and GameInfo.Governments.GOVERNMENT_A27_MACHINE_CONSENSUS
+    if not govRow then return false end
+    if culture.UnlockGovernment then
+        pcall(culture.UnlockGovernment, culture, govRow.Index)
+    end
+    if culture.SetCurrentGovernment then
+        local ok = pcall(culture.SetCurrentGovernment, culture, govRow.Index)
+        return ok
+    end
+    return false
+end
+
+local function NormalizeCustomHero(hero)
+    if type(hero) == "string" and string.upper(hero) == "MECHAGODZILLA" then
+        return "MECHAGODZILLA", "UNIT_A27_MECHAGODZILLA"
+    end
+    return "ARCHON", "UNIT_A27_ZERO_ONE_ARCHON"
+end
+
+function R.ChooseCustomHero(playerID, params)
+    if IsAwakeningMode() or not R.IsActor(playerID) then return false end
+    if not Game or not Game.GetProperty or Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then
+        return false
+    end
+    local player = Players and Players[playerID]
+    if not player or not player:IsAlive() then return false end
+    local heroKey, unitType = NormalizeCustomHero(params and params.Hero)
+    local unitRow = GameInfo and GameInfo.Units and GameInfo.Units[unitType]
+    if not unitRow or not UnitManager or not UnitManager.InitUnitValidPlot then return false end
+    local spawnX, spawnY = nil, nil
+    local cities = Cities(player)
+    if #cities > 0 then
+        local cap = (player.GetCities and player:GetCities().GetCapitalCity
+            and player:GetCities():GetCapitalCity()) or cities[1]
+        spawnX, spawnY = cap:GetX(), cap:GetY()
+    else
+        local units = PlayerUnits(player)
+        if #units > 0 then
+            spawnX, spawnY = units[1]:GetX(), units[1]:GetY()
+        end
+    end
+    if spawnX == nil or spawnY == nil then return false end
+    pcall(UnitManager.InitUnitValidPlot, playerID, unitRow.Index, spawnX, spawnY, 2)
+    Game:SetProperty("A27_CITY01_HERO_PENDING", 0)
+    Game:SetProperty("A27_CITY01_MODE_HERO", heroKey)
+    return true
+end
 
 local function SyncCustomCity01Player(playerID)
     if IsAwakeningMode() then return false end
@@ -1620,6 +1682,21 @@ local function SyncCustomCity01Player(playerID)
                 and #FindOverseerUnits(player) == 0
                 and UnitManager and UnitManager.InitUnitValidPlot then
                 pcall(UnitManager.InitUnitValidPlot, playerID, overseerRow.Index, spawnX, spawnY, 1)
+            end
+            -- Auto-equip City 01's exclusive Machine Consensus Tier-4 government.
+            GrantMachineConsensusGovernment(player)
+            -- Open the Turn-1 Sapien vs. Kaiju Archon choice modal in Custom Games too
+            -- (keeping the player at Agentic AI so they still build up to AGI & SI).
+            local promptVal = GameConfiguration and GameConfiguration.GetValue
+                and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT")
+            local promptHero = not (promptVal == false or promptVal == 0 or promptVal == "0")
+            if promptHero and Game and Game.SetProperty then
+                Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
+            elseif spawnX ~= nil and spawnY ~= nil and UnitManager and UnitManager.InitUnitValidPlot then
+                local archonRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_ZERO_ONE_ARCHON
+                if archonRow then
+                    pcall(UnitManager.InitUnitValidPlot, playerID, archonRow.Index, spawnX, spawnY, 2)
+                end
             end
             if Game and Game.SetProperty then Game:SetProperty(initKey, 1) end
         end
@@ -1796,6 +1873,9 @@ local function OnCustomTurnStarted()
 end
 
 GameEvents.A27_City01Action.Add(R.Action)
+if GameEvents and GameEvents.A27ChooseCity01Hero then
+    GameEvents.A27ChooseCity01Hero.Add(R.ChooseCustomHero)
+end
 for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfered",
     "CityRemovedFromMap", "DiplomacyDeclareWar"}) do
     if Events[name] then Events[name].Add(R.Observe) end

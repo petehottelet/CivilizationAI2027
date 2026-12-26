@@ -1,0 +1,5 @@
+-- Icons for City 01's exclusive Machine Consensus government and internal gate civic.
+INSERT INTO IconDefinitions (Name, Atlas, "Index") VALUES
+('ICON_GOVERNMENT_A27_MACHINE_CONSENSUS', 'ICON_ATLAS_GOVERNMENTS', 0),
+('ICON_CIVIC_A27_MACHINE_CONSENSUS', 'ICON_ATLAS_A27_CIVICS', 2),
+('ICON_CIVIC_A27_MACHINE_CONSENSUS_FOW', 'ICON_ATLAS_A27_CIVICS', 2);

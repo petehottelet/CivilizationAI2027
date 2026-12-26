@@ -14,6 +14,15 @@ function PopulateGenericItemData(instance, item)
     if instance and item then
         if instance.Icon then A27Motion.play(instance.Icon, item.Type, instance.Icon:GetSizeX()) end
         if A27City01Names and A27City01Names.IsActive() then
+            -- Hide human advisor recommendation portraits on City 01 production rows.
+            for _, advisorKey in ipairs({
+                "RecommendedIcon",
+                "CorpsRecommendedIcon",
+                "ArmyRecommendedIcon",
+            }) do
+                local badge = instance[advisorKey]
+                if badge and badge.SetHide then badge:SetHide(true) end
+            end
             local renamed = A27City01Names.NameForType(item.Type)
             if renamed and instance.LabelText and instance.LabelText.SetText then
                 local label = renamed

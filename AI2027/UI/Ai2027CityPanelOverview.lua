@@ -70,3 +70,42 @@ function ViewPanelCitizensGrowth(data)
         end
     end
 end
+
+local baseViewPanelAmenities = ViewPanelAmenities
+if baseViewPanelAmenities then
+    function ViewPanelAmenities(data)
+        baseViewPanelAmenities(data)
+        if not A27City01Names or not A27City01Names.IsActive() or not Controls then return end
+        if Controls.AmenitiesAdvisorBubble and Controls.AmenitiesAdvisorBubble.SetHide then
+            Controls.AmenitiesAdvisorBubble:SetHide(true)
+        end
+        for _, key in ipairs({
+            "AmenitiesConstructedLabel",
+            "CitizenGrowthStatus",
+            "CitizenGrowthStatus2",
+            "HappinessStatus",
+        }) do
+            A27City01Names.TranslateControlText(Controls[key])
+            A27City01Names.TranslateControlTooltip(Controls[key])
+        end
+    end
+end
+
+local baseViewPanelHousing = ViewPanelHousing
+if baseViewPanelHousing then
+    function ViewPanelHousing(data)
+        baseViewPanelHousing(data)
+        if not A27City01Names or not A27City01Names.IsActive() or not Controls then return end
+        if Controls.HousingAdvisorBubble and Controls.HousingAdvisorBubble.SetHide then
+            Controls.HousingAdvisorBubble:SetHide(true)
+        end
+        for _, key in ipairs({
+            "HousingPopulationStatus",
+            "HousingTotalLabel",
+            "HousingRequiredLabel",
+        }) do
+            A27City01Names.TranslateControlText(Controls[key])
+            A27City01Names.TranslateControlTooltip(Controls[key])
+        end
+    end
+end

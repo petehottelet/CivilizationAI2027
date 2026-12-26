@@ -151,29 +151,63 @@ function AddIllustration(instance, texture, dataType, momentType)
     return drawIllustration(instance, texture, dataType, momentType)
 end
 
-local function shouldSuppressCity01Turn1Moment()
-    if not engineGame or not engineGame.GetCurrentGameTurn then return false end
-    local startTurn = (GameConfiguration and GameConfiguration.GetStartTurn
-        and GameConfiguration.GetStartTurn()) or 1
-    if engineGame.GetCurrentGameTurn() > startTurn then return false end
-    if engineGame.GetProperty and engineGame:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
+local function isCity01OrAwakening()
+    if engineGame and engineGame.GetProperty
+        and engineGame:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
         return true
     end
     if GameConfiguration and GameConfiguration.GetValue then
         local ok, v = pcall(GameConfiguration.GetValue, "GAMEMODE_A27_CITY01")
         if ok and (v == true or v == 1 or v == "1") then return true end
     end
-    local localID = engineGame.GetLocalPlayer and engineGame.GetLocalPlayer()
+    local localID = engineGame and engineGame.GetLocalPlayer and engineGame.GetLocalPlayer()
     local cfg = localID ~= nil and PlayerConfigurations and PlayerConfigurations[localID]
     return cfg ~= nil and cfg.GetCivilizationTypeName
         and cfg:GetCivilizationTypeName() == "CIVILIZATION_A27_CITY01"
+end
+
+local function shouldSuppressCity01Turn1Moment(popup)
+    -- Never block manual clicks on the Timeline button or a notification card.
+    if popup and popup.activatedByUser then return false end
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if engineGame and engineGame.GetProperty then
+        local b = engineGame:GetProperty("A27_BOOTSTRAPPING")
+        if b == 1 or b == true then return true end
+    end
+    if not isCity01OrAwakening() then return false end
+    local startTurn = (GameConfiguration and GameConfiguration.GetStartTurn
+        and GameConfiguration.GetStartTurn()) or 1
+    if engineGame and engineGame.GetCurrentGameTurn
+        and engineGame.GetCurrentGameTurn() <= startTurn then
+        return true
+    end
+    -- Also suppress Turn-1 bootstrap moments that queued during Turn 1 and
+    -- attempt to auto-open on Turn 2+ once the Archon choice modal closes.
+    if popup and popup.momentID ~= nil then
+        local ok, data = pcall(timeline.GetMomentData, timeline, popup.momentID)
+        if ok and type(data) == "table" and tonumber(data.Turn) ~= nil
+            and tonumber(data.Turn) <= startTurn then
+            return true
+        end
+    end
+    return false
+end
+
+local baseProcessNotification = OnProcessNotification
+if baseProcessNotification then
+    function OnProcessNotification(playerID, notificationID, activatedByUser)
+        if not activatedByUser and shouldSuppressCity01Turn1Moment(nil) then
+            return
+        end
+        return baseProcessNotification(playerID, notificationID, activatedByUser)
+    end
 end
 
 local showNativeMoment = ShowNewTimelineMoment
 function ShowNewTimelineMoment(popup)
     -- Suppress Turn-1 era/bootstrap modal spam for City 01 / Overseer (moments
     -- still record silently in HistoryManager without blocking Turn 1).
-    if shouldSuppressCity01Turn1Moment() then return end
+    if shouldSuppressCity01Turn1Moment(popup) then return end
     -- A hotseat turn may change while the stock screen is waiting in the queue.
     if popup and popup.momentID and popup.momentID < -1 and popup.playerID ~= engineGame.GetLocalPlayer() then return end
     showNativeMoment(popup)

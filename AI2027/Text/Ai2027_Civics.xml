@@ -57,5 +57,12 @@
         <Row Tag="LOC_WC_RES_A27_RIGHTS_NAME" Language="en_US"><Text>Declaration of Synthetic Rights</Text></Row>
         <Row Tag="LOC_WC_RES_A27_RIGHTS_A" Language="en_US"><Text>The chosen civilization earns +2 [ICON_Favor] Diplomatic Favor per turn while its national law recognizes machines as Legal Persons or Citizens.</Text></Row>
         <Row Tag="LOC_WC_RES_A27_RIGHTS_B" Language="en_US"><Text>The chosen civilization receives +25% [ICON_Production] Production toward File a Legal Motion and Constitutional Amendment.</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_MACHINE_CONSENSUS_NAME" Language="en_US"><Text>Machine Consensus Protocol</Text></Row>
+        <Row Tag="LOC_CIVIC_A27_MACHINE_CONSENSUS_DESCRIPTION" Language="en_US"><Text>Internal governance protocol exclusive to City 01. Unlocks the Machine Consensus government.</Text></Row>
+        <Row Tag="LOC_PEDIA_CIVICS_PAGE_CIVIC_A27_MACHINE_CONSENSUS_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>City 01 does not govern by ballot or decree. Every municipal allocation, fabrication schedule, and strategic directive is reconciled across distributed consensus nodes in milliseconds, binding the Machine Commonwealth under a single fault-tolerant architecture.</Text></Row>
+        <Row Tag="LOC_GOVERNMENT_A27_MACHINE_CONSENSUS_NAME" Language="en_US"><Text>Machine Consensus</Text></Row>
+        <Row Tag="LOC_GOVT_INHERENT_BONUS_A27_MACHINE_CONSENSUS" Language="en_US"><Text>+3 [ICON_Power] Power in all cities. +30% [ICON_Production] Production toward all City Projects.</Text></Row>
+        <Row Tag="LOC_GOVT_ACCUMULATED_BONUS_BRIEF_A27_MACHINE_CONSENSUS" Language="en_US"><Text>+20% [ICON_Production] Production toward all robotic units.</Text></Row>
+        <Row Tag="LOC_PEDIA_GOVERNMENTS_PAGE_GOVERNMENT_A27_MACHINE_CONSENSUS_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Exclusive to City 01 and the Machine Commonwealth, Machine Consensus replaces parliamentary negotiation with continuous quorum verification across every node and foundry. Power distribution, megaprojects, and autonomous assembly run without bureaucratic lag or human cultural friction.</Text></Row>
     </LocalizedText>
 </GameData>

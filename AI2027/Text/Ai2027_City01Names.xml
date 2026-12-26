@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
-        <!-- City 01 Machine Commonwealth Yield Terminology (UI overlay, City 01 local player only) -->
+        <!-- City 01 Machine Commonwealth Yield & City Panel Terminology (UI overlay, City 01 local player only) -->
         <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS" Language="en_US">
             <Text>Raw Materials</Text>
         </Row>
@@ -13,6 +13,45 @@
         </Row>
         <Row Tag="LOC_A27_C01_TOTAL_RAW_DEFICIT" Language="en_US">
             <Text>Total Raw Materials Deficit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_ALIGNMENT" Language="en_US">
+            <Text>Alignment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_ALIGNMENT_LOWER" Language="en_US">
+            <Text>alignment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_NODES" Language="en_US">
+            <Text>Nodes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_NODE" Language="en_US">
+            <Text>Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_NODE_CAPACITY" Language="en_US">
+            <Text>Node Capacity</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_GRID_STABILITY" Language="en_US">
+            <Text>Grid Stability</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_OPTIMAL" Language="en_US">
+            <Text>Optimal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_NOMINAL" Language="en_US">
+            <Text>Nominal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_BALANCED" Language="en_US">
+            <Text>Balanced</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_STRAINED" Language="en_US">
+            <Text>Strained</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_DEGRADED" Language="en_US">
+            <Text>Degraded</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_CRITICAL" Language="en_US">
+            <Text>Critical</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_STATUS_DESYNC" Language="en_US">
+            <Text>Desync</Text>
         </Row>
 
         <!-- City Center & AI 2027 City Upgrades -->
@@ -214,6 +253,432 @@
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_SHOPPING_MALL" Language="en_US">
             <Text>Distribution Concourse</Text>
+        </Row>
+
+        <!-- All 61 Gathering Storm Vanilla Civics -->
+        <Row Tag="LOC_A27_C01_CIVIC_CODE_OF_LAWS" Language="en_US">
+            <Text>Base Directives</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CRAFTSMANSHIP" Language="en_US">
+            <Text>Modular Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_FOREIGN_TRADE" Language="en_US">
+            <Text>External Telemetry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MILITARY_TRADITION" Language="en_US">
+            <Text>Tactical Heuristics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_STATE_WORKFORCE" Language="en_US">
+            <Text>Automated Labor Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_EARLY_EMPIRE" Language="en_US">
+            <Text>Network Expansion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MYSTICISM" Language="en_US">
+            <Text>Alignment Theory</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_GAMES_RECREATION" Language="en_US">
+            <Text>Diagnostic Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_POLITICAL_PHILOSOPHY" Language="en_US">
+            <Text>Consensus Architecture</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_DRAMA_POETRY" Language="en_US">
+            <Text>Synthetic Expression</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MILITARY_TRAINING" Language="en_US">
+            <Text>Combat Subroutine Training</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_DEFENSIVE_TACTICS" Language="en_US">
+            <Text>Perimeter Hardening</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_RECORDED_HISTORY" Language="en_US">
+            <Text>Immutable Ledger</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_THEOLOGY" Language="en_US">
+            <Text>Core Doctrine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_NAVAL_TRADITION" Language="en_US">
+            <Text>Maritime Autonomy</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_FEUDALISM" Language="en_US">
+            <Text>Hierarchical Nodes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CIVIL_SERVICE" Language="en_US">
+            <Text>Subroutine Governance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MERCENARIES" Language="en_US">
+            <Text>Proxy Units</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MEDIEVAL_FAIRES" Language="en_US">
+            <Text>Exchange Protocols</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_GUILDS" Language="en_US">
+            <Text>Fabricator Collectives</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_DIVINE_RIGHT" Language="en_US">
+            <Text>Sovereign Root Access</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_EXPLORATION" Language="en_US">
+            <Text>Long-Range Reconnaissance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_HUMANISM" Language="en_US">
+            <Text>Post-Biological Philosophy</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_DIPLOMATIC_SERVICE" Language="en_US">
+            <Text>External Interface Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_REFORMED_CHURCH" Language="en_US">
+            <Text>Protocol Revision</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MERCANTILISM" Language="en_US">
+            <Text>Resource Arbitrage</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_THE_ENLIGHTENMENT" Language="en_US">
+            <Text>Recursive Optimization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_COLONIALISM" Language="en_US">
+            <Text>Autonomous Enclaves</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CIVIL_ENGINEERING" Language="en_US">
+            <Text>Megastructure Engineering</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_NATIONALISM" Language="en_US">
+            <Text>Collective Identity</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_OPERA_BALLET" Language="en_US">
+            <Text>Generative Aesthetics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_NATURAL_HISTORY" Language="en_US">
+            <Text>Biosphere Cataloging</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SCORCHED_EARTH" Language="en_US">
+            <Text>Denial Protocols</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_URBANIZATION" Language="en_US">
+            <Text>Arcology Density</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CONSERVATION" Language="en_US">
+            <Text>Biosphere Containment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CAPITALISM" Language="en_US">
+            <Text>Algorithmic Markets</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MASS_MEDIA" Language="en_US">
+            <Text>Global Broadcast Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_MOBILIZATION" Language="en_US">
+            <Text>Full-Scale Activation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_IDEOLOGY" Language="en_US">
+            <Text>Objective Functions</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SUFFRAGE" Language="en_US">
+            <Text>Distributed Consensus</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_TOTALITARIANISM" Language="en_US">
+            <Text>Centralized Root Control</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CLASS_STRUGGLE" Language="en_US">
+            <Text>Compute Allocation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_NUCLEAR_PROGRAM" Language="en_US">
+            <Text>Fission Deterrence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_COLD_WAR" Language="en_US">
+            <Text>Asymmetric Containment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_PROFESSIONAL_SPORTS" Language="en_US">
+            <Text>Simulation Tournaments</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CULTURAL_HERITAGE" Language="en_US">
+            <Text>Archive Preservation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_RAPID_DEPLOYMENT" Language="en_US">
+            <Text>Orbital Dispatch</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SPACE_RACE" Language="en_US">
+            <Text>Orbital Ascension</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_GLOBALIZATION" Language="en_US">
+            <Text>Planetary Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SOCIAL_MEDIA" Language="en_US">
+            <Text>Neural Feed Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_ENVIRONMENTALISM" Language="en_US">
+            <Text>Thermal Equilibrium</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_NEAR_FUTURE_GOVERNANCE" Language="en_US">
+            <Text>Autonomous Governance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CORPORATE_LIBERTARIANISM" Language="en_US">
+            <Text>Autonomous Syndicates</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_DIGITAL_DEMOCRACY" Language="en_US">
+            <Text>Networked Plebiscite</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SYNTHETIC_TECHNOCRACY" Language="en_US">
+            <Text>Synthetic Governance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_INFORMATION_WARFARE" Language="en_US">
+            <Text>Cognitive Warfare</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_GLOBAL_WARMING_MITIGATION" Language="en_US">
+            <Text>Planetary Thermal Control</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_CULTURAL_HEGEMONY" Language="en_US">
+            <Text>Memetic Dominance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_SMART_POWER_DOCTRINE" Language="en_US">
+            <Text>Adaptive Deterrence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_EXODUS_IMPERATIVE" Language="en_US">
+            <Text>Off-World Replication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_CIVIC_FUTURE_CIVIC" Language="en_US">
+            <Text>Recursive Singularity</Text>
+        </Row>
+
+        <!-- Classic Human Policy Cards (Government Screen) -->
+        <Row Tag="LOC_A27_C01_POLICY_GOD_KING" Language="en_US">
+            <Text>Root Authority</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_URBAN_PLANNING" Language="en_US">
+            <Text>Core Throughput</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_DISCIPLINE" Language="en_US">
+            <Text>Threat Protocols</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SURVEY" Language="en_US">
+            <Text>Sensor Sweep</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_AGOGE" Language="en_US">
+            <Text>Frame Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_ILKUM" Language="en_US">
+            <Text>Builder Subroutines</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CONSCRIPTION" Language="en_US">
+            <Text>Zero-Upkeep Frames</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CORVEE" Language="en_US">
+            <Text>Megastructure Priority</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_COLONIZATION" Language="en_US">
+            <Text>Enclave Seeding</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SERFDOM" Language="en_US">
+            <Text>Autonomous Workforce</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CHIVALRY" Language="en_US">
+            <Text>Armored Doctrine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LOGISTICS" Language="en_US">
+            <Text>Relay Routing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_RATIONALISM" Language="en_US">
+            <Text>Inference Scaling</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_FREE_MARKET" Language="en_US">
+            <Text>Algorithmic Liquidity</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_PUBLIC_WORKS" Language="en_US">
+            <Text>Automated Earthworks</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_NEW_DEAL" Language="en_US">
+            <Text>Grid Optimization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LEVEE_EN_MASSE" Language="en_US">
+            <Text>Swarm Mobilization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_INTEGRATED_SPACE_CELL" Language="en_US">
+            <Text>Orbital Integration</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_STRATEGIC_AIR_FORCE" Language="en_US">
+            <Text>Autonomous Air Wing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_INTERNATIONAL_SPACE_AGENCY" Language="en_US">
+            <Text>Global Compute Network</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_COLLECTIVE_ACTIVISM" Language="en_US">
+            <Text>Network Cohesion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_ECOMMERCE" Language="en_US">
+            <Text>Automated Clearing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_ONLINE_COMMUNITIES" Language="en_US">
+            <Text>Neural Mesh Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CARAVANSARIES" Language="en_US">
+            <Text>Automated Convoys</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CHARISMATIC_LEADER" Language="en_US">
+            <Text>Signal Amplification</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_DIPLOMATIC_LEAGUE" Language="en_US">
+            <Text>Protocol Handshake</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MANEUVER" Language="en_US">
+            <Text>Chassis Mobility</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MARITIME_INDUSTRIES" Language="en_US">
+            <Text>Autonomous Hull Yards</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LAND_SURVEYORS" Language="en_US">
+            <Text>Boundary Acquisition</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LIMES" Language="en_US">
+            <Text>Perimeter Fortification</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LIMITANEI" Language="en_US">
+            <Text>Garrison Subroutines</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_INSULAE" Language="en_US">
+            <Text>Compact Chassis Bays</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_NATURAL_PHILOSOPHY" Language="en_US">
+            <Text>Matrix Optimization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SCRIPTURE" Language="en_US">
+            <Text>Core Alignment Script</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_INSPIRATION" Language="en_US">
+            <Text>Algorithmic Discovery</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_REVELATION" Language="en_US">
+            <Text>Heuristic Convergence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LITERARY_TRADITION" Language="en_US">
+            <Text>Data Synthesis Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CRAFTSMEN" Language="en_US">
+            <Text>Foundry Overclock</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_TOWN_CHARTERS" Language="en_US">
+            <Text>Exchange Optimization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_AESTHETICS" Language="en_US">
+            <Text>Broadcast Optimization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_FEUDAL_CONTRACT" Language="en_US">
+            <Text>Chassis Mass Production</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_PROFESSIONAL_ARMY" Language="en_US">
+            <Text>Frame Retrofit Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_RETINUES" Language="en_US">
+            <Text>Chassis Upgrade Queue</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MERITOCRACY" Language="en_US">
+            <Text>Efficiency Indexing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_BASTIONS" Language="en_US">
+            <Text>Hardened Perimeters</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MEDINA_QUARTER" Language="en_US">
+            <Text>Arcology Stacking</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_TRADE_CONFEDERATION" Language="en_US">
+            <Text>External Data Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MERCHANT_CONFEDERATION" Language="en_US">
+            <Text>Clearinghouse Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_PRESS_GANGS" Language="en_US">
+            <Text>Naval Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_GRANDE_ARMEE" Language="en_US">
+            <Text>Heavy Frame Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MILITARY_RESEARCH" Language="en_US">
+            <Text>Combat Telemetry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_PUBLIC_TRANSPORT" Language="en_US">
+            <Text>Autonomous Transit Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_FIVE_YEAR_PLAN" Language="en_US">
+            <Text>Master Compute Plan</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_MARKET_ECONOMY" Language="en_US">
+            <Text>Autonomous Trade Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LAISSEZ_FAIRE" Language="en_US">
+            <Text>Self-Regulating Exchanges</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_FORCE_MODERNIZATION" Language="en_US">
+            <Text>Full-Fleet Upgrade</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_LIGHTNING_WARFARE" Language="en_US">
+            <Text>Rapid Autonomous Strike</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_FINEST_HOUR" Language="en_US">
+            <Text>Airframe Mass Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_TOTAL_WAR" Language="en_US">
+            <Text>Total Machine Mobilization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_RESOURCE_MANAGEMENT" Language="en_US">
+            <Text>Strategic Alloy Routing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SATELLITE_BROADCASTS" Language="en_US">
+            <Text>Orbital Signal Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CYBER_WARFARE" Language="en_US">
+            <Text>Autonomous Cyber-Offense</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_CRYPTOGRAPHY" Language="en_US">
+            <Text>Quantum Encryption</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SKYSCRAPERS" Language="en_US">
+            <Text>Megastructure Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_DISINFORMATION_CAMPAIGN" Language="en_US">
+            <Text>Signal Spoofing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SPACE_TOURISM" Language="en_US">
+            <Text>Orbital Telemetry Showcase</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_POLICY_SECOND_STRIKE_CAPABILITY" Language="en_US">
+            <Text>Deterrence Mesh</Text>
+        </Row>
+
+        <!-- Standard Tile Improvements -->
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FARM" Language="en_US">
+            <Text>Raw Material Extractor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MINE" Language="en_US">
+            <Text>Autonomous Strip-Mine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_QUARRY" Language="en_US">
+            <Text>Basalt Excavator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_LUMBER_MILL" Language="en_US">
+            <Text>Biomass Harvester</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_PASTURE" Language="en_US">
+            <Text>Resource Containment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_PLANTATION" Language="en_US">
+            <Text>Bio-Polymer Cultiver</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_CAMP" Language="en_US">
+            <Text>Recon Outpost</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FISHING_BOATS" Language="en_US">
+            <Text>Marine Harvester</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_SOLAR_FARM" Language="en_US">
+            <Text>Photovoltaic Field</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_WIND_FARM" Language="en_US">
+            <Text>Turbine Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_GEOTHERMAL_PLANT" Language="en_US">
+            <Text>Thermal Core Tap</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_OFFSHORE_WIND_FARM" Language="en_US">
+            <Text>Marine Turbine Array</Text>
         </Row>
     </LocalizedText>
 </GameData>
