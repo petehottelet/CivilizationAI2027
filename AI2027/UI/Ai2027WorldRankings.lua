@@ -58,7 +58,8 @@ local function ComputeStockpile(player)
     if not resource or not player or not player.GetResources then return 0 end
     local resources = player:GetResources()
     if not resources or not resources.GetResourceAmount then return 0 end
-    return math.max(0, math.floor(tonumber(resources:GetResourceAmount(resource.Index)) or 0))
+    local amt = resources:GetResourceAmount(resource.Index)
+    return math.max(0, math.floor(tonumber(amt) or 0))
 end
 
 local function EnabledA27Victories()

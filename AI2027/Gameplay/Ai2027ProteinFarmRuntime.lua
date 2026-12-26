@@ -3,8 +3,17 @@ include("Ai2027ProteinFarm")
 local P = A27ProteinFarm
 local syncing = false
 
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 local function RefreshCity(playerID, cityID)
-    if syncing or playerID == nil or cityID == nil then return end
+    if IsBootstrapping() or syncing or playerID == nil or cityID == nil then return end
     syncing = true
     local ok = pcall(P.SyncCity, playerID, cityID)
     syncing = false
@@ -12,7 +21,7 @@ local function RefreshCity(playerID, cityID)
 end
 
 local function RefreshPlayer(playerID)
-    if syncing or playerID == nil then return end
+    if IsBootstrapping() or syncing or playerID == nil then return end
     local player = Players[playerID]
     if not player then return end
     syncing = true
@@ -30,7 +39,7 @@ local function RefreshPlayer(playerID)
 end
 
 local function RefreshAll()
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
     for _, id in ipairs(ids) do RefreshPlayer(id) end
@@ -104,7 +113,7 @@ local function OnDistrictBuildProgressChanged(playerID, _, cityID, _, _, _, _, a
 end
 
 local function OnCityRemoved(playerID, cityID)
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     syncing = true
     local ok = pcall(function()
         if playerID ~= nil and cityID ~= nil then
@@ -151,5 +160,9 @@ if GameInfo.Districts and GameInfo.Districts[P.DISTRICT]
     Events.CityTransfered.Add(RefreshAll)
     if GameEvents.CityConquered then GameEvents.CityConquered.Add(OnCityConquered) end
     if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityPowerChanged) end
+    if ExposedMembers then
+        ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
+        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = RefreshAll
+    end
     RefreshAll()
 end

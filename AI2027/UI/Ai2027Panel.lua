@@ -60,7 +60,8 @@ local function ComputeStockpile(player)
     if not resource or not player.GetResources then return 0 end
     local resources = player:GetResources()
     if not resources or not resources.GetResourceAmount then return 0 end
-    return math.max(0, math.floor(tonumber(resources:GetResourceAmount(resource.Index)) or 0))
+    local amt = resources:GetResourceAmount(resource.Index)
+    return math.max(0, math.floor(tonumber(amt) or 0))
 end
 
 local function LabName(player, viewerID)
@@ -2942,7 +2943,13 @@ for control, action in pairs({
     end
 end
 local function ForceRefresh() Refresh(true) end
-local function ThrottledRefresh() Refresh(false) end
+local function ThrottledRefresh()
+    if Game and Game.GetProperty then
+        local b = Game:GetProperty("A27_BOOTSTRAPPING")
+        if b == 1 or b == true then return end
+    end
+    Refresh(false)
+end
 local function OnPartialScreenHooksRealize()
     if shuttingDown then return end
     if not dockedInPartialHooks then

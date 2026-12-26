@@ -156,7 +156,8 @@ local function ComputeStockpile(player)
     local row = GameInfo.Resources and GameInfo.Resources.RESOURCE_A27_COMPUTE
     local resources = row and player and player.GetResources and player:GetResources()
     if resources and resources.GetResourceAmount then
-        return tonumber(resources:GetResourceAmount(row.Index)) or 0
+        local amt = resources:GetResourceAmount(row.Index)
+        return tonumber(amt) or 0
     end
     return 0
 end
@@ -174,7 +175,8 @@ end
 
 local function Gold(player)
     local treasury = player and player.GetTreasury and player:GetTreasury()
-    return treasury and treasury.GetGoldBalance and (tonumber(treasury:GetGoldBalance()) or 0) or 0
+    local bal = treasury and treasury.GetGoldBalance and treasury:GetGoldBalance()
+    return tonumber(bal) or 0
 end
 
 local function CityProperty(city, key)
@@ -204,10 +206,14 @@ end
 
 local function CityShortages(city, services)
     local growth = city.GetGrowth and city:GetGrowth()
-    local housing = growth and growth.GetHousing and tonumber(growth:GetHousing()) or 0
-    local pop = city.GetPopulation and tonumber(city:GetPopulation()) or 0
-    local amenities = growth and growth.GetAmenities and tonumber(growth:GetAmenities()) or 0
-    local needed = growth and growth.GetAmenitiesNeeded and tonumber(growth:GetAmenitiesNeeded()) or 0
+    local rawHousing = growth and growth.GetHousing and growth:GetHousing()
+    local rawPop = city.GetPopulation and city:GetPopulation()
+    local rawAmenities = growth and growth.GetAmenities and growth:GetAmenities()
+    local rawNeeded = growth and growth.GetAmenitiesNeeded and growth:GetAmenitiesNeeded()
+    local housing = tonumber(rawHousing) or 0
+    local pop = tonumber(rawPop) or 0
+    local amenities = tonumber(rawAmenities) or 0
+    local needed = tonumber(rawNeeded) or 0
     return {
         HOUSING = math.max(0, pop - housing + 2),
         AMENITIES = math.max(0, needed - amenities + 1),
@@ -345,7 +351,8 @@ function RT.Capture(player, main, autonomy, ending, extraEvents)
         info.annex = Intact(city, MR.MARKERS.ANNEX)
         info.academy = Intact(city, MR.ACADEMY)
         -- Only read native Yield on the Academy host city to keep the 80-city turn read budget tight.
-        info.science = info.academy and city.GetYield and (tonumber(city:GetYield(scienceIndex)) or 0) or 0
+        local rawScience = info.academy and city.GetYield and city:GetYield(scienceIndex)
+        info.science = tonumber(rawScience) or 0
         info.services = services
         info.shortages = CityShortages(city, services)
         cities[#cities + 1] = info

@@ -4,7 +4,8 @@ local submitted = false
 
 local function IsPending()
     if not Game or not Game.GetProperty then return false end
-    if Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then return false end
+    local pending = Game:GetProperty("A27_CITY01_HERO_PENDING")
+    if pending ~= 1 then return false end
     local localID = Game.GetLocalPlayer and Game.GetLocalPlayer()
     if localID == nil or localID < 0 then return false end
     local player = Players and Players[localID]
@@ -46,8 +47,12 @@ local function Initialize()
     end
     if Events then
         if Events.LoadGameViewStateDone then Events.LoadGameViewStateDone.Add(Refresh) end
+        if Events.LoadScreenClose then Events.LoadScreenClose.Add(Refresh) end
         if Events.LocalPlayerTurnBegin then Events.LocalPlayerTurnBegin.Add(Refresh) end
         if Events.TurnBegin then Events.TurnBegin.Add(Refresh) end
+        if Events.GameCoreEventPublishComplete then
+            Events.GameCoreEventPublishComplete.Add(Refresh)
+        end
     end
     if GameEvents and GameEvents.OnGameTurnStarted then
         GameEvents.OnGameTurnStarted.Add(Refresh)

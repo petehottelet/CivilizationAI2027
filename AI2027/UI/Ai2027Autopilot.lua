@@ -80,7 +80,8 @@ local function GeneratesPower(player, buildingType)
     local fuel = row and row.ResourceTypeConvertedToPower
     local resource = fuel and GameInfo.Resources and GameInfo.Resources[fuel]
     if not resource or not player.GetResources then return false end
-    return (tonumber(player:GetResources():GetResourceAmount(resource.Index)) or 0) > 0
+    local amt = player:GetResources():GetResourceAmount(resource.Index)
+    return (tonumber(amt) or 0) > 0
 end
 
 -- Network sources, as gameplay counts them: a transmitter in an autonomous city with a

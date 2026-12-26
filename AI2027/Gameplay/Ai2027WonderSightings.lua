@@ -4,6 +4,15 @@ include("Ai2027WonderSites")
 local W = A27WonderSites
 local observers, sightings, candidates = {}, {}, {}
 
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 local function track(plot)
     local index = plot:GetIndex()
     local site = {x = plot:GetX(), y = plot:GetY(), visible = {}}
@@ -39,7 +48,7 @@ end
 -- A moving unit can reveal an unfinished wonder for just one step. Only
 -- check indexed wonder locations for its owner, never the full map.
 local function refreshPlayer(id, movement)
-    if not sightings[id] then return end
+    if IsBootstrapping() or not sightings[id] then return end
     local view = PlayersVisibility and PlayersVisibility[id]
     local dirty = false
     for index, site in pairs(candidates) do
@@ -49,10 +58,12 @@ local function refreshPlayer(id, movement)
 end
 
 local function refreshAll()
+    if IsBootstrapping() then return end
     for _, id in ipairs(observers) do refreshPlayer(id) end
 end
 
 local function refreshPlot(x, y)
+    if IsBootstrapping() then return end
     local plot = x and y and Map.GetPlot(x, y)
     if not plot then return end
     local site = track(plot)
@@ -81,6 +92,7 @@ local function indexDistricts(districts, ownerView)
 end
 
 local function rebuild()
+    if IsBootstrapping() then return end
     observers = PlayerManager.GetAliveMajorIDs()
     table.sort(observers)
     candidates, sightings = {}, {}
@@ -129,4 +141,8 @@ if Events.CityAddedToMap then Events.CityAddedToMap.Add(checkSight) end
 if Events.UnitMoved then Events.UnitMoved.Add(checkSight) end
 if Events.UnitMoveComplete then Events.UnitMoveComplete.Add(checkSight) end
 if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(checkSight) end
+if ExposedMembers then
+    ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
+    ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = rebuild
+end
 rebuild()

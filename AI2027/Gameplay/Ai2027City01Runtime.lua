@@ -893,8 +893,17 @@ function R.Tick()
         print("A27_CITY01: native operation unavailable; ordinary gameplay continues.")
     end
 end
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 function R.Observe()
-    if IsCity01ModeActive() then return end
+    if IsBootstrapping() or IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     if busy then return end
     local state = Saved()
@@ -1162,6 +1171,7 @@ local function SyncOverseerTracking(player)
 end
 
 function R.OnOverseerUnitMoved(playerID, unitID, x, y)
+    if IsBootstrapping() then return end
     local player = Players and Players[playerID]
     local row = OverseerRow()
     if not player or not row or not player.GetUnits then return end
@@ -1187,6 +1197,7 @@ function R.OnOverseerUnitKilled(killedPlayerID, killedUnitID)
 end
 
 function R.OnOverseerChargesChanged(playerID, unitID, newCharges, oldCharges)
+    if IsBootstrapping() then return end
     local player = Players and Players[playerID]
     local row = OverseerRow()
     if not player or not row or not player.GetUnits then return end
@@ -1216,6 +1227,7 @@ function R.OnOverseerChargesChanged(playerID, unitID, newCharges, oldCharges)
 end
 
 function R.OnOverseerUnitRemoved(playerID, unitID)
+    if IsBootstrapping() then return end
     local state = ReadOverseerState(playerID)
     if not state.unitID or state.unitID ~= unitID then return end
     if state.killedInCombat then return end
@@ -1500,7 +1512,8 @@ local function SyncCustomCity01Player(playerID)
     local function EnsureColonyVariant(city, pid)
         if HasAnyColonyVariant(city) then return end
         local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(pid)
-        local seq = (Game and Game.GetProperty and tonumber(Game:GetProperty(seqKey))) or 0
+        local rawSeq = Game and Game.GetProperty and Game:GetProperty(seqKey)
+        local seq = tonumber(rawSeq) or 0
         seq = seq + 1
         if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
         local idx = ((seq - 1) % #COLONY_VARIANTS) + 1
@@ -1543,6 +1556,7 @@ function R.SyncCustomOverseer()
 end
 
 local function OnCustomCityAdded(playerID)
+    if IsBootstrapping() then return end
     SyncCustomCity01Player(playerID)
 end
 

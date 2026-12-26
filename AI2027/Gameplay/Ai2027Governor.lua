@@ -30,7 +30,8 @@ function G.Stage(player)
 end
 
 function G.Network(city)
-    return tonumber(city:GetProperty("A27_AUTONOMOUS") or 0) == 1
+    local v = city:GetProperty("A27_AUTONOMOUS")
+    return (tonumber(v) or 0) == 1
 end
 
 -- A turn can start before the report has published its save compatibility flag.

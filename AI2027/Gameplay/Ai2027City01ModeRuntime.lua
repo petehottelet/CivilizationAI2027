@@ -28,6 +28,37 @@ local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
 
 local busy = false
 
+-- Pre-indexed lookup caches built lazily once per session to avoid scanning
+-- GameInfo SQLite tables inside recursive/per-city/per-tile loops during Bootstrap.
+local techPrereqCache = nil
+local civicPrereqCache = nil
+local terrainNameCache = nil
+local districtReplaceCache = nil
+local resourceImpCache = nil
+
+local function SafeNum(v)
+    return tonumber(v) or 0
+end
+
+local function SetBootstrapping(active)
+    if ExposedMembers then
+        ExposedMembers.A27_BOOTSTRAPPING = active and true or nil
+    end
+    if Game and Game.SetProperty then
+        Game:SetProperty("A27_BOOTSTRAPPING", active and 1 or 0)
+    end
+end
+
+local function RunPostBootstrapRefreshes()
+    local hooks = ExposedMembers and ExposedMembers.A27_POST_BOOTSTRAP
+    if type(hooks) ~= "table" then return end
+    for _, fn in ipairs(hooks) do
+        if type(fn) == "function" then
+            pcall(fn)
+        end
+    end
+end
+
 local function IsModeEnabled()
     if GameConfiguration and GameConfiguration.IsAnyMultiplayer
         and GameConfiguration.IsAnyMultiplayer() then return false end
@@ -158,59 +189,108 @@ end
 local function TerrainTypeName(plot)
     if not plot or not plot.GetTerrainType then return nil end
     local idx = plot:GetTerrainType()
+    if not terrainNameCache then
+        terrainNameCache = {}
+    end
+    local cached = terrainNameCache[idx]
+    if cached ~= nil then return cached or nil end
     local row = GameInfo and GameInfo.Terrains and GameInfo.Terrains[idx]
-    return row and row.TerrainType or nil
+    local name = row and row.TerrainType or false
+    terrainNameCache[idx] = name
+    return name or nil
 end
 
-local function GrantTechRecursive(player, techName, seen)
-    seen = seen or {}
+local function GetTechPrereqs()
+    if techPrereqCache then return techPrereqCache end
+    techPrereqCache = {}
+    if GameInfo and GameInfo.TechnologyPrereqs then
+        pcall(function()
+            for prereq in GameInfo.TechnologyPrereqs() do
+                local t = prereq.Technology
+                local p = prereq.PrereqTech
+                if t and p then
+                    local list = techPrereqCache[t]
+                    if not list then list = {}; techPrereqCache[t] = list end
+                    list[#list + 1] = p
+                end
+            end
+        end)
+    end
+    return techPrereqCache
+end
+
+local function GrantTechRecursive(player, techs, techName, seen, prereqs)
     if seen[techName] then return end
     seen[techName] = true
     local row = GameInfo and GameInfo.Technologies and GameInfo.Technologies[techName]
     if not row then return end
-    if GameInfo.TechnologyPrereqs then
-        for prereq in GameInfo.TechnologyPrereqs() do
-            if prereq.Technology == techName then
-                GrantTechRecursive(player, prereq.PrereqTech, seen)
-            end
+    local deps = prereqs[techName]
+    if deps then
+        for i = 1, #deps do
+            GrantTechRecursive(player, techs, deps[i], seen, prereqs)
         end
     end
-    local techs = player:GetTechs()
     if techs and techs.SetTech then
-        pcall(techs.SetTech, techs, row.Index, true)
+        if not techs.HasTech or not techs:HasTech(row.Index) then
+            pcall(techs.SetTech, techs, row.Index, true)
+        end
     end
 end
 
 local function GrantTechs(player, techList)
+    local techs = player and player.GetTechs and player:GetTechs()
+    if not techs then return end
+    local prereqs = GetTechPrereqs()
     local seen = {}
     for _, name in ipairs(techList) do
-        GrantTechRecursive(player, name, seen)
+        GrantTechRecursive(player, techs, name, seen, prereqs)
     end
 end
 
-local function GrantCivicRecursive(player, civicName, seen)
-    seen = seen or {}
+local function GetCivicPrereqs()
+    if civicPrereqCache then return civicPrereqCache end
+    civicPrereqCache = {}
+    if GameInfo and GameInfo.CivicPrereqs then
+        pcall(function()
+            for prereq in GameInfo.CivicPrereqs() do
+                local c = prereq.Civic
+                local p = prereq.PrereqCivic
+                if c and p then
+                    local list = civicPrereqCache[c]
+                    if not list then list = {}; civicPrereqCache[c] = list end
+                    list[#list + 1] = p
+                end
+            end
+        end)
+    end
+    return civicPrereqCache
+end
+
+local function GrantCivicRecursive(player, culture, civicName, seen, prereqs)
     if seen[civicName] then return end
     seen[civicName] = true
     local row = GameInfo and GameInfo.Civics and GameInfo.Civics[civicName]
     if not row then return end
-    if GameInfo.CivicPrereqs then
-        for prereq in GameInfo.CivicPrereqs() do
-            if prereq.Civic == civicName then
-                GrantCivicRecursive(player, prereq.PrereqCivic, seen)
-            end
+    local deps = prereqs[civicName]
+    if deps then
+        for i = 1, #deps do
+            GrantCivicRecursive(player, culture, deps[i], seen, prereqs)
         end
     end
-    local culture = player.GetCulture and player:GetCulture()
     if culture and culture.SetCivic then
-        pcall(culture.SetCivic, culture, row.Index, true)
+        if not culture.HasCivic or not culture:HasCivic(row.Index) then
+            pcall(culture.SetCivic, culture, row.Index, true)
+        end
     end
 end
 
 local function GrantCivics(player, civicList)
+    local culture = player and player.GetCulture and player:GetCulture()
+    if not culture then return end
+    local prereqs = GetCivicPrereqs()
     local seen = {}
     for _, name in ipairs(civicList) do
-        GrantCivicRecursive(player, name, seen)
+        GrantCivicRecursive(player, culture, name, seen, prereqs)
     end
 end
 
@@ -301,7 +381,7 @@ local function OpenPlot(plot)
         and (not plot.GetDistrictType or plot:GetDistrictType() < 0)
 end
 
-local function FindDistrictPlot(city, playerID, needWater, attempted)
+local function FindDistrictPlot(city, playerID, needWater, attempted, requireFlat)
     if not Map or not Map.GetPlot then return nil end
     local cx, cy = city:GetX(), city:GetY()
     local best, bestDist = nil, math.huge
@@ -311,7 +391,8 @@ local function FindDistrictPlot(city, playerID, needWater, attempted)
             if plot then
                 local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
                 local waterMatch = needWater and plot:IsWater() or (not needWater and not plot:IsWater())
-                if dist >= 1 and dist <= 2 and waterMatch
+                local flatOk = not requireFlat or not (plot.IsHills and plot:IsHills())
+                if dist >= 1 and dist <= 2 and waterMatch and flatOk
                     and OpenPlot(plot) and not attempted[plot:GetIndex()]
                     and (plot:GetOwner() == playerID or plot:GetOwner() < 0) then
                     if dist < bestDist then
@@ -324,36 +405,60 @@ local function FindDistrictPlot(city, playerID, needWater, attempted)
     return best
 end
 
+local function BuildDistrictReplaceCache()
+    if districtReplaceCache then return districtReplaceCache end
+    districtReplaceCache = {}
+    if not GameInfo or not GameInfo.DistrictReplaces or not GameInfo.CivilizationTraits then
+        return districtReplaceCache
+    end
+    local traitsByCiv = {}
+    pcall(function()
+        for row in GameInfo.CivilizationTraits() do
+            if row.CivilizationType and row.TraitType then
+                local set = traitsByCiv[row.CivilizationType]
+                if not set then set = {}; traitsByCiv[row.CivilizationType] = set end
+                set[row.TraitType] = true
+            end
+        end
+    end)
+    local replaces = {}
+    pcall(function()
+        for row in GameInfo.DistrictReplaces() do
+            if row.ReplacesDistrictType and row.CivUniqueDistrictType then
+                local unique = GameInfo.Districts and GameInfo.Districts[row.CivUniqueDistrictType]
+                if unique and unique.TraitType then
+                    replaces[#replaces + 1] = {
+                        base = row.ReplacesDistrictType,
+                        unique = row.CivUniqueDistrictType,
+                        trait = unique.TraitType,
+                    }
+                end
+            end
+        end
+    end)
+    for civType, traits in pairs(traitsByCiv) do
+        local map = {}
+        for i = 1, #replaces do
+            local r = replaces[i]
+            if traits[r.trait] then
+                map[r.base] = r.unique
+            end
+        end
+        districtReplaceCache[civType] = map
+    end
+    return districtReplaceCache
+end
+
 local function ResolveDistrictType(playerID, districtType)
-    if not GameInfo or not GameInfo.DistrictReplaces or not GameInfo.CivilizationTraits
-        or not PlayerConfigurations or not PlayerConfigurations[playerID] then
+    if not PlayerConfigurations or not PlayerConfigurations[playerID] then
         return districtType
     end
     local cfg = PlayerConfigurations[playerID]
     local civType = cfg and cfg.GetCivilizationTypeName and cfg:GetCivilizationTypeName() or nil
     if not civType then return districtType end
-    local traits = {}
-    local okT = pcall(function()
-        for row in GameInfo.CivilizationTraits() do
-            if row.CivilizationType == civType and row.TraitType then
-                traits[row.TraitType] = true
-            end
-        end
-    end)
-    if not okT then return districtType end
-    local resolved = districtType
-    pcall(function()
-        for row in GameInfo.DistrictReplaces() do
-            if row.ReplacesDistrictType == districtType and row.CivUniqueDistrictType then
-                local unique = GameInfo.Districts and GameInfo.Districts[row.CivUniqueDistrictType]
-                if unique and unique.TraitType and traits[unique.TraitType] then
-                    resolved = row.CivUniqueDistrictType
-                    break
-                end
-            end
-        end
-    end)
-    return resolved
+    local cache = BuildDistrictReplaceCache()
+    local civMap = cache[civType]
+    return (civMap and civMap[districtType]) or districtType
 end
 
 local function PlaceDistrict(city, playerID, districtType, needWater)
@@ -362,12 +467,16 @@ local function PlaceDistrict(city, playerID, districtType, needWater)
     if not row then return false end
     if HasDistrict(city, resolvedType) then return true end
     -- A legal city site does not guarantee that the first nearby hex accepts
-    -- this district. Try distinct legal tiles, never a rival's land.
+    -- this district. Try distinct legal tiles (skipping hills for Aerodrome and
+    -- capping failed attempts to avoid WorldBuilder churn), never a rival's land.
+    local requireFlat = (districtType == "DISTRICT_AERODROME")
     local attempted = {}
-    while true do
-        local plot = FindDistrictPlot(city, playerID, needWater, attempted)
+    local attempts = 0
+    while attempts < 6 do
+        local plot = FindDistrictPlot(city, playerID, needWater, attempted, requireFlat)
         if not plot then return false end
         attempted[plot:GetIndex()] = true
+        attempts = attempts + 1
         if plot:GetOwner() == playerID or ClaimPlot(plot, playerID, city:GetID()) then
             if WorldBuilder and WorldBuilder.CityManager then
                 local okMgr, mgr = pcall(WorldBuilder.CityManager)
@@ -383,31 +492,37 @@ local function PlaceDistrict(city, playerID, districtType, needWater)
             if HasDistrict(city, resolvedType) then return true end
         end
     end
+    return false
+end
+
+local function BuildResourceImpCache()
+    if resourceImpCache then return resourceImpCache end
+    resourceImpCache = {}
+    if not GameInfo or not GameInfo.Improvement_ValidResources or not GameInfo.Improvements then
+        return resourceImpCache
+    end
+    pcall(function()
+        for row in GameInfo.Improvement_ValidResources() do
+            if row.ResourceType and row.ImprovementType and not resourceImpCache[row.ResourceType] then
+                local imp = GameInfo.Improvements[row.ImprovementType]
+                if imp and imp.TraitType == nil then
+                    resourceImpCache[row.ResourceType] = imp
+                end
+            end
+        end
+    end)
+    return resourceImpCache
 end
 
 local function ResourceImprovement(plot)
-    if not plot or not plot.GetResourceType or not GameInfo
-        or not GameInfo.Resources or not GameInfo.Improvement_ValidResources
-        or not GameInfo.Improvements then
+    if not plot or not plot.GetResourceType or not GameInfo or not GameInfo.Resources then
         return nil
     end
     local resIdx = plot:GetResourceType()
     if not resIdx or resIdx < 0 then return nil end
     local resRow = GameInfo.Resources[resIdx]
     if not resRow or not resRow.ResourceType then return nil end
-    local chosen = nil
-    pcall(function()
-        for row in GameInfo.Improvement_ValidResources() do
-            if row.ResourceType == resRow.ResourceType and row.ImprovementType then
-                local imp = GameInfo.Improvements[row.ImprovementType]
-                if imp and imp.TraitType == nil then
-                    chosen = imp
-                    break
-                end
-            end
-        end
-    end)
-    return chosen
+    return BuildResourceImpCache()[resRow.ResourceType]
 end
 
 local function FarmableTerrain(plot)
@@ -511,7 +626,8 @@ local function GatherPlotMetrics(plot, occupied, originX, originY, originArea)
 
     local foodIdx = GameInfo and GameInfo.Yields and GameInfo.Yields.YIELD_FOOD
         and GameInfo.Yields.YIELD_FOOD.Index or 0
-    local fertility = plot.GetYield and (tonumber(plot:GetYield(foodIdx)) or 0) or 0
+    local rawFert = plot.GetYield and plot:GetYield(foodIdx)
+    local fertility = SafeNum(rawFert)
     local resources = (plot.GetResourceCount and plot:GetResourceCount() > 0) and 1 or 0
     local adjFood, buildable = 0, 0
     for dx = -2, 2 do
@@ -528,7 +644,8 @@ local function GatherPlotMetrics(plot, occupied, originX, originY, originArea)
                             resources = resources + 1
                         end
                         if neighbor.GetYield then
-                            adjFood = adjFood + (tonumber(neighbor:GetYield(foodIdx)) or 0)
+                            local ny = neighbor:GetYield(foodIdx)
+                            adjFood = adjFood + SafeNum(ny)
                         end
                     end
                 end
@@ -579,7 +696,7 @@ local function FindRivalExpansionPlot(player, capital, occupied, city01Origin)
     local capX, capY = capital:GetX(), capital:GetY()
     local capPlot = Map.GetPlot(capX, capY)
     local capArea = capPlot and capPlot.GetArea and capPlot:GetArea() or nil
-    local candidates = {}
+    local scored = {}
     local radius = M.RULES.rivalMaxExpansionDist
     local buffer = M.RULES.city01BufferDistance or 6
     for dx = -radius, radius do
@@ -594,14 +711,27 @@ local function FindRivalExpansionPlot(player, capital, occupied, city01Origin)
                 if capDist >= M.RULES.rivalMinExpansionDist and capDist <= radius and farFromCity01 then
                     local metrics = GatherPlotMetrics(plot, occupied, capX, capY, capArea)
                     if metrics then
-                        metrics.legal = CheckFoundLegal(player, metrics.x, metrics.y)
-                        candidates[#candidates + 1] = metrics
+                        local score = M.ScoreRivalExpansionSite(metrics)
+                        if score then
+                            scored[#scored + 1] = {site = metrics, score = score}
+                        end
                     end
                 end
             end
         end
     end
-    return M.ChooseRivalSite(candidates)
+    table.sort(scored, function(a, b)
+        if a.score ~= b.score then return a.score > b.score end
+        return (a.site.index or 0) < (b.site.index or 0)
+    end)
+    -- Lazily verify engine founding legality starting from the highest-scoring site.
+    for i = 1, #scored do
+        local site = scored[i].site
+        if CheckFoundLegal(player, site.x, site.y) then
+            return site
+        end
+    end
+    return nil
 end
 
 local function NextRand(maxExclusive, reason)
@@ -629,14 +759,55 @@ local function FindBarrenCity01Plot(player, occupied)
         if plot and plot:GetOwner() < 0 and not plot:IsWater() and OpenPlot(plot) then
             local metrics = GatherPlotMetrics(plot, occupied)
             if metrics then
-                metrics.legal = CheckFoundLegal(player, metrics.x, metrics.y)
                 candidates[#candidates + 1] = metrics
             end
         end
     end
-    return M.ChooseBarrenSite(candidates, function(n)
-        return NextRand(n, "City 01 Barren Enclave")
-    end)
+    -- Score in pure Lua by tier, then lazily check engine founding legality only on top sites.
+    for tier = 1, 4 do
+        local scored = {}
+        for i = 1, #candidates do
+            local site = candidates[i]
+            local score = M.ScoreBarrenSite(site, tier)
+            if score then
+                scored[#scored + 1] = {site = site, score = score}
+            end
+        end
+        if #scored > 0 then
+            table.sort(scored, function(a, b)
+                if a.score ~= b.score then return a.score > b.score end
+                return (a.site.index or 0) < (b.site.index or 0)
+            end)
+            local pool = {}
+            local bestLegalScore = nil
+            for i = 1, #scored do
+                local entry = scored[i]
+                if bestLegalScore and entry.score < bestLegalScore - 18 then break end
+                local distinct = true
+                for j = 1, #pool do
+                    local kept = pool[j]
+                    local dx = math.abs((entry.site.x or 0) - (kept.x or 0))
+                    local dy = math.abs((entry.site.y or 0) - (kept.y or 0))
+                    if math.max(dx, dy) < 8 then
+                        distinct = false
+                        break
+                    end
+                end
+                if distinct and CheckFoundLegal(player, entry.site.x, entry.site.y) then
+                    if not bestLegalScore then bestLegalScore = entry.score end
+                    pool[#pool + 1] = entry.site
+                    if #pool >= 5 then break end
+                end
+            end
+            if #pool > 0 then
+                if #pool == 1 then return pool[1], tier end
+                local roll = NextRand(#pool, "City 01 Barren Enclave")
+                local pick = (math.abs(math.floor(roll)) % #pool) + 1
+                return pool[pick], tier
+            end
+        end
+    end
+    return nil, 0
 end
 
 local function RemoveStartingSettlers(player)
@@ -782,7 +953,8 @@ local function SyncStageMarkers(player, stage)
         SetBuilding(city, "BUILDING_A27_RECRUIT_AI", stage >= Core.STAGES.AI)
         SetBuilding(city, "BUILDING_A27_RECRUIT_AGENTIC", isAgentic)
         SetBuilding(city, "BUILDING_A27_RECRUIT_AGI", isAGI)
-        local powered = Intact(city, COMPUTE_CENTER) and (tonumber(city:GetProperty("A27_POWERED")) or 0) > 0
+        local rawPower = city:GetProperty("A27_POWERED")
+        local powered = Intact(city, COMPUTE_CENTER) and SafeNum(rawPower) > 0
         SetBuilding(city, "BUILDING_A27_LOCAL_AI", powered and stage >= Core.STAGES.AI)
         SetBuilding(city, "BUILDING_A27_LOCAL_AGI", powered and isAGI)
         SetBuilding(city, "BUILDING_A27_RECRUIT_SI", isSI)
@@ -1204,11 +1376,11 @@ local function BootstrapCity01(humanID)
     for _, unitName in ipairs(M.CITY01_UNITS) do
         SpawnUnit(humanID, unitName, city:GetX(), city:GetY(), 2)
     end
-    -- Grant the player's chosen City 01 starting Archon form for free on Turn 1,
-    -- or defer until the player chooses Sapien vs. Kaiju in the Turn-1 modal.
+    -- Open the Turn-1 Sapien vs. Kaiju Archon choice modal by default in City 01: Awakening
+    -- (from either the Main Menu gold button or Create Game) unless explicitly disabled.
     local promptVal = GameConfiguration and GameConfiguration.GetValue
         and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT")
-    local promptHero = promptVal == true or promptVal == 1 or promptVal == "1"
+    local promptHero = not (promptVal == false or promptVal == 0 or promptVal == "0")
     if promptHero and Game and Game.SetProperty then
         Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
     else
@@ -1245,7 +1417,9 @@ function R.Bootstrap()
 
     -- Persist the attempt before any world mutation. A rejected map, an
     -- interrupted load or a nested callback must never replay grants.
+    -- Suppress cascading listeners across all AI 2027 scripts during bulk world setup.
     busy = true
+    SetBootstrapping(true)
     state.status = "STARTING"
     Save(state)
     local ok, nextState, recorded, reason = pcall(function()
@@ -1255,6 +1429,7 @@ function R.Bootstrap()
         local cityStateCount = BootstrapCityStates()
         return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount, hero)
     end)
+    SetBootstrapping(false)
     if not ok or not recorded or not nextState then
         state.status = "FAILED"
         Save(state)
@@ -1272,6 +1447,7 @@ function R.Bootstrap()
         Notify(humanID, "AWAKENED_" .. hero, origin.x, origin.y)
     end
     busy = false
+    RunPostBootstrapRefreshes()
     return recorded == true
 end
 
@@ -1517,7 +1693,8 @@ function R.Reconcile()
             end
             if not hasColony then
                 local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(state.playerID)
-                local seq = (Game and Game.GetProperty and tonumber(Game:GetProperty(seqKey))) or 0
+                local rawSeq = Game and Game.GetProperty and Game:GetProperty(seqKey)
+                local seq = SafeNum(rawSeq)
                 seq = seq + 1
                 if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
                 EnsureIfMissing(city, COLONY_VARIANTS[((seq - 1) % #COLONY_VARIANTS) + 1])

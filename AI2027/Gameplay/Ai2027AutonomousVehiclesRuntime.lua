@@ -3,8 +3,17 @@ include("Ai2027AutonomousVehicles")
 local V = A27AutonomousVehicles
 local syncing = false
 
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 local function RefreshPlayer(playerID, onlyCity)
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
@@ -20,7 +29,7 @@ local function RefreshPlayer(playerID, onlyCity)
 end
 
 local function RefreshAll()
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
     for _, id in ipairs(ids) do RefreshPlayer(id) end
@@ -67,5 +76,9 @@ if GameInfo.Buildings[V.BUILDING] then
     Events.CityRemovedFromMap.Add(OnCityChanged)
     Events.CityTransfered.Add(RefreshAll)
     if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityChanged) end
+    if ExposedMembers then
+        ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
+        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = RefreshAll
+    end
     RefreshAll()
 end

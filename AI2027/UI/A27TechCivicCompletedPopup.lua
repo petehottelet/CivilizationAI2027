@@ -1,4 +1,4 @@
-include("TechCivicCompletedPopup")
+include("Ai2027TechCivicCompletedPopup")
 include("A27ResearchMotion")
 
 -- Civic and tech popups draw from the same unlock pool.

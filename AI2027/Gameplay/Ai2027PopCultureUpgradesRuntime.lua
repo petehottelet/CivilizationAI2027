@@ -3,6 +3,15 @@ include("Ai2027PopCultureUpgrades")
 local U = A27PopCultureUpgrades
 local syncing = false
 
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 local WATCHED = {
     [U.CENTER] = true,
     [U.VR_SIMULACRUM] = true,
@@ -45,7 +54,7 @@ local function SpeedMultiplier()
 end
 
 local function RefreshPlayer(playerID)
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
@@ -74,7 +83,7 @@ local function RefreshPlayer(playerID)
 end
 
 local function RefreshAll()
-    if syncing then return end
+    if IsBootstrapping() or syncing then return end
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
     for _, id in ipairs(ids) do RefreshPlayer(id) end
@@ -86,6 +95,7 @@ local function OnBuildingTrigger(playerID, _, buildingIndex)
 end
 
 local function OnPopulationChanged(playerID, cityID)
+    if IsBootstrapping() then return end
     local player = Players[playerID]
     local city = player and player:GetCities():FindID(cityID)
     if city and city:GetProperty("A27_DARK_FACTORIES_ACTIVE") == 1 then RefreshPlayer(playerID) end
@@ -149,5 +159,9 @@ if GameInfo.Buildings[U.WETWARE_EXCHANGE] then
     if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(RefreshPlayer) end
     if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(RefreshPlayer) end
     Events.CityProjectCompleted.Add(OnProjectCompleted)
+    if ExposedMembers then
+        ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
+        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = RefreshAll
+    end
     RefreshAll()
 end

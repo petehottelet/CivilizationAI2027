@@ -788,6 +788,21 @@ local function CurrentQueuedProjectType(city)
     return row and row.ProjectType or nil
 end
 
+local function PropNum(obj, key)
+    if not obj or not obj.GetProperty then return 0 end
+    local v = obj:GetProperty(key)
+    return tonumber(v) or 0
+end
+
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
 local function AnyMetRivalHolding(player)
     if not player or not PlayerManager or not PlayerManager.GetAliveMajorIDs then return false end
     local selfID = player:GetID()
@@ -798,8 +813,8 @@ local function AnyMetRivalHolding(player)
             local other = Players and Players[otherID]
             if other and other:IsAlive() and (not other.GetTeam or other:GetTeam() ~= selfTeam)
                 and (not diplomacy or not diplomacy.HasMet or diplomacy:HasMet(otherID)) then
-                if (tonumber(other:GetProperty("A27_HOLD")) or 0) > 0
-                    or (tonumber(other:GetProperty("A27_AUT_HOLD")) or 0) > 0 then
+                if PropNum(other, "A27_HOLD") > 0
+                    or PropNum(other, "A27_AUT_HOLD") > 0 then
                     return true
                 end
                 local otherEnding = Endings.Normalize(other:GetProperty(Endings.PROPERTY))
@@ -823,7 +838,7 @@ local function PlayerHasPoweredCore(player)
     if not cities or not cities.Members then return false end
     for _, other in cities:Members() do
         local machine = A27City01Runtime.IsNode(other)
-        local powered = (tonumber(other:GetProperty("A27_POWERED")) or 0) > 0
+        local powered = PropNum(other, "A27_POWERED") > 0
         if machine then powered = A27City01Runtime.Powered(other) end
         if (machine or HasIntact(other, CENTER)) and powered then return true end
     end
@@ -1657,7 +1672,7 @@ local awaitingFirstTurn = true
 local OnCityChanged
 
 local function RefreshAll(preserveHold, settlement)
-    if refreshingCities or not CampaignReady() then return end
+    if IsBootstrapping() or refreshingCities or not CampaignReady() then return end
     refreshingCities = true
     local ok, err = pcall(function()
         local keepHold = preserveHold == true
@@ -1671,6 +1686,7 @@ local function RefreshAll(preserveHold, settlement)
 end
 
 local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
+    if IsBootstrapping() then return end
     local row = GameInfo.Buildings[buildingIndex]
     -- Native construction and removal can happen between turns. Only
     -- visible prerequisites trigger this refresh; our hidden marker writes must
@@ -1710,6 +1726,7 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
 end
 
 local function OnBuildingConstructed(playerID, cityID, buildingIndex)
+    if IsBootstrapping() then return end
     local row = GameInfo.Buildings[buildingIndex]
     if not row then return end
     if row.BuildingType == CYBERDYNE_LAB and not A27City01Runtime.IsActor(playerID) then
@@ -1895,10 +1912,12 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
 end
 
 local function OnBuildingChanged(_, _, buildingIndex, playerID)
+    if IsBootstrapping() then return end
     OnPrerequisiteChanged(playerID, nil, buildingIndex, awaitingFirstTurn)
 end
 
 local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
+    if IsBootstrapping() then return end
     if playerID ~= nil then
         OnPrerequisiteChanged(playerID, nil, buildingIndex)
         return
@@ -1932,7 +1951,7 @@ local function OnBuildingPillageStateChanged(playerID, cityID, buildingIndex, pi
 end
 
 OnCityChanged = function(playerID, preserveHold)
-    if refreshingCities or not CampaignReady() then return end
+    if IsBootstrapping() or refreshingCities or not CampaignReady() then return end
     refreshingCities = true
     local ok, err = pcall(Refresh, playerID, preserveHold == true)
     refreshingCities = false
@@ -1940,19 +1959,23 @@ OnCityChanged = function(playerID, preserveHold)
 end
 
 local function OnPowerChanged(playerID, cityID)
+    if IsBootstrapping() then return end
     local city = cityID ~= nil and FindCity(playerID, cityID)
     if not CityStillSynced(playerID, city) then OnCityChanged(playerID) end
 end
 
 local function OnLoadBulkChanged(playerID)
+    if IsBootstrapping() then return end
     OnCityChanged(playerID, awaitingFirstTurn)
 end
 
 local function OnDistrictChanged(playerID)
+    if IsBootstrapping() then return end
     OnCityChanged(playerID)
 end
 
 local function OnDistrictBuildProgressChanged(playerID, _, _, _, _, _, _, arg8, arg9)
+    if IsBootstrapping() then return end
     local percent = arg9 ~= nil and arg9 or arg8
     if percent ~= nil and tonumber(percent) and tonumber(percent) < 100 then return end
     OnCityChanged(playerID)
@@ -1970,7 +1993,7 @@ local function OnCombatOccurred()
 end
 
 local function CheckTouringPerformer(playerID, unitID, x, y, isCreated)
-    if A27City01Runtime.IsActor(playerID) then return end
+    if IsBootstrapping() or A27City01Runtime.IsActor(playerID) then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     local units = player.GetUnits and player:GetUnits()
@@ -2683,6 +2706,12 @@ local function Initialize()
     GameEvents.A27_AutonomyDirective.Add(Compatible(OnAutonomyDirective))
     GameEvents.A27_EndingAction.Add(Compatible(OnEndingAction))
     GameEvents.A27_MachineRightsAction.Add(Compatible(OnMachineRightsAction))
+    if ExposedMembers then
+        ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
+        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = function()
+            RefreshAll(true)
+        end
+    end
     -- Initial synchronization restores the read-only HUD after load without advancing a turn
     -- or wiping an active proof hold before native modifiers re-evaluate.
     RefreshAll(true)
