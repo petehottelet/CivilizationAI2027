@@ -343,15 +343,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.266667</m_fValue>
 							<m_ParamName text="EaseIn"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.266667</m_fValue>
 							<m_ParamName text="EaseOut"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>1.735507</m_fValue>
+							<m_fValue>1.000000</m_fValue>
 							<m_ParamName text="TotalTime"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -379,7 +379,7 @@
 							<m_ParamName text="CanHover"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.400000</m_fValue>
+							<m_fValue>0.266667</m_fValue>
 							<m_ParamName text="RunStopTime"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">

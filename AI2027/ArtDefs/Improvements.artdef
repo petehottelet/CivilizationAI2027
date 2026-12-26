@@ -93,23 +93,6 @@
 					<Element>
 						<m_CollectionName text="GreatWall"/>
 						<m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
-						<Element>
-							<m_Fields>
-								<m_Values>
-									<Element class="AssetObjects..ArtDefReferenceValue">
-										<m_ElementName text="A27_ArcLineSet"/>
-										<m_RootCollectionName text="WallSet"/>
-										<m_ArtDefPath text="Walls.artdef"/>
-										<m_CollectionIsLocked>true</m_CollectionIsLocked>
-										<m_TemplateName text="DynamicGeo"/>
-										<m_ParamName text="Xref"/>
-									</Element>
-								</m_Values>
-							</m_Fields>
-							<m_ChildCollections/>
-							<m_Name text="ArcLine"/>
-							<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
-						</Element>
 					</Element>
 				</m_ChildCollections>
 				<m_Name text="IMPROVEMENT_A27_ARC_LINE"/>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_DISTRICT_A27_ANTHROCOMPUTE_TOWER_NAME" Language="en_US">
+      <Text>Anthrocompute Tower</Text>
+    </Row>
+    <Row Tag="LOC_DISTRICT_A27_ANTHROCOMPUTE_TOWER_DESCRIPTION" Language="en_US">
+      <Text>A district unique to City 01. Replaces the Datacenter. Harvests dense bio-thermal and parallel neural substrate across four linked vertical pod-spires. Grants +6 [ICON_RESOURCE_A27_COMPUTE] Compute per turn, +4 [ICON_Science] Science, +4 [ICON_Production] Production, and +4 [ICON_Power] Clean Power in this city. Supports all Datacenter buildings and AI training projects.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_ANTHROCOMPUTE_TOWER_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>Where human states construct sprawling horizontal silicon farms, the Machine Commonwealth stacks computation vertically. Each Anthrocompute Tower links four forged-steel cylindrical spires ringed with hundreds of glowing crimson-amber bio-thermal pods, bridged by armored maintenance trusses and fed by buried umbilical manifolds that draw deep-earth coolant while channeling massive neural throughput and clean thermal power directly into City 01's grid.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

@@ -36,7 +36,7 @@ end
 local populate = PopulateUnlockablesForTech
 function PopulateUnlockablesForTech(playerID, techID, manager, callback)
     local items = {}
-    local pool = {}
+    local pool = setmetatable({}, { __index = manager })
     function pool:GetInstance()
         local instance = manager:GetInstance()
         items[#items + 1] = instance.UnlockIcon

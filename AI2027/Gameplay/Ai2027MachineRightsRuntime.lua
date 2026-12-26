@@ -115,12 +115,15 @@ local function CitadelInfo(city)
     if Map and Map.GetAdjacentPlots and districts.GetDistrictByType then
         local cDist = districts:GetDistrictByType(dRow.Index)
         local dcRow = GameInfo.Districts.DISTRICT_A27_DATACENTER
-        if cDist and cDist.GetX and dcRow then
+        local acRow = GameInfo.Districts.DISTRICT_A27_ANTHROCOMPUTE_TOWER
+        if cDist and cDist.GetX and (dcRow or acRow) then
             adjacentDatacenter = false
             local plot = Map.GetPlot and Map.GetPlot(cDist:GetX(), cDist:GetY())
             if plot then
                 for _, adj in ipairs(Map.GetAdjacentPlots(plot:GetX(), plot:GetY()) or {}) do
-                    if adj and adj.GetDistrictType and adj:GetDistrictType() == dcRow.Index then
+                    local adjType = adj and adj.GetDistrictType and adj:GetDistrictType()
+                    if adjType and ((dcRow and adjType == dcRow.Index)
+                        or (acRow and adjType == acRow.Index)) then
                         adjacentDatacenter = true
                         break
                     end
@@ -303,12 +306,16 @@ local function AnyCitadelSiteAvailable(player)
     if override ~= nil then return override ~= 0 and override ~= false end
     if not Map or not Map.GetAdjacentPlots then return true end
     local dcRow = GameInfo.Districts and GameInfo.Districts.DISTRICT_A27_DATACENTER
-    if not dcRow then return true end
+    local acRow = GameInfo.Districts and GameInfo.Districts.DISTRICT_A27_ANTHROCOMPUTE_TOWER
+    if not dcRow and not acRow then return true end
     local cities = player.GetCities and player:GetCities()
     if not cities or not cities.Members then return true end
     for _, city in cities:Members() do
         local districts = city:GetDistricts()
-        local dc = districts and districts.GetDistrictByType and districts:GetDistrictByType(dcRow.Index)
+        local dc = districts and districts.GetDistrictByType and (
+            (dcRow and districts:GetDistrictByType(dcRow.Index))
+            or (acRow and districts:GetDistrictByType(acRow.Index))
+        )
         if dc and dc.GetX then
             for _, adj in ipairs(Map.GetAdjacentPlots(dc:GetX(), dc:GetY()) or {}) do
                 if adj and adj.IsWater and not adj:IsWater() and adj.IsMountain and not adj:IsMountain()

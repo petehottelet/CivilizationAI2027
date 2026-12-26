@@ -1,4 +1,5 @@
 include("A27Motion")
+include("Ai2027City01Names")
 
 local routes = {
     GRACE = "INTELLIGENCE", CAGE = "AUTOPIA", CURSE = "CURSE",
@@ -33,7 +34,8 @@ local function bind(slot, control, key, size, valid)
     end
     if not control or not key or not A27AnimatedIcons[key] then return end
     bound[slot] = {id = key, control = control}
-    A27Motion.play(control, key, size, valid)
+    A27Motion.play(control, A27City01Names.IconRestoreType(key), size, valid)
+    A27City01Names.ApplyIconOverride(control, key, size)
 end
 
 local function refresh()

@@ -3,6 +3,7 @@
 -- for local CIVILIZATION_A27_CITY01 players; human civs stay 100% vanilla.
 include("CivicsChooser")
 include("Ai2027City01Names")
+A27City01Names.BindResearchTooltips()
 
 local function translateCivicData(kData)
     if type(kData) ~= "table" or not A27City01Names or not A27City01Names.IsActive() then

@@ -5,13 +5,13 @@
       <Text>Zero One Archon (Kaiju Form)</Text>
     </Row>
     <Row Tag="LOC_UNIT_A27_MECHAGODZILLA_DESCRIPTION" Language="en_US">
-      <Text>Siege-focused Kaiju Form of the Zero One Archon. Slower and less agile against air than the Sapien Form, but unleashes a Range 3 combined plasma-laser and fractal lightning mouth blast with overwhelming siege power (+10 [ICON_Strength] Combat Strength when attacking, +17 [ICON_Strength] vs. District Defenses, and full damage against City Walls).</Text>
+      <Text>The Kaiju Form of the Zero One Archon has 5 [ICON_Movement] Movement and 4 Sight. Its Range 3 plasma and lightning breath gains +10 [ICON_Strength] Combat Strength when attacking and +17 [ICON_Strength] against District Defenses, dealing full damage to City Walls.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_A27_ARCHON_SOVEREIGN_NAME" Language="en_US">
       <Text>Sovereign Aegis</Text>
     </Row>
     <Row Tag="LOC_ABILITY_A27_ARCHON_SOVEREIGN_DESCRIPTION" Language="en_US">
-      <Text>Well-rounded Sapien Form command chassis: can move after attacking, gains +7 [ICON_Strength] Combat Strength when defending, and repairs itself and adjacent friendly robotic land units by +15 HP per turn.</Text>
+      <Text>Can move after attacking and gains +7 [ICON_Strength] Combat Strength when defending. Adds 15 HP per turn to its own healing and that of adjacent friendly robotic land units. Archons benefit from this aura only inside their own borders.[NEWLINE]Repairs passively only inside friendly territory. Construction Humanoids and the Overseer may spend 1 build charge to field-repair Archons anywhere.</Text>
     </Row>
     <Row Tag="LOC_A27_ARCHON_DEFENSE_PREVIEW" Language="en_US">
       <Text>+{Amount} Sovereign Aegis (Defending)</Text>
@@ -20,7 +20,22 @@
       <Text>Atomic Destruction Core</Text>
     </Row>
     <Row Tag="LOC_ABILITY_A27_MECHAGODZILLA_DESTRUCTION_DESCRIPTION" Language="en_US">
-      <Text>Destruction-focused Kaiju Form mouth energy blast: +10 [ICON_Strength] Combat Strength when attacking, +17 [ICON_Strength] Combat Strength against District Defenses, and deals full damage directly to City Walls.</Text>
+      <Text>Gains +10 [ICON_Strength] Combat Strength when attacking and +17 [ICON_Strength] Combat Strength against District Defenses. Deals full damage to City Walls.[NEWLINE]Repairs passively only inside friendly territory. Construction Humanoids and the Overseer may spend 1 build charge to field-repair Archons anywhere.</Text>
+    </Row>
+    <Row Tag="LOC_A27_ARCHON_REPAIR_NAME" Language="en_US">
+      <Text>Field Repair Archon</Text>
+    </Row>
+    <Row Tag="LOC_A27_OVERSEER_RECHARGE_NAME" Language="en_US">
+      <Text>Overseer Recharge</Text>
+    </Row>
+    <Row Tag="LOC_A27_ARCHON_REPAIR_BUTTON" Language="en_US">
+      <Text>FIELD REPAIR ARCHON (+45 HP · 1 CHARGE)</Text>
+    </Row>
+    <Row Tag="LOC_A27_ARCHON_REPAIR_TOOLTIP" Language="en_US">
+      <Text>{1_Target} ({2_HP}/{3_Max} HP)[NEWLINE]Restore {4_Amount} HP. Costs 1 build charge and all remaining movement.[NEWLINE]Build charges remaining: {5_Charges}</Text>
+    </Row>
+    <Row Tag="LOC_A27_ARCHON_REPAIRED" Language="en_US">
+      <Text>+{1_Amount} HP REPAIRED</Text>
     </Row>
     <Row Tag="LOC_A27_MECHAGODZILLA_ATTACK_PREVIEW" Language="en_US">
       <Text>+{Amount} Atomic Destruction Core (Attacking)</Text>

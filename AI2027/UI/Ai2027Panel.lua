@@ -6,16 +6,21 @@ if include then
     include("Ai2027Moments")
     include("Ai2027Endings")
     include("Ai2027Text")
+    include("Ai2027City01Names")
     include("Ai2027City01")
     include("Ai2027City01Mode")
     include("Ai2027Autopilot")
+    include("Ai2027HumanAnthrocompute")
 end
 
 local DIRECTIVES = {"BALANCED", "SCIENCE", "MILITARY", "CULTURE", "ECONOMY"}
 local Core = A27Core
 local Stage = Core.STAGES
 local AGI_STAGE = Stage.AGI
-local Lookup = A27Text.Lookup
+local function Lookup(...)
+    local text = A27Text.Lookup(...)
+    return A27City01Names and A27City01Names.ProductionText(text) or text
+end
 
 local function MomentsText(player)
     local momentErr = player:GetProperty("A27_MOMENT_ERROR")
@@ -90,6 +95,27 @@ local function CityName(ownerID, cityID, viewerID)
         end
     end
     return Lookup(city:GetName())
+end
+
+local function CommonsTooltip(player)
+    local rules = A27Commons
+    local cities = rules and player.GetCities and player:GetCities()
+    if not cities or not cities.Members then return "" end
+    local lines, levels = {}, 0
+    for _, city in cities:Members() do
+        local state = city.GetProperty and city:GetProperty(rules.STATE_PROPERTY)
+        if state then
+            local key = rules.StatusKey(state, city:GetProperty(rules.REASON_PROPERTY))
+            local n = city:GetProperty(rules.LEVEL_PROPERTY) or 0
+            levels = levels + n
+            lines[#lines + 1] = Text("COMMONS_STATUS_" .. key, city:GetName(),
+                n * rules.COMPUTE_PER_LEVEL, n * rules.CULTURE_PER_LEVEL)
+        end
+    end
+    if #lines == 0 then return "" end
+    table.sort(lines)
+    return "[NEWLINE][NEWLINE]" .. Text("COMMONS_SUMMARY", rules.TrustGain(levels))
+        .. "[NEWLINE]" .. table.concat(lines, "[NEWLINE]")
 end
 
 local function NetworkText(player)
@@ -2305,7 +2331,11 @@ local function Refresh(force)
     local mode = Text("MODE_" .. Property(player, "MODE", "SUPERVISED"))
     Controls.Meters:SetText(mode)
     if Controls.Meters.SetToolTipString then
-        Controls.Meters:SetToolTipString(Text("METERS", controlVal, trustVal, exposureVal, mode))
+        local tooltip = Text("METERS", controlVal, trustVal, exposureVal, mode) .. CommonsTooltip(player)
+        Controls.Meters:SetToolTipString(tooltip)
+        if Controls.TrustGaugeLabel and Controls.TrustGaugeLabel.SetToolTipString then
+            Controls.TrustGaugeLabel:SetToolTipString(tooltip)
+        end
     end
     Controls.RaceTicker:SetText(RaceTickerText(localID, player, holds))
     local city01Visible = City01Text(player, localID, speed)

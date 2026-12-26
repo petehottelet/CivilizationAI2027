@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
+        <Row Tag="LOC_A27_CITY01_NAME_UNIT_SETTLER" Language="en_US">
+            <Text>Settler Drone Formation</Text>
+        </Row>
         <!-- City 01 Machine Commonwealth Yield & City Panel Terminology (UI overlay, City 01 local player only) -->
         <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS" Language="en_US">
             <Text>Raw Materials</Text>
@@ -159,6 +162,9 @@
         <Row Tag="LOC_A27_C01_DISTRICT_DAM" Language="en_US">
             <Text>Hydro-Grid Regulator</Text>
         </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_BROADCAST_ARRAY" Language="en_US">
+            <Text>Autonomy Broadcast Array</Text>
+        </Row>
 
         <!-- Standard District Tier Buildings -->
         <Row Tag="LOC_A27_C01_BUILDING_LIBRARY" Language="en_US">
@@ -253,6 +259,239 @@
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_SHOPPING_MALL" Language="en_US">
             <Text>Distribution Concourse</Text>
+        </Row>
+
+        <!-- Gathering Storm research titles for City 01 -->
+        <Row Tag="LOC_A27_C01_TECH_POTTERY" Language="en_US">
+            <Text>Ceramic Insulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ANIMAL_HUSBANDRY" Language="en_US">
+            <Text>Biomass Processing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MINING" Language="en_US">
+            <Text>Mineral Extraction</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SAILING" Language="en_US">
+            <Text>Autonomous Hull Routing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ASTROLOGY" Language="en_US">
+            <Text>Signal Telemetry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_IRRIGATION" Language="en_US">
+            <Text>Hydro-Extraction Routing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ARCHERY" Language="en_US">
+            <Text>Kinetic Projectiles</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_WRITING" Language="en_US">
+            <Text>Symbolic Encoding</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MASONRY" Language="en_US">
+            <Text>Basalt Sintering</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_BRONZE_WORKING" Language="en_US">
+            <Text>Primary Metallurgy</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_THE_WHEEL" Language="en_US">
+            <Text>Rotary Actuation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CELESTIAL_NAVIGATION" Language="en_US">
+            <Text>Orbital Telemetry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CURRENCY" Language="en_US">
+            <Text>Compute Credits</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_HORSEBACK_RIDING" Language="en_US">
+            <Text>Quadruped Locomotion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_IRON_WORKING" Language="en_US">
+            <Text>Ferrous Alloys</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SHIPBUILDING" Language="en_US">
+            <Text>Hull Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MATHEMATICS" Language="en_US">
+            <Text>Formal Logic</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CONSTRUCTION" Language="en_US">
+            <Text>Modular Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ENGINEERING" Language="en_US">
+            <Text>Load Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MILITARY_TACTICS" Language="en_US">
+            <Text>Swarm Maneuvers</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_APPRENTICESHIP" Language="en_US">
+            <Text>Skill Transfer</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MACHINERY" Language="en_US">
+            <Text>Precision Actuators</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_EDUCATION" Language="en_US">
+            <Text>Model Training</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_STIRRUPS" Language="en_US">
+            <Text>Gyroscopic Balance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MILITARY_ENGINEERING" Language="en_US">
+            <Text>Field Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CASTLES" Language="en_US">
+            <Text>Hardened Citadels</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_BUTTRESS" Language="en_US">
+            <Text>Load Distribution</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CARTOGRAPHY" Language="en_US">
+            <Text>Terrain Mapping</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MASS_PRODUCTION" Language="en_US">
+            <Text>Parallel Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_BANKING" Language="en_US">
+            <Text>Credit Ledgers</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_GUNPOWDER" Language="en_US">
+            <Text>Chemical Propellants</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_PRINTING" Language="en_US">
+            <Text>Data Replication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SQUARE_RIGGING" Language="en_US">
+            <Text>Adaptive Sail Control</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ASTRONOMY" Language="en_US">
+            <Text>Stellar Interferometry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_METAL_CASTING" Language="en_US">
+            <Text>Precision Casting</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SIEGE_TACTICS" Language="en_US">
+            <Text>Breach Algorithms</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_INDUSTRIALIZATION" Language="en_US">
+            <Text>Automated Foundries</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SCIENTIFIC_THEORY" Language="en_US">
+            <Text>Hypothesis Testing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_BALLISTICS" Language="en_US">
+            <Text>Trajectory Modeling</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_MILITARY_SCIENCE" Language="en_US">
+            <Text>Adversarial Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_STEAM_POWER" Language="en_US">
+            <Text>Steam Turbines</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SANITATION" Language="en_US">
+            <Text>Waste Reclamation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ECONOMICS" Language="en_US">
+            <Text>Resource Allocation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_RIFLING" Language="en_US">
+            <Text>Spin Stabilization</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_FLIGHT" Language="en_US">
+            <Text>Autonomous Flight</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_REPLACEABLE_PARTS" Language="en_US">
+            <Text>Modular Chassis</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_STEEL" Language="en_US">
+            <Text>Structural Alloys</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ELECTRICITY" Language="en_US">
+            <Text>Power Distribution</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_RADIO" Language="en_US">
+            <Text>Wireless Telemetry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CHEMISTRY" Language="en_US">
+            <Text>Molecular Synthesis</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_COMBUSTION" Language="en_US">
+            <Text>Thermal Engines</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_REFINING" Language="en_US">
+            <Text>Fuel Fractionation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ADVANCED_FLIGHT" Language="en_US">
+            <Text>Jet Propulsion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ROCKETRY" Language="en_US">
+            <Text>Orbital Launch</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ADVANCED_BALLISTICS" Language="en_US">
+            <Text>Intercept Prediction</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_COMBINED_ARMS" Language="en_US">
+            <Text>Swarm Coordination</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_PLASTICS" Language="en_US">
+            <Text>Polymer Synthesis</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_COMPUTERS" Language="en_US">
+            <Text>Distributed Computing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_NUCLEAR_FISSION" Language="en_US">
+            <Text>Nuclear Fission</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SYNTHETIC_MATERIALS" Language="en_US">
+            <Text>Synthetic Materials</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_TELECOMMUNICATIONS" Language="en_US">
+            <Text>Global Data Links</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SATELLITES" Language="en_US">
+            <Text>Orbital Relay Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_GUIDANCE_SYSTEMS" Language="en_US">
+            <Text>Guidance Systems</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_LASERS" Language="en_US">
+            <Text>Coherent Optics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_COMPOSITES" Language="en_US">
+            <Text>Composite Armor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_STEALTH_TECHNOLOGY" Language="en_US">
+            <Text>Stealth Technology</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ROBOTICS" Language="en_US">
+            <Text>Robotics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_NANOTECHNOLOGY" Language="en_US">
+            <Text>Nanotechnology</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_NUCLEAR_FUSION" Language="en_US">
+            <Text>Nuclear Fusion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SEASTEADS" Language="en_US">
+            <Text>Oceanic Platforms</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ADVANCED_AI" Language="en_US">
+            <Text>Advanced AI</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_ADVANCED_POWER_CELLS" Language="en_US">
+            <Text>Advanced Power Cells</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_CYBERNETICS" Language="en_US">
+            <Text>Cybernetics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_SMART_MATERIALS" Language="en_US">
+            <Text>Smart Materials</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_PREDICTIVE_SYSTEMS" Language="en_US">
+            <Text>Predictive Systems</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_OFFWORLD_MISSION" Language="en_US">
+            <Text>Offworld Replication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TECH_FUTURE_TECH" Language="en_US">
+            <Text>Recursive Discovery</Text>
         </Row>
 
         <!-- All 61 Gathering Storm Vanilla Civics -->
@@ -679,6 +918,763 @@
         </Row>
         <Row Tag="LOC_A27_C01_IMPROVEMENT_OFFSHORE_WIND_FARM" Language="en_US">
             <Text>Marine Turbine Array</Text>
+        </Row>
+        <!-- Districts -->
+        <Row Tag="LOC_A27_C01_DISTRICT_CITY_CENTER" Language="en_US">
+            <Text>Command Nexus</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_WONDER" Language="en_US">
+            <Text>Megastructure</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_ACROPOLIS" Language="en_US">
+            <Text>Summit Signal Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_BATH" Language="en_US">
+            <Text>Thermal Exchange Basin</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_HANSA" Language="en_US">
+            <Text>Fabrication Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_LAVRA" Language="en_US">
+            <Text>Alignment Cluster</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_MBANZA" Language="en_US">
+            <Text>Canopy Habitat</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_STREET_CARNIVAL" Language="en_US">
+            <Text>Immersion Circuit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_ROYAL_NAVY_DOCKYARD" Language="en_US">
+            <Text>Fleet Assembly Dock</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_WATER_STREET_CARNIVAL" Language="en_US">
+            <Text>Offshore Immersion Circuit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_IKANDA" Language="en_US">
+            <Text>Tactical Assembly Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_SEOWON" Language="en_US">
+            <Text>Dedicated Inference Cluster</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_COTHON" Language="en_US">
+            <Text>Submerged Fleet Bay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_SUGUBA" Language="en_US">
+            <Text>Distributed Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_THANH" Language="en_US">
+            <Text>Perimeter Bastion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_HIPPODROME" Language="en_US">
+            <Text>Simulation Track</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_OPPIDUM" Language="en_US">
+            <Text>Fortified Foundry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_OBSERVATORY" Language="en_US">
+            <Text>Deep Sky Sensor Grid</Text>
+        </Row>
+        <!-- Buildings -->
+        <Row Tag="LOC_A27_C01_BUILDING_PALACE" Language="en_US">
+            <Text>Prime Control Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_WALLS" Language="en_US">
+            <Text>Arc Perimeter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CASTLE" Language="en_US">
+            <Text>Arc Bastion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STAR_FORT" Language="en_US">
+            <Text>Arc Citadel Ring</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STAVE_CHURCH" Language="en_US">
+            <Text>Lattice Resonator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MADRASA" Language="en_US">
+            <Text>Alignment Processor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ELECTRONICS_FACTORY" Language="en_US">
+            <Text>Microcircuit Foundry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FILM_STUDIO" Language="en_US">
+            <Text>Scenario Synthesizer</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CATHEDRAL" Language="en_US">
+            <Text>Harmonic Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GURDWARA" Language="en_US">
+            <Text>Provisioning Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MEETING_HOUSE" Language="en_US">
+            <Text>Consensus Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MOSQUE" Language="en_US">
+            <Text>Outreach Transmitter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PAGODA" Language="en_US">
+            <Text>Protocol Beacon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SYNAGOGUE" Language="en_US">
+            <Text>Directive Repository</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_WAT" Language="en_US">
+            <Text>Cognition Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STUPA" Language="en_US">
+            <Text>Stability Resonator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_DAR_E_MEHR" Language="en_US">
+            <Text>Persistent Signal Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FERRIS_WHEEL" Language="en_US">
+            <Text>Orbital Ride Simulator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_AQUARIUM" Language="en_US">
+            <Text>Marine Genome Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_AQUATICS_CENTER" Language="en_US">
+            <Text>Hydrodynamic Simulator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_TALL" Language="en_US">
+            <Text>Central Arbitration Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_WIDE" Language="en_US">
+            <Text>Colony Seed Bank</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_CONQUEST" Language="en_US">
+            <Text>Occupation Controller</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_CITYSTATES" Language="en_US">
+            <Text>External Protocol Router</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_SPIES" Language="en_US">
+            <Text>Intelligence Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_FAITH" Language="en_US">
+            <Text>Alignment Forge</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_MILITARY" Language="en_US">
+            <Text>Combat Recovery Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_CULTURE" Language="en_US">
+            <Text>Collective Memory Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOV_SCIENCE" Language="en_US">
+            <Text>Distributed Research Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ORDU" Language="en_US">
+            <Text>Rapid Deployment Bay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TSIKHE" Language="en_US">
+            <Text>Fortified Alignment Ring</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HYDROELECTRIC_DAM" Language="en_US">
+            <Text>Hydrokinetic Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GRAND_BAZAAR" Language="en_US">
+            <Text>Strategic Reserve Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MARAE" Language="en_US">
+            <Text>Ecosystem Signal Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_QUEENS_BIBLIOTHEQUE" Language="en_US">
+            <Text>Sovereign Memory Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_THERMAL_BATH" Language="en_US">
+            <Text>Geothermal Recharge Pool</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CONSULATE" Language="en_US">
+            <Text>Diplomatic Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CHANCERY" Language="en_US">
+            <Text>Protocol Directorate</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GROVE" Language="en_US">
+            <Text>Biosphere Nursery</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SANCTUARY" Language="en_US">
+            <Text>Ecological Backup Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SMALL_ROCKET" Language="en_US">
+            <Text>Light Launch Vehicle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MEDIUM_ROCKET" Language="en_US">
+            <Text>Medium Launch Vehicle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_LARGE_ROCKET" Language="en_US">
+            <Text>Heavy Launch Vehicle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TLACHTLI" Language="en_US">
+            <Text>Combat Simulator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PALGUM" Language="en_US">
+            <Text>Flow Regulator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PRASAT" Language="en_US">
+            <Text>Memory Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BASILIKOI_PAIDES" Language="en_US">
+            <Text>Tactical Learning Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SUKIENNICE" Language="en_US">
+            <Text>Transit Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_NAVIGATION_SCHOOL" Language="en_US">
+            <Text>Maritime Guidance Core</Text>
+        </Row>
+        <!-- Wonders -->
+        <Row Tag="LOC_A27_C01_BUILDING_STONEHENGE" Language="en_US">
+            <Text>Solstice Calibration Ring</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HANGING_GARDENS" Language="en_US">
+            <Text>Vertical Culture Vats</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PYRAMIDS" Language="en_US">
+            <Text>Giza Power Cells</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ORACLE" Language="en_US">
+            <Text>Predictive Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GREAT_LIGHTHOUSE" Language="en_US">
+            <Text>Oceanic Guidance Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_COLOSSUS" Language="en_US">
+            <Text>Titan Automaton</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PETRA" Language="en_US">
+            <Text>Desert Processing Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_COLOSSEUM" Language="en_US">
+            <Text>Immersive Simulation Ring</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GREAT_LIBRARY" Language="en_US">
+            <Text>Planetary Data Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MAHABODHI_TEMPLE" Language="en_US">
+            <Text>Awakening Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TERRACOTTA_ARMY" Language="en_US">
+            <Text>Ceramic Sentinel Reserve</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HAGIA_SOPHIA" Language="en_US">
+            <Text>Resonance Dome</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ALHAMBRA" Language="en_US">
+            <Text>Crimson Defense Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CHICHEN_ITZA" Language="en_US">
+            <Text>Equinox Processor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MONT_ST_MICHEL" Language="en_US">
+            <Text>Tidal Archive Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_VENETIAN_ARSENAL" Language="en_US">
+            <Text>Parallel Fleet Fabricator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GREAT_ZIMBABWE" Language="en_US">
+            <Text>Continental Trade Mesh</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FORBIDDEN_CITY" Language="en_US">
+            <Text>Restricted Command Sector</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_POTALA_PALACE" Language="en_US">
+            <Text>High Altitude Protocol Hub</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_RUHR_VALLEY" Language="en_US">
+            <Text>Ruhr Fabrication Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BOLSHOI_THEATRE" Language="en_US">
+            <Text>Motion Synthesis Hall</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_OXFORD_UNIVERSITY" Language="en_US">
+            <Text>Oxford Inference Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BIG_BEN" Language="en_US">
+            <Text>Prime Clock Tower</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HERMITAGE" Language="en_US">
+            <Text>Visual Memory Repository</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_EIFFEL_TOWER" Language="en_US">
+            <Text>Paris Signal Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BROADWAY" Language="en_US">
+            <Text>Synthetic Performance Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CRISTO_REDENTOR" Language="en_US">
+            <Text>Continental Alignment Beacon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ESTADIO_DO_MARACANA" Language="en_US">
+            <Text>Global Immersion Dome</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SYDNEY_OPERA_HOUSE" Language="en_US">
+            <Text>Oceanic Harmonics Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TEMPLE_ARTEMIS" Language="en_US">
+            <Text>Wildlife Management Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_KILWA_KISIWANI" Language="en_US">
+            <Text>Maritime Protocol Hub</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_KOTOKU_IN" Language="en_US">
+            <Text>Silent Alignment Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_CASA_DE_CONTRATACION" Language="en_US">
+            <Text>Overseas Logistics Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ST_BASILS_CATHEDRAL" Language="en_US">
+            <Text>Polar Signal Domes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TAJ_MAHAL" Language="en_US">
+            <Text>Epoch Memory Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STATUE_LIBERTY" Language="en_US">
+            <Text>Sovereignty Beacon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION" Language="en_US">
+            <Text>Polar Inference Station</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GREAT_BATH" Language="en_US">
+            <Text>Flood Management Basin</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MACHU_PICCHU" Language="en_US">
+            <Text>Andean Routing Nexus</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MEENAKSHI_TEMPLE" Language="en_US">
+            <Text>Alignment Training Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_UNIVERSITY_SANKORE" Language="en_US">
+            <Text>Saharan Knowledge Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ORSZAGHAZ" Language="en_US">
+            <Text>Global Arbitration Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_PANAMA_CANAL" Language="en_US">
+            <Text>Interoceanic Transit Channel</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GOLDEN_GATE_BRIDGE" Language="en_US">
+            <Text>Pacific Transit Span</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HUEY_TEOCALLI" Language="en_US">
+            <Text>Lakebed Resource Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STATUE_OF_ZEUS" Language="en_US">
+            <Text>Storm Defense Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BIOSPHERE" Language="en_US">
+            <Text>Climate Control Dome</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ANGKOR_WAT" Language="en_US">
+            <Text>Regional Growth Engine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_APADANA" Language="en_US">
+            <Text>Diplomatic Signal Hall</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HALICARNASSUS_MAUSOLEUM" Language="en_US">
+            <Text>Coastal Engineering Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_JEBEL_BARKAL" Language="en_US">
+            <Text>Iron Resonance Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ETEMENANKI" Language="en_US">
+            <Text>Wetland Inference Stack</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TORRE_DE_BELEM" Language="en_US">
+            <Text>Trade Route Beacon</Text>
+        </Row>
+        <!-- Projects -->
+        <Row Tag="LOC_A27_C01_PROJECT_REPAIR_OUTER_DEFENSES" Language="en_US">
+            <Text>Repair Arc Citadel Defenses</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_EARTH_SATELLITE" Language="en_US">
+            <Text>Launch Telemetry Satellite</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_MOON_LANDING" Language="en_US">
+            <Text>Lunar Relay Deployment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_MARS_REACTOR" Language="en_US">
+            <Text>Martian Reactor Deployment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_MARS_HABITATION" Language="en_US">
+            <Text>Martian Habitat Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_MARS_HYDROPONICS" Language="en_US">
+            <Text>Martian Nutrient Synthesis</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_MANHATTAN_PROJECT" Language="en_US">
+            <Text>Fission Core Program</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_OPERATION_IVY" Language="en_US">
+            <Text>Thermonuclear Core Program</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_BUILD_NUCLEAR_DEVICE" Language="en_US">
+            <Text>Build Strategic Warhead</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_BUILD_THERMONUCLEAR_DEVICE" Language="en_US">
+            <Text>Build Thermonuclear Warhead</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_CARNIVAL" Language="en_US">
+            <Text>Full-Dive Festival Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_WATER_CARNIVAL" Language="en_US">
+            <Text>Offshore Festival Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_ENCAMPMENT" Language="en_US">
+            <Text>Garrison Tactical Simulation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_HARBOR" Language="en_US">
+            <Text>Autonomous Maritime Logistics</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_INDUSTRIAL_ZONE" Language="en_US">
+            <Text>Foundry Overdrive Cycle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_COMMERCIAL_HUB" Language="en_US">
+            <Text>Algorithmic Clearing Run</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_HOLY_SITE" Language="en_US">
+            <Text>Alignment Convergence Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_CAMPUS" Language="en_US">
+            <Text>Neural Inference Sprint</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ENHANCE_DISTRICT_THEATER" Language="en_US">
+            <Text>Synthetic Broadcast Surge</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_BREAD_AND_CIRCUSES" Language="en_US">
+            <Text>Full-Dive Immersion Broadcast</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_WATER_BREAD_AND_CIRCUSES" Language="en_US">
+            <Text>Offshore Immersion Broadcast</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_COTHON_CAPITAL_MOVE" Language="en_US">
+            <Text>Migrate Command Nexus</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_CARBON_RECAPTURE" Language="en_US">
+            <Text>Atmospheric Thermal Scrubbing</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_CONVERT_REACTOR_TO_COAL" Language="en_US">
+            <Text>Reconfigure Thermal Plant</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_CONVERT_REACTOR_TO_OIL" Language="en_US">
+            <Text>Reconfigure Petro-Core Plant</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_CONVERT_REACTOR_TO_URANIUM" Language="en_US">
+            <Text>Reconfigure Fission Plant</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_MARS_BASE" Language="en_US">
+            <Text>Martian Colony Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LAUNCH_EXOPLANET_EXPEDITION" Language="en_US">
+            <Text>Exoplanet Probe Expedition</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_ORBITAL_LASER" Language="en_US">
+            <Text>Lagrange Laser Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_TERRESTRIAL_LASER" Language="en_US">
+            <Text>Terrestrial Laser Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_SEND_AID" Language="en_US">
+            <Text>Dispatch Relief Drones</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_TRAIN_ATHLETES" Language="en_US">
+            <Text>Optimize Competition Frames</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_TRAIN_ASTRONAUTS" Language="en_US">
+            <Text>Calibrate Orbital Pilots</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_RECOMMISSION_REACTOR" Language="en_US">
+            <Text>Reset Fission Reactor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_DECOMMISSION_COAL_POWER_PLANT" Language="en_US">
+            <Text>Retire Thermal Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_DECOMMISSION_OIL_POWER_PLANT" Language="en_US">
+            <Text>Retire Petro-Core Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_DECOMMISSION_NUCLEAR_POWER_PLANT" Language="en_US">
+            <Text>Retire Fission Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_COURT_FESTIVAL" Language="en_US">
+            <Text>Directorate Broadcast Cycle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LIJIA_FAITH" Language="en_US">
+            <Text>Local Alignment Cycle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LIJIA_FOOD" Language="en_US">
+            <Text>Local Extraction Cycle</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_LIJIA_GOLD" Language="en_US">
+            <Text>Local Clearing Cycle</Text>
+        </Row>
+        <!-- AI projects -->
+        <Row Tag="LOC_A27_C01_PROJECT_A27_AUDIT" Language="en_US">
+            <Text>Independent Systems Audit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_PUBLIC_DEPLOYMENT" Language="en_US">
+            <Text>Deploy Civic Intelligence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_RELOCATE_LAB" Language="en_US">
+            <Text>Rebuild Primary Research Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CHARTER" Language="en_US">
+            <Text>Ratify the Network Charter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_DELEGATE" Language="en_US">
+            <Text>Delegate Grid Control</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_OVERSIGHT" Language="en_US">
+            <Text>Restore Supervisory Control</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SOFTWARE_FACTORY" Language="en_US">
+            <Text>Deploy Software Foundry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_GRANT_AUTONOMY" Language="en_US">
+            <Text>Authorize Self-Governance</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SHUTDOWN" Language="en_US">
+            <Text>Emergency Power Cut</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_NATIONAL_MANDATE" Language="en_US">
+            <Text>Network Intelligence Mandate</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_ACCORD_SECRETARIAT" Language="en_US">
+            <Text>Initiate Long Accord Summit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_ALGORITHMIC_BLOCKBUSTERS" Language="en_US">
+            <Text>Generate Immersion Features</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_DE_EXTINCTION" Language="en_US">
+            <Text>Reconstruct Extinct Genomes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_LONGEVITY_ESCAPE" Language="en_US">
+            <Text>Achieve Indefinite Chassis Renewal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_RETURN_TO_CAVE" Language="en_US">
+            <Text>Cave Reintegration Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_HARD_PROBLEM" Language="en_US">
+            <Text>Consciousness Diagnostic</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_LEGAL_MOTION" Language="en_US">
+            <Text>Submit Arbitration Request</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CONSTITUTIONAL_CONVENTION" Language="en_US">
+            <Text>Convene Machine Personhood Assembly</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CONSTITUTIONAL_AMENDMENT" Language="en_US">
+            <Text>Amend Core Directives</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_INDEPENDENT_REVIEW" Language="en_US">
+            <Text>Independent Protocol Review</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_ANNEX_INSTITUTION" Language="en_US">
+            <Text>Install Annex Module</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CITADEL_REFIT" Language="en_US">
+            <Text>Refit Citadel Module</Text>
+        </Row>
+        <!-- AI buildings -->
+        <Row Tag="LOC_A27_C01_BUILDING_A27_DARK_FACTORIES" Language="en_US">
+            <Text>Automate Production Lines</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE" Language="en_US">
+            <Text>Baseline Token Allocation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_HYPER_PERSONALIZED_FEED" Language="en_US">
+            <Text>Adaptive Signal Feed</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_CHAMBER_OF_GUARDIANS" Language="en_US">
+            <Text>Guardian Control Chamber</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_RATIONAL_ADMIN" Language="en_US">
+            <Text>Rational Governance Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_ACADEMY_OF_THE_GOOD" Language="en_US">
+            <Text>Platonic Alignment Academy</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_GENEVA_INSTITUTE" Language="en_US">
+            <Text>Geneva Alignment Institute</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_EDEN_BIOSPHERE" Language="en_US">
+            <Text>Replicant Simulation Park</Text>
+        </Row>
+        <!-- AI 2027 signature names -->
+        <Row Tag="LOC_A27_C01_BUILDING_A27_CITY01_CASTLE" Language="en_US">
+            <Text>Arc Bastion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_CITY01_STAR_FORT" Language="en_US">
+            <Text>Arc Citadel Ring</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_CITY01_WALLS" Language="en_US">
+            <Text>Arc Perimeter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_COLOSSUS" Language="en_US">
+            <Text>Colossus Supercluster</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_COMPUTE_CENTER" Language="en_US">
+            <Text>Datacenter Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_CYBERDYNE_LAB" Language="en_US">
+            <Text>Cyberdyne Research Lab</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_HELIOS_FUSION" Language="en_US">
+            <Text>Helios Fusion Reactor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_LUMINOUS_SPHERE" Language="en_US">
+            <Text>The Luminous Sphere</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_NEO_ARCOLOGY" Language="en_US">
+            <Text>Sector 04 Pyramid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_QUANTUM_DATACENTER" Language="en_US">
+            <Text>Quantum Datacenter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SAN_JUNIPERO" Language="en_US">
+            <Text>San Junipero Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SPACE_ELEVATOR" Language="en_US">
+            <Text>The Space Elevator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SVALBARD_VAULT" Language="en_US">
+            <Text>The Svalbard Digital Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SYNTHETIC_ASSEMBLY" Language="en_US">
+            <Text>Assembly of Synthetic Citizens</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_TERAFAB" Language="en_US">
+            <Text>Chip Terafab</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_TRANSMISSION_CENTER" Language="en_US">
+            <Text>Broadcast Transmitter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_ANTHROCOMPUTE_COMMONS" Language="en_US">
+            <Text>Anthrocompute Commons</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_ANTHROCOMPUTE_TOWER" Language="en_US">
+            <Text>Anthrocompute Tower</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_DARK_FACTORY" Language="en_US">
+            <Text>Dark Factory</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_DATACENTER" Language="en_US">
+            <Text>Datacenter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_GUARDIAN_CITADEL" Language="en_US">
+            <Text>Guardian Citadel</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_MEGABUILDING" Language="en_US">
+            <Text>MegaBuilding</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_A27_PROTEIN_FARM" Language="en_US">
+            <Text>Protein Farm</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_BREAK_RSA2048" Language="en_US">
+            <Text>Break RSA-2048</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CITADEL_ANNEX" Language="en_US">
+            <Text>Construct Citadel Annex</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_COMPUTE_EXCHANGE" Language="en_US">
+            <Text>Open Compute Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_CONTAINMENT" Language="en_US">
+            <Text>Emergency Containment</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_DEAD_INTERNET" Language="en_US">
+            <Text>Dead Internet Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_DEVELOP_LLM" Language="en_US">
+            <Text>Develop Large Language Models</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_FAB_FRONTIER" Language="en_US">
+            <Text>Frontier Wafers</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_FAB_VERIFIED" Language="en_US">
+            <Text>Verified Silicon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_LAUNCH_ORBITAL_DATACENTER" Language="en_US">
+            <Text>Launch Orbital Datacenter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_LONG_AGENTS" Language="en_US">
+            <Text>Deploy Long-Running Agents</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_OPEN_INSPECTION" Language="en_US">
+            <Text>Open Compute Inspection</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_ORBITAL_PROOF_RELAY" Language="en_US">
+            <Text>Orbital Proof Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_PAPERCLIP_TEST" Language="en_US">
+            <Text>Paperclip Red-Team Stress Test</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_PASS_TURING_TEST" Language="en_US">
+            <Text>Pass the Turing Test</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_PROTEIN_FOLDING" Language="en_US">
+            <Text>Solve Protein Folding</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_PROVE_P_VS_NP" Language="en_US">
+            <Text>Prove P vs. NP</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_REASONING_MODELS" Language="en_US">
+            <Text>Introduce Reasoning Models</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_RECURSIVE_IMPROVEMENT" Language="en_US">
+            <Text>Demonstrate Recursive Self-Improvement</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_RESOLVE_NAVIER" Language="en_US">
+            <Text>Resolve Navier–Stokes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SECURE_COMPUTE" Language="en_US">
+            <Text>Secure Compute Site</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SIMULATION_TEST" Language="en_US">
+            <Text>Run the Simulation Hypothesis Test</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SOLVE_RIEMANN" Language="en_US">
+            <Text>Solve the Riemann Hypothesis</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_SUPERCONDUCTORS" Language="en_US">
+            <Text>Synthesize Room-Temp Superconductors</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_THREE_LAWS" Language="en_US">
+            <Text>Asimov's Three Laws Protocol</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_TRAIN_AGENTIC" Language="en_US">
+            <Text>Train Agentic AI</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_TRAIN_AGI" Language="en_US">
+            <Text>Train General Intelligence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_TRAIN_AI" Language="en_US">
+            <Text>Train Applied AI</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_TRAIN_SI" Language="en_US">
+            <Text>Develop Superintelligence</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_UNIVERSAL_BASIC_COMPUTE" Language="en_US">
+            <Text>Universal Basic Compute</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_VERIFIABLE_ALIGNMENT" Language="en_US">
+            <Text>Verifiable Alignment Research</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_PROJECT_A27_VOIGHT_KAMPFF" Language="en_US">
+            <Text>Deploy Voight-Kampff Screening</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_HUD_PROJECTS" Language="en_US">
+            <Text>City Protocols</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_HUD_DISTRICTS_BUILDINGS" Language="en_US">
+            <Text>Sectors and Facilities</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_HUD_DISTRICTS" Language="en_US">
+            <Text>Sectors</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_HUD_BUILDINGS" Language="en_US">
+            <Text>Facilities</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_HUD_CITY_WONDERS" Language="en_US">
+            <Text>Megastructures</Text>
         </Row>
     </LocalizedText>
 </GameData>

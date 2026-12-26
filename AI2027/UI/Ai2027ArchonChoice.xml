@@ -2,39 +2,81 @@
 <Context Name="Ai2027ArchonChoice">
     <Container ID="Root" Size="parent,parent" Hidden="1" ConsumeMouse="1" ConsumeAllMouse="1">
         <Box Size="parent,parent" Color="4,8,16,210" ConsumeMouse="1" ConsumeAllMouse="1"/>
-        <Grid ID="ModalFrame" Anchor="C,C" Size="940,580" Style="DropShadow" Texture="Controls_Window" SliceCorner="20,20" SliceSize="4,4" SliceTextureSize="44,44" Color="12,18,32,252">
-            <Stack Anchor="C,T" Offset="0,24" StackGrowth="Bottom" Padding="10">
-                <Label ID="ModalTitle" Anchor="C,T" Style="FontFlair24" ColorSet="BodyTextCool" String="CITY 01: AWAKENING — DEPLOY APEX ARCHON"/>
-                <Label ID="ModalSubtitle" Anchor="C,T" WrapWidth="860" Style="FontNormal16" Color="196,212,235,255" String="City 01 is online at Superintelligence. Select which Zero One Archon form deploys free on Turn 1—both can be trained in powered War Foundries."/>
+        <Grid Anchor="C,C" Size="1060,696" Style="DropShadow2"/>
+        <Container ID="ModalFrame" Anchor="C,C" Size="1000,636">
+            <Image Anchor="C,C" Size="parent-16,parent-16" Texture="Religion_BG" StretchMode="Fill"/>
+            <Box Anchor="C,C" Size="parent-16,parent-16" Color="7,15,36,158"/>
+            <Grid Anchor="C,T" Offset="0,8" Size="parent-16,48" Texture="Controls_SubHeader2" SliceCorner="20,2" SliceTextureSize="40,40">
+                <Grid Anchor="L,C" Offset="65,0" Size="192,8" Style="DividerGrid" Color="222,193,140,215"/>
+                <Grid Anchor="R,C" Offset="65,0" Size="192,8" Style="DividerGrid" Color="222,193,140,215"/>
+                <Label ID="ModalTitle" Anchor="C,C" Style="WindowHeader" String="{LOC_A27_CITY01_DEPLOY_TITLE:upper}"/>
+            </Grid>
+            <Label ID="ModalSubtitle" Anchor="C,T" Offset="0,69" Style="FontNormal16" Color="222,232,245,255" String="LOC_A27_CITY01_DEPLOY_PROMPT"/>
 
-                <Stack Anchor="C,T" Offset="0,14" StackGrowth="Right" Padding="24">
-                    <!-- Sapien Form -->
-                    <Box ID="SapienCard" Size="420,405" Color="20,30,52,245">
-                        <Stack Anchor="C,T" Offset="0,16" StackGrowth="Bottom" Padding="8">
-                            <Label Anchor="C,T" Style="FontNormal14" Color="130,210,255,255" String="SAPIEN FORM · BALANCED SOVEREIGN"/>
-                            <Label Anchor="C,T" Style="FontFlair20" Color="245,248,255,255" String="Zero One Archon (Sapien)"/>
-                            <Image ID="SapienPortrait" Anchor="C,T" Size="128,128" Icon="ICON_UNIT_A27_ZERO_ONE_ARCHON_PORTRAIT"/>
-                            <Label Anchor="C,T" WrapWidth="380" Style="FontNormal14" Color="205,220,240,255" String="155 Melee · 155 Ranged (Range 2) · 4 Move · 130 Anti-Air[NEWLINE]Move After Attacking, +7 Combat Strength defending, and +15 HP/turn repair aura for nearby robotic units."/>
-                            <GridButton ID="ChooseSapienButton" Anchor="C,T" Offset="0,10" Size="320,44" Style="ButtonConfirm">
-                                <Label Anchor="C,C" Style="FontNormal16" Color="255,255,255,255" String="DEPLOY SAPIEN FORM"/>
-                            </GridButton>
-                        </Stack>
-                    </Box>
+            <Container ID="SapienCard" Offset="32,102" Size="458,500">
+                <Box Size="parent,parent" Color="12,36,60,197"/>
+                <Grid Size="parent,parent" Style="DecoFrame" Color="223,192,133,172"/>
+                <Label Anchor="C,T" Offset="0,16" Style="FontFlair24" SmallCaps="28" SmallCapsType="EveryWord" Color="255,235,189,255" String="{LOC_A27_CITY01_SAPIEN_FORM:upper}"/>
 
-                    <!-- Kaiju Form -->
-                    <Box ID="KaijuCard" Size="420,405" Color="34,20,44,245">
-                        <Stack Anchor="C,T" Offset="0,16" StackGrowth="Bottom" Padding="8">
-                            <Label Anchor="C,T" Style="FontNormal14" Color="215,150,255,255" String="KAIJU FORM · SIEGE COLOSSUS"/>
-                            <Label Anchor="C,T" Style="FontFlair20" Color="245,248,255,255" String="Zero One Archon (Kaiju)"/>
-                            <Image ID="KaijuPortrait" Anchor="C,T" Size="128,128" Icon="ICON_UNIT_A27_MECHAGODZILLA_PORTRAIT"/>
-                            <Label Anchor="C,T" WrapWidth="380" Style="FontNormal14" Color="225,210,240,255" String="165 Melee · 160 Ranged · 185 Bombard (Range 3) · 3 Move[NEWLINE]+10 Combat Strength attacking, +17 vs. District Defenses, and full damage against City Walls."/>
-                            <GridButton ID="ChooseKaijuButton" Anchor="C,T" Offset="0,10" Size="320,44" Style="ButtonConfirm">
-                                <Label Anchor="C,C" Style="FontNormal16" Color="255,255,255,255" String="DEPLOY KAIJU FORM"/>
-                            </GridButton>
-                        </Stack>
-                    </Box>
-                </Stack>
-            </Stack>
-        </Grid>
+                <Grid Anchor="C,T" Offset="0,146" Size="392,8" Style="DividerGrid" Color="215,187,132,170"/>
+                <Container Anchor="C,T" Offset="0,53" Size="194,194">
+                    <Image Size="194,194" Texture="Controls_DecoTicksCircle" Color="146,221,239,130"/>
+                    <Image ID="SapienPortrait" Anchor="C,C" Size="160,160" IconSize="200" Icon="ICON_UNIT_A27_ZERO_ONE_ARCHON_PORTRAIT" StretchMode="Fill" Sampler="Linear"/>
+                    <Image Anchor="C,C" Size="190,190" Texture="DiploCorner_PortraitFrame" StretchMode="Fill" Sampler="Linear"/>
+                </Container>
+                <Label Anchor="C,T" Offset="0,250" Style="FontNormal16" Color="146,221,239,255" String="{LOC_A27_CITY01_SAPIEN_ROLE:upper}"/>
+
+                <Box Anchor="C,T" Offset="0,278" Size="432,56" Color="3,10,22,164">
+                    <Grid Anchor="C,T" Size="parent,2" Style="Divider6Grid" Color="216,186,129,170"/>
+                    <Container ID="SapienStats" Anchor="C,C" Size="432,48"/>
+                    <Grid Anchor="C,B" Size="parent,2" Style="Divider6Grid" Color="216,186,129,170"/>
+                </Box>
+                <Image Offset="32,354" Size="14,12" Texture="Controls_DivDeco" Color="146,221,239,255"/>
+                <Label Offset="56,351" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_SAPIEN_ABILITY_1"/>
+                <Image Offset="32,383" Size="14,12" Texture="Controls_DivDeco" Color="146,221,239,255"/>
+                <Label Offset="56,380" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_SAPIEN_ABILITY_2"/>
+                <Image Offset="32,412" Size="14,12" Texture="Controls_DivDeco" Color="146,221,239,255"/>
+                <Label Offset="56,409" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_SAPIEN_ABILITY_3"/>
+
+                <GridButton ID="ChooseSapienButton" Anchor="C,B" Offset="0,18" Size="316,41" Style="ButtonConfirm" String="{LOC_A27_CITY01_SAPIEN_BUTTON:upper}"/>
+            </Container>
+
+            <Container ID="KaijuCard" Offset="510,102" Size="458,500">
+                <Box Size="parent,parent" Color="34,27,55,196"/>
+                <Grid Size="parent,parent" Style="DecoFrame" Color="223,192,133,172"/>
+                <Label Anchor="C,T" Offset="0,16" Style="FontFlair24" SmallCaps="28" SmallCapsType="EveryWord" Color="255,235,189,255" String="{LOC_A27_CITY01_KAIJU_FORM:upper}"/>
+
+                <Grid Anchor="C,T" Offset="0,146" Size="392,8" Style="DividerGrid" Color="215,187,132,170"/>
+                <Container Anchor="C,T" Offset="0,53" Size="194,194">
+                    <Image Size="194,194" Texture="Controls_DecoTicksCircle" Color="238,182,140,130"/>
+                    <Image ID="KaijuPortrait" Anchor="C,C" Size="160,160" IconSize="200" Icon="ICON_UNIT_A27_MECHAGODZILLA_PORTRAIT" StretchMode="Fill" Sampler="Linear"/>
+                    <Image Anchor="C,C" Size="190,190" Texture="DiploCorner_PortraitFrame" StretchMode="Fill" Sampler="Linear"/>
+                </Container>
+                <Label Anchor="C,T" Offset="0,250" Style="FontNormal16" Color="238,182,140,255" String="{LOC_A27_CITY01_KAIJU_ROLE:upper}"/>
+
+                <Box Anchor="C,T" Offset="0,278" Size="432,56" Color="3,10,22,164">
+                    <Grid Anchor="C,T" Size="parent,2" Style="Divider6Grid" Color="216,186,129,170"/>
+                    <Container ID="KaijuStats" Anchor="C,C" Size="432,48"/>
+                    <Grid Anchor="C,B" Size="parent,2" Style="Divider6Grid" Color="216,186,129,170"/>
+                </Box>
+                <Image Offset="32,354" Size="14,12" Texture="Controls_DivDeco" Color="238,182,140,255"/>
+                <Label Offset="56,351" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_KAIJU_ABILITY_1"/>
+                <Image Offset="32,383" Size="14,12" Texture="Controls_DivDeco" Color="238,182,140,255"/>
+                <Label Offset="56,380" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_KAIJU_ABILITY_2"/>
+                <Image Offset="32,412" Size="14,12" Texture="Controls_DivDeco" Color="238,182,140,255"/>
+                <Label Offset="56,409" Style="FontNormal16" Color="226,234,243,255" String="LOC_A27_CITY01_KAIJU_ABILITY_3"/>
+
+                <GridButton ID="ChooseKaijuButton" Anchor="C,B" Offset="0,18" Size="316,41" Style="ButtonConfirm" String="{LOC_A27_CITY01_KAIJU_BUTTON:upper}"/>
+            </Container>
+
+            <Grid Size="parent,parent" Style="WindowFrameAlpha"/>
+        </Container>
     </Container>
+
+    <Instance Name="ArchonStat">
+        <Container ID="Top" Size="72,48">
+            <Label ID="Value" Anchor="C,T" Offset="0,3" Style="FontNormal18" Color="255,247,220,255"/>
+            <Label ID="Caption" Anchor="C,B" Offset="0,3" Style="FontNormal14" Color="190,207,226,255"/>
+        </Container>
+    </Instance>
 </Context>

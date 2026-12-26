@@ -3,6 +3,7 @@
 -- for local CIVILIZATION_A27_CITY01 players; human civs stay 100% vanilla.
 include("CivicsTree_Expansion2")
 include("Ai2027City01Names")
+A27City01Names.BindResearchTooltips()
 
 local basePopulateNode = PopulateNode
 function PopulateNode(uiNode, playerTechData)

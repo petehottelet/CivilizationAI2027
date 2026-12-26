@@ -1167,6 +1167,174 @@ function RemovePlayer(voidValue1, voidValue2, control)
 	GameSetup_PlayerCountChanged();
 end
 
+-- The stock bottom-anchored image is only 670 high even on a 935-high placard.
+-- Fit the taller Overseer portrait inside the placard's 25 pixels of trim.
+local function SizeOverseerPortrait(image)
+	image:SetSizeY(math.min(780, Controls.BasicPlacardContainer:GetSizeY() - 25));
+end
+
+-- IconInfoInstance and IconInstance have auto-sized roots. A horizontal stack
+-- measures those again from their children, so SetSizeVal on Top alone loses
+-- the column width. Use the fixed container from AdvancedSetup.xml as the
+-- measured child, without its game-mode artwork or button.
+local function City01Box(instance)
+	if not instance.Box then
+		local shell = {};
+		ContextPtr:BuildInstanceForControl("GameModeSelectorInstance", shell, instance.Top);
+		shell.Top:DestroyAllChildren();
+		shell.Top:SetAnchor("L,T");
+		instance.Icon:GetParent():ChangeParent(shell.Top);
+		instance.Box = shell.Top;
+	end
+	return instance.Box;
+end
+
+-- Keep the stock leader and civ artwork, with both descriptions on one inset.
+local function LayoutCity01Trait(pool, width, bottom)
+	local trait = pool:GetAllocatedInstance();
+	if not trait then return; end
+	local box = City01Box(trait);
+	box:SetSizeX(width);
+	local textX = 70;
+	local frame = trait.Icon:GetParent();
+	frame:SetOffsetX(38 - math.floor(frame:GetSizeX() / 2));
+	trait.TextStack:ChangeParent(box);
+	trait.TextStack:SetOffsetX(textX);
+	trait.Header:SetWrapWidth(width - textX - 12);
+	trait.Description:SetWrapWidth(width - textX - 12);
+	trait.TextStack:CalculateSize();
+	trait.Top:SetAnchor("C,T");
+	local height = math.max(51, trait.TextStack:GetSizeY()) + bottom;
+	box:SetSizeVal(width, height);
+	trait.Top:SetSizeVal(width, height);
+end
+
+-- AdvancedSetup includes PopupDialog. Its text instance is Align="Center"
+-- with a numeric wrap width. IconInfoInstance.Header inherits parent-80,
+-- which gets resolved again against the whole flyout during anchoring.
+local function LayoutCity01Medal(cell, item, width, compact)
+	local captionY = 54;
+	local wrap = compact and 132 or width - 16;
+	if not cell.Caption then
+		local box = City01Box(cell);
+		cell.TextStack:SetHide(true);
+		local frame = cell.Icon:GetParent();
+		frame:SetAnchor("C,T");
+		frame:SetOffsetVal(0, 0);
+		local caption = {};
+		ContextPtr:BuildInstanceForControl("PopupTextInstance", caption, box);
+		cell.Caption = caption.Text;
+		cell.Caption:SetFontSize(16);
+		cell.Caption:SetColorByName("ButtonCS");
+		cell.Caption:SetOffsetVal(0, captionY);
+	end
+	local name = Locale.Lookup(item.Name);
+	local title = name;
+	if compact then
+		-- Keep the form qualifier together and balance four-word names in pairs.
+		title = name:gsub(" (%b())$", "[NEWLINE]%1");
+		if title == name then
+			title = name:gsub("^(%S+ %S+) (%S+ %S+)$", "%1[NEWLINE]%2");
+		end
+	end
+	local label = cell.Caption;
+	label:SetWrapWidth(wrap);
+	if cell.Clamped then
+		label:SetTruncateWidth(0);
+		cell.Clamped = false;
+	end
+	label:SetText(title);
+	-- Truncation at SetText can discard the second line. Only clamp a token
+	-- that still exceeds the column after normal localized word wrapping.
+	if label:GetSizeX() > wrap then
+		cell.Clamped = true;
+		label:SetTruncateWidth(wrap);
+		label:SetText(title);
+	end
+	local tooltip = name .. "[NEWLINE]" .. Locale.Lookup(item.Description);
+	cell.Icon:SetToolTipString(tooltip);
+	label:SetToolTipString(tooltip);
+	return captionY + label:GetSizeY();
+end
+
+local function LayoutCity01Features(controls, items)
+	-- CivToolTip's centered scroll panel uses parent-12. Its vertical stack
+	-- already adds 8 pixels between children. Add only the remaining space.
+	local panel = controls.HasLeaderPlacard and Controls.BasicTooltipContainer or Controls.AdvancedTooltipContainer;
+	local inner = panel:GetSizeX() - 12;
+	local width = controls.HasLeaderPlacard and 152 or 250;
+	local padding = 8;
+	controls.InfoStack:SetOffsetX(0);
+	LayoutCity01Trait(controls.HeaderIconIM, inner, 0);
+	LayoutCity01Trait(controls.CivHeaderIconIM, inner, 18 - padding);
+
+	local height = 0;
+	for i, item in ipairs(items) do
+		local cell = controls.UniqueIconIM:GetAllocatedInstance(i);
+		height = math.max(height, LayoutCity01Medal(cell, item, width, controls.HasLeaderPlacard));
+	end
+	for i = 1, #items, 2 do
+		local row = controls.Rows:GetInstance().Row;
+		row:SetStackPadding(20);
+		local rowHeight = height + (i + 1 < #items and 16 - padding or 0);
+		for j = i, math.min(i + 1, #items) do
+			local cell = controls.UniqueIconIM:GetAllocatedInstance(j);
+			cell.Top:ChangeParent(row);
+			cell.Box:SetSizeVal(width, rowHeight);
+			cell.Top:SetSizeVal(width, rowHeight);
+		end
+		row:CalculateSize();
+		row:ReprocessAnchoring();
+	end
+	controls.InfoStack:CalculateSize();
+	controls.InfoStack:ReprocessAnchoring();
+	controls.InfoScrollPanel:CalculateSize();
+end
+
+local baseSetUniqueCivLeaderData = SetUniqueCivLeaderData;
+function SetUniqueCivLeaderData(info, tooltipControls)
+	if tooltipControls.HasLeaderPlacard then
+		if info.Portrait == "A27_Leader_Overseer.dds" then
+			tooltipControls.IsOverseer = true;
+			SizeOverseerPortrait(tooltipControls.LeaderImage);
+		elseif tooltipControls.IsOverseer then
+			-- The same control is reused while hovering over other leaders.
+			tooltipControls.IsOverseer = false;
+			tooltipControls.LeaderImage:SetSizeY(670);
+		end
+	end
+	-- InstanceManager keeps all styling on reset. Isolate the three modified
+	-- templates while sharing the stock placard, title bars and scroll panel.
+	local city = tooltipControls.City01;
+	if city then city.Rows:ResetInstances(); end
+	if info.LeaderType ~= "LEADER_A27_CITY01" or not info.Uniques then
+		if city then
+			city.UniqueIconIM:ResetInstances();
+			city.HeaderIconIM:ResetInstances();
+			city.CivHeaderIconIM:ResetInstances();
+			city.InfoStack:SetOffsetX(city.StockOffset);
+		end
+		return baseSetUniqueCivLeaderData(info, tooltipControls);
+	end
+	if not city then
+		local stack = tooltipControls.InfoStack;
+		city = setmetatable({
+			StockOffset = stack:GetOffsetX(),
+			Rows = InstanceManager:new("PopupRowInstance", "Row", stack),
+			UniqueIconIM = InstanceManager:new("IconInfoInstance", "Top", stack),
+			HeaderIconIM = InstanceManager:new("IconInstance", "Top", stack),
+			CivHeaderIconIM = InstanceManager:new("CivIconInstance", "Top", stack),
+		}, { __index = tooltipControls });
+		tooltipControls.City01 = city;
+	end
+	tooltipControls.UniqueIconIM:ResetInstances();
+	tooltipControls.HeaderIconIM:ResetInstances();
+	tooltipControls.CivHeaderIconIM:ResetInstances();
+	local portrait, tooltip = baseSetUniqueCivLeaderData(info, city);
+	LayoutCity01Features(city, info.Uniques);
+	return portrait, tooltip;
+end
+
 -- ===========================================================================
 -- Add UI entries for all the players.  This does not set the
 -- UI values of the player.
@@ -1611,9 +1779,17 @@ function OnGameModeMouseEnter(kGameModeData : table)
 
 		if(gameModeInfo.UnitIcon)then
 			local gameModeUnitDescription : table = m_gameModeToolTipHeaderIconIM:GetInstance();
+			gameModeUnitDescription.Header:SetHide(false);
 			gameModeUnitDescription.Description:SetText(Locale.Lookup(gameModeInfo.UnitDescription));
 			gameModeUnitDescription.Icon:SetIcon(gameModeInfo.UnitIcon);
 			gameModeUnitDescription.Header:SetText(Locale.ToUpper(gameModeInfo.UnitName));
+		end
+		if(kGameModeData.ConfigurationId == "GAMEMODE_A27_CITY01")then
+			local kaijuDescription : table = m_gameModeToolTipHeaderIconIM:GetInstance();
+			kaijuDescription.Header:SetHide(false);
+			kaijuDescription.Description:SetText(Locale.Lookup("LOC_UNIT_A27_MECHAGODZILLA_DESCRIPTION"));
+			kaijuDescription.Icon:SetIcon("ICON_UNIT_A27_MECHAGODZILLA");
+			kaijuDescription.Header:SetText(Locale.ToUpper("LOC_UNIT_A27_MECHAGODZILLA_NAME"));
 		end
 		if(gameModeInfo.Portrait)then
 			Controls.GameModeImage:SetTexture(gameModeInfo.Portrait);
@@ -1682,6 +1858,9 @@ function Resize()
 		iSidebarSize = MAX_SIDEBAR_Y;
 	end
 	Controls.BasicPlacardContainer:SetSizeY(iSidebarSize);
+	if m_BasicTooltipData.IsOverseer then
+		SizeOverseerPortrait(m_BasicTooltipData.LeaderImage);
+	end
 	Controls.BasicTooltipContainer:SetSizeY(iSidebarSize);
 	Controls.GameModePlacardContainer:SetSizeY(iSidebarSize);
 	Controls.GameModeTooltipContainer:SetSizeY(iSidebarSize);

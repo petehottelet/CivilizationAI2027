@@ -1,5 +1,8 @@
 -- Gameplay-only bridge for the independent machine polity. Never reuses a living,
 -- eliminated, human, barbarian or Free Cities player. No UI-side state writes.
+include("Ai2027City01Deployment")
+include("Ai2027ArchonRules")
+local Deployment = A27City01Deployment
 A27City01Runtime = {}
 local R, M, Core, E = A27City01Runtime, A27City01, A27Core, A27Endings
 local NODE, REACTOR = "BUILDING_A27_CITY01_NODE", "BUILDING_A27_CITY01_REACTOR"
@@ -1251,7 +1254,9 @@ function R.OnOverseerChargesChanged(playerID, unitID, newCharges, oldCharges)
     end
     if charges <= 0 then
         state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
-        state.awaitingRespawn = true
+        -- A field repair can leave a live Overseer at zero. Only an actual
+        -- removal (e.g. a native engineer build) should schedule redeployment.
+        state.awaitingRespawn = false
         if Game and Game.AddWorldViewText then
             pcall(Game.AddWorldViewText, 0,
                 "Overseer: Recharging (" .. tostring(OVERSEER_RECHARGE_TURNS) .. " turns)",
@@ -1295,14 +1300,9 @@ function R.RechargeOverseer(player)
             if sx == nil or sy == nil then
                 if cap then sx, sy = cap:GetX(), cap:GetY() else return false end
             end
-            local spawned = nil
-            if UnitManager and UnitManager.InitUnitValidPlot then
-                local ok, u = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, sx, sy, 1)
-                if ok and u then spawned = u end
-                if not spawned and cap then
-                    local ok2, u2 = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, cap:GetX(), cap:GetY(), 2)
-                    if ok2 and u2 then spawned = u2 end
-                end
+            local spawned = Deployment.CreateAt(pid, OVERSEER_UNIT, sx, sy)
+            if not spawned and cap then
+                spawned = Deployment.SpawnNear(pid, OVERSEER_UNIT, cap:GetX(), cap:GetY())
             end
             if spawned then
                 state.unitID = spawned.GetID and spawned:GetID() or nil
@@ -1330,6 +1330,14 @@ function R.RechargeOverseer(player)
         state.x, state.y = u:GetX(), u:GetY()
         state.charges = charges
         state.awaitingRespawn = false
+        local repairTurn = u.GetProperty and u:GetProperty("A27_FIELD_REPAIR_TURN")
+        if repairTurn then
+            if charges == 0 or not state.rechargeReadyTurn then
+                state.rechargeReadyTurn = repairTurn + OVERSEER_RECHARGE_TURNS
+            end
+            u:SetProperty("A27_FIELD_REPAIR_TURN", nil)
+            SaveOverseerState(pid, state)
+        end
         if charges < OVERSEER_MAX_CHARGES then
             if state.rechargeReadyTurn == nil then
                 state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
@@ -1337,29 +1345,11 @@ function R.RechargeOverseer(player)
                 return false
             end
             if turn >= state.rechargeReadyTurn then
-                local ux, uy = u:GetX(), u:GetY()
-                local dmg = u.GetDamage and u:GetDamage() or 0
-                local refreshed = false
-                if u.ChangeBuildCharges then
-                    local ok = pcall(u.ChangeBuildCharges, u, OVERSEER_MAX_CHARGES - charges)
-                    if ok and UnitCharges(u) >= OVERSEER_MAX_CHARGES then
-                        refreshed = true
-                    end
+                -- Preserve identity, orders, damage and promotions on recharge.
+                for i = charges + 1, OVERSEER_MAX_CHARGES do
+                    if not A27ArchonRules.AdjustCharge(u, 1) then return false end
                 end
-                if not refreshed and UnitManager and UnitManager.Kill and UnitManager.InitUnitValidPlot then
-                    -- Mark killedInCombat=false & awaitingRespawn=false before intentional in-place refresh.
-                    state.unitID = nil
-                    SaveOverseerState(pid, state)
-                    pcall(UnitManager.Kill, u)
-                    local ok, nu = pcall(UnitManager.InitUnitValidPlot, pid, row.Index, ux, uy, 0)
-                    if ok and nu then
-                        if dmg > 0 and nu.SetDamage then pcall(nu.SetDamage, nu, dmg) end
-                        state.unitID = nu.GetID and nu:GetID() or nil
-                        state.x, state.y = nu:GetX(), nu:GetY()
-                        refreshed = true
-                    end
-                end
-                if refreshed then
+                if UnitCharges(u) == OVERSEER_MAX_CHARGES then
                     state.charges = OVERSEER_MAX_CHARGES
                     state.rechargeReadyTurn = nil
                     SaveOverseerState(pid, state)
@@ -1422,7 +1412,8 @@ function R.ApplyOverseerTileBoost(player)
         if lastProdTurn ~= turn and plot and plot:GetOwner() == pid then
             local city = OverseerOwningCity(player, plot)
             local active, currentItem = OverseerCityActiveBuild(city)
-            if city and active and (IsOverseerConstructionTile(city, plot, currentItem) or hasTileWorker) then
+            if city and active and (IsOverseerConstructionTile(city, plot, currentItem)
+                or hasTileWorker) then
                 local prodYield = 0
                 if city.GetYield and YieldTypes and YieldTypes.PRODUCTION ~= nil then
                     local okY, yVal = pcall(city.GetYield, city, YieldTypes.PRODUCTION)
@@ -1456,107 +1447,6 @@ function R.ProcessOverseerTurn(player)
     return prod, workers, recharged
 end
 
-local ARC_LINE_IMPROVEMENT = "IMPROVEMENT_A27_ARC_LINE"
-local ARC_LINE_WALL_BUILDINGS = {
-    "BUILDING_A27_CITY01_WALLS",
-    "BUILDING_A27_CITY01_CASTLE",
-    "BUILDING_A27_CITY01_STAR_FORT",
-}
-local ARC_LINE_VALID_FEATURES = {
-    FEATURE_VOLCANIC_SOIL = true,
-    FEATURE_FLOODPLAINS = true,
-    FEATURE_FLOODPLAINS_GRASSLAND = true,
-    FEATURE_FLOODPLAINS_PLAINS = true,
-}
-
-local function CityHasArcWall(city)
-    local buildings = city and city.GetBuildings and city:GetBuildings()
-    if not buildings or not GameInfo or not GameInfo.Buildings then return false end
-    for _, bType in ipairs(ARC_LINE_WALL_BUILDINGS) do
-        local row = GameInfo.Buildings[bType]
-        if row and buildings:HasBuilding(row.Index) then return true end
-    end
-    return false
-end
-
-local function IsOuterLandFrontier(plot, playerID)
-    if not plot or not Map or not Map.GetAdjacentPlot then return false end
-    local px, py = plot:GetX(), plot:GetY()
-    for dir = 0, 5 do
-        local adj = Map.GetAdjacentPlot(px, py, dir)
-        if adj and not adj:IsWater() and adj:GetOwner() ~= playerID then
-            return true
-        end
-    end
-    return false
-end
-
-local function CanPlaceArcLineOnPlot(plot, playerID, cx, cy)
-    if not plot or plot:GetOwner() ~= playerID then return false end
-    local px, py = plot:GetX(), plot:GetY()
-    if (cx ~= nil and px == cx and py == cy) or (plot.IsCity and plot:IsCity()) then
-        return false
-    end
-    if plot:IsWater()
-        or (plot.IsImpassable and plot:IsImpassable())
-        or (plot.IsMountain and plot:IsMountain())
-        or (plot.IsNaturalWonder and plot:IsNaturalWonder())
-        or (plot.GetDistrictType and plot:GetDistrictType() >= 0)
-        or (plot.GetImprovementType and plot:GetImprovementType() >= 0)
-        or (plot.GetResourceType and plot:GetResourceType() >= 0) then
-        return false
-    end
-    local fIdx = plot.GetFeatureType and plot:GetFeatureType() or -1
-    if fIdx >= 0 then
-        local fRow = GameInfo and GameInfo.Features and GameInfo.Features[fIdx]
-        if not fRow or ARC_LINE_VALID_FEATURES[fRow.FeatureType] ~= true then
-            return false
-        end
-    end
-    return true
-end
-
-local function PlotDistance(cx, cy, px, py)
-    if Map and Map.GetPlotDistance then
-        return Map.GetPlotDistance(cx, cy, px, py)
-    end
-    local dx, dy = px - cx, py - cy
-    return math.floor((math.abs(dx) + math.abs(dy) + math.abs(dx + dy)) / 2)
-end
-
-local function PlaceOuterArcLine(city, playerID)
-    if not city or not Map or not Map.GetPlot or not Map.GetAdjacentPlot then return 0, 0 end
-    if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType then return 0, 0 end
-    local arcRow = GameInfo and GameInfo.Improvements and GameInfo.Improvements[ARC_LINE_IMPROVEMENT]
-    if not arcRow then return 0, 0 end
-    local arcIdx = arcRow.Index
-    local noPlayer = NO_PLAYER or -1
-    local cx, cy = city:GetX(), city:GetY()
-    local placed, retracted = 0, 0
-    for dx = -5, 5 do
-        for dy = -5, 5 do
-            local plot = Map.GetPlot(cx + dx, cy + dy)
-            if plot and plot:GetOwner() == playerID then
-                local px, py = plot:GetX(), plot:GetY()
-                local dist = PlotDistance(cx, cy, px, py)
-                if dist >= 1 and dist <= 5 then
-                    local imp = plot.GetImprovementType and plot:GetImprovementType() or -1
-                    local frontier = dist >= 2 and IsOuterLandFrontier(plot, playerID)
-                    if imp == arcIdx and not frontier then
-                        pcall(ImprovementBuilder.SetImprovementType, plot, -1, noPlayer)
-                        retracted = retracted + 1
-                    elseif frontier and CanPlaceArcLineOnPlot(plot, playerID, cx, cy) then
-                        pcall(ImprovementBuilder.SetImprovementType, plot, arcIdx, playerID)
-                        placed = placed + 1
-                    end
-                end
-            end
-        end
-    end
-    return placed, retracted
-end
-R.PlaceOuterArcLine = PlaceOuterArcLine
-
 local function GrantMachineConsensusGovernment(player)
     local culture = player and player.GetCulture and player:GetCulture()
     if not culture then return false end
@@ -1576,40 +1466,39 @@ local function GrantMachineConsensusGovernment(player)
     return false
 end
 
-local function NormalizeCustomHero(hero)
-    if type(hero) == "string" and string.upper(hero) == "MECHAGODZILLA" then
-        return "MECHAGODZILLA", "UNIT_A27_MECHAGODZILLA"
+local CUSTOM_HEROES = {
+    ARCHON = "UNIT_A27_ZERO_ONE_ARCHON",
+    MECHAGODZILLA = "UNIT_A27_MECHAGODZILLA",
+}
+local SCOUT = "UNIT_A27_PATHFINDER_SCOUT"
+
+local function CustomAnchor(player)
+    -- A turn or transfer callback can precede the player's unit collection.
+    if not GameInfo or not GameInfo.Units or not player.GetUnits then return nil end
+    local cities = player:GetCities()
+    local capital = cities.GetCapitalCity and cities:GetCapitalCity() or Cities(player)[1]
+    if capital then return capital end
+    -- Before founding, the settler is the anchor even if the warrior comes first.
+    local settler = GameInfo.Units.UNIT_SETTLER
+    local first
+    for _, unit in player:GetUnits():Members() do
+        if settler and unit:GetType() == settler.Index then return unit end
+        first = first or unit
     end
-    return "ARCHON", "UNIT_A27_ZERO_ONE_ARCHON"
+    return first
 end
 
 function R.ChooseCustomHero(playerID, params)
     if IsAwakeningMode() or not R.IsActor(playerID) then return false end
-    if not Game or not Game.GetProperty or Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then
+    if Game:GetProperty("A27_CITY01_HERO_PENDING") ~= 1 then return false end
+    local player = Players and Players[playerID]
+    local hero = params and params.Hero
+    if not player or not player:IsAlive() or not player:IsHuman() or not CUSTOM_HEROES[hero] then
         return false
     end
-    local player = Players and Players[playerID]
-    if not player or not player:IsAlive() then return false end
-    local heroKey, unitType = NormalizeCustomHero(params and params.Hero)
-    local unitRow = GameInfo and GameInfo.Units and GameInfo.Units[unitType]
-    if not unitRow or not UnitManager or not UnitManager.InitUnitValidPlot then return false end
-    local spawnX, spawnY = nil, nil
-    local cities = Cities(player)
-    if #cities > 0 then
-        local cap = (player.GetCities and player:GetCities().GetCapitalCity
-            and player:GetCities():GetCapitalCity()) or cities[1]
-        spawnX, spawnY = cap:GetX(), cap:GetY()
-    else
-        local units = PlayerUnits(player)
-        if #units > 0 then
-            spawnX, spawnY = units[1]:GetX(), units[1]:GetY()
-        end
-    end
-    if spawnX == nil or spawnY == nil then return false end
-    pcall(UnitManager.InitUnitValidPlot, playerID, unitRow.Index, spawnX, spawnY, 2)
-    Game:SetProperty("A27_CITY01_HERO_PENDING", 0)
-    Game:SetProperty("A27_CITY01_MODE_HERO", heroKey)
-    return true
+    local anchor = CustomAnchor(player)
+    if not anchor then return false end
+    return Deployment.Choose(playerID, hero, CUSTOM_HEROES[hero], anchor:GetX(), anchor:GetY())
 end
 
 local function SyncCustomCity01Player(playerID)
@@ -1626,80 +1515,69 @@ local function SyncCustomCity01Player(playerID)
     -- starting Overseer unit (UNIT_A27_COORDINATION_FRAME).
     local initKey = "A27_CITY01_CUSTOM_INIT_" .. tostring(playerID)
     local initialized = Game and Game.GetProperty and Game:GetProperty(initKey) == 1
+    local anchor = CustomAnchor(player)
+    if not anchor then return false end
+    local roster
+    local replacementKey = "A27_CITY01_STARTER_ID"
     if not initialized then
-        local units = PlayerUnits(player)
-        local cities = Cities(player)
-        if #units > 0 or #cities > 0 then
-            local techs = player.GetTechs and player:GetTechs()
-            if techs and techs.SetTech and GameInfo and GameInfo.Technologies then
-                for _, tName in ipairs(CUSTOM_START_TECHS) do
-                    local row = GameInfo.Technologies[tName]
-                    if row then pcall(techs.SetTech, techs, row.Index, true) end
-                end
+        local techs = player.GetTechs and player:GetTechs()
+        if techs and techs.SetTech and GameInfo and GameInfo.Technologies then
+            for _, tName in ipairs(CUSTOM_START_TECHS) do
+                local row = GameInfo.Technologies[tName]
+                if row then pcall(techs.SetTech, techs, row.Index, true) end
             end
-            local resApi = player.GetResources and player:GetResources()
-            if resApi and resApi.ChangeResourceAmount and GameInfo and GameInfo.Resources then
-                local compRow = GameInfo.Resources.RESOURCE_A27_COMPUTE
-                if compRow then pcall(resApi.ChangeResourceAmount, resApi, compRow.Index, 12) end
-                local alumRow = GameInfo.Resources.RESOURCE_ALUMINUM
-                if alumRow then pcall(resApi.ChangeResourceAmount, resApi, alumRow.Index, 20) end
-            end
-            local main = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
-            if not main or main.stage < Core.STAGES.AGENTIC then
-                local st = main or Core.NewState()
-                st.stage = Core.STAGES.AGENTIC
-                st.breakthroughs = st.breakthroughs or {}
-                st.breakthroughs.LLM = true
-                st.breakthroughs.REASONING = true
-                st.status = "NEEDS_AGI"
-                st.message = "STAGE_2"
-                player:SetProperty(Core.PROPERTY, st)
-                player:SetProperty("A27_STAGE", Core.STAGES.AGENTIC)
-            end
-            local spawnX, spawnY = nil, nil
-            if #cities > 0 then
-                spawnX, spawnY = cities[1]:GetX(), cities[1]:GetY()
-            elseif #units > 0 then
-                spawnX, spawnY = units[1]:GetX(), units[1]:GetY()
-            end
-            local scoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_PATHFINDER_SCOUT
-            local warriorRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_WARRIOR
-            local humanScoutRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_SCOUT
-            if scoutRow and UnitManager and UnitManager.InitUnitValidPlot then
-                for _, u in ipairs(units) do
-                    local uType = u.GetType and u:GetType()
-                    if (warriorRow and uType == warriorRow.Index)
-                        or (humanScoutRow and uType == humanScoutRow.Index) then
-                        local ux, uy = u:GetX(), u:GetY()
-                        if UnitManager.Kill then pcall(UnitManager.Kill, u) end
-                        pcall(UnitManager.InitUnitValidPlot, playerID, scoutRow.Index, ux, uy, 1)
-                    end
-                end
-            end
-            -- Automatically grant the unique starting Overseer unit on Turn 1.
-            local overseerRow = OverseerRow()
-            if overseerRow and spawnX ~= nil and spawnY ~= nil
-                and #FindOverseerUnits(player) == 0
-                and UnitManager and UnitManager.InitUnitValidPlot then
-                pcall(UnitManager.InitUnitValidPlot, playerID, overseerRow.Index, spawnX, spawnY, 1)
-            end
-            -- Auto-equip City 01's exclusive Machine Consensus Tier-4 government.
-            GrantMachineConsensusGovernment(player)
-            -- Open the Turn-1 Sapien vs. Kaiju Archon choice modal in Custom Games too
-            -- (keeping the player at Agentic AI so they still build up to AGI & SI).
-            local promptVal = GameConfiguration and GameConfiguration.GetValue
-                and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT")
-            local promptHero = not (promptVal == false or promptVal == 0 or promptVal == "0")
-            if promptHero and Game and Game.SetProperty then
-                Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
-            elseif spawnX ~= nil and spawnY ~= nil and UnitManager and UnitManager.InitUnitValidPlot then
-                local archonRow = GameInfo and GameInfo.Units and GameInfo.Units.UNIT_A27_ZERO_ONE_ARCHON
-                if archonRow then
-                    pcall(UnitManager.InitUnitValidPlot, playerID, archonRow.Index, spawnX, spawnY, 2)
-                end
-            end
-            if Game and Game.SetProperty then Game:SetProperty(initKey, 1) end
         end
+        local resApi = player.GetResources and player:GetResources()
+        if resApi and resApi.ChangeResourceAmount and GameInfo and GameInfo.Resources then
+            local compRow = GameInfo.Resources.RESOURCE_A27_COMPUTE
+            if compRow then pcall(resApi.ChangeResourceAmount, resApi, compRow.Index, 12) end
+            local alumRow = GameInfo.Resources.RESOURCE_ALUMINUM
+            if alumRow then pcall(resApi.ChangeResourceAmount, resApi, alumRow.Index, 20) end
+        end
+        local main = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
+        if not main or main.stage < Core.STAGES.AGENTIC then
+            local st = main or Core.NewState()
+            st.stage = Core.STAGES.AGENTIC
+            st.breakthroughs = st.breakthroughs or {}
+            st.breakthroughs.LLM = true
+            st.breakthroughs.REASONING = true
+            st.status = "NEEDS_AGI"
+            st.message = "STAGE_2"
+            player:SetProperty(Core.PROPERTY, st)
+            player:SetProperty("A27_STAGE", Core.STAGES.AGENTIC)
+        end
+        GrantMachineConsensusGovernment(player)
+        roster = {}
+        local present = {}
+        local warrior, scout = GameInfo.Units.UNIT_WARRIOR, GameInfo.Units.UNIT_SCOUT
+        local starter
+        for _, unit in player:GetUnits():Members() do
+            local index = unit:GetType()
+            present[index] = true
+            if (warrior and index == warrior.Index) or (scout and index == scout.Index) then
+                starter = unit:GetID()
+            end
+        end
+        for _, name in ipairs({OVERSEER_UNIT, SCOUT}) do
+            local row = GameInfo.Units[name]
+            if not row or not present[row.Index] then roster[#roster + 1] = name end
+        end
+        if starter then player:SetProperty(replacementKey, starter) end
+        Game:SetProperty(initKey, 1) -- guards one-time resources, not unit creation
+    end
+
+    if Deployment.Opening(playerID, anchor:GetX(), anchor:GetY(), roster) then
+        -- Only remove the conventional starter once its replacement exists.
+        local starter = player:GetProperty(replacementKey)
+        if starter then
+            local unit = player:GetUnits():FindID(starter)
+            player:SetProperty(replacementKey, nil)
+            if unit and UnitManager and UnitManager.Kill then UnitManager.Kill(unit) end
+        end
+    end
+    if not initialized then
+        Game:SetProperty("A27_CITY01_HERO_CHOSEN", 0)
+        Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
     end
 
     -- Process Overseer 10-turn build-charge recharge and tile construction/worker boosts.
@@ -1787,7 +1665,6 @@ local function SyncCustomCity01Player(playerID)
             Building(city, "BUILDING_A27_RECRUIT_AI", true)
             Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
             Building(city, "BUILDING_A27_LOCAL_AI", true)
-            if CityHasArcWall(city) then PlaceOuterArcLine(city, playerID) end
         end
     end
     return true
@@ -1805,52 +1682,6 @@ local function OnCustomCityAdded(playerID)
     if DeferLoadEvent() then return end
     SyncCustomCity01Player(playerID)
 end
-
-local function OnCity01BuildingAdded(x, y, buildingID, playerID)
-    if DeferLoadEvent() or not R.IsActor(playerID) then return end
-    if not GameInfo or not GameInfo.Buildings then return end
-    local isWall = false
-    for _, bType in ipairs(ARC_LINE_WALL_BUILDINGS) do
-        local idx = BuildingIndex(bType)
-        if idx ~= nil and idx == buildingID then
-            isWall = true
-            break
-        end
-    end
-    if not isWall then return end
-    local player = Players and Players[playerID]
-    if not player or not player:IsAlive() then return end
-    for _, city in ipairs(Cities(player)) do
-        if city:GetX() == x and city:GetY() == y then
-            PlaceOuterArcLine(city, playerID)
-            break
-        end
-    end
-end
-
-local function OnCustomTileOwnershipChanged(owner, cityID)
-    if DeferLoadEvent() or IsAwakeningMode() or not R.IsActor(owner) then return end
-    local player = Players and Players[owner]
-    if not player or not player:IsAlive() then return end
-    local city = nil
-    local citiesApi = player.GetCities and player:GetCities()
-    if citiesApi and citiesApi.FindID and cityID ~= nil then
-        local ok, found = pcall(citiesApi.FindID, citiesApi, cityID)
-        if ok and found then city = found end
-    end
-    if not city then
-        for _, c in ipairs(Cities(player)) do
-            if cityID == nil or (c.GetID and c:GetID() == cityID) then
-                city = c
-                break
-            end
-        end
-    end
-    if city and CityHasArcWall(city) then
-        PlaceOuterArcLine(city, owner)
-    end
-end
-R.OnCityTileOwnershipChanged = OnCustomTileOwnershipChanged
 
 local function SettleLoad()
     if loadSettled then return end
@@ -1881,10 +1712,6 @@ for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfe
     if Events[name] then Events[name].Add(R.Observe) end
 end
 if Events and Events.CityAddedToMap then Events.CityAddedToMap.Add(OnCustomCityAdded) end
-if Events and Events.BuildingAddedToMap then Events.BuildingAddedToMap.Add(OnCity01BuildingAdded) end
-if Events and Events.CityTileOwnershipChanged then
-    Events.CityTileOwnershipChanged.Add(OnCustomTileOwnershipChanged)
-end
 if Events and Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnCustomCityAdded) end
 if Events and Events.DistrictBuildProgressChanged then
     Events.DistrictBuildProgressChanged.Add(OnCustomCityAdded)

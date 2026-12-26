@@ -1400,9 +1400,11 @@ function CarouselGetOffsetValue(index)
 	local svWidth = Controls.ChallengeStack:GetSizeX();
 
 	local dummyInstance = Controls.ChallengeStack:GetChildren()[1];
+	if not dummyInstance then return 0; end
 	local entryWidth = dummyInstance:GetSizeX();
+	if svWidth <= entryWidth then return 0; end
 
-	local offset = (entryWidth * index) / (Controls.ChallengeStack:GetSizeX() - entryWidth);
+	local offset = (entryWidth * index) / (svWidth - entryWidth);
 
 	return offset;
 end

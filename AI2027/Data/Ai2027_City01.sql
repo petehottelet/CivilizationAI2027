@@ -246,7 +246,7 @@ SELECT
     'UNIT_A27_ZERO_ONE_ARCHON',
     'LOC_UNIT_A27_ZERO_ONE_ARCHON_NAME',
     4,
-    4,
+    6,
     155,
     155,
     2,

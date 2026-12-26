@@ -39,6 +39,16 @@ function A27_ShouldDisplayGovernor(governorDef)
     return not isRobot
 end
 
+-- Firaxis shares this path for candidates and appointed governors.
+local addShared = AddGovernorShared
+if addShared then
+    function AddGovernorShared(definition)
+        local instance = addShared(definition)
+        LuaEvents.A27GovernorPortrait(instance.GovernorPortrait, "Card", definition.GovernorType)
+        return instance
+    end
+end
+
 local A27_OriginalAddGovernorCandidate = AddGovernorCandidate
 if type(A27_OriginalAddGovernorCandidate) == "function" then
     function AddGovernorCandidate(governorDef, canAppoint)

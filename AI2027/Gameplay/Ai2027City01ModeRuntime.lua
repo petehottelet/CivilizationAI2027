@@ -5,6 +5,8 @@ include("Ai2027Autonomy")
 include("Ai2027Endings")
 include("Ai2027Text")
 include("Ai2027City01Mode")
+include("Ai2027City01Deployment")
+local Deployment = A27City01Deployment
 
 A27City01ModeRuntime = {}
 local R = A27City01ModeRuntime
@@ -23,20 +25,9 @@ local COLONY_VARIANTS = {
 local REACTOR = "BUILDING_A27_CITY01_REACTOR"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MODE_CORE = M.CORE_BUILDING
-local ARC_LINE_IMPROVEMENT = "IMPROVEMENT_A27_ARC_LINE"
-local ARC_LINE_WALL_BUILDINGS = {
-    "BUILDING_A27_CITY01_WALLS",
-    "BUILDING_A27_CITY01_CASTLE",
-    "BUILDING_A27_CITY01_STAR_FORT",
-}
-local ARC_LINE_VALID_FEATURES = {
-    FEATURE_VOLCANIC_SOIL = true,
-    FEATURE_FLOODPLAINS = true,
-    FEATURE_FLOODPLAINS_GRASSLAND = true,
-    FEATURE_FLOODPLAINS_PLAINS = true,
-}
 local COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
+local ANTHROCOMPUTE_DISTRICT = "DISTRICT_A27_ANTHROCOMPUTE_TOWER"
 
 local busy = false
 local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
@@ -58,7 +49,6 @@ local districtReplaceCache = nil
 local resourceImpCache = nil
 local buildingIndexCache = {}
 local districtIndexCache = {}
-local unitIndexCache = {}
 local foodYieldIndexCache = nil
 
 local function BuildingIndex(name)
@@ -78,16 +68,6 @@ local function DistrictIndex(name)
     local row = GameInfo and GameInfo.Districts and GameInfo.Districts[name]
     idx = row and row.Index or false
     districtIndexCache[name] = idx
-    return idx or nil
-end
-
-local function UnitIndex(name)
-    if name == nil then return nil end
-    local idx = unitIndexCache[name]
-    if idx ~= nil then return idx or nil end
-    local row = GameInfo and GameInfo.Units and GameInfo.Units[name]
-    idx = row and row.Index or false
-    unitIndexCache[name] = idx
     return idx or nil
 end
 
@@ -383,13 +363,6 @@ local function GrantResource(player, resourceName, amount)
     end
 end
 
-local function SpawnUnit(playerID, unitName, x, y, range)
-    local idx = UnitIndex(unitName)
-    if idx == nil or not UnitManager or not UnitManager.InitUnitValidPlot then return nil end
-    local ok, unit = pcall(UnitManager.InitUnitValidPlot, playerID, idx, x, y, range or 2)
-    return ok and unit or nil
-end
-
 local function SpawnNavalUnit(playerID, unitName, cx, cy)
     if not Map or not Map.GetPlot then return nil end
     for dx = -2, 2 do
@@ -398,7 +371,7 @@ local function SpawnNavalUnit(playerID, unitName, cx, cy)
             if plot and plot:IsWater() and not plot:IsImpassable() then
                 local dist = Map.GetPlotDistance(cx, cy, plot:GetX(), plot:GetY())
                 if dist >= 1 and dist <= 2 then
-                    return SpawnUnit(playerID, unitName, plot:GetX(), plot:GetY(), 1)
+                    return Deployment.CreateAt(playerID, unitName, plot:GetX(), plot:GetY())
                 end
             end
         end
@@ -447,53 +420,6 @@ local function IsBootstrapping()
     return false
 end
 
-local function CityHasArcWall(city)
-    local buildings = city and city.GetBuildings and city:GetBuildings()
-    if not buildings or not GameInfo or not GameInfo.Buildings then return false end
-    for _, bType in ipairs(ARC_LINE_WALL_BUILDINGS) do
-        local row = GameInfo.Buildings[bType]
-        if row and buildings:HasBuilding(row.Index) then return true end
-    end
-    return false
-end
-
-local function IsOuterLandFrontier(plot, playerID)
-    if not plot or not Map or not Map.GetAdjacentPlot then return false end
-    local px, py = plot:GetX(), plot:GetY()
-    for dir = 0, 5 do
-        local adj = Map.GetAdjacentPlot(px, py, dir)
-        if adj and not adj:IsWater() and adj:GetOwner() ~= playerID then
-            return true
-        end
-    end
-    return false
-end
-
-local function CanPlaceArcLineOnPlot(plot, playerID, cx, cy)
-    if not plot or plot:GetOwner() ~= playerID then return false end
-    local px, py = plot:GetX(), plot:GetY()
-    if (cx ~= nil and px == cx and py == cy) or (plot.IsCity and plot:IsCity()) then
-        return false
-    end
-    if plot:IsWater()
-        or (plot.IsImpassable and plot:IsImpassable())
-        or (plot.IsMountain and plot:IsMountain())
-        or (plot.IsNaturalWonder and plot:IsNaturalWonder())
-        or (plot.GetDistrictType and plot:GetDistrictType() >= 0)
-        or (plot.GetImprovementType and plot:GetImprovementType() >= 0)
-        or (plot.GetResourceType and plot:GetResourceType() >= 0) then
-        return false
-    end
-    local fIdx = plot.GetFeatureType and plot:GetFeatureType() or -1
-    if fIdx >= 0 then
-        local fRow = GameInfo and GameInfo.Features and GameInfo.Features[fIdx]
-        if not fRow or ARC_LINE_VALID_FEATURES[fRow.FeatureType] ~= true then
-            return false
-        end
-    end
-    return true
-end
-
 local function PlotDistance(cx, cy, px, py)
     if Map and Map.GetPlotDistance then
         return Map.GetPlotDistance(cx, cy, px, py)
@@ -501,69 +427,6 @@ local function PlotDistance(cx, cy, px, py)
     local dx, dy = px - cx, py - cy
     return math.floor((math.abs(dx) + math.abs(dy) + math.abs(dx + dy)) / 2)
 end
-
-local function PlaceOuterArcLine(city, playerID)
-    if not city or not Map or not Map.GetPlot or not Map.GetAdjacentPlot then return 0, 0 end
-    if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType then return 0, 0 end
-    local arcRow = GameInfo and GameInfo.Improvements and GameInfo.Improvements[ARC_LINE_IMPROVEMENT]
-    if not arcRow then return 0, 0 end
-    local arcIdx = arcRow.Index
-    local noPlayer = NO_PLAYER or -1
-    local cx, cy = city:GetX(), city:GetY()
-    local placed, retracted = 0, 0
-    for dx = -5, 5 do
-        for dy = -5, 5 do
-            local plot = Map.GetPlot(cx + dx, cy + dy)
-            if plot and plot:GetOwner() == playerID then
-                local px, py = plot:GetX(), plot:GetY()
-                local dist = PlotDistance(cx, cy, px, py)
-                if dist >= 1 and dist <= 5 then
-                    local imp = plot.GetImprovementType and plot:GetImprovementType() or -1
-                    local frontier = dist >= 2 and IsOuterLandFrontier(plot, playerID)
-                    if imp == arcIdx and not frontier then
-                        pcall(ImprovementBuilder.SetImprovementType, plot, -1, noPlayer)
-                        retracted = retracted + 1
-                    elseif frontier and CanPlaceArcLineOnPlot(plot, playerID, cx, cy) then
-                        pcall(ImprovementBuilder.SetImprovementType, plot, arcIdx, playerID)
-                        placed = placed + 1
-                    end
-                end
-            end
-        end
-    end
-    return placed, retracted
-end
-R.PlaceOuterArcLine = PlaceOuterArcLine
-
-local function FindPlayerCityByID(player, cityID)
-    if not player then return nil end
-    local citiesApi = player.GetCities and player:GetCities()
-    if citiesApi and citiesApi.FindID and cityID ~= nil then
-        local ok, found = pcall(citiesApi.FindID, citiesApi, cityID)
-        if ok and found then return found end
-    end
-    for _, c in ipairs(Cities(player)) do
-        if cityID == nil or (c.GetID and c:GetID() == cityID) then return c end
-    end
-    return nil
-end
-
-local function OnCityTileOwnershipChanged(owner, cityID)
-    if busy or IsBootstrapping() or not IsModeEnabled() then return end
-    if not loadSettled then
-        postLoadDirty = true
-        return
-    end
-    local state = Saved()
-    if not state or not state.bootstrapped or owner ~= state.playerID then return end
-    local player = Players and Players[owner]
-    if not player or not player:IsAlive() then return end
-    local city = FindPlayerCityByID(player, cityID)
-    if city and CityHasArcWall(city) then
-        PlaceOuterArcLine(city, owner)
-    end
-end
-R.OnCityTileOwnershipChanged = OnCityTileOwnershipChanged
 
 local function ExpandBorders(city, playerID, maxRing)
     if not Map or not Map.GetPlot then return end
@@ -1208,11 +1071,11 @@ local function BootstrapRivals(humanID, city01Origin)
                 local isCap = city:GetID() == capital:GetID()
                 local hasHarbor, hasAerodrome = EquipRivalCity(city, id, isCap, idx, stage)
                 if not isCap then
-                    SpawnUnit(id, "UNIT_MECHANIZED_INFANTRY", city:GetX(), city:GetY(), 2)
+                    Deployment.SpawnNear(id, "UNIT_MECHANIZED_INFANTRY", city:GetX(), city:GetY())
                     local supportList = M.RIVAL_SATELLITE_UNITS or {}
                     if #supportList > 0 then
                         local pick = supportList[((idx - 1) % #supportList) + 1]
-                        SpawnUnit(id, pick, city:GetX(), city:GetY(), 2)
+                        Deployment.SpawnNear(id, pick, city:GetX(), city:GetY())
                     end
                 end
                 if hasHarbor and not navalSpawned then
@@ -1223,7 +1086,7 @@ local function BootstrapRivals(humanID, city01Origin)
                 end
                 if hasAerodrome then
                     for _, air in ipairs(M.RIVAL_AIR_UNITS or {}) do
-                        SpawnUnit(id, air, city:GetX(), city:GetY(), 1)
+                        Deployment.SpawnNear(id, air, city:GetX(), city:GetY())
                     end
                 end
             end
@@ -1236,11 +1099,11 @@ local function BootstrapRivals(humanID, city01Origin)
             GrantResource(player, "RESOURCE_COAL", M.RULES.rivalCoal)
             GrantResource(player, "RESOURCE_URANIUM", M.RULES.rivalUranium)
             for _, unitName in ipairs(M.RIVAL_UNITS) do
-                SpawnUnit(id, unitName, capital:GetX(), capital:GetY(), 3)
+                Deployment.SpawnNear(id, unitName, capital:GetX(), capital:GetY())
             end
             if stage >= 2 then
                 for _, unitName in ipairs(M.RIVAL_AGENTIC_UNITS or {}) do
-                    SpawnUnit(id, unitName, capital:GetX(), capital:GetY(), 3)
+                    Deployment.SpawnNear(id, unitName, capital:GetX(), capital:GetY())
                 end
             end
             local coreState = M.BuildRivalCoreState(stage, Info(capital))
@@ -1300,7 +1163,7 @@ local function BootstrapCityStates()
                 end
                 ImproveTerritory(city, id)
                 for _, unitName in ipairs(M.CITY_STATE_UNITS) do
-                    SpawnUnit(id, unitName, city:GetX(), city:GetY(), 2)
+                    Deployment.SpawnNear(id, unitName, city:GetX(), city:GetY())
                 end
             end
         end
@@ -1593,9 +1456,10 @@ local function BootstrapCity01(humanID)
     GrantTechs(player, M.CITY01_TECHS)
     GrantCivics(player, M.LATE_CIVICS)
     GrantMachineConsensusGovernment(player)
+    local city01LabDistrict = DistrictIndex(ANTHROCOMPUTE_DISTRICT) and ANTHROCOMPUTE_DISTRICT or DATACENTER_DISTRICT
     if not SetBuilding(city, NODE, true) or not SetBuilding(city, REACTOR, true)
         or not SetBuilding(city, MODE_CORE, true)
-        or not PlaceDistrict(city, humanID, DATACENTER_DISTRICT, false)
+        or not PlaceDistrict(city, humanID, city01LabDistrict, false)
         or not SetBuilding(city, COMPUTE_CENTER, true) then
         return nil, "LAB_UNAVAILABLE"
     end
@@ -1605,7 +1469,6 @@ local function BootstrapCity01(humanID)
     end
     SetBuilding(city, "BUILDING_A27_CITY01_WALLS", true)
     SetBuilding(city, "BUILDING_A27_CITY01_CASTLE", true)
-    PlaceOuterArcLine(city, humanID)
 
     -- Keep the player's original assets until the new lab actually exists.
     for _, unit in ipairs(oldUnits) do KillUnit(unit) end
@@ -1637,23 +1500,9 @@ local function BootstrapCity01(humanID)
     SyncStageMarkers(player, Core.STAGES.SI)
     SetBuilding(city, WAR_FOUNDRY, true)
 
-    local hero = SelectedHero()
-    local heroUnit = M.HeroUnitType(hero)
-    for _, unitName in ipairs(M.CITY01_UNITS) do
-        SpawnUnit(humanID, unitName, city:GetX(), city:GetY(), 2)
-    end
-    -- Open the Turn-1 Sapien vs. Kaiju Archon choice modal by default in City 01: Awakening
-    -- (from either the Main Menu gold button or Create Game) unless explicitly disabled.
-    local promptVal = GameConfiguration and GameConfiguration.GetValue
-        and GameConfiguration.GetValue("A27_CITY01_HERO_PROMPT")
-    local promptHero = not (promptVal == false or promptVal == 0 or promptVal == "0")
-    if promptHero and Game and Game.SetProperty then
-        Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
-    else
-        SpawnUnit(humanID, heroUnit, city:GetX(), city:GetY(), 2)
-    end
-    RevealAround(humanID, city:GetX(), city:GetY(), 4)
-    return origin, nil, hero
+    Deployment.Opening(humanID, origin.x, origin.y, M.CITY01_UNITS)
+    RevealAround(humanID, origin.x, origin.y, 4)
+    return origin
 end
 
 function R.Bootstrap()
@@ -1669,6 +1518,9 @@ function R.Bootstrap()
         if Game and Game.SetProperty then
             Game:SetProperty(M.ACTIVE_PROPERTY, 1)
             Game:SetProperty(M.HERO_PROPERTY, M.NormalizeHero(state.hero))
+            if Game:GetProperty("A27_CITY01_HERO_CHOSEN") ~= 1 then
+                Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
+            end
         end
         return false
     end
@@ -1689,14 +1541,19 @@ function R.Bootstrap()
     state.status = "STARTING"
     Save(state)
     local ok, nextState, recorded, reason = pcall(function()
-        local origin, failureReason, hero = BootstrapCity01(humanID)
+        local origin, failureReason = BootstrapCity01(humanID)
         if not origin then return nil, false, failureReason end
         local rivalCount = BootstrapRivals(humanID, origin)
         local cityStateCount = BootstrapCityStates()
-        return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount, hero)
+        return M.RecordBootstrap(state, humanID, origin, Turn(), rivalCount, cityStateCount, M.DEFAULT_HERO)
     end)
     SetBootstrapping(false)
     if not ok or not recorded or not nextState then
+        if not ok then
+            -- The native error can include a local path. Retain only the source line.
+            local line = tostring(nextState):match(":(%d+):")
+            print("[A27City01] opening failed at line " .. (line or "unknown"))
+        end
         state.status = "FAILED"
         Save(state)
         Game:SetProperty("A27_CITY01_MODE_ERROR", ok and reason or "START_FAILED")
@@ -1704,14 +1561,11 @@ function R.Bootstrap()
         busy = false
         return false
     end
-    local origin = nextState.origin
-    local hero = M.NormalizeHero(nextState.hero)
     Save(nextState)
     Game:SetProperty(M.ACTIVE_PROPERTY, 1)
-    Game:SetProperty(M.HERO_PROPERTY, hero)
-    if not (Game:GetProperty("A27_CITY01_HERO_PENDING") == 1) then
-        Notify(humanID, "AWAKENED_" .. hero, origin.x, origin.y)
-    end
+    Game:SetProperty(M.HERO_PROPERTY, nextState.hero)
+    Game:SetProperty("A27_CITY01_HERO_CHOSEN", 0)
+    Game:SetProperty("A27_CITY01_HERO_PENDING", 1)
     busy = false
     RunPostBootstrapRefreshes()
     return recorded == true
@@ -1889,7 +1743,8 @@ local function ApplyOverseerConstructionBoost(player)
                 if plot and plot:GetOwner() == playerID then
                     local city = PlotOwningCity(player, plot)
                     local active, currentItem = CityHasActiveProduction(city)
-                    if city and active and (IsActiveConstructionTile(city, plot, currentItem) or hasWorker) then
+                    if city and active and (IsActiveConstructionTile(city, plot, currentItem)
+                        or hasWorker) then
                         local prodYield = 0
                         if city.GetYield and YieldTypes and YieldTypes.PRODUCTION ~= nil then
                             local okY, yVal = pcall(city.GetYield, city, YieldTypes.PRODUCTION)
@@ -1979,7 +1834,6 @@ function R.Reconcile()
         end
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
         if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
-        if CityHasArcWall(city) then PlaceOuterArcLine(city, state.playerID) end
     end
     ApplyOverseerConstructionBoost(player)
     if foundryUnlocked and not state.siNotified then
@@ -2003,20 +1857,32 @@ function R.ChooseHero(playerID, params)
     local originCity = coreState and FindOrigin(player, state, coreState) or Cities(player)[1]
     if not originCity then return false end
 
-    local hero = M.NormalizeHero(params and params.Hero)
-    local heroUnit = M.HeroUnitType(hero)
-    SpawnUnit(playerID, heroUnit, originCity:GetX(), originCity:GetY(), 2)
-    Game:SetProperty("A27_CITY01_HERO_PENDING", 0)
-    Game:SetProperty(M.HERO_PROPERTY, hero)
+    local hero = params and params.Hero
+    if not M.HEROES[hero] then return false end
+    if not Deployment.Choose(playerID, hero, M.HEROES[hero], originCity:GetX(), originCity:GetY()) then
+        return false
+    end
     state.hero = hero
     Save(state)
     Notify(playerID, "AWAKENED_" .. hero, originCity:GetX(), originCity:GetY())
     return true
 end
 
+local function RetryOpening()
+    local state = Saved()
+    if not state or not state.bootstrapped then return end
+    local player = Players[state.playerID]
+    if not player or not player:IsAlive() then return end
+    local city = player:GetCities():FindID(state.origin.id)
+    if city and city:GetOwner() == state.playerID then
+        Deployment.Opening(state.playerID, city:GetX(), city:GetY(), nil, M.CITY01_UNITS)
+    end
+end
+
 local function SettleLoad()
     if loadSettled then return end
     loadSettled = true
+    RetryOpening()
     if postLoadDirty then
         postLoadDirty = false
         ClearTransferredFoundries()
@@ -2032,6 +1898,7 @@ local function OnTurnStarted()
         loadSettled = true
         postLoadDirty = false
     end
+    RetryOpening()
     R.Reconcile()
 end
 
@@ -2051,9 +1918,6 @@ local function Initialize()
             Events.CityTransfered.Add(R.Reconcile)
         end
         if Events.CityPowerChanged then Events.CityPowerChanged.Add(R.Reconcile) end
-        if Events.CityTileOwnershipChanged then
-            Events.CityTileOwnershipChanged.Add(OnCityTileOwnershipChanged)
-        end
         if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
             Events.LoadGameViewStateDone.Add(SettleLoad)
         end

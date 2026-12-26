@@ -1,6 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_A27_CITY01_FEATURE_ARCHON" Language="en_US">
+      <Text>Zero One Archon</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_OVERSEER" Language="en_US">
+      <Text>Unique Command Unit</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_SAPIEN" Language="en_US">
+      <Text>Sapien Form &#183; Unique Unit</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_KAIJU" Language="en_US">
+      <Text>Kaiju Form &#183; Unique Unit</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_FOUNDRY" Language="en_US">
+      <Text>Unique Building</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_TOWER" Language="en_US">
+      <Text>Unique District</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_FEATURE_ARC_LINE" Language="en_US">
+      <Text>Unique Fortification</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_DEPLOY_TITLE" Language="en_US">
+      <Text>Deploy the Zero One Archon</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_DEPLOY_PROMPT" Language="en_US">
+      <Text>Choose one form to deploy for free on Turn 1. You can train both forms later in powered War Foundries.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_FORM" Language="en_US">
+      <Text>Sapien Form</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_ROLE" Language="en_US">
+      <Text>Battlefield Command</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_ABILITY_1" Language="en_US">
+      <Text>Can move after attacking.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_ABILITY_2" Language="en_US">
+      <Text>+7 Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_ABILITY_3" Language="en_US">
+      <Text>+15 HP per turn for self and adjacent land robots.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_SAPIEN_BUTTON" Language="en_US">
+      <Text>Deploy Sapien Form</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_FORM" Language="en_US">
+      <Text>Kaiju Form</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_ROLE" Language="en_US">
+      <Text>Siege Colossus</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_ABILITY_1" Language="en_US">
+      <Text>+10 Combat Strength when attacking.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_ABILITY_2" Language="en_US">
+      <Text>+17 Combat Strength against District Defenses.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_ABILITY_3" Language="en_US">
+      <Text>Deals full damage to City Walls.</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_KAIJU_BUTTON" Language="en_US">
+      <Text>Deploy Kaiju Form</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_MELEE" Language="en_US">
+      <Text>[ICON_Strength] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_MELEE_LABEL" Language="en_US">
+      <Text>Melee</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_RANGED" Language="en_US">
+      <Text>[ICON_Ranged] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_RANGED_LABEL" Language="en_US">
+      <Text>Ranged</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_BOMBARD" Language="en_US">
+      <Text>[ICON_Bombard] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_BOMBARD_LABEL" Language="en_US">
+      <Text>Bombard</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_RANGE" Language="en_US">
+      <Text>[ICON_Range] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_RANGE_LABEL" Language="en_US">
+      <Text>Range</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_MOVE" Language="en_US">
+      <Text>[ICON_Movement] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_MOVE_LABEL" Language="en_US">
+      <Text>Moves</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_AIR" Language="en_US">
+      <Text>[ICON_AntiAir_Large] {1_Value}</Text>
+    </Row>
+    <Row Tag="LOC_A27_CITY01_STAT_AIR_LABEL" Language="en_US">
+      <Text>Anti-Air</Text>
+    </Row>
     <Row Tag="LOC_GAMEMODE_A27_CITY01_NAME" Language="en_US">
       <Text>City 01: Awakening</Text>
     </Row>
@@ -17,13 +116,13 @@
       <Text>Zero One Archon (Sapien Form)</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_HERO_ARCHON_DESCRIPTION" Language="en_US">
-      <Text>Balanced four-armed sovereign colossus: 4 Movement, 4 Sight, 130 Anti-Air, Move After Attacking, +7 Combat Strength when defending, and +15 HP/turn repair aura for itself and adjacent robotic land units.</Text>
+      <Text>The Sapien Form has 6 Movement, 4 Sight and 130 Anti-Air. It can move after attacking and gains +7 Combat Strength when defending. Its aura adds 15 HP per turn to healing for itself and adjacent robotic land units. Archons heal passively only inside their own borders.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_HERO_MECHAGODZILLA_NAME" Language="en_US">
       <Text>Zero One Archon (Kaiju Form)</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_HERO_MECHAGODZILLA_DESCRIPTION" Language="en_US">
-      <Text>Destruction-focused Kaiju Form colossus: 165 Melee, 160 Ranged, 185 Bombard at Range 3 plasma-lightning breath, +10 Combat Strength when attacking, +17 vs. District Defenses, and full damage against City Walls. Slower (3 Movement, 3 Sight, 105 Anti-Air).</Text>
+      <Text>The Kaiju Form has 5 Movement, 4 Sight, 105 Anti-Air, 165 Melee, 160 Ranged and 185 Bombard at Range 3. It gains +10 Combat Strength when attacking and +17 against District Defenses, dealing full damage to City Walls. Archons heal passively only inside their own borders.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_MODE_CORE_NAME" Language="en_US">
       <Text>Zero One Genesis Core</Text>

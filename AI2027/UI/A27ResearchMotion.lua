@@ -7,7 +7,7 @@ local assignments = {}
 local populate = PopulateUnlockablesForTech
 function PopulateUnlockablesForTech(player, tech, manager, callback)
     local rows = {}
-    local pool = {}
+    local pool = setmetatable({}, { __index = manager })
     function pool:GetInstance(...)
         local row = manager:GetInstance(...)
         if row.Icon then assignments[row.Icon] = nil end
@@ -16,19 +16,21 @@ function PopulateUnlockablesForTech(player, tech, manager, callback)
         return row
     end
     local count = populate(player, tech, pool, callback)
+    -- Description icons have no item in GetUnlockablesForTech_Cached.
+    if A27City01Names and A27City01Names.IsLocalPlayerCity01() then
+        for _, row in ipairs(rows) do
+            A27City01Names.TranslateControlTooltip(row.UnlockIcon)
+            A27City01Names.TranslateControlTooltip(row.Icon)
+            A27City01Names.TranslateControlTooltip(row.Button)
+            A27City01Names.TranslateControlTooltip(row.Background)
+        end
+    end
     if count and count > 0 then
         local info = GameInfo.Technologies[tech]
         local items = info and GetUnlockablesForTech_Cached(info.TechnologyType, player)
-        local city01 = A27City01Names and A27City01Names.IsActive()
         for i, item in ipairs(items or {}) do
             local row = rows[i]
             local icon = row and row.Icon
-            if city01 and row then
-                A27City01Names.TranslateControlTooltip(row.UnlockIcon)
-                A27City01Names.TranslateControlTooltip(row.Icon)
-                A27City01Names.TranslateControlTooltip(row.Button)
-                A27City01Names.TranslateControlTooltip(row.Background)
-            end
             if icon and not icon:IsHidden() and A27AnimatedIcons[item[1]] then
                 if A27OnTree then assignments[icon] = item[1] end
                 A27Motion.play(icon, item[1], 38)

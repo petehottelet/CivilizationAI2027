@@ -4,52 +4,41 @@
 include("CityPanelOverview_Expansion2")
 include("Ai2027City01Names")
 
+-- The native breakdown builds hover text from GameInfo, independently of
+-- the row's display name. These helpers belong to this UI context only.
+local function localTooltip(original, isProject)
+    return function(...)
+        if not A27City01Names.IsLocalPlayerCity01() then return original(...) end
+        local id = ...
+        local project = isProject and type(id) == "number" and GameInfo.Projects[id]
+        return A27City01Names.ProductionTooltip(original(...), project and project.ProjectType or id)
+    end
+end
+if ToolTipHelper then
+    for _, method in ipairs({"GetToolTip", "GetBuildingToolTip", "GetDistrictToolTip", "GetProjectToolTip"}) do
+        if ToolTipHelper[method] then
+            ToolTipHelper[method] = localTooltip(ToolTipHelper[method], method == "GetProjectToolTip")
+        end
+    end
+end
+
+local baseProductionNow = ViewPanelProductionNow
+if baseProductionNow then
+    function ViewPanelProductionNow(data)
+        return baseProductionNow(A27City01Names.ProductionView(data))
+    end
+end
+
+local baseQueueItem = CreateQueueItem
+if baseQueueItem then
+    function CreateQueueItem(index, info)
+        return baseQueueItem(index, A27City01Names.ProductionRow(info, true))
+    end
+end
+
 local baseViewPanelBreakdown = ViewPanelBreakdown
 function ViewPanelBreakdown(data)
-    if not data or not A27City01Names or not A27City01Names.IsActive()
-        or type(data.BuildingsAndDistricts) ~= "table" then
-        return baseViewPanelBreakdown(data)
-    end
-    local mapped = {}
-    for i, district in ipairs(data.BuildingsAndDistricts) do
-        local dCopy = {}
-        for k, v in pairs(district) do dCopy[k] = v end
-        if type(dCopy.Name) == "string" then
-            dCopy.Name = A27City01Names.TranslateName(dCopy.Name)
-        end
-        if type(dCopy.YieldBonus) == "string" then
-            dCopy.YieldBonus = A27City01Names.TranslateText(dCopy.YieldBonus)
-        end
-        if type(district.Buildings) == "table" then
-            local bList = {}
-            for j, b in ipairs(district.Buildings) do
-                local bCopy = {}
-                for k, v in pairs(b) do bCopy[k] = v end
-                if type(bCopy.Name) == "string" then
-                    bCopy.Name = A27City01Names.TranslateName(bCopy.Name)
-                end
-                if type(bCopy.Yields) == "table" then
-                    local yList = {}
-                    for m, y in ipairs(bCopy.Yields) do
-                        local yCopy = {}
-                        for k, v in pairs(y) do yCopy[k] = v end
-                        if type(yCopy.YieldName) == "string" then
-                            yCopy.YieldName = A27City01Names.TranslateYieldText(yCopy.YieldName)
-                        end
-                        yList[m] = yCopy
-                    end
-                    bCopy.Yields = yList
-                end
-                bList[j] = bCopy
-            end
-            dCopy.Buildings = bList
-        end
-        mapped[i] = dCopy
-    end
-    local copy = {}
-    for k, v in pairs(data) do copy[k] = v end
-    copy.BuildingsAndDistricts = mapped
-    return baseViewPanelBreakdown(copy)
+    return baseViewPanelBreakdown(A27City01Names.CityView(data))
 end
 
 local baseViewPanelCitizensGrowth = ViewPanelCitizensGrowth

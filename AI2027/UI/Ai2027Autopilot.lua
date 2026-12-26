@@ -88,7 +88,20 @@ end
 -- powered Compute Center.
 local function OperationalDistrict(city, name)
     local row = GameInfo.Districts[name]
-    return row ~= nil and city:GetDistricts():HasDistrict(row.Index, false, true)
+    if row ~= nil and city:GetDistricts():HasDistrict(row.Index, false, true) then
+        return true
+    end
+    if GameInfo.DistrictReplaces then
+        for rep in GameInfo.DistrictReplaces() do
+            if rep.ReplacesDistrictType == name then
+                local uRow = GameInfo.Districts[rep.CivUniqueDistrictType]
+                if uRow ~= nil and city:GetDistricts():HasDistrict(uRow.Index, false, true) then
+                    return true
+                end
+            end
+        end
+    end
+    return false
 end
 
 local function Transmitters(player)

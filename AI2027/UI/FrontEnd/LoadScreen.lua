@@ -29,6 +29,79 @@ local SIZE_CIV_LOGO_ICON	:number = 256;	-- Size of the logo in the background
 local SIZE_UNIT_ICON		:number = 32;
 local TIMEOUT_LOAD			:number = 1000;	-- # of frames before a timeout occurs obtaining player data for load screen
 
+-- Match the setup PlayerItems order. Awakening clears the Kaiju unit's
+-- TraitType, so a trait scan alone only finds it in ordinary games.
+local city01Features = {
+	{ medal="OVERSEER", title="LOC_UNIT_A27_COORDINATION_FRAME_NAME" },
+	{ medal="SAPIEN",   title="LOC_A27_CITY01_FEATURE_ARCHON" },
+	{ medal="KAIJU",    title="LOC_A27_CITY01_FEATURE_ARCHON" },
+	{ medal="FOUNDRY",  title="LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME" },
+	{ medal="TOWER",    title="LOC_DISTRICT_A27_ANTHROCOMPUTE_TOWER_NAME" },
+	{ medal="ARC_LINE", title="LOC_IMPROVEMENT_A27_ARC_LINE_NAME" },
+};
+
+local function City01Cell(parent, feature, y)
+	local cell = {};
+	ContextPtr:BuildInstanceForControl("IconInfoInstance", cell, parent);
+	-- The 46px atlas has a one-pixel sampling gutter around a 44px medal.
+	cell.Icon:SetSizeVal(46, 46);
+	cell.Icon:SetIcon("ICON_A27_CITY01_MEDAL_" .. feature.medal);
+	cell.Icon:SetAnchor("L,C");
+	cell.Icon:SetOffsetVal(-1, y);
+	cell.TextStack:SetAnchor("L,C");
+	cell.TextStack:SetOffsetVal(54, y);
+	cell.TextStack:SetStackPadding(2);
+	cell.Header:SetWrapWidth(206);
+	cell.Header:SetColor(UI.GetColorValueFromHexLiteral(0xFFB7E6FA));
+	cell.Header:SetText(Locale.ToUpper(Locale.Lookup(feature.title)));
+	cell.Description:SetWrapWidth(206);
+	cell.Description:SetText(Locale.Lookup("LOC_A27_CITY01_FEATURE_" .. feature.medal));
+	cell.TextStack:CalculateSize();
+	return cell;
+end
+
+local function BuildCity01Features()
+	-- One full-width row per wrap in the native stack (14px WrapPadding).
+	-- Nest the right cell so the 20px gutter is independent of stack padding.
+	for i = 1, #city01Features, 2 do
+		local extra = i == 1 and 4 or 0;
+		local left = City01Cell(Controls.FeaturesStack, city01Features[i], extra / 2);
+		local right = City01Cell(left.Top, city01Features[i+1], extra / 2);
+		local height = math.max(44, left.TextStack:GetSizeY(), right.TextStack:GetSizeY()) + extra;
+		left.Top:SetSizeVal(540, height);
+		right.Top:SetSizeVal(260, height);
+		right.Top:SetOffsetX(280);
+		left.Top:ReprocessAnchoring();
+	end
+end
+
+-- Measure all three icon rows before positioning the stack. The 765px text
+-- container is centered in the banner. The button backing begins 238px
+-- above its bottom edge, including the part above the Begin Game ribbon.
+local function ApplyCity01LoadingLayout(leaderType)
+	if leaderType ~= "LEADER_A27_CITY01" or not Controls.MainStack then return; end
+	local stack = Controls.MainStack;
+	-- At 720p the top of the centered container is above the viewport.
+	local top = math.max(0, math.ceil((765 - Controls.Background:GetSizeY()) / 2) + 12);
+	local available = (Controls.Banner:GetSizeY() + 765) / 2 - 238 - 24 - top;
+	Controls.FeaturesStack:CalculateSize();
+	local function FitCopy()
+		for padding = 16, 3, -1 do
+			stack:SetStackPadding(padding);
+			stack:CalculateSize();
+			if stack:GetSizeY() <= available then return true; end
+		end
+		return false;
+	end
+	-- Reclaim breathing room after removing the preamble on short screens.
+	if not FitCopy() then
+		Controls.EraInfo:SetHide(true);
+		FitCopy();
+	end
+	stack:SetOffsetY(top);
+	stack:ReprocessAnchoring();
+end
+
 
 -- ===========================================================================
 --	MEMBERS / VARIABLES
@@ -36,6 +109,8 @@ local TIMEOUT_LOAD			:number = 1000;	-- # of frames before a timeout occurs obta
 local m_isLoadComplete				:boolean = false;
 local m_isResyncLoad				:boolean = false;
 local m_isTraitsFullDescriptions	:boolean = false;
+local m_hasCity01Rows				:boolean = false;
+local m_city01IntroState			:string = "closed";
 
 
 
@@ -44,9 +119,18 @@ local m_isTraitsFullDescriptions	:boolean = false;
 -- ===========================================================================
 
 -- ===========================================================================
+-- Closing also disarms late content-ready callbacks after a skip or invite.
+local function CloseCity01Intro()
+	if m_city01IntroState == "playing" then
+		UI.PlaySound("Stop_A27_City01_DOM");
+	end
+	m_city01IntroState = "closed";
+end
+
 function OnActivateButtonClicked()
 	Controls.BackgroundImage:UnloadTexture();
 	Controls.Portrait:UnloadTexture();
+	CloseCity01Intro();
 	Events.LoadScreenClose();
 	UI.PlaySound("STOP_SPEECH_DAWNOFMAN");
 	UI.StartStopMenuMusic(false);
@@ -118,6 +202,9 @@ end
 --	UI Event
 -- ===========================================================================
 function OnShow()
+	if m_city01IntroState == "closed" then
+		m_city01IntroState = "ready";
+	end
 	
 	m_isLoadComplete	= false;
 	m_isResyncLoad		= UI.IsResyncLoadInProgress(); -- Remember if this is a resync load for later.
@@ -143,6 +230,7 @@ end
 --	UI Event
 -- ===========================================================================
 function OnHide()
+	CloseCity01Intro();
 	UIManager:SetUICursor( 0 );
 end
 
@@ -357,7 +445,14 @@ function OnLoadScreenContentReady()
 			bPlayDOM = false;
 		end
 
-		if bPlayDOM then
+		-- City 01 has no stock civilization sound switch. Its LoadingInfo
+		-- disables the standard era/leader sequence in both game modes.
+		if leaderType == "LEADER_A27_CITY01" then
+			if m_city01IntroState == "ready" and not m_isResyncLoad and not isChallengeActive then
+				m_city01IntroState = "playing";
+				UI.PlaySound("Play_A27_City01_DOM");
+			end
+		elseif bPlayDOM then
 			local dawnOfManLeaderID = leaderID;
 			local dawnOfManEraHash = startEra.Hash;
 
@@ -394,6 +489,18 @@ function OnLoadScreenContentReady()
 		for i,v in ipairs(CivUniqueUnits)		do table.insert(uniqueUnits, v)		end
 		for i,v in ipairs(CivUniqueBuildings)	do table.insert(uniqueBuildings, v) end
 
+		-- Content may be requested twice, or the context reused for a new leader.
+		local city01 = leaderType == "LEADER_A27_CITY01";
+		if city01 or m_hasCity01Rows then
+			Controls.FeaturesStack:DestroyAllChildren();
+			if city01 then
+				Controls.Logo:SetColor(UI.DarkenLightenColor(secondaryColor, 0, 110));
+			else
+				Controls.MainStack:SetStackPadding(10); -- stock LoadScreen.xml
+			end
+			m_hasCity01Rows = city01;
+		end
+
 		-- Generate content
 		for _, item in ipairs(uniqueAbilities) do
 			--print( "ua:", item.TraitType, item.Name, item.Description, Locale.Lookup(item.Description));	--debug
@@ -411,6 +518,12 @@ function OnLoadScreenContentReady()
 			else
 				instance.Description:SetShow(false);
 			end
+		end
+
+		if leaderType == "LEADER_A27_CITY01" then
+			BuildCity01Features();
+			ApplyCity01LoadingLayout(leaderType);
+			return;
 		end
 
 		local size:number = SIZE_BUILDING_ICON;
@@ -432,8 +545,7 @@ function OnLoadScreenContentReady()
 				iconAtlas = "ICON_"..item.Type;
 				instance.Icon:SetIcon(iconAtlas);
 				instance.TextStack:SetOffsetX( size + 4 );
-				local headerText:string = Locale.ToUpper(Locale.Lookup( item.Name ));
-				instance.Header:SetText( headerText );
+				instance.Header:SetText(Locale.ToUpper(Locale.Lookup(item.Name)));
 				instance.Description:SetText(Locale.Lookup(item.Description));
 			end
 		end
@@ -448,8 +560,7 @@ function OnLoadScreenContentReady()
 				iconAtlas = "ICON_"..item.Type;
 				instance.Icon:SetIcon(iconAtlas);
 				instance.TextStack:SetOffsetX( size + 4 );
-				local headerText:string = Locale.ToUpper(Locale.Lookup( item.Name ));
-				instance.Header:SetText( headerText );
+				instance.Header:SetText(Locale.ToUpper(Locale.Lookup(item.Name)));
 				instance.Description:SetText(Locale.Lookup(item.Description));
 			end
 		end
@@ -461,6 +572,7 @@ end
 -- ===========================================================================
 function OnBeforeMultiplayerInviteProcessing()
 	-- We're about to process a game invite.  Get off the popup stack before we accidently break the invite!
+	CloseCity01Intro();
 	UIManager:DequeuePopup( ContextPtr );
 end
 
@@ -519,6 +631,7 @@ function Initialize()
 	ContextPtr:SetInitHandler( OnInit );
 	-- Do not set input handler until content loading is done; otherwise engine will make LUA calls to engine during load (not recommended).
 	ContextPtr:SetShowHandler( OnShow );
+	ContextPtr:SetShutdown( CloseCity01Intro );
 	ContextPtr:SetHideHandler( OnHide );	
 
 	Events.LoadScreenContentReady.Add( OnLoadScreenContentReady );		-- Ready to show player info

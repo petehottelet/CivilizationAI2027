@@ -1,6 +1,10 @@
 -- Dedicated icon atlases and definitions for City 01: Awakening Game Mode and Overseer Leader.
 -- Loaded at LoadOrder 100 (after Ai2027_Icons.sql) so shared atlas references never fail FK checks.
-INSERT OR REPLACE INTO IconTextureAtlases (Name, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
+-- Use INSERT OR IGNORE (never INSERT OR REPLACE) so IconTextureAtlases_Insert trigger does not
+-- cascade-delete earlier IconSize rows for the same atlas name.
+INSERT OR IGNORE INTO IconTextureAtlases (Name, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
+('ICON_ATLAS_A27_CITY01_MEDALS', 38, 3, 2, 'A27_City01Medals_38.dds'),
+('ICON_ATLAS_A27_CITY01_MEDALS', 46, 3, 2, 'A27_City01Medals_46.dds'),
 ('ICON_ATLAS_A27_GAMEMODE', 32, 1, 1, 'A27_GameMode_City01_32.dds'),
 ('ICON_ATLAS_A27_GAMEMODE', 38, 1, 1, 'A27_GameMode_City01_38.dds'),
 ('ICON_ATLAS_A27_GAMEMODE', 44, 1, 1, 'A27_GameMode_City01_44.dds'),
@@ -24,7 +28,13 @@ DELETE FROM IconDefinitions WHERE Name IN (
     'ICON_LEADER_A27_CITY01'
 );
 
-INSERT OR REPLACE INTO IconDefinitions (Name, Atlas, "Index") VALUES
+INSERT OR IGNORE INTO IconDefinitions (Name, Atlas, "Index") VALUES
+('ICON_A27_CITY01_MEDAL_OVERSEER', 'ICON_ATLAS_A27_CITY01_MEDALS', 0),
+('ICON_A27_CITY01_MEDAL_SAPIEN', 'ICON_ATLAS_A27_CITY01_MEDALS', 1),
+('ICON_A27_CITY01_MEDAL_KAIJU', 'ICON_ATLAS_A27_CITY01_MEDALS', 2),
+('ICON_A27_CITY01_MEDAL_FOUNDRY', 'ICON_ATLAS_A27_CITY01_MEDALS', 3),
+('ICON_A27_CITY01_MEDAL_TOWER', 'ICON_ATLAS_A27_CITY01_MEDALS', 4),
+('ICON_A27_CITY01_MEDAL_ARC_LINE', 'ICON_ATLAS_A27_CITY01_MEDALS', 5),
 ('ICON_GAMEMODE_A27_CITY01', 'ICON_ATLAS_A27_GAMEMODE', 0),
 ('ICON_GameMode_A27_City01', 'ICON_ATLAS_A27_GAMEMODE', 0),
 ('ICON_LEADER_A27_OVERSEER', 'ICON_ATLAS_A27_OVERSEER_LEADER', 0),

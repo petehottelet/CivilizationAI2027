@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027ArchonRepair">
+    <!-- Above the unit actions, inside the 334 px gap beside the glow panel. -->
+    <GridButton ID="FieldRepair" Anchor="R,B" Offset="18,242" Size="310,42"
+                Style="ButtonConfirm" FontSize="13" String="LOC_A27_ARCHON_REPAIR_BUTTON"
+                ConsumeMouse="1" Hidden="1"/>
+</Context>

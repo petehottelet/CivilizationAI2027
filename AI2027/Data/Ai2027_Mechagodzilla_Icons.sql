@@ -10,13 +10,14 @@ INSERT INTO IconTextureAtlases (Name, IconSize, Filename, IconsPerRow, IconsPerC
 ('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 22, 'A27_Mechagodzilla_Symbol_22.dds', 1, 1),
 ('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 24, 'A27_Mechagodzilla_Symbol_24.dds', 1, 1),
 ('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 32, 'A27_Mechagodzilla_Symbol_32.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 38, 'A27_Mechagodzilla_Portrait_38.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 50, 'A27_Mechagodzilla_Portrait_50.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 70, 'A27_Mechagodzilla_Portrait_70.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 95, 'A27_Mechagodzilla_Portrait_95.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 38, 'A27_Mechagodzilla_Symbol_38.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 50, 'A27_Mechagodzilla_Symbol_50.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 70, 'A27_Mechagodzilla_Symbol_70.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 80, 'A27_Mechagodzilla_Symbol_80.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 95, 'A27_Mechagodzilla_Symbol_95.dds', 1, 1),
 ('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 128, 'A27_Mechagodzilla_Symbol_128.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 200, 'A27_Mechagodzilla_Portrait_200.dds', 1, 1),
-('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 256, 'A27_Mechagodzilla_Portrait_256.dds', 1, 1);
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 200, 'A27_Mechagodzilla_Symbol_200.dds', 1, 1),
+('ICON_ATLAS_A27_MECHAGODZILLA_SYMBOL', 256, 'A27_Mechagodzilla_Symbol_256.dds', 1, 1);
 
 INSERT INTO IconDefinitions (Name, Atlas, "Index") VALUES
 ('ICON_UNIT_A27_MECHAGODZILLA_PORTRAIT', 'ICON_ATLAS_A27_MECHAGODZILLA_PORTRAIT', 0),

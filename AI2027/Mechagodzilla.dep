@@ -38,7 +38,9 @@
 	<LibraryDependencies>
 		<Element>
 			<LibraryName text="Unit"/>
-			<PackageDependencies/>
+			<PackageDependencies>
+				<Element text="a27_mechagodzilla_archon.blp"/>
+			</PackageDependencies>
 		</Element>
 	</LibraryDependencies>
 </AssetObjects..GameDependencyData>

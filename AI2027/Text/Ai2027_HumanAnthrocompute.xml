@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_DISTRICT_A27_ANTHROCOMPUTE_COMMONS_NAME" Language="en_US"><Text>Anthrocompute Commons</Text></Row>
+    <Row Tag="LOC_DISTRICT_A27_ANTHROCOMPUTE_COMMONS_DESCRIPTION" Language="en_US"><Text>Citizens volunteer to teach AI judgment. Each of up to four groups contributes +1 Compute and +2 [ICON_Culture] Culture per turn without consuming Power.[NEWLINE]Start with one group. Add one each at 10 and 20 [ICON_Citizen] Citizens, one for Happy or two for Ecstatic, and one for Public Deployment or Universal Token Allowance. Active Commons together earn +1 Trust per Standard turn, rising to +2 at eight groups.[NEWLINE]Volunteers need an AI model, at least 50 Trust and a Content or happier city. They withdraw while petitions are suppressed, during a breach, after ceding control or under Delegated Administration at 70 or more Exposure. Adjacency remains during dormancy. Hover over Trust for details.</Text></Row>
+    <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_ANTHROCOMPUTE_COMMONS_CHAPTER_HISTORY_PARA_1" Language="en_US"><Text>Once labor became optional, economists predicted universal idleness. Instead, the towers filled within a month—mostly with retired teachers, amateur botanists, and volunteers arguing passionately over how a machine ought to translate a joke.</Text></Row>
+    <Row Tag="LOC_PEDIA_DISTRICTS_PAGE_DISTRICT_A27_ANTHROCOMPUTE_COMMONS_CHAPTER_HISTORY_PARA_2" Language="en_US"><Text>On the third terrace, a translator pinned two versions of a joke to the board. Both were accurate. Only one made the gardeners laugh. By dusk the board held eleven more versions, a note about the local dialect and a request to try them all on a different audience. The machine kept the disagreement.[NEWLINE][NEWLINE]The first rule of the Commons hangs over the stairs. “You cannot conscript taste.”</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_THEATER_CULTURE" Language="en_US"><Text>+{1_num} [ICON_Culture] Culture from the adjacent Theater Square.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_CAMPUS_SCIENCE" Language="en_US"><Text>+{1_num} [ICON_Science] Science from the adjacent Campus.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NEIGHBORHOOD_CULTURE" Language="en_US"><Text>+{1_num} [ICON_Culture] Culture from the adjacent Neighborhood.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_MEGABUILDING_CULTURE" Language="en_US"><Text>+{1_num} [ICON_Culture] Culture from the adjacent MegaBuilding.</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_READING_CIRCLES_NAME" Language="en_US"><Text>Reading Circles</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_OPEN_SEMINARS_NAME" Language="en_US"><Text>Open Seminars</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_CIVIC_ASSEMBLY_NAME" Language="en_US"><Text>Civic Assembly</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_LIT_BEACON_NAME" Language="en_US"><Text>Beacon Council</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_READING_CIRCLES_DESCRIPTION" Language="en_US"><Text>Readers flag passages where a literal translation loses the meaning. +1 Compute and +2 Culture while active.</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_OPEN_SEMINARS_DESCRIPTION" Language="en_US"><Text>Neighbors test AI advice against local knowledge. +1 Compute and +2 Culture while active.</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_CIVIC_ASSEMBLY_DESCRIPTION" Language="en_US"><Text>Residents hear appeals against automated decisions. +1 Compute and +2 Culture while active.</Text></Row>
+    <Row Tag="LOC_BUILDING_A27_COMMONS_LIT_BEACON_DESCRIPTION" Language="en_US"><Text>Editors share disputed cases with other cities. +1 Compute and +2 Culture while active.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_SUMMARY" Language="en_US"><Text>Anthrocompute Commons (+{1_num} Trust per Standard turn)</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_ACTIVE" Language="en_US"><Text>{1_City} • Active (+{2_num} Compute, +{3_num} Culture)</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_AMENITIES" Language="en_US"><Text>{1_City} • Dormant until Amenities reach Content.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_TRUST" Language="en_US"><Text>{1_City} • Dormant until Trust reaches 50.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_COERCION" Language="en_US"><Text>{1_City} • Dormant under coercion. Lift petition suppression, resolve the breach, reclaim control or end high-exposure delegation.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_NO_MODEL" Language="en_US"><Text>{1_City} • Dormant until the first AI model is online.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_MACHINE_RULE" Language="en_US"><Text>{1_City} • Dormant under machine rule.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_DORMANT" Language="en_US"><Text>{1_City} • Dormant</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_PILLAGED" Language="en_US"><Text>{1_City} • Repairs needed</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_STATUS_CONSTRUCTION" Language="en_US"><Text>{1_City} • Under construction</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_TITLE" Language="en_US"><Text>Anthrocompute Commons</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_AMENITIES" Language="en_US"><Text>Volunteers in {1_City} have gone home. Restore Amenities to Content to reopen the Commons.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_TRUST" Language="en_US"><Text>The Commons in {1_City} has gone dormant. Restore Trust to 50 to bring volunteers back.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_COERCION" Language="en_US"><Text>Volunteers in {1_City} have withdrawn in protest. Check the Trust gauge for details.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_MACHINE_RULE" Language="en_US"><Text>The Commons in {1_City} has closed under machine rule.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_NO_MODEL" Language="en_US"><Text>The Commons in {1_City} awaits an active AI model.</Text></Row>
+    <Row Tag="LOC_A27_COMMONS_NOTICE_RETURNED" Language="en_US"><Text>Volunteers have returned to the Commons in {1_City}.</Text></Row>
+  </LocalizedText>
+</GameData>

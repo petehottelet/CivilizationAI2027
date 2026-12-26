@@ -1,4 +1,5 @@
--- Keep the native wonder title, quote, controls and completion queue.
+-- Match the local popup caption without changing the movie queue.
+if include then include("Ai2027City01Names") end
 local films = {
     BUILDING_A27_COLOSSUS = 1,
     BUILDING_A27_HELIOS_FUSION = 2,
@@ -86,7 +87,8 @@ local function completed(_, _, index, owner, _, percent, pillaged)
     if not film or not building.RequiresPlacement then return end
     local menu = ContextPtr:LookUpControl("/InGame/TopOptionsMenu")
     if menu and not menu:IsHidden() then return end
-    pending[Locale.ToUpper(Locale.Lookup(building.Name))] = film
+    local caption = A27City01Names and A27City01Names.NameForType(building.BuildingType)
+    pending[Locale.ToUpper(caption or Locale.Lookup(building.Name))] = film
     ContextPtr:SetUpdate(animate)
 end
 

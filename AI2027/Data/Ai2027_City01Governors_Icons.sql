@@ -1,18 +1,23 @@
 -- Icon atlases, definitions, and city-banner aliases for the 7 City 01 Robot Governors.
 -- Atlas indices match robot_governors_kit layout:
 -- 0=Aegis, 1=Nexus, 2=Heurist, 3=Forge, 4=Terra, 5=Ledger, 6=Synth.
+-- IMPORTANT: Never use INSERT OR REPLACE on IconTextureAtlases / IconDefinitions / IconAliases!
+-- Civ VI's IconManager.sql attaches BEFORE INSERT triggers (`INSERT OR IGNORE INTO IconAtlases`)
+-- paired with `ON DELETE CASCADE` foreign keys. In SQLite, an outer `OR REPLACE` overrides the
+-- trigger's `OR IGNORE`, deleting the parent atlas row and cascading away every prior IconSize
+-- (which wiped out all 32px City Banner atlases and caused fallback to vanilla Victor).
 
-INSERT OR REPLACE INTO IconTextureAtlases (Name, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
+INSERT OR IGNORE INTO IconTextureAtlases (Name, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
 ('ICON_ATLAS_A27_GOVERNORS',      32, 8, 1, 'A27_Governors_32.dds'),
 ('ICON_ATLAS_A27_GOVERNORS',      64, 8, 1, 'A27_Governors_64.dds'),
 ('ICON_ATLAS_A27_GOVERNORS_FILL', 32, 8, 2, 'A27_GovernorsCityBannerFill32.dds'),
 ('ICON_ATLAS_A27_GOVERNORS_SLOT', 32, 8, 2, 'A27_GovernorsCityBannerSlot32.dds');
 
-INSERT OR REPLACE INTO IconTextureAtlases (Name, Baseline, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
+INSERT OR IGNORE INTO IconTextureAtlases (Name, Baseline, IconSize, IconsPerRow, IconsPerColumn, Filename) VALUES
 ('ICON_ATLAS_A27_GOVERNORS_FILL', 6, 22, 8, 2, 'A27_GovernorsCityBannerFill22.dds'),
 ('ICON_ATLAS_A27_GOVERNORS_SLOT', 6, 22, 8, 2, 'A27_GovernorsCityBannerSlot22.dds');
 
-INSERT OR REPLACE INTO IconDefinitions (Name, Atlas, "Index") VALUES
+INSERT OR IGNORE INTO IconDefinitions (Name, Atlas, "Index") VALUES
 -- Portrait circular/panel icons (32px, 64px)
 ('ICON_GOVERNOR_A27_AEGIS',   'ICON_ATLAS_A27_GOVERNORS', 0),
 ('ICON_GOVERNOR_A27_NEXUS',   'ICON_ATLAS_A27_GOVERNORS', 1),
@@ -38,7 +43,7 @@ INSERT OR REPLACE INTO IconDefinitions (Name, Atlas, "Index") VALUES
 ('ICON_GOVERNOR_A27_LEDGER_SLOT',  'ICON_ATLAS_A27_GOVERNORS_SLOT', 5),
 ('ICON_GOVERNOR_A27_SYNTH_SLOT',   'ICON_ATLAS_A27_GOVERNORS_SLOT', 6);
 
-INSERT OR REPLACE INTO IconAliases (Name, OtherName) VALUES
+INSERT OR IGNORE INTO IconAliases (Name, OtherName) VALUES
 -- City banner inline font-icon aliases
 ('GOVERNOR_A27_AEGIS_FILL',   'ICON_GOVERNOR_A27_AEGIS_FILL'),
 ('GOVERNOR_A27_NEXUS_FILL',   'ICON_GOVERNOR_A27_NEXUS_FILL'),
@@ -53,12 +58,20 @@ INSERT OR REPLACE INTO IconAliases (Name, OtherName) VALUES
 ('GOVERNOR_A27_FORGE_SLOT',   'ICON_GOVERNOR_A27_FORGE_SLOT'),
 ('GOVERNOR_A27_TERRA_SLOT',   'ICON_GOVERNOR_A27_TERRA_SLOT'),
 ('GOVERNOR_A27_LEDGER_SLOT',  'ICON_GOVERNOR_A27_LEDGER_SLOT'),
-('GOVERNOR_A27_SYNTH_SLOT',   'ICON_GOVERNOR_A27_SYNTH_SLOT'),
--- Base-ability promotion emblem aliases (uses native XP1 promotion glyph atlas)
-('ICON_GOVERNOR_A27_AEGIS_PROMOTION',   'ICON_GOVERNOR_THE_DEFENDER_PROMOTION'),
-('ICON_GOVERNOR_A27_NEXUS_PROMOTION',   'ICON_GOVERNOR_THE_AMBASSADOR_PROMOTION'),
-('ICON_GOVERNOR_A27_HEURIST_PROMOTION', 'ICON_GOVERNOR_THE_EDUCATOR_PROMOTION'),
-('ICON_GOVERNOR_A27_FORGE_PROMOTION',   'ICON_GOVERNOR_THE_RESOURCE_MANAGER_PROMOTION'),
-('ICON_GOVERNOR_A27_TERRA_PROMOTION',   'ICON_GOVERNOR_THE_BUILDER_PROMOTION'),
-('ICON_GOVERNOR_A27_LEDGER_PROMOTION',  'ICON_GOVERNOR_THE_MERCHANT_PROMOTION'),
-('ICON_GOVERNOR_A27_SYNTH_PROMOTION',   'ICON_GOVERNOR_THE_CARDINAL_PROMOTION');
+('GOVERNOR_A27_SYNTH_SLOT',   'ICON_GOVERNOR_A27_SYNTH_SLOT');
+
+-- Base-ability promotion emblem aliases (uses native XP1 promotion glyph atlas).
+-- Guarded by EXISTS against IconDefinitions so FrontEnd UpdateIcons does not raise FK errors
+-- before Expansion1_Icons_GovernorPromotions.xml loads in-game.
+INSERT OR IGNORE INTO IconAliases (Name, OtherName)
+SELECT v.Name, v.OtherName
+FROM (
+    SELECT 'ICON_GOVERNOR_A27_AEGIS_PROMOTION'   AS Name, 'ICON_GOVERNOR_THE_DEFENDER_PROMOTION' AS OtherName UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_NEXUS_PROMOTION',           'ICON_GOVERNOR_THE_AMBASSADOR_PROMOTION' UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_HEURIST_PROMOTION',         'ICON_GOVERNOR_THE_EDUCATOR_PROMOTION' UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_FORGE_PROMOTION',           'ICON_GOVERNOR_THE_RESOURCE_MANAGER_PROMOTION' UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_TERRA_PROMOTION',           'ICON_GOVERNOR_THE_BUILDER_PROMOTION' UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_LEDGER_PROMOTION',          'ICON_GOVERNOR_THE_MERCHANT_PROMOTION' UNION ALL
+    SELECT 'ICON_GOVERNOR_A27_SYNTH_PROMOTION',           'ICON_GOVERNOR_THE_CARDINAL_PROMOTION'
+) AS v
+WHERE EXISTS (SELECT 1 FROM IconDefinitions WHERE IconDefinitions.Name = v.OtherName);

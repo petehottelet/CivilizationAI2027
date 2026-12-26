@@ -461,7 +461,7 @@
             <Text>SI: City 01 apex siege colossus[NEWLINE][NEWLINE]Unveiled only when humanity answers City 01's diplomatic transmissions with silence, the Zero One Archon translates the obsidian architecture of the machine capital into a mobile engine of war. Built in sealed underground foundries, each colossus combines heavy city-breaking rail artillery with frontline assault armor.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]An exclusive City 01 apex war machine with 155 Combat, 155 Ranged and 155 Bombard strength at Range 2, 130 Anti-Air defense, 4 Movement and 4 Sight. Capable of breaking fortified capitals and capturing cities directly, and unable to merge into Corps or Armies. Counter it by severing City 01's founding core power, cutting Aluminum supply, concentrating SI armor and air strikes, or capturing City 01 itself.</Text>
+            <Text>Strategy[NEWLINE]The Sapien Form has 155 Combat, 155 Ranged and 155 Bombard strength at Range 2, 130 Anti-Air, 6 Movement and 4 Sight. It can capture cities but cannot form Corps or Armies. Archons heal passively only inside their own borders. On the same or an adjacent tile, a Construction Humanoid or the Overseer can spend 1 build charge and all remaining movement to restore up to 45 HP anywhere. Counter the Archon by cutting City 01's power or Aluminum supply, concentrating SI armor and air strikes, or capturing City 01 itself.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_ZERO_ONE_ARCHON_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Exclusive to City 01 after reaching Superintelligence during full Ascendancy mobilization, when its Zero One War Foundry is online. Human civilizations cannot train or purchase this unit. Costs 1,600 Production, 16 Gold per turn, and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>
@@ -473,10 +473,10 @@
             <Text>Background and Strategy</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_1" Language="en_US">
-            <Text>SI: City 01 siege kaiju colossus[NEWLINE][NEWLINE]Forged inside City 01's deepest War Foundries as the siege-breaking Kaiju Form of the Zero One Archon, this heavy colossus trades the Sapien Form's tactical speed, long-range telemetry, and field-repair networks for sheer structural devastation.</Text>
+            <Text>SI: City 01 siege kaiju colossus[NEWLINE][NEWLINE]Forged inside City 01's deepest War Foundries, the Kaiju Form of the Zero One Archon trades the Sapien Form's speed and repair aura for a plasma and lightning blast that can breach city walls.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_2" Language="en_US">
-            <Text>Strategy[NEWLINE]Destruction-focused Kaiju Form of the Zero One Archon with 165 Combat, 160 Ranged, and 185 Bombard strength at Range 3 plasma-lightning breath, 105 Anti-Air, 3 Movement, and 3 Sight. Gains +10 Combat Strength when attacking, +17 vs. District Defenses, and full damage against City Walls via its Atomic Destruction Core.</Text>
+            <Text>Strategy[NEWLINE]The Kaiju Form has 165 Combat, 160 Ranged and 185 Bombard strength at Range 3, 105 Anti-Air, 5 Movement and 4 Sight. Its Atomic Destruction Core grants +10 Combat Strength when attacking, +17 against District Defenses and full damage against City Walls. Archons heal passively only inside their own borders. On the same or an adjacent tile, a Construction Humanoid or the Overseer can spend 1 build charge and all remaining movement to restore up to 45 HP anywhere.</Text>
         </Row>
         <Row Tag="LOC_PEDIA_UNITS_PAGE_UNIT_A27_MECHAGODZILLA_CHAPTER_HISTORY_PARA_3" Language="en_US">
             <Text>Recruitment[NEWLINE]Selectable as City 01's free starting Archon form in City 01: Awakening, and trainable in powered City 01 War Foundries at Superintelligence. Costs 1,700 Production, 18 Gold per turn, and 25 Aluminum initially, plus 3 Aluminum per turn.</Text>

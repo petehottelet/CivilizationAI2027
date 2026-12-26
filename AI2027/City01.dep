@@ -29,10 +29,12 @@
       <ArtDefDependencyPaths>
         <Element text="Civilizations.artdef" />
         <Element text="Cultures.artdef" />
+        <Element text="CityGenerators.artdef" />
         <Element text="Buildings.artdef" />
         <Element text="Landmarks.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies>
+        <Element text="CityBuildings" />
         <Element text="TileBase" />
         <Element text="VFX" />
       </LibraryDependencies>
@@ -50,6 +52,12 @@
       <ArtDefPath text="Cultures.artdef" />
       <ArtDefDependencyPaths>
         <Element text="Cultures.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="CityGenerators.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="CityGenerators.artdef" />
       </ArtDefDependencyPaths>
     </Element>
     <Element>
@@ -77,6 +85,12 @@
         <Element text="a27_city01_gate.blp" />
         <Element text="a27_city01_halo.blp" />
         <Element text="a27_city01_districts.blp" />
+      </PackageDependencies>
+    </Element>
+    <Element>
+      <LibraryName text="CityBuildings" />
+      <PackageDependencies>
+        <Element text="a27_city01_blocks.blp" />
       </PackageDependencies>
     </Element>
     <Element>

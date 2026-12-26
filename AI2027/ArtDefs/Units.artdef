@@ -3979,6 +3979,134 @@
 				<m_Name text="UNIT_A27_ZERO_ONE_ARCHON" />
 				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
 			</Element>
+			<Element>
+				<m_Fields>
+					<m_Values>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="SingleUnitCentered" />
+							<m_RootCollectionName text="UnitFormationTypes" />
+							<m_ArtDefPath text="Units.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="Formation" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="Archer" />
+							<m_RootCollectionName text="UnitCombat" />
+							<m_ArtDefPath text="Units.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="UnitCombat" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="" />
+							<m_RootCollectionName text="UnitFormationTypes" />
+							<m_ArtDefPath text="Units.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="EscortFormation" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="UNIT_MODERNEMBARK" />
+							<m_RootCollectionName text="Units" />
+							<m_ArtDefPath text="Units.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="EmbarkedUnit" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="" />
+							<m_RootCollectionName text="UnitCulture" />
+							<m_ArtDefPath text="Cultures.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="Culture" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="" />
+							<m_RootCollectionName text="Era" />
+							<m_ArtDefPath text="Eras.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="Era" />
+						</Element>
+						<Element class="AssetObjects..ArtDefReferenceValue">
+							<m_ElementName text="" />
+							<m_RootCollectionName text="Units" />
+							<m_ArtDefPath text="Units.artdef" />
+							<m_CollectionIsLocked>true</m_CollectionIsLocked>
+							<m_TemplateName text="" />
+							<m_ParamName text="ProxyUnit" />
+						</Element>
+						<Element class="AssetObjects..BoolValue">
+							<m_bValue>false</m_bValue>
+							<m_ParamName text="DoNotDisplayCharges" />
+						</Element>
+						<Element class="AssetObjects..BoolValue">
+							<m_bValue>false</m_bValue>
+							<m_ParamName text="PlayDeathOnDestroy" />
+						</Element>
+						<Element class="AssetObjects..IntValue">
+							<m_nValue>0</m_nValue>
+							<m_ParamName text="DisplayLevel" />
+						</Element>
+					</m_Values>
+				</m_Fields>
+				<m_ChildCollections>
+					<Element>
+						<m_CollectionName text="Members" />
+						<m_ReplaceMergedCollectionElements>true</m_ReplaceMergedCollectionElements>
+						<Element>
+							<m_Fields>
+								<m_Values>
+									<Element class="AssetObjects..FloatValue">
+										<m_fValue>1.000000</m_fValue>
+										<m_ParamName text="Scale" />
+									</Element>
+									<Element class="AssetObjects..IntValue">
+										<m_nValue>1</m_nValue>
+										<m_ParamName text="Count" />
+									</Element>
+									<Element class="AssetObjects..ArtDefReferenceValue">
+										<m_ElementName text="A27_a27_mechagodzilla_archon" />
+										<m_RootCollectionName text="UnitMemberTypes" />
+										<m_ArtDefPath text="Mechagodzilla.artdef" />
+										<m_CollectionIsLocked>true</m_CollectionIsLocked>
+										<m_TemplateName text="Units" />
+										<m_ParamName text="Type" />
+									</Element>
+								</m_Values>
+							</m_Fields>
+							<m_ChildCollections />
+							<m_Name text="Primary" />
+							<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+						</Element>
+					</Element>
+					<Element>
+						<m_CollectionName text="Audio" />
+						<m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+						<Element>
+							<m_Fields>
+								<m_Values>
+									<Element class="AssetObjects..StringValue">
+										<m_Value text="MechanizedInfantry" />
+										<m_ParamName text="XrefName" />
+									</Element>
+								</m_Values>
+							</m_Fields>
+							<m_ChildCollections />
+							<m_Name text="MECHANIZEDINFANTRY" />
+							<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+						</Element>
+					</Element>
+					<Element>
+						<m_CollectionName text="AttachmentVisibility" />
+						<m_ReplaceMergedCollectionElements>false</m_ReplaceMergedCollectionElements>
+					</Element>
+				</m_ChildCollections>
+				<m_Name text="UNIT_A27_MECHAGODZILLA" />
+				<m_AppendMergedParameterCollections>false</m_AppendMergedParameterCollections>
+			</Element>
 		</Element>
 		<Element>
 			<m_CollectionName text="UnitMemberTypes" />
@@ -8859,15 +8987,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>3.129586</m_fValue>
+							<m_fValue>1.000000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9321,15 +9449,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.950000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9357,11 +9485,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9398,15 +9526,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9434,11 +9562,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9475,15 +9603,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>3.083846</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9511,7 +9639,7 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9552,15 +9680,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9588,11 +9716,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9629,15 +9757,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9665,11 +9793,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9706,15 +9834,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9742,11 +9870,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9783,15 +9911,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9819,11 +9947,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9860,15 +9988,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.950000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -9896,11 +10024,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -10014,15 +10142,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>3.083846</m_fValue>
+							<m_fValue>0.950000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -10050,7 +10178,7 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -10091,15 +10219,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.200000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.200000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>3.380124</m_fValue>
+							<m_fValue>1.900000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -10168,15 +10296,15 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseIn" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.040000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>5.608000</m_fValue>
+							<m_fValue>0.800000</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -10204,11 +10332,11 @@
 							<m_ParamName text="CanHover" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.300000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStopTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.100000</m_fValue>
 							<m_ParamName text="RunStartTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">

@@ -19,7 +19,6 @@
       <ConsumerName text="Improvements" />
       <ArtDefDependencyPaths>
         <Element text="Improvements.artdef" />
-        <Element text="Walls.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies />
       <LoadsLibraries>true</LoadsLibraries>
@@ -28,7 +27,6 @@
       <ConsumerName text="Landmarks" />
       <ArtDefDependencyPaths>
         <Element text="Improvements.artdef" />
-        <Element text="Walls.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies />
       <LoadsLibraries>true</LoadsLibraries>
@@ -37,7 +35,6 @@
       <ConsumerName text="WorldView_Translate" />
       <ArtDefDependencyPaths>
         <Element text="Improvements.artdef" />
-        <Element text="Walls.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies />
       <LoadsLibraries>true</LoadsLibraries>
@@ -46,18 +43,15 @@
       <ConsumerName text="StrategicView_Translate" />
       <ArtDefDependencyPaths>
         <Element text="Improvements.artdef" />
-        <Element text="Walls.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies />
       <LoadsLibraries>true</LoadsLibraries>
     </Element>
     <Element>
-      <ConsumerName text="DynamicGeometry" />
-      <ArtDefDependencyPaths>
-        <Element text="Walls.artdef" />
-      </ArtDefDependencyPaths>
+      <ConsumerName text="Clutter" />
+      <ArtDefDependencyPaths />
       <LibraryDependencies>
-        <Element text="DynamicGeometry" />
+        <Element text="Landmark" />
       </LibraryDependencies>
       <LoadsLibraries>true</LoadsLibraries>
     </Element>
@@ -67,19 +61,12 @@
       <ArtDefPath text="Improvements.artdef" />
       <ArtDefDependencyPaths>
         <Element text="Improvements.artdef" />
-        <Element text="Walls.artdef" />
-      </ArtDefDependencyPaths>
-    </Element>
-    <Element>
-      <ArtDefPath text="Walls.artdef" />
-      <ArtDefDependencyPaths>
-        <Element text="Walls.artdef" />
       </ArtDefDependencyPaths>
     </Element>
   </ArtDefDependencies>
   <LibraryDependencies>
     <Element>
-      <LibraryName text="DynamicGeometry" />
+      <LibraryName text="Landmark" />
       <PackageDependencies>
         <Element text="a27_arc_line.blp" />
       </PackageDependencies>

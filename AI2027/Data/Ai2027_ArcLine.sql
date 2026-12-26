@@ -1,5 +1,5 @@
 -- City 01 Arc Line frontier wall improvement and exclusive City 01 city-wall tiers.
--- Frontier Arc Line uses Civ VI's native BuildInLine + BuildOnFrontier wall engine.
+-- Existing frontier posts retain their bonuses. The automatic perimeter uses no plot slots.
 -- City 01 city walls replace human stone walls via BuildingReplaces + TRAIT_A27_CITY01
 -- so every other civilization keeps its stock stone walls untouched.
 
@@ -41,20 +41,17 @@ INSERT INTO Improvements (
     'ICON_IMPROVEMENT_A27_ARC_LINE',
     'PLUNDER_GOLD',
     50,
-    1,
+    0,
     'TECH_ROBOTICS',
     'TRAIT_A27_CITY01',
-    1,
+    0,
     1,
     6,
     2
 );
 
--- Construction Humanoids (and Overseer) construct the Arc Line tile-by-tile along borders.
-INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType, ConsumesCharge, ValidRepairOnly) VALUES
-('IMPROVEMENT_A27_ARC_LINE', 'UNIT_A27_HUMANOID_WORKER', 1, 0),
-('IMPROVEMENT_A27_ARC_LINE', 'UNIT_A27_COORDINATION_FRAME', 1, 0),
-('IMPROVEMENT_A27_ARC_LINE', 'UNIT_BUILDER', 1, 0);
+-- No valid build units. The city wall tiers draw the perimeter automatically.
+-- Keep the trait and plot rules for the feature entry and posts in older saves.
 
 -- Valid on all non-mountain land terrains (including desert, tundra, and polar snow enclaves).
 INSERT INTO Improvement_ValidTerrains (ImprovementType, TerrainType) VALUES
@@ -70,10 +67,24 @@ INSERT INTO Improvement_ValidTerrains (ImprovementType, TerrainType) VALUES
 ('IMPROVEMENT_A27_ARC_LINE', 'TERRAIN_SNOW_HILLS');
 
 INSERT INTO Improvement_ValidFeatures (ImprovementType, FeatureType) VALUES
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_FOREST'),
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_JUNGLE'),
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_MARSH'),
 ('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_VOLCANIC_SOIL'),
 ('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_FLOODPLAINS'),
 ('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_FLOODPLAINS_GRASSLAND'),
-('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_FLOODPLAINS_PLAINS');
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_FLOODPLAINS_PLAINS'),
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_OASIS'),
+('IMPROVEMENT_A27_ARC_LINE', 'FEATURE_GEOTHERMAL_FISSURE');
+
+-- Existing posts allow land resources without clearing the feature.
+-- The automatic wall is independent of terrain and resource eligibility.
+INSERT INTO Improvement_ValidResources (ImprovementType, ResourceType, MustRemoveFeature)
+SELECT 'IMPROVEMENT_A27_ARC_LINE', ResourceType, 0
+FROM Resources
+WHERE ResourceType NOT IN (
+    'RESOURCE_FISH', 'RESOURCE_CRABS', 'RESOURCE_PEARLS', 'RESOURCE_WHALES'
+);
 
 -- Base yields + chaining adjacency yields for continuous perimeter segments.
 INSERT INTO Improvement_YieldChanges (ImprovementType, YieldType, YieldChange) VALUES

@@ -1,5 +1,23 @@
 include("Ai2027WorldRankings")
 include("A27Motion")
+include("Ai2027City01Names")
+
+-- Science progress and the next-step caption are assembled separately.
+local function localProgress(original)
+    return function(player, ...)
+        local text = original(player, ...)
+        if player and A27City01Names.IsLocalOwner(player:GetID()) then
+            return A27City01Names.ProductionText(text)
+        end
+        return text
+    end
+end
+if GetNextStepForScienceProject then
+    GetNextStepForScienceProject = localProgress(GetNextStepForScienceProject)
+end
+if GetTooltipForScienceProject then
+    GetTooltipForScienceProject = localProgress(GetTooltipForScienceProject)
+end
 
 -- Read the medallion the parent chose for its aggregated victory card. The
 -- leader can differ from the card's primary victory. Never query unseen rivals.
