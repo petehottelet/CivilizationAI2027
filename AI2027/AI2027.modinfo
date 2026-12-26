@@ -5149,9 +5149,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Pylon_Color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Wall_Burned_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Wall_Color_null</File>
-        <File>Platforms/Windows/BLPs/a27_arc_line_fx.blp</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningBoltTex</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningGlow</File>
         <File>Data/Ai2027_ArcLine.sql</File>
         <File>Data/Ai2027_ArcLine_Icons.sql</File>
         <File>Text/Ai2027_ArcLine.xml</File>

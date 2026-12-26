@@ -21,13 +21,13 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 419354,
-      "sha256": "3986830185a62273c9fb39cee82c2f36aabcbea2d4167b8126015049936bf861"
+      "size": 419109,
+      "sha256": "c7c1751980f3f918d0f97f7483cebfa149bfe1cf3bc977aa98048cf8baaca7e4"
     },
     {
       "path": "AI2027/ArcLine.dep",
-      "size": 3112,
-      "sha256": "070161e37c85c27f6205821cb74343081d6daa94c0e6543a0c83a4333598a22b"
+      "size": 2719,
+      "sha256": "cd3ec9d91f7c8a98ff6e40fd7210eea41545703228eb88d48b58ae4da112219f"
     },
     {
       "path": "AI2027/ArtDefs/2P4C.artdef",
@@ -166,8 +166,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Walls.artdef",
-      "size": 33080,
-      "sha256": "d6efeb2eb6dc0625dbac5e80e49d4a175fd455a5df65f7633477ed8f61bbaea4"
+      "size": 11435,
+      "sha256": "c6d4c1c4c5cb2867cd580770658ec0a7d4088168f072a84a0645d339481609e8"
     },
     {
       "path": "AI2027/ArtDefs/WonderBuildings.artdef",
@@ -246,8 +246,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_ArcLine_Icons.sql",
-      "size": 961,
-      "sha256": "3058ffdd3551829d7c91d40de85bd1ee02b426771d651fff4570c3ab4ce47dcc"
+      "size": 1616,
+      "sha256": "e86c80cbf6205cf06aac562e4bcc52f19cd79aa06e58515ce9780cc37157ee5d"
     },
     {
       "path": "AI2027/Data/Ai2027_AutonomousVehicles.sql",
@@ -516,13 +516,13 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01ModeRuntime.lua",
-      "size": 71790,
-      "sha256": "e01090312f67e48194d5bc901258bf0a1570acb7d064a8f806f7c8f3b7b4af34"
+      "size": 77207,
+      "sha256": "55ab9fae8c69f9436c747956def28d7b774bcd6a2101c1d5113e343cf9394712"
     },
     {
       "path": "AI2027/Gameplay/Ai2027City01Runtime.lua",
-      "size": 75890,
-      "sha256": "037b059df27f8317027d78d6cd0fb1c9b50e967cfb7ea5cb8e29006d68b0a3e6"
+      "size": 81685,
+      "sha256": "07197b56be1959d7aa49e58adbb7f3103052402d82ca6042708df6dfab282573"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Civics.lua",
@@ -686,38 +686,38 @@
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_128.dds",
-      "size": 65664,
-      "sha256": "00dde958749807db7d7e51e2c0d27c0f8b1c7a04f5b4ce76bc3365fc9de269a2"
+      "size": 262272,
+      "sha256": "e31bfd7d9294897d1dd9d669fe578dc11eea92975896e0bb2949bf8fb6616d34"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_200.dds",
-      "size": 160128,
-      "sha256": "587144d0e8ae287ee7968fa7a4f0fd94aab53e13f75f3abe6a8b83a90618ba10"
+      "size": 640128,
+      "sha256": "39c99200a79a075f75f1f09ab4f0a7d5f4529e76b7ee9d618f886554d02865c8"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_256.dds",
-      "size": 262272,
-      "sha256": "fc843e56427cb0a234a2069323301f40dd91ed893257349967dce5fedeaaa9f6"
+      "size": 1048704,
+      "sha256": "135ba018015ef7aef810f179911f6f822cc08e7786b13042762613b8a1127352"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_32.dds",
-      "size": 4224,
-      "sha256": "8e4b34d5f29d9a0d9ab6c0645820e26b35f2f09c8a93363f911b7ce749c3c7e4"
+      "size": 16512,
+      "sha256": "429cfbfedd8e8e73d3ad7347dbf91553b4ff76eec57c41794da80925077c3742"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_38.dds",
-      "size": 5904,
-      "sha256": "b6ee7bdc029e43f6ef4af5def2bd1a74ea85f4bb5abcef9067f5ae6f9664c55c"
+      "size": 23232,
+      "sha256": "2d9153b4ad7f098327ceefecc04fb84833d58aa409b9142c793e23ac5a7a8eb0"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_50.dds",
-      "size": 10128,
-      "sha256": "e00860d0c567be732798bc23062c091acdf8400ad185a590b546fa52fc70215c"
+      "size": 40128,
+      "sha256": "7e240f1273b97b161f8c78f777dba231725b9d1272b80555043ab754807e3827"
     },
     {
       "path": "AI2027/Icons/A27_ArcLine_80.dds",
-      "size": 25728,
-      "sha256": "1a3e8eca810a17d8ce88f1e2dfa49dcd0409517169ecb02161c5bcbe9901d762"
+      "size": 102528,
+      "sha256": "1a2118e3c112ecb3e717eebf60e89caadd91f572b04cf886f16c5d0bbb4b5cce"
     },
     {
       "path": "AI2027/Icons/A27_Civics_128.dds",
@@ -7006,13 +7006,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_arc_line.blp",
-      "size": 1026560,
-      "sha256": "d56bef10d7037fd6442fb2200fbab01f3b1d5a70a971234522c214d3b9fe9787"
-    },
-    {
-      "path": "AI2027/Platforms/Windows/BLPs/a27_arc_line_fx.blp",
-      "size": 163840,
-      "sha256": "1ba0ad722a51f1d9a7eb2a1913e3116dfa6b8ccc2b6cb78ad585cad6efab2889"
+      "size": 1006592,
+      "sha256": "f61e970cf86e6bc6cc852564c1b4151b2f31a5b28ae3319c2c52b002f4a1ee2d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_autonomous_armor.blp",
@@ -10133,16 +10128,6 @@
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Normal1",
       "size": 175104,
       "sha256": "9c899c7f34b95fe9fb7bc5565cc318ebe26d45d60dea0ebae11b2cc073183adf"
-    },
-    {
-      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningBoltTex",
-      "size": 349696,
-      "sha256": "253d2294ac3fee8957cb53e2b6217b6bb1695516aec3aa04e7e5872837cc2399"
-    },
-    {
-      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningGlow",
-      "size": 22016,
-      "sha256": "398e40a4a0cd6c429cf45904d339cb5a79c06d5ea30c962e5549c59d68f556b2"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_autonomous_armor_material_0_AO",
@@ -17266,8 +17251,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_ArcLine.xml",
-      "size": 3633,
-      "sha256": "7ca49ed8c39431ce03a43d312581ac683ad2ea1c29eea5c15527b10d850c8283"
+      "size": 3695,
+      "sha256": "ad0f1f6cb1f6612b2907cf9465fad81909d8be74e3ca166445a7821d5cd44a7a"
     },
     {
       "path": "AI2027/Text/Ai2027_AutonomousVehicles.xml",

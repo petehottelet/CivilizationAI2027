@@ -23,6 +23,18 @@ local COLONY_VARIANTS = {
 local REACTOR = "BUILDING_A27_CITY01_REACTOR"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MODE_CORE = M.CORE_BUILDING
+local ARC_LINE_IMPROVEMENT = "IMPROVEMENT_A27_ARC_LINE"
+local ARC_LINE_WALL_BUILDINGS = {
+    "BUILDING_A27_CITY01_WALLS",
+    "BUILDING_A27_CITY01_CASTLE",
+    "BUILDING_A27_CITY01_STAR_FORT",
+}
+local ARC_LINE_VALID_FEATURES = {
+    FEATURE_VOLCANIC_SOIL = true,
+    FEATURE_FLOODPLAINS = true,
+    FEATURE_FLOODPLAINS_GRASSLAND = true,
+    FEATURE_FLOODPLAINS_PLAINS = true,
+}
 local COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
 
@@ -356,6 +368,122 @@ local function ClaimPlot(plot, playerID, cityID)
     end
     return false
 end
+
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local raw = Game:GetProperty("A27_BOOTSTRAPPING")
+        if raw == 1 or raw == true then return true end
+    end
+    return false
+end
+
+local function CityHasArcWall(city)
+    local buildings = city and city.GetBuildings and city:GetBuildings()
+    if not buildings or not GameInfo or not GameInfo.Buildings then return false end
+    for _, bType in ipairs(ARC_LINE_WALL_BUILDINGS) do
+        local row = GameInfo.Buildings[bType]
+        if row and buildings:HasBuilding(row.Index) then return true end
+    end
+    return false
+end
+
+local function IsOuterLandFrontier(plot, playerID)
+    if not plot or not Map or not Map.GetAdjacentPlot then return false end
+    local px, py = plot:GetX(), plot:GetY()
+    for dir = 0, 5 do
+        local adj = Map.GetAdjacentPlot(px, py, dir)
+        if adj and not adj:IsWater() and adj:GetOwner() ~= playerID then
+            return true
+        end
+    end
+    return false
+end
+
+local function CanPlaceArcLineOnPlot(plot, playerID, cx, cy)
+    if not plot or plot:GetOwner() ~= playerID then return false end
+    local px, py = plot:GetX(), plot:GetY()
+    if (cx ~= nil and px == cx and py == cy) or (plot.IsCity and plot:IsCity()) then
+        return false
+    end
+    if plot:IsWater()
+        or (plot.IsImpassable and plot:IsImpassable())
+        or (plot.IsMountain and plot:IsMountain())
+        or (plot.IsNaturalWonder and plot:IsNaturalWonder())
+        or (plot.GetDistrictType and plot:GetDistrictType() >= 0)
+        or (plot.GetImprovementType and plot:GetImprovementType() >= 0)
+        or (plot.GetResourceType and plot:GetResourceType() >= 0) then
+        return false
+    end
+    local fIdx = plot.GetFeatureType and plot:GetFeatureType() or -1
+    if fIdx >= 0 then
+        local fRow = GameInfo and GameInfo.Features and GameInfo.Features[fIdx]
+        if not fRow or ARC_LINE_VALID_FEATURES[fRow.FeatureType] ~= true then
+            return false
+        end
+    end
+    return true
+end
+
+local function PlaceOuterArcLine(city, playerID)
+    if not city or not Map or not Map.GetPlot or not Map.GetAdjacentPlot then return 0, 0 end
+    if not ImprovementBuilder or not ImprovementBuilder.SetImprovementType then return 0, 0 end
+    local arcRow = GameInfo and GameInfo.Improvements and GameInfo.Improvements[ARC_LINE_IMPROVEMENT]
+    if not arcRow then return 0, 0 end
+    local arcIdx = arcRow.Index
+    local noPlayer = NO_PLAYER or -1
+    local cx, cy = city:GetX(), city:GetY()
+    local placed, retracted = 0, 0
+    for dx = -5, 5 do
+        for dy = -5, 5 do
+            local plot = Map.GetPlot(cx + dx, cy + dy)
+            if plot and plot:GetOwner() == playerID then
+                local px, py = plot:GetX(), plot:GetY()
+                local inRange = (not Map.GetPlotDistance)
+                    or Map.GetPlotDistance(cx, cy, px, py) <= 5
+                if inRange then
+                    local imp = plot.GetImprovementType and plot:GetImprovementType() or -1
+                    local frontier = IsOuterLandFrontier(plot, playerID)
+                    if imp == arcIdx and not frontier then
+                        pcall(ImprovementBuilder.SetImprovementType, plot, -1, noPlayer)
+                        retracted = retracted + 1
+                    elseif frontier and CanPlaceArcLineOnPlot(plot, playerID, cx, cy) then
+                        pcall(ImprovementBuilder.SetImprovementType, plot, arcIdx, playerID)
+                        placed = placed + 1
+                    end
+                end
+            end
+        end
+    end
+    return placed, retracted
+end
+R.PlaceOuterArcLine = PlaceOuterArcLine
+
+local function FindPlayerCityByID(player, cityID)
+    if not player then return nil end
+    local citiesApi = player.GetCities and player:GetCities()
+    if citiesApi and citiesApi.FindID and cityID ~= nil then
+        local ok, found = pcall(citiesApi.FindID, citiesApi, cityID)
+        if ok and found then return found end
+    end
+    for _, c in ipairs(Cities(player)) do
+        if cityID == nil or (c.GetID and c:GetID() == cityID) then return c end
+    end
+    return nil
+end
+
+local function OnCityTileOwnershipChanged(owner, cityID)
+    if busy or IsBootstrapping() or not IsModeEnabled() then return end
+    local state = Saved()
+    if not state or not state.bootstrapped or owner ~= state.playerID then return end
+    local player = Players and Players[owner]
+    if not player or not player:IsAlive() then return end
+    local city = FindPlayerCityByID(player, cityID)
+    if city and CityHasArcWall(city) then
+        PlaceOuterArcLine(city, owner)
+    end
+end
+R.OnCityTileOwnershipChanged = OnCityTileOwnershipChanged
 
 local function ExpandBorders(city, playerID, maxRing)
     if not Map or not Map.GetPlot then return end
@@ -1342,6 +1470,7 @@ local function BootstrapCity01(humanID)
     end
     SetBuilding(city, "BUILDING_A27_CITY01_WALLS", true)
     SetBuilding(city, "BUILDING_A27_CITY01_CASTLE", true)
+    PlaceOuterArcLine(city, humanID)
 
     -- Keep the player's original assets until the new lab actually exists.
     for _, unit in ipairs(oldUnits) do KillUnit(unit) end
@@ -1702,6 +1831,7 @@ function R.Reconcile()
         end
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
         if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
+        if CityHasArcWall(city) then PlaceOuterArcLine(city, state.playerID) end
     end
     ApplyOverseerConstructionBoost(player)
     if foundryUnlocked and not state.siNotified then
@@ -1752,6 +1882,9 @@ local function Initialize()
             Events.CityTransfered.Add(R.Reconcile)
         end
         if Events.CityPowerChanged then Events.CityPowerChanged.Add(R.Reconcile) end
+        if Events.CityTileOwnershipChanged then
+            Events.CityTileOwnershipChanged.Add(OnCityTileOwnershipChanged)
+        end
     end
     if GameEvents and GameEvents.BuildingPillageStateChanged then
         GameEvents.BuildingPillageStateChanged.Add(R.Reconcile)

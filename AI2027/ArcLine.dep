@@ -61,14 +61,6 @@
       </LibraryDependencies>
       <LoadsLibraries>true</LoadsLibraries>
     </Element>
-    <Element>
-      <ConsumerName text="VFX" />
-      <ArtDefDependencyPaths />
-      <LibraryDependencies>
-        <Element text="VFX" />
-      </LibraryDependencies>
-      <LoadsLibraries>true</LoadsLibraries>
-    </Element>
   </SystemDependencies>
   <ArtDefDependencies>
     <Element>
@@ -90,12 +82,6 @@
       <LibraryName text="DynamicGeometry" />
       <PackageDependencies>
         <Element text="a27_arc_line.blp" />
-      </PackageDependencies>
-    </Element>
-    <Element>
-      <LibraryName text="VFX" />
-      <PackageDependencies>
-        <Element text="a27_arc_line_fx.blp" />
       </PackageDependencies>
     </Element>
   </LibraryDependencies>

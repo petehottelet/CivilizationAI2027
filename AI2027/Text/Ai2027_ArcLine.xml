@@ -18,30 +18,30 @@
       <Text>Arc Perimeter</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_WALLS_DESCRIPTION" Language="en_US">
-      <Text>City 01 unique defense replacing Ancient Walls. Surrounds the city rim with armored Arc Line curtain walls, iris bridgehead gates, and high-voltage arc pylons.</Text>
+      <Text>City 01 unique defense replacing Ancient Walls. Grants full city outer defenses and automatically deploys the Arc Line along open outer-frontier tiles of City 01's territory.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_WALLS_CHAPTER_HISTORY_PARA_1" Language="en_US">
-      <Text>City 01's initial defensive ring anchors directly along the canyon rim and bridgeheads, replacing archaic masonry with prefabricated basalt-and-steel curtain segments linked by live arc pylons.</Text>
+      <Text>Rather than ringing its canyon plateau with archaic stone ramparts, City 01 projects its initial defensive perimeter onto the outer edge of its claimed territory using prefabricated basalt-and-steel Arc Line segments and armored arc pylons.</Text>
     </Row>
 
     <Row Tag="LOC_BUILDING_A27_CITY01_CASTLE_NAME" Language="en_US">
       <Text>Arc Bastion</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_CASTLE_DESCRIPTION" Language="en_US">
-      <Text>City 01 unique defense replacing Medieval Walls. Reinforces the city rim with cylindrical Relay Keeps, heavier arc pylons, and armored iris gates.</Text>
+      <Text>City 01 unique defense replacing Medieval Walls. Strengthens city outer defenses, prevents melee attacks from bypassing outer fortifications, and extends City 01's outer-frontier Arc Line perimeter.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_CASTLE_CHAPTER_HISTORY_PARA_1" Language="en_US">
-      <Text>As City 01 fortifies its bridgeheads, corner pylons are replaced with armored Relay Keeps that coordinate perimeter targeting and sustain higher-voltage arc discharges across every approach.</Text>
+      <Text>As City 01 hardens its outer frontier, armored Relay Keeps coordinate perimeter targeting and sustain hardened automated defenses across every territorial approach.</Text>
     </Row>
 
     <Row Tag="LOC_BUILDING_A27_CITY01_STAR_FORT_NAME" Language="en_US">
       <Text>Arc Citadel Ring</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_STAR_FORT_DESCRIPTION" Language="en_US">
-      <Text>City 01 unique defense replacing Renaissance Walls. Completes the city's heavy machine-fortress ring with towering Relay Keeps, dense arc pylons, and full-perimeter discharge curtains.</Text>
+      <Text>City 01 unique defense replacing Renaissance Walls. Completes City 01's heavy outer-defense grid, blocking siege-tower bypass and reinforcing the outer-frontier Arc Line.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_STAR_FORT_CHAPTER_HISTORY_PARA_1" Language="en_US">
-      <Text>The final tier of City 01's municipal defenses seals the entire plateau perimeter behind towering Relay Keeps and interlocked curtain walls designed to withstand concentrated mechanized siege fire.</Text>
+      <Text>The apex tier of City 01's defensive network integrates its outer-frontier Arc Line, armored Relay Keeps, and municipal strike batteries to withstand concentrated mechanized siege fire.</Text>
     </Row>
   </LocalizedText>
 </GameData>
