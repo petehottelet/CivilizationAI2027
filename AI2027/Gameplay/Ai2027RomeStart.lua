@@ -150,7 +150,7 @@ local function Establish(ids)
 end
 
 -- The engine charges upkeep, feeds cities and awards era titles after setup.
--- Run one gameplay operation in the first automatic appointment sequence.
+-- The automatic appointments can finish before the native opening economy runs.
 -- Earlier saves have no pending marker. Never normalize an ongoing campaign.
 local function SettleRome(playerID, params)
     local opening = Game:GetProperty(PROPERTY)
@@ -159,6 +159,11 @@ local function SettleRome(playerID, params)
         or Game.GetCurrentGameTurn() ~= opening.turn then return end
     local player = Players[0]
     if not player or not player:IsHuman() or not player:IsTurnActive() then return end
+    -- Recheck the native state here. An early or duplicated operation must
+    -- leave the one-shot marker intact until both opening changes have posted.
+    local titles = player:GetGovernors():GetGovernorPoints()
+    local gold = player:GetTreasury():GetGoldBalance()
+    if titles < CITY_COUNT + 3 or gold == 5000 then return end
     local cities = player:GetCities()
     -- Consume the marker before population events can call back into gameplay.
     opening.pendingUpkeep = 0
@@ -168,7 +173,8 @@ local function SettleRome(playerID, params)
         if city and city:GetOwner() == 0 then EnsurePopulation(city, rank) end
     end
     SetOpeningBalances(player)
-    print("[AI 2027] Rome opening settled after upkeep on turn " .. tostring(opening.turn))
+    print("[AI 2027] Rome opening settled after upkeep on turn " .. tostring(opening.turn)
+        .. ", prior gold " .. tostring(gold) .. ", prior titles " .. tostring(titles))
 end
 
 local function Start()

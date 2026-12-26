@@ -17,21 +17,6 @@ local function Advance()
     local governors, cities = player:GetGovernors(), player:GetCities()
     if not governors or not cities then return end
 
-    -- The first appointment can occur during loading. Once Pingala has
-    -- actually been assigned, the initial maintenance pass has finished.
-    -- Queue this before the remaining appointments and any player orders.
-    if opening.pendingUpkeep == 1 then
-        if pending.upkeep then return end
-        local capital = cities:FindID(opening.cities[1])
-        if capital and capital:GetAssignedGovernor() then
-            pending.upkeep = true
-            if UI.RequestPlayerOperation(0, PlayerOperations.EXECUTE_SCRIPT, {
-                OnStart = "A27SettleRomeOpening", Turn = opening.turn,
-            }) == false then pending.upkeep = nil end
-            return
-        end
-    end
-
     for rank, name in ipairs(roster) do
         local city = cities:FindID(opening.cities[rank])
         local def = GameInfo.Governors[name]
@@ -54,7 +39,17 @@ local function Advance()
             return
         end
     end
-    finished = true
+    -- All five native assignments may complete while the opening is loading.
+    -- Keep listening until the Modern titles and treasury changes have BOTH
+    -- reached the game state, in either order. Never use assignment as a clock.
+    if opening.pendingUpkeep ~= 1 then finished = true; return end
+    if pending.upkeep or governors:GetGovernorPoints() < #roster + 3 then return end
+    local gold = player:GetTreasury():GetGoldBalance()
+    if gold == 5000 then return end
+    pending.upkeep = true
+    if UI.RequestPlayerOperation(0, PlayerOperations.EXECUTE_SCRIPT, {
+        OnStart = "A27SettleRomeOpening", Turn = opening.turn,
+    }) == false then pending.upkeep = nil end
 end
 
 local function Begin()

@@ -741,8 +741,8 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027RomeStart.lua",
-      "size": 9260,
-      "sha256": "06f33ed9a1db20ca5ef66d02afc0deb5fcc43f91791090ebf71c9c272b488cef"
+      "size": 9687,
+      "sha256": "940d4d9f525e90b3571bdbe8f840c8194708575c793c5488c12c274b372c71de"
     },
     {
       "path": "AI2027/Gameplay/Ai2027Simulacrum.lua",
@@ -20431,8 +20431,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027RomeGovernors.lua",
-      "size": 3055,
-      "sha256": "f710eb3046c532f4f460146dfbf4817026c806712052f2736211788be46a2430"
+      "size": 3025,
+      "sha256": "c52b6fe102779ce107406fd61e1ca999f8f0c4b11e878528b1c1d6767c1eb1ca"
     },
     {
       "path": "AI2027/UI/Ai2027RomeGovernors.xml",
