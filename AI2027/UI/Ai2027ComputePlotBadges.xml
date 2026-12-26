@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027ComputePlotBadges" Layer="WorldAnchor" ConsumeMouse="0">
+    <Container ID="Badges" ConsumeMouse="0"/>
+    <Instance Name="ComputePlotBadge">
+        <WorldAnchor ID="Anchor" Anchor="C,C" Size="2,2" ConsumeMouse="0">
+            <Grid ID="Pill" Anchor="C,C" Size="68,34" Texture="CircleBacking30"
+                  SliceTextureSize="30,30" SliceCorner="14,14" SliceSize="2,2"
+                  Color="255,213,135,255" ConsumeMouse="0">
+                <Grid Anchor="C,C" Size="64,30" Texture="CircleBacking30"
+                      SliceTextureSize="30,30" SliceCorner="14,14" SliceSize="2,2"
+                      Color="16,48,108,255" ConsumeMouse="0"/>
+                <Image Anchor="C,C" Offset="-15,0" Size="22,22" IconSize="22"
+                       Icon="ICON_RESOURCE_A27_COMPUTE" ConsumeMouse="0"/>
+                <Label ID="Amount" Anchor="C,C" Offset="12,-1" Style="YieldBonusText" ConsumeMouse="0"/>
+            </Grid>
+        </WorldAnchor>
+    </Instance>
+</Context>

@@ -87,6 +87,8 @@
                 <Element text="a27_autonomous_armor.blp" />
                 <Element text="a27_advanced_armor.blp" />
                 <Element text="a27_hunter_killer_tank.blp" />
+                <Element text="a27_settler_drone.blp" />
+                <Element text="a27_settler_flight.blp" />
                 <Element text="a27_sentinel_drone.blp" />
                 <Element text="a27_hunter_interceptor.blp" />
                 <Element text="a27_wraith.blp" />

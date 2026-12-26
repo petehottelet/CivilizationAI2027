@@ -35,7 +35,10 @@ function V.SyncCity(city)
     local active = Intact(city, V.SERVICE)
     local operational = active or (Intact(city, V.BUILDING) and Intact(city, V.CENTER) and power > 0
         and (paidContract or stoppage))
-    city:SetProperty("A27_DOMESTIC_ROBOTS_ACTIVE", operational and 1 or 0)
+    local value = operational and 1 or 0
+    if city:GetProperty("A27_DOMESTIC_ROBOTS_ACTIVE") ~= value then
+        city:SetProperty("A27_DOMESTIC_ROBOTS_ACTIVE", value)
+    end
     return active == online
 end
 

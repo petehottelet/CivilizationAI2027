@@ -13,7 +13,6 @@ A27City01Names.BindProductionLocale({
     LOC_HUD_DISTRICTS_BUILDINGS = "HUD_DISTRICTS_BUILDINGS",
     LOC_HUD_DISTRICTS = "HUD_DISTRICTS",
     LOC_HUD_BUILDINGS = "HUD_BUILDINGS",
-    LOC_HUD_CITY_WONDERS = "HUD_CITY_WONDERS",
 })
 
 -- PopulateUnits tints every flag *after* PopulateGenericItemData. Restore

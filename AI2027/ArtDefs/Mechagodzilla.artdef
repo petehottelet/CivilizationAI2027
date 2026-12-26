@@ -351,7 +351,7 @@
 							<m_ParamName text="EaseOut"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>1.875941</m_fValue>
+							<m_fValue>2.000000</m_fValue>
 							<m_ParamName text="TotalTime"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -379,11 +379,11 @@
 							<m_ParamName text="CanHover"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.500000</m_fValue>
 							<m_ParamName text="RunStopTime"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>0.200000</m_fValue>
+							<m_fValue>0.500000</m_fValue>
 							<m_ParamName text="RunStartTime"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -581,7 +581,7 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>240.000000</m_fValue>
+							<m_fValue>480.000000</m_fValue>
 							<m_ParamName text="ProjectileSpeed"/>
 						</Element>
 						<Element class="AssetObjects..BoolValue">
@@ -605,7 +605,7 @@
 							<m_ParamName text="KillType_5"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>150.000000</m_fValue>
+							<m_fValue>192.000000</m_fValue>
 							<m_ParamName text="Range"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -727,9 +727,9 @@
 							<m_ParamName text="KillType_28"/>
 						</Element>
 						<Element class="AssetObjects..ArtDefReferenceValue">
-							<m_ElementName text="Bullet_Hit"/>
-							<m_RootCollectionName text="MaterialVFX"/>
-							<m_ArtDefPath text="VFX.artdef"/>
+							<m_ElementName text="A27_KaijuImpact"/>
+							<m_RootCollectionName text="WeaponVFX"/>
+							<m_ArtDefPath text="KaijuVFX.artdef"/>
 							<m_CollectionIsLocked>false</m_CollectionIsLocked>
 							<m_TemplateName text="VFX"/>
 							<m_ParamName text="VFXImpact"/>
@@ -784,7 +784,7 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>240.000000</m_fValue>
+							<m_fValue>480.000000</m_fValue>
 							<m_ParamName text="ProjectileSpeed"/>
 						</Element>
 						<Element class="AssetObjects..BoolValue">
@@ -808,7 +808,7 @@
 							<m_ParamName text="KillType_5"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>4.000000</m_fValue>
+							<m_fValue>40.000000</m_fValue>
 							<m_ParamName text="Range"/>
 						</Element>
 						<Element class="AssetObjects..FloatValue">
@@ -930,9 +930,9 @@
 							<m_ParamName text="KillType_28"/>
 						</Element>
 						<Element class="AssetObjects..ArtDefReferenceValue">
-							<m_ElementName text="Bullet_Hit"/>
-							<m_RootCollectionName text="MaterialVFX"/>
-							<m_ArtDefPath text="VFX.artdef"/>
+							<m_ElementName text="A27_KaijuImpact"/>
+							<m_RootCollectionName text="WeaponVFX"/>
+							<m_ArtDefPath text="KaijuVFX.artdef"/>
 							<m_CollectionIsLocked>true</m_CollectionIsLocked>
 							<m_TemplateName text=""/>
 							<m_ParamName text="VFXImpact"/>
@@ -987,7 +987,7 @@
 				<m_Fields>
 					<m_Values>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>240.000000</m_fValue>
+							<m_fValue>480.000000</m_fValue>
 							<m_ParamName text="ProjectileSpeed"/>
 						</Element>
 						<Element class="AssetObjects..BoolValue">
@@ -1318,9 +1318,9 @@
 							<m_ParamName text="KillType_28"/>
 						</Element>
 						<Element class="AssetObjects..ArtDefReferenceValue">
-							<m_ElementName text="Bullet_Hit"/>
-							<m_RootCollectionName text="MaterialVFX"/>
-							<m_ArtDefPath text="VFX.artdef"/>
+							<m_ElementName text="A27_KaijuImpact"/>
+							<m_RootCollectionName text="WeaponVFX"/>
+							<m_ArtDefPath text="KaijuVFX.artdef"/>
 							<m_CollectionIsLocked>false</m_CollectionIsLocked>
 							<m_TemplateName text="VFX"/>
 							<m_ParamName text="VFXImpact"/>

@@ -116,6 +116,58 @@ end
 --	Starting game
 --	Step 1 of 2: Stop extra clicks and signal to raise loading screen
 -- ===========================================================================
+-- Use the same loading transition and setup parameter validation as Play Now.
+local startRome = false;
+function OnPlayAI2027()
+	if _ClickedPlayNow then return; end
+	_ClickedPlayNow = true;
+	startRome = true;
+	LuaEvents.Raise_State_Transition("MainMenu");
+end
+
+local function StartRomeScenario()
+	local roster = {
+		{"TRAJAN", "ROME"}, {"T_ROOSEVELT", "AMERICA"}, {"PEDRO", "BRAZIL"},
+		{"PACHACUTI", "INCA"}, {"PETER_GREAT", "RUSSIA"}, {"CLEOPATRA", "EGYPT"},
+		{"MVEMBA", "KONGO"}, {"GANDHI", "INDIA"}, {"QIN", "CHINA"},
+	};
+	local earth = "{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLWorldMapHuge_XP2.Civ6Map";
+	GameConfiguration.SetToDefaults();
+	GameConfiguration.SetRuleSet("RULESET_EXPANSION_2");
+	GameConfiguration.SetValue("RULESET", "RULESET_EXPANSION_2");
+	GameConfiguration.SetValue("GAMEMODE_A27_CITY01", false);
+	GameConfiguration.SetValue("A27_RACE_PRESET", true);
+	MapConfiguration.SetScript(earth);
+	MapConfiguration.SetValue("MAP_SCRIPT", earth);
+	MapConfiguration.SetValue("MAP_SIZE", DB.MakeHash("MAPSIZE_HUGE"));
+	BuildHeadlessGameSetup();
+	GameSetup_RefreshParameters();
+
+	-- Huge defaults to twelve players. Keep spare major slots for the independent city.
+	GameConfiguration.SetParticipatingPlayerCount(#roster);
+	for i, civ in ipairs(roster) do
+		local slot = PlayerConfigurations[i - 1];
+		if i > 1 then
+			slot:SetSlotStatus(SlotStatus.SS_COMPUTER);
+			slot:SetMajorCiv();
+		end
+		slot:SetLeaderTypeName("LEADER_" .. civ[1]);
+		slot:SetCivilizationTypeName("CIVILIZATION_" .. civ[2]);
+	end
+	RebuildPlayerParameters(true);
+	GameSetup_RefreshParameters();
+	ReleasePlayerParameters();
+	HideGameSetup();
+	-- Ruleset refresh can restore Ancient and the map's default player count.
+	GameConfiguration.SetParticipatingPlayerCount(#roster);
+	GameConfiguration.SetValue("GAME_START_ERA", DB.MakeHash("ERA_MODERN"));
+	GameConfiguration.SetValue("A27_ROME_START", true);
+	GameConfiguration.SetValue("GAME_TURN_LIMIT", DB.MakeHash("TURNLIMIT_NONE"));
+	GameConfiguration.SetValue("VICTORY_SCORE", false);
+	Events.SetGameEntryMethod("Play Now");
+	Network.HostGame(ServerType.SERVER_TYPE_NONE);
+end
+
 function OnPlayCiv6()	
 	-- Avoid double clicks.
 	if(_ClickedPlayNow) then 
@@ -137,6 +189,11 @@ function OnStateTransition( who:string )
 		return;	-- Meant for someone else
 	end
 	
+	if startRome then
+		startRome = false;
+		StartRomeScenario();
+		return;
+	end
 	local save = Options.GetAppOption("Debug", "PlayNowSave");
 	if(save ~= nil) then
 		print("MainMenu::OnPlayCiv6() PlayNowSave leaving the network session.");
@@ -1085,6 +1142,7 @@ local m_WorldBuilderSubMenu :table = {
 local m_preSaveMainMenuOptions :table = {	{label = "LOC_PLAY_CIVILIZATION_6",			callback = OnPlayCiv6}};  
 local m_defaultMainMenuOptions :table = {	
 								{label = "LOC_SINGLE_PLAYER",				callback = OnSinglePlayer,		tooltip = "LOC_MAINMENU_SINGLE_PLAYER_TT",			submenu = m_SinglePlayerSubMenu}, 
+								{label = "LOC_A27_PLAY_ROME",				callback = OnPlayAI2027, tooltip = "LOC_A27_PLAY_ROME_TT", colorName = "ResGoldLabelCS"},
 								{label = "LOC_A27_PLAY_CITY01_AWAKENING",	callback = OnPlayCity01Awakening, tooltip = "LOC_A27_PLAY_CITY01_AWAKENING_TT",		colorName = "ResGoldLabelCS"},
 								{label = "LOC_PLAY_MULTIPLAYER",			callback = OnMultiPlayer,		tooltip = "LOC_MAINMENU_MULTIPLAYER_TT",			submenu = m_MultiPlayerSubMenu, buttonState = UpdateMultiplayerButton},
 								{label = "LOC_MAIN_MENU_OPTIONS",			callback = OnOptions,			tooltip = "LOC_MAINMENU_GAME_OPTIONS_TT"},

@@ -2995,12 +2995,19 @@ local function NotifyGameplayLoadSettled()
     end
 end
 local function ForceRefresh() Refresh(true) end
+local function OnProjectCompleted(playerID)
+    if playerID == Game.GetLocalPlayer() then ForceRefresh() end
+end
 local function OnLoadViewStateDone()
     NotifyGameplayLoadSettled()
     ForceRefresh()
 end
 local function ThrottledRefresh()
     if not loadSettledSent then return end
+    -- A publish batch has no owner. LocalPlayerTurnBegin refreshes all
+    -- alerts and the open report after the other players finish.
+    local player = Players and Game and Players[Game.GetLocalPlayer()]
+    if player and player.IsTurnActive and not player:IsTurnActive() then return end
     if Game and Game.GetProperty then
         local b = Game:GetProperty("A27_BOOTSTRAPPING")
         if b == 1 or b == true then return end
@@ -3053,7 +3060,7 @@ local function OnOpenMachineRights()
 end
 ContextPtr:SetInputHandler(OnInput, true)
 Events.LocalPlayerTurnBegin.Add(ForceRefresh)
-Events.CityProjectCompleted.Add(ForceRefresh)
+Events.CityProjectCompleted.Add(OnProjectCompleted)
 Events.GameCoreEventPublishComplete.Add(ThrottledRefresh)
 Events.LocalPlayerChanged.Add(HideTray)
 if Events.SystemUpdateUI then Events.SystemUpdateUI.Add(OnSystemUpdateUI) end
@@ -3084,7 +3091,7 @@ ContextPtr:SetShutdown(function()
     HideTray()
     DetachFromPartialScreenHooks()
     Events.LocalPlayerTurnBegin.Remove(ForceRefresh)
-    Events.CityProjectCompleted.Remove(ForceRefresh)
+    Events.CityProjectCompleted.Remove(OnProjectCompleted)
     Events.GameCoreEventPublishComplete.Remove(ThrottledRefresh)
     Events.LocalPlayerChanged.Remove(HideTray)
     if Events.SystemUpdateUI then Events.SystemUpdateUI.Remove(OnSystemUpdateUI) end

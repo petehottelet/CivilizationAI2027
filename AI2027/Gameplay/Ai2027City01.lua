@@ -348,7 +348,12 @@ end
 function M.Tick(saved, world)
     local state, failure = M.Normalize(saved)
     if not state then return nil, false, failure end
-    if world.turn <= state.lastTurn then return state, false, "DUPLICATE_TURN" end
+    -- A project can finish after this turn's ordinary polity tick. Only the
+    -- first AGI in Rome may wake the dormant actor during that same turn.
+    local firstAGI = world.immediateCity01 and world.hasAGI and state.phase == "DORMANT"
+    if world.turn < state.lastTurn or (world.turn == state.lastTurn and not firstAGI) then
+        return state, false, "DUPLICATE_TURN"
+    end
     if world.turn ~= state.lastTurn + 1 then
         state.hold = 0
         state.ascendantHold = 0
@@ -359,11 +364,13 @@ function M.Tick(saved, world)
     state.won = false
     state.wonVector = "NONE"
     if state.phase == "DORMANT" then
-        if world.hasAGI then state.trigger, state.phase, state.status = world.turn, "SIGNAL", "SIGNAL" end
-        return state, true
+        if not world.hasAGI then return state, true end
+        state.trigger, state.phase, state.status = world.turn, "SIGNAL", "SIGNAL"
     end
     if state.born < 0 then
-        if world.turn >= state.trigger + M.Scale(M.RULES.delay, world.speed) then return state, true, "SPAWN" end
+        if world.immediateCity01 or world.turn >= state.trigger + M.Scale(M.RULES.delay, world.speed) then
+            return state, true, "SPAWN"
+        end
         return state, true
     end
     if not world.originOwned then

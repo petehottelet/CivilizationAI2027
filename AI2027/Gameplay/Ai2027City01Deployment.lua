@@ -3,6 +3,114 @@ A27City01Deployment = {}
 local D = A27City01Deployment
 local MISSING = "A27_CITY01_OPENING_MISSING"
 
+local COLONY_VARIANTS = {
+    "BUILDING_A27_CITY01_COLONY_CROWN",
+    "BUILDING_A27_CITY01_COLONY_SPIRE",
+    "BUILDING_A27_CITY01_COLONY_GATE",
+    "BUILDING_A27_CITY01_COLONY_HALO",
+}
+
+-- Keep the original four labels as the first sign set on each skyline.
+-- Look for an explicit sign marker before a legacy unsuffixed marker.
+local COLONY_MARKERS, BASE_MARKERS = {}, {}
+for _, base in ipairs(COLONY_VARIANTS) do
+    for i = 1, 4 do
+        local marker = base .. "_H" .. i
+        COLONY_MARKERS[#COLONY_MARKERS + 1] = marker
+        BASE_MARKERS[marker] = base
+    end
+    COLONY_MARKERS[#COLONY_MARKERS + 1] = base
+    BASE_MARKERS[base] = base
+end
+local DISPLAY = "A27_CITY01_COLONY_MARKER"
+
+local function SyncSeed()
+    if GameConfiguration and GameConfiguration.GetValue then
+        local ok, seed = pcall(GameConfiguration.GetValue, "GAME_SYNC_RANDOM_SEED")
+        if ok and type(seed) == "number" then return math.floor(seed) end
+    end
+    return 0
+end
+
+local function Projection(city, base, seed)
+    -- The plot never changes on a transfer. Mix both coordinates with the
+    -- synchronized seed independently of founding order or the gameplay RNG.
+    local v = (seed % 32749 + city:GetX() * 1031 + city:GetY() * 2029) % 32749
+    local index = ((v * (v + 1777) + 104729) % 32749) % 5
+    if index == 0 then return base end
+    local marker = base .. "_H" .. index
+    return GameInfo.Buildings[marker] and marker or base
+end
+
+local CAPITAL_STAGES = {
+    "BUILDING_A27_CITY01_STAGE_1",
+    "BUILDING_A27_CITY01_STAGE_2",
+    "BUILDING_A27_CITY01_STAGE_3",
+}
+
+local function SetCapitalStage(city, setBuilding, stage)
+    for i, marker in ipairs(CAPITAL_STAGES) do
+        if i ~= stage then setBuilding(city, marker, false) end
+    end
+    if stage then setBuilding(city, CAPITAL_STAGES[stage], true) end
+end
+
+-- Only the original City 01 calls this. Awakening and the emergent city
+-- start fully grown. Custom games pass their current growth stage.
+function D.ClearColonyVariants(city, setBuilding, stage)
+    for _, marker in ipairs(COLONY_MARKERS) do
+        if GameInfo.Buildings[marker] then setBuilding(city, marker, false) end
+    end
+    if city:GetProperty(DISPLAY) then city:SetProperty(DISPLAY, nil) end
+    SetCapitalStage(city, setBuilding, stage or 3)
+end
+
+-- The property distinguishes a saved first sign set from a pre-hologram city.
+-- It also restores the assignment if a transfer stripped the hidden building.
+function D.EnsureColonyVariant(city, playerID, setBuilding)
+    SetCapitalStage(city, setBuilding, nil)
+    local buildings = city:GetBuildings()
+    local saved = city:GetProperty(DISPLAY)
+    local selected
+    if BASE_MARKERS[saved] and GameInfo.Buildings[saved] then selected = saved end
+    local existing = {}
+    for _, marker in ipairs(COLONY_MARKERS) do
+        local row = GameInfo.Buildings[marker]
+        if row and buildings:HasBuilding(row.Index) then
+            existing[#existing + 1] = marker
+            if not selected then
+                if BASE_MARKERS[marker] == marker then
+                    selected = Projection(city, marker, SyncSeed())
+                else
+                    selected = marker
+                end
+            end
+        end
+    end
+    local key, seq
+    if not selected then
+        -- Only a newly assigned skyline advances the four-city sequence.
+        key = "A27_CITY01_COLONY_SEQ_" .. tostring(playerID)
+        local prior = Game:GetProperty(key)
+        local seed = SyncSeed()
+        seq = tonumber(prior) or seed % #COLONY_VARIANTS
+        selected = Projection(city, COLONY_VARIANTS[seq % #COLONY_VARIANTS + 1], seed)
+    end
+    local row = GameInfo.Buildings[selected]
+    if not row then return false end
+    if not buildings:HasBuilding(row.Index)
+        or (buildings.IsPillaged and buildings:IsPillaged(row.Index)) then
+        if not setBuilding(city, selected, true) then return false end
+    end
+    -- Keep the previous skyline if the replacement cannot be created yet.
+    for _, marker in ipairs(existing) do
+        if marker ~= selected then setBuilding(city, marker, false) end
+    end
+    if saved ~= selected then city:SetProperty(DISPLAY, selected) end
+    if key then Game:SetProperty(key, seq + 1) end
+    return true
+end
+
 local function AtPlot(units, index, x, y)
     for _, unit in units:Members() do
         if unit:GetType() == index and unit:GetX() == x and unit:GetY() == y then

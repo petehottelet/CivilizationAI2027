@@ -36,8 +36,13 @@ local function RefreshPlayer(playerID, cityID)
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
     local ok = pcall(function()
+        local owned = player:GetCities()
+        if cityID ~= nil and owned.FindID then
+            local city = owned:FindID(cityID)
+            if city then S.SyncCity(city); return end
+        end
         local cities = {}
-        for _, city in player:GetCities():Members() do
+        for _, city in owned:Members() do
             if cityID == nil or city:GetID() == cityID then cities[#cities + 1] = city end
         end
         table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
@@ -128,7 +133,12 @@ if GameInfo.Buildings[S.BUILDING] then
         if DeferLoadEvent() then return end
         RefreshAll()
     end)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityEvent) end
+    if Events.CityPowerChanged then
+        Events.CityPowerChanged.Add(function(playerID, cityID)
+            if DeferLoadEvent() then return end
+            RefreshPlayer(playerID, cityID)
+        end)
+    end
     if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
         Events.LoadGameViewStateDone.Add(SettleLoad)
     end

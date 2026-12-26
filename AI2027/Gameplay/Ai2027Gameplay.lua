@@ -1306,6 +1306,7 @@ local function SyncBenefits(player, state, context, autonomy, settlement, final)
     end
     player:SetProperty("A27_OPTIONAL_SYNC_WARNING", optionalApplied and "" or "OPTIONAL_MARKER_SKIPPED")
     if criticalApplied and optionalApplied then
+        pending.policies = context.policies
         syncedCities[id] = pending
         if settlement and not final and not writing then settlement[id] = pending end
     end
@@ -1820,14 +1821,6 @@ local function DeferLoadEvent()
     return false
 end
 
-local function DeferrableCompatible(callback)
-    return function(...)
-        if DeferLoadEvent() then return end
-        if not CampaignReady() then return end
-        return callback(...)
-    end
-end
-
 local function RefreshAll(preserveHold, settlement)
     if IsBootstrapping() or refreshingCities or not CampaignReady() then return end
     refreshingCities = true
@@ -1894,7 +1887,7 @@ local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
     -- visible prerequisites trigger this refresh; our hidden marker writes must
     -- never recurse into SyncBenefits.
     if bType and (PREREQ_BUILDING_SET[bType] or PREREQ_BUILDING_SET[BaseBuildingType(bType)]) then
-        Refresh(playerID, preserveHold == true)
+        OnCityChanged(playerID, preserveHold)
     end
 end
 
@@ -2118,14 +2111,19 @@ local function OnBuildingPillageStateChanged(playerID, cityID, buildingIndex, pi
         or bType == Wonders.HELIOS_CORE_BONUS
         or bType == Wonders.RETURNING_SERIAL
         or bType == QUANTUM_OPERATING) then
-        Refresh(playerID)
+        OnCityChanged(playerID)
         return
     end
     OnPrerequisiteChanged(playerID, cityID, buildingIndex)
 end
 
+-- Validate all saves only when an event actually needs to write. Marker
+-- notifications, partial district progress and unchanged power are read-only.
 OnCityChanged = function(playerID, preserveHold)
-    if DeferLoadEvent() or refreshingCities or not CampaignReady() then return end
+    if DeferLoadEvent() or refreshingCities then return end
+    local player = Players[playerID]
+    if not player or (not player:IsMajor() and not A27City01Runtime.IsActor(playerID)) then return end
+    if not CampaignReady() then return end
     refreshingCities = true
     local ok, err = pcall(Refresh, playerID, preserveHold == true)
     refreshingCities = false
@@ -2161,7 +2159,7 @@ local function OnCityConquered()
 end
 
 local function OnCombatOccurred()
-    if not conquestPending then return end
+    if not conquestPending or not CampaignReady() then return end
     conquestPending = false
     RefreshAll()
 end
@@ -2404,6 +2402,9 @@ local function OnProjectCompleted(playerID, cityID, projectID, buildingIndex, x,
         end
     end
     Finish(player, nextState, autonomy, city:GetX(), city:GetY())
+    if action == "AGI" and Game:GetProperty("A27_ROME_OPENING") then
+        A27City01Runtime.Tick()
+    end
     if action and Stage[action] then
         EmitNotification(playerID, "NOTIFICATION_A27_FLAVOR", "LOC_A27_NOTIF_TITLE_FLAVOR",
             "LOC_A27_PATCH_NOTE_" .. tostring(Stage[action]), city:GetX(), city:GetY())
@@ -2849,38 +2850,44 @@ local function Initialize()
         return
     end
     if Civics then
-        local function RefreshPolicies(id)
-            if id and Players[id] then OnCityChanged(id, awaitingFirstTurn) end
+        local function CheckPolicies(id, production, cityID)
+            if DeferLoadEvent() or refreshingCities then return end
+            local player = Players[id]
+            if not player or not player:IsAlive() or not player:IsMajor() or A27City01Runtime.IsActor(id) then return end
+            local previous = syncedCities[id]
+            if Civics.NeedsRefresh(player, previous and previous.policies, production, cityID) then
+                -- OnCityChanged validates the campaign before any mutation.
+                OnCityChanged(id, awaitingFirstTurn)
+            end
         end
-        if GameEvents.PolicyChanged then GameEvents.PolicyChanged.Add(DeferrableCompatible(RefreshPolicies)) end
-        if Events.GovernmentPolicyChanged then Events.GovernmentPolicyChanged.Add(DeferrableCompatible(RefreshPolicies)) end
-        if Events.GovernmentChanged then Events.GovernmentChanged.Add(DeferrableCompatible(RefreshPolicies)) end
+        local function RefreshPolicies(id) CheckPolicies(id, false) end
+        if GameEvents.PolicyChanged then GameEvents.PolicyChanged.Add(RefreshPolicies) end
+        if Events.GovernmentPolicyChanged then Events.GovernmentPolicyChanged.Add(RefreshPolicies) end
+        if Events.GovernmentChanged then Events.GovernmentChanged.Add(RefreshPolicies) end
         if Events.CityProductionChanged then
-            Events.CityProductionChanged.Add(DeferrableCompatible(function(id)
-                if Players[id] and Civics.Policies(Players[id]).UNMANNED_WARFARE then RefreshPolicies(id) end
-            end))
+            Events.CityProductionChanged.Add(function(id, cityID) CheckPolicies(id, true, cityID) end)
         end
     end
     Events.CityProjectCompleted.Add(Compatible(OnProjectCompleted))
     GameEvents.OnGameTurnStarted.Add(Compatible(OnTurnStarted))
-    Events.CityAddedToMap.Add(DeferrableCompatible(OnLoadBulkChanged))
-    Events.CityRemovedFromMap.Add(DeferrableCompatible(OnCityChanged))
-    Events.CityTransfered.Add(DeferrableCompatible(function()
-        RefreshAll()
-    end))
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(DeferrableCompatible(OnPowerChanged)) end
-    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(DeferrableCompatible(OnLoadBulkChanged)) end
-    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(DeferrableCompatible(OnDistrictChanged)) end
-    if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(DeferrableCompatible(OnDistrictBuildProgressChanged)) end
-    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(DeferrableCompatible(OnDistrictChanged)) end
-    Events.BuildingChanged.Add(DeferrableCompatible(OnBuildingChanged))
-    Events.BuildingAddedToMap.Add(DeferrableCompatible(OnBuildingChanged))
-    Events.BuildingRemovedFromMap.Add(DeferrableCompatible(OnBuildingRemovedFromMap))
+    Events.CityAddedToMap.Add(OnLoadBulkChanged)
+    Events.CityRemovedFromMap.Add(OnCityChanged)
+    Events.CityTransfered.Add(function()
+        if not DeferLoadEvent() then RefreshAll() end
+    end)
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnPowerChanged) end
+    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(OnLoadBulkChanged) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(OnDistrictChanged) end
+    if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(OnDistrictBuildProgressChanged) end
+    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(OnDistrictChanged) end
+    Events.BuildingChanged.Add(OnBuildingChanged)
+    Events.BuildingAddedToMap.Add(OnBuildingChanged)
+    Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
     -- Gameplay pillage/repair uses GameEvents, as in the native Black Death scenario.
     GameEvents.BuildingConstructed.Add(Compatible(OnBuildingConstructed))
-    GameEvents.BuildingPillageStateChanged.Add(DeferrableCompatible(OnBuildingPillageStateChanged))
+    GameEvents.BuildingPillageStateChanged.Add(OnBuildingPillageStateChanged)
     GameEvents.CityConquered.Add(Compatible(OnCityConquered))
-    GameEvents.OnCombatOccurred.Add(Compatible(OnCombatOccurred))
+    GameEvents.OnCombatOccurred.Add(OnCombatOccurred)
     if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(OnUnitAddedToMap) end
     if Events.UnitMoved then Events.UnitMoved.Add(OnUnitMoved) end
     if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then

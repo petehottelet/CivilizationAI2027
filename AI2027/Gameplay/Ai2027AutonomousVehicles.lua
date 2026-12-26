@@ -25,7 +25,8 @@ function V.SyncCity(city)
         city:GetBuildQueue():CreateBuilding(row.Index)
     end
     local active = Intact(city, V.SERVICE)
-    city:SetProperty("A27_VEHICLES_ACTIVE", active and 1 or 0)
+    local value = active and 1 or 0
+    if city:GetProperty("A27_VEHICLES_ACTIVE") ~= value then city:SetProperty("A27_VEHICLES_ACTIVE", value) end
     return active == online
 end
 

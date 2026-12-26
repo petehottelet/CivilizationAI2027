@@ -1173,6 +1173,85 @@ local function SizeOverseerPortrait(image)
 	image:SetSizeY(math.min(780, Controls.BasicPlacardContainer:GetSizeY() - 25));
 end
 
+-- LeaderImage uses UniformToFill. Put an unscaled image inside it so only
+-- one opaque atlas cell is visible, below the frame's side and foot fades.
+-- Keep the original leader bound beneath it for the static fallback.
+local storm;
+
+local function SetStormFrame(frame)
+	storm.frame = frame;
+	-- Four replicated pixels surround each 328x936 frame.
+	storm.image:SetTextureOffsetVal(4 + frame % 16 * 336, 4 + math.floor(frame / 16) * 944 + storm.crop);
+end
+
+local function ResizeOverseerStorm()
+	local height = math.min(935, Controls.BasicPlacardContainer:GetSizeY() - 25);
+	-- Keep at least 88 pixels of sky above the helmet when cropping short panels.
+	storm.crop = math.min(120, 936 - height);
+	storm.portrait:SetSizeY(height);
+	storm.image:SetSizeVal(328, height);
+	storm.image:ReprocessAnchoring();
+	SetStormFrame(storm.frame);
+end
+
+local function StopOverseerStorm()
+	if not storm then return; end
+	if storm.animated then ContextPtr:ClearUpdate(); end
+	storm.image:SetHide(true);
+	storm.image:UnloadTexture();
+	SizeOverseerPortrait(storm.portrait);
+	storm = nil;
+end
+
+local function UpdateOverseerStorm(dt)
+	if not storm or not storm.animated then return; end
+	storm.time = (storm.time + dt * 24) % 128;
+	local frame = math.floor(storm.time);
+	if frame ~= storm.frame then SetStormFrame(frame); end
+end
+
+local function StartOverseerStorm(card)
+	if m_AdvancedMode or ContextPtr:IsHidden() then
+		StopOverseerStorm();
+		return;
+	end
+	local animate = Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") ~= 0;
+	if storm and storm.animated == animate then return; end
+	StopOverseerStorm();
+
+	if not card.StormImage then
+		local cell = {};
+		ContextPtr:BuildInstanceForControl("IconInfoInstance", cell, card.LeaderImage);
+		cell.Top:SetHide(true);
+		cell.Icon:SetHide(true);
+		cell.Icon:ChangeParent(card.LeaderImage);
+		cell.Icon:SetAnchor("C,B");
+		cell.Icon:SetOffsetVal(0, 0);
+		card.StormImage = cell.Icon;
+	end
+	local image = card.StormImage;
+	-- With motion off, bind only the small still instead of the full sheet.
+	local texture = animate and "A27_Overseer_Storm.dds" or "A27_Overseer_Storm_Still.dds";
+	image:SetTexture(4, 4, texture);
+	if not image:HasTexture() then
+		image:UnloadTexture();
+		return;
+	end
+	storm = {image = image, portrait = card.LeaderImage, animated = animate, time = 0, frame = 0};
+	ResizeOverseerStorm();
+	if animate then ContextPtr:SetUpdate(UpdateOverseerStorm); end
+	image:SetHide(false);
+end
+
+-- Random leaders and dismissed flyouts skip SetUniqueCivLeaderData entirely.
+local baseDisplayCivLeaderToolTip = DisplayCivLeaderToolTip;
+function DisplayCivLeaderToolTip(info, card, alwaysHide)
+	if card.HasLeaderPlacard and (alwaysHide or info.CivilizationName == "LOC_RANDOM_CIVILIZATION") then
+		StopOverseerStorm();
+	end
+	return baseDisplayCivLeaderToolTip(info, card, alwaysHide);
+end
+
 -- IconInfoInstance and IconInstance have auto-sized roots. A horizontal stack
 -- measures those again from their children, so SetSizeVal on Top alone loses
 -- the column width. Use the fixed container from AdvancedSetup.xml as the
@@ -1296,8 +1375,10 @@ function SetUniqueCivLeaderData(info, tooltipControls)
 	if tooltipControls.HasLeaderPlacard then
 		if info.Portrait == "A27_Leader_Overseer.dds" then
 			tooltipControls.IsOverseer = true;
-			SizeOverseerPortrait(tooltipControls.LeaderImage);
+			if not pcall(StartOverseerStorm, tooltipControls) then StopOverseerStorm(); end
+			if not storm then SizeOverseerPortrait(tooltipControls.LeaderImage); end
 		elseif tooltipControls.IsOverseer then
+			StopOverseerStorm();
 			-- The same control is reused while hovering over other leaders.
 			tooltipControls.IsOverseer = false;
 			tooltipControls.LeaderImage:SetSizeY(670);
@@ -1355,6 +1436,7 @@ function RefreshPlayerSlots()
 
 	print("There are " .. #player_ids .. " participating players.");
 
+	StopOverseerStorm();
 	Controls.BasicTooltipContainer:DestroyAllChildren();
 	Controls.BasicPlacardContainer:DestroyAllChildren();
 	Controls.AdvancedTooltipContainer:DestroyAllChildren();
@@ -1533,6 +1615,7 @@ end
 
 -- ===========================================================================
 function OnHide()
+	StopOverseerStorm();
 	HideGameSetup();
 	ReleasePlayerParameters();
 	m_RulesetData = {};
@@ -1573,6 +1656,7 @@ end
 
 -- ===========================================================================
 function OnAdvancedSetup()
+	StopOverseerStorm();
 	local bWorldBuilder = GameConfiguration.IsWorldBuilderEditor();
 
 	Controls.CreateGameWindow:SetHide(true);
@@ -1738,8 +1822,8 @@ function OnBackButton()
 		Controls.SaveConfig:SetHide(true);
 		Controls.ButtonStack:CalculateSize();
 		
-		UpdateCivLeaderToolTip();					-- Need to make sure we update our placard/flyout card if we make a change in advanced setup and then come back
-		m_AdvancedMode = false;		
+		m_AdvancedMode = false;
+		UpdateCivLeaderToolTip();	-- Restore the selected leader after changes in Advanced Setup.
 	else
 		LuaEvents.MapSelect_ClearMapData();
 		UIManager:DequeuePopup( MapSelectWindow );
@@ -1858,7 +1942,9 @@ function Resize()
 		iSidebarSize = MAX_SIDEBAR_Y;
 	end
 	Controls.BasicPlacardContainer:SetSizeY(iSidebarSize);
-	if m_BasicTooltipData.IsOverseer then
+	if storm then
+		ResizeOverseerStorm();
+	elseif m_BasicTooltipData.IsOverseer then
 		SizeOverseerPortrait(m_BasicTooltipData.LeaderImage);
 	end
 	Controls.BasicTooltipContainer:SetSizeY(iSidebarSize);
@@ -1875,12 +1961,14 @@ end
 
 -- ===========================================================================
 function OnBeforeMultiplayerInviteProcessing()
+	StopOverseerStorm();
 	-- We're about to process a game invite.  Get off the popup stack before we accidentally break the invite!
 	UIManager:DequeuePopup( ContextPtr );
 end
 
 -- ===========================================================================
 function OnShutdown()
+	StopOverseerStorm();
 	Events.FinishedGameplayContentConfigure.Remove(OnFinishedGameplayContentConfigure);
 	Events.SystemUpdateUI.Remove( OnUpdateUI );
 	Events.BeforeMultiplayerInviteProcessing.Remove( OnBeforeMultiplayerInviteProcessing );

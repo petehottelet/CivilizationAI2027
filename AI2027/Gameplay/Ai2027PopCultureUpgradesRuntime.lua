@@ -71,16 +71,39 @@ local function SpeedMultiplier()
     return row and row.CostMultiplier or 100
 end
 
-local function RefreshPlayer(playerID)
+-- A host can move to another city when its power or buildings change. Include
+-- previous hosts because a removal event may follow the loss of the markers.
+local tourBuildings = {
+    U.SYNTHETIC_CINEMA, U.SYNTHETIC_CINEMA_SERVICE, U.SYNTHETIC_CINEMA_TOUR,
+    U.SAN_JUNIPERO, U.SAN_JUNIPERO_SERVICE, U.SAN_JUNIPERO_TOUR,
+    U.BLOCKBUSTER_SURGE, U.BLOCKBUSTER_TOUR,
+}
+local function AffectsTourism(city)
+    if city:GetProperty("A27_SYNTHETIC_CINEMA_ACTIVE") == 1
+        or city:GetProperty("A27_SAN_JUNIPERO_ACTIVE") == 1
+        or city:GetProperty("A27_BLOCKBUSTER_ACTIVE") == 1 then return true end
+    local buildings = city:GetBuildings()
+    for _, name in ipairs(tourBuildings) do
+        local row = GameInfo.Buildings[name]
+        if row and buildings:HasBuilding(row.Index) then return true end
+    end
+    return false
+end
+
+local function RefreshPlayer(playerID, onlyCity)
     if IsBootstrapping() or syncing then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     syncing = true
     local ok = pcall(function()
+        local turn = CurrentTurn()
+        if onlyCity and not AffectsTourism(onlyCity) then
+            U.SyncCity(onlyCity, turn, false)
+            return
+        end
         local cities = {}
         for _, city in player:GetCities():Members() do cities[#cities + 1] = city end
         table.sort(cities, function(a, b) return a:GetID() < b:GetID() end)
-        local turn = CurrentTurn()
         local assigned = {cinema = false, junipero = false, blockbuster = false}
         for _, city in ipairs(cities) do
             local hosts = {
@@ -133,11 +156,23 @@ local function OnBuildingTrigger(playerID, _, buildingIndex)
     if row and (WATCHED[row.BuildingType] or U.FACTORIES[row.BuildingType]) then RefreshPlayer(playerID) end
 end
 
+local function FindCity(playerID, cityID)
+    local player = Players[playerID]
+    local cities = player and cityID ~= nil and player:GetCities()
+    return cities and cities.FindID and cities:FindID(cityID)
+end
+
+local function OnPowerChanged(playerID, cityID)
+    if DeferLoadEvent() then return end
+    RefreshPlayer(playerID, FindCity(playerID, cityID))
+end
+
 local function OnPopulationChanged(playerID, cityID)
     if DeferLoadEvent() then return end
-    local player = Players[playerID]
-    local city = player and player:GetCities():FindID(cityID)
-    if city and city:GetProperty("A27_DARK_FACTORIES_ACTIVE") == 1 then RefreshPlayer(playerID) end
+    local city = FindCity(playerID, cityID)
+    if city and city:GetProperty("A27_DARK_FACTORIES_ACTIVE") == 1 then
+        RefreshPlayer(playerID, city)
+    end
 end
 
 local function OnBuildingChanged(_, _, buildingIndex, playerID)
@@ -154,7 +189,11 @@ local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
     if x ~= nil and y ~= nil and Map and Map.GetPlot then
         local plot = Map.GetPlot(x, y)
         local owner = plot and plot.GetOwner and plot:GetOwner()
-        if owner ~= nil and owner >= 0 then RefreshPlayer(owner); return end
+        if owner ~= nil and owner >= 0 then
+            local city = Cities and Cities.GetPlotPurchaseCity and Cities.GetPlotPurchaseCity(plot)
+            RefreshPlayer(owner, city and city.GetOwner and city:GetOwner() == owner and city or nil)
+            return
+        end
     end
     RefreshAll()
 end
@@ -202,7 +241,7 @@ if GameInfo.Buildings[U.WETWARE_EXCHANGE] then
         if DeferLoadEvent() then return end
         RefreshAll()
     end)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnPlayerMapEvent) end
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnPowerChanged) end
     if Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnPopulationChanged) end
     if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(OnPlayerMapEvent) end
     if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(OnPlayerMapEvent) end

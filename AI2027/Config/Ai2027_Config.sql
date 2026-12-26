@@ -63,6 +63,13 @@ INSERT INTO ConfigurationUpdates
     (SourceGroup, SourceId, SourceValue, TargetGroup, TargetId, TargetValue, Hash)
 VALUES ('Game', 'A27_MACHINE_RIGHTS', 0, 'Game', 'VICTORY_A27_REPUBLIC', 0, 0);
 
+-- Only the Rome shortcut enables this hidden scenario parameter.
+INSERT INTO Parameters
+    (Key1, Key2, ParameterId, Name, Description, Domain, DefaultValue,
+     ConfigurationGroup, ConfigurationId, GroupId, Visible, ReadOnly, SortIndex)
+VALUES ('Ruleset', 'RULESET_EXPANSION_2', 'A27RomeStart', 'LOC_A27_PLAY_ROME',
+        'LOC_A27_PLAY_ROME_TT', 'bool', 0, 'Game', 'A27_ROME_START', 'AdvancedOptions', 0, 1, 2000);
+
 -- A one-shot preset. Leave the native controls editable and never overwrite
 -- the host's custom deadline when opening setup or clearing the checkbox.
 INSERT INTO Parameters

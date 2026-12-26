@@ -6,14 +6,6 @@ local Deployment = A27City01Deployment
 A27City01Runtime = {}
 local R, M, Core, E = A27City01Runtime, A27City01, A27Core, A27Endings
 local NODE, REACTOR = "BUILDING_A27_CITY01_NODE", "BUILDING_A27_CITY01_REACTOR"
-local STAGE_1 = "BUILDING_A27_CITY01_STAGE_1"
-local STAGE_2 = "BUILDING_A27_CITY01_STAGE_2"
-local COLONY_VARIANTS = {
-    "BUILDING_A27_CITY01_COLONY_CROWN",
-    "BUILDING_A27_CITY01_COLONY_SPIRE",
-    "BUILDING_A27_CITY01_COLONY_GATE",
-    "BUILDING_A27_CITY01_COLONY_HALO",
-}
 local DIPLOMACY = "BUILDING_A27_CITY01_DIPLOMACY"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MARKET_CORE = "BUILDING_A27_CITY01_MARKET_CORE"
@@ -264,6 +256,11 @@ local function PickAscendantVictory(vector)
     return FirstEnabled(ASCENDANT_PREFERRED[vector] or {}) or FirstEnabled(ASCENDANT_FALLBACK)
 end
 
+local function RomeEnclave()
+    local opening = Game:GetProperty("A27_ROME_OPENING")
+    if opening and opening.status == "READY" then return opening.enclave end
+end
+
 function R.World(state)
     local turn = Turn()
     if scopedWorldActive and scopedWorldCache and scopedWorldCache.turn == turn
@@ -275,7 +272,8 @@ function R.World(state)
         victoryEnabled = Game.IsVictoryEnabled(M.VICTORY)
     end
     local world = {turn = turn, speed = Speed(), ids = {}, players = {}, cities = {}, capitals = {},
-        capitalOwners = {}, hasAGI = false, originOwned = false, online = false, otherCompute = 0,
+        capitalOwners = {}, hasAGI = false, immediateCity01 = RomeEnclave() ~= nil,
+        originOwned = false, online = false, otherCompute = 0,
         compute = 0, fabrication = 0, science = 0, gold = 0, aluminum = 0, units = 0, archons = 0,
         target = -1, victoryEnabled = victoryEnabled, anyVictoryEnabled = FirstEnabled(ASCENDANT_FALLBACK) ~= nil,
         hasHuman = false, totalGold = 0, humanCapitalsTotal = 0, humanCapitalsHeld = 0}
@@ -360,7 +358,11 @@ function R.World(state)
         for _, city in ipairs(Cities(actor)) do
             local info = Info(city)
             info.online = R.Powered(city)
-            if not Intact(city, NODE) and Intact(city, "BUILDING_A27_COMPUTE_CENTER") then
+            -- A captured center can now have a skyline node without a machine
+            -- reactor. Keep using its existing power source in that case.
+            if Intact(city, "BUILDING_A27_COMPUTE_CENTER") and (not Intact(city, NODE)
+                or (city:GetOriginalOwner() ~= state.actor
+                    and not city:GetBuildings():HasBuilding(BuildingIndex(REACTOR)))) then
                 local powered = city:GetProperty("A27_POWERED")
                 info.online = (tonumber(powered) or 0) > 0
             end
@@ -385,7 +387,7 @@ function R.World(state)
 end
 
 -- Inspect eligible tiles once per founding attempt, prefiltering by distance and landmass.
-local function Site(state, player, expanding)
+function R.FindSite(state, player, expanding)
     local candidates, occupied = {}, {}
     for _, id in ipairs(AllIDs()) do
         for _, city in ipairs(Cities(Players[id])) do occupied[#occupied + 1] = Info(city) end
@@ -394,8 +396,7 @@ local function Site(state, player, expanding)
     local originArea = originPlot and originPlot.GetArea and originPlot:GetArea() or nil
     local citiesApi = player and player.GetCities and player:GetCities()
     local foodYieldIndex = GameInfo.Yields and GameInfo.Yields.YIELD_FOOD and GameInfo.Yields.YIELD_FOOD.Index or 0
-    for index = 0, Map.GetPlotCount() - 1 do
-        local plot = Map.GetPlotByIndex(index)
+    local function consider(index, plot)
         if plot and plot:GetOwner() < 0 and not plot:IsWater() and not plot:IsImpassable()
             and not plot:IsNaturalWonder() and plot:GetUnitCount() == 0 and plot:GetImprovementType() < 0 then
             local x, y = plot:GetX(), plot:GetY()
@@ -430,6 +431,36 @@ local function Site(state, player, expanding)
                 end
             end
         end
+    end
+    -- Prefer the opening's protected site, but never displace cities, units
+    -- or improvements that arrived during the race to AGI.
+    local enclave = not expanding and RomeEnclave()
+    if enclave then
+        local plot = Map.GetPlot(enclave.x, enclave.y)
+        if plot then
+            consider(plot:GetIndex(), plot)
+            local reserved = M.ChooseSite(candidates, false, true)
+            if reserved then return reserved end
+        end
+    end
+    if expanding and originPlot and Map.GetPlotXYWithRangeCheck then
+        -- Colonies must be within 18 hexes. Use native wrapping and keep
+        -- the original plot index for deterministic tie-breaking.
+        local seen = {}
+        for dx = -18, 18 do
+            for dy = -18, 18 do
+                local plot = Map.GetPlotXYWithRangeCheck(state.origin.x, state.origin.y, dx, dy, 18)
+                local index = plot and plot:GetIndex()
+                if index and not seen[index] then
+                    seen[index] = true
+                    consider(index, plot)
+                end
+            end
+        end
+    else
+        -- The first founding has no origin. Retain the exhaustive search
+        -- for hosts without the range API as well.
+        for index = 0, Map.GetPlotCount() - 1 do consider(index, Map.GetPlotByIndex(index)) end
     end
     return M.ChooseSite(candidates, expanding, true)
 end
@@ -556,6 +587,13 @@ local function Technology(player, name, seen)
     end
     player:GetTechs():SetTech(row.Index, true)
 end
+-- The node supplies gameplay benefits. A separate marker selects the skyline.
+local function EnsureColonySkyline(city, playerID)
+    if Deployment.EnsureColonyVariant(city, playerID, Building) then
+        Building(city, NODE, true)
+    end
+end
+
 local function SetupCity(city, number)
     local label = string.format("%02d", number)
     local name = "City " .. label
@@ -569,20 +607,16 @@ local function SetupCity(city, number)
     end
     city:SetName(name)
     if city:GetPopulation() < 2 then city:ChangePopulation(2 - city:GetPopulation()) end
-    -- The node also selects the machine-city landmark immediately at founding.
     -- City 01 (number == 1) always keeps its base skyline; colonies (City 02+) cycle
     -- through Crown, Spire, Gate, and Halo variants.
-    Building(city, NODE, true)
-    Building(city, REACTOR, true)
-    Building(city, STAGE_1, false)
-    Building(city, STAGE_2, false)
     if number == 1 then
-        for _, variant in ipairs(COLONY_VARIANTS) do Building(city, variant, false) end
+        Building(city, NODE, true)
+        Deployment.ClearColonyVariants(city, Building)
         Building(city, DIPLOMACY, true)
-    elseif number and number >= 2 then
-        local idx = ((number - 2) % #COLONY_VARIANTS) + 1
-        Building(city, COLONY_VARIANTS[idx], true)
+    else
+        EnsureColonySkyline(city, city:GetOwner())
     end
+    Building(city, REACTOR, true)
     Building(city, "BUILDING_A27_STAGE_AGI", true)
     Building(city, "BUILDING_A27_RECRUIT_AI", true)
     Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
@@ -609,7 +643,7 @@ end
 local function Spawn(state, world)
     local actor, failure = PrepareActor(state)
     if not actor then state.status = failure; Save(state); return state end
-    local site = Site(state, actor, false)
+    local site = R.FindSite(state, actor, false)
     if not site then state.status = "NO_LAND"; Save(state); return state end
     local city = actor:GetCities():Create(site.x, site.y)
     if not city then state.status = "NO_LAND"; Save(state); return state end
@@ -703,8 +737,15 @@ local function Benefits(state, cachedWorld)
                 local ascendantActive = active and state.ascendant and powered
                 Building(city, "BUILDING_A27_STAGE_AGI", active)
                 Building(city, "BUILDING_A27_ROBOTICS_LICENSE", active)
-                Building(city, DIPLOMACY, active and state.origin
-                    and city:GetID() == state.origin.id and M.Key(Info(city)) == M.Key(state.origin) or false)
+                local origin = active and state.origin and city:GetID() == state.origin.id
+                    and M.Key(Info(city)) == M.Key(state.origin) or false
+                Building(city, DIPLOMACY, origin)
+                -- Older saves have no explicit marker on the fully grown city.
+                if origin then
+                    Deployment.ClearColonyVariants(city, Building)
+                elseif active and Intact(city, NODE) then
+                    Deployment.EnsureColonyVariant(city, state.actor, Building)
+                end
                 if not active then Building(city, NODE, false); Building(city, REACTOR, false) end
                 Building(city, WAR_FOUNDRY, powered and world.online and M.ArchonMobilized(state) or false)
                 Building(city, MARKET_CORE, ascendantActive or false)
@@ -805,7 +846,9 @@ local function Tick()
     local state = Saved()
     if not state then Game:SetProperty("A27_CITY01_ERROR", "INCOMPATIBLE"); return end
     local world = R.World(state)
-    if state.lastTurn >= world.turn then return end
+    -- Dormant actors can receive a first-AGI completion after the opening tick.
+    -- M.Tick decides whether this is a duplicate before any world mutation.
+    if state.lastTurn >= world.turn and state.phase ~= "DORMANT" then return end
     if state.born >= 0 and state.phase ~= "ENDED" and not world.finished then
         if Opponents(state, world) then
             state = Saved()
@@ -822,7 +865,7 @@ local function Tick()
         and Players[nextState.actor] and Players[nextState.actor]:IsAlive() then
         local actor, done, cost = Players[nextState.actor], false, 0
         if action == "COLONY" then
-            local site = Site(nextState, actor, true)
+            local site = R.FindSite(nextState, actor, true)
             if site then
                 local city = actor:GetCities():Create(site.x, site.y)
                 if city then SetupCity(city, nextState.nextCity); cityInfo = Info(city); done, cost = true, M.RULES.colonyGold end
@@ -877,7 +920,7 @@ local function Tick()
             worldMutated, actionCompleted = true, true
         end
     end
-    if state.phase == "DORMANT" and nextState.phase == "SIGNAL" then
+    if state.phase == "DORMANT" and nextState.phase == "SIGNAL" and action ~= "SPAWN" then
         local ready, reason = CanSpawnActor(nextState)
         if ready then Broadcast("SIGNAL", nextState)
         else nextState.status = reason end
@@ -941,12 +984,11 @@ local function DeferLoadEvent()
 end
 
 function R.Observe()
-    if DeferLoadEvent() or IsCity01ModeActive() then return end
-    if not CampaignReady() then return end
-    if busy then return end
+    if DeferLoadEvent() or busy then return end
     local state = Saved()
     if not state or state.born < 0 or state.phase == "ENDED"
         or (state.hold == 0 and (state.ascendantHold or 0) == 0 and not state.won) then return end
+    if IsCity01ModeActive() or not CampaignReady() then return end
     local readable, world = pcall(R.World, state)
     if not readable then
         state.hold, state.ascendantHold, state.won, state.wonVector = 0, 0, false, "NONE"
@@ -1042,8 +1084,10 @@ local OVERSEER_PRODUCTION_MIN = 12
 local OVERSEER_WORKER_MOVE_BONUS = 1
 local OVERSEER_WORKER_HEAL = 15
 
-local function OverseerRow()
-    return GameInfo and GameInfo.Units and GameInfo.Units[OVERSEER_UNIT] or nil
+local function IsOverseer(unit)
+    local index = unit.GetType and unit:GetType() or unit:GetUnitType()
+    local row = GameInfo.Units[index]
+    return row and (row.UnitType == OVERSEER_UNIT or row.UnitType == "UNIT_A27_OVERSEER")
 end
 
 local function PlayerUnits(player)
@@ -1079,11 +1123,9 @@ local function SaveOverseerState(playerID, state)
 end
 
 local function FindOverseerUnits(player)
-    local row = OverseerRow()
-    if not row or not player then return {} end
     local found = {}
     for _, u in ipairs(PlayerUnits(player)) do
-        if u.GetType and u:GetType() == row.Index then
+        if IsOverseer(u) then
             found[#found + 1] = u
         end
     end
@@ -1184,48 +1226,66 @@ local function IsOverseerConstructionTile(city, plot, currentItem)
     return false
 end
 
-local function SyncOverseerTracking(player)
-    if not player or not player:IsAlive() then return nil end
-    local pid = player:GetID()
-    local state = ReadOverseerState(pid)
-    local units = FindOverseerUnits(player)
-    if #units > 0 then
-        local u = units[1]
-        local charges = UnitCharges(u)
-        state.unitID = u.GetID and u:GetID() or state.unitID
-        state.x, state.y = u:GetX(), u:GetY()
-        state.charges = charges
-        state.damage = u.GetDamage and u:GetDamage() or 0
-        state.killedInCombat = false
-        state.awaitingRespawn = false
-        if charges < OVERSEER_MAX_CHARGES and state.rechargeReadyTurn == nil then
-            state.rechargeReadyTurn = Turn() + OVERSEER_RECHARGE_TURNS
-        elseif charges >= OVERSEER_MAX_CHARGES then
-            state.rechargeReadyTurn = nil
-        end
-        SaveOverseerState(pid, state)
+-- One persistent clock for the unique Overseer. Extra spends do not restart
+-- it. Alternate three and two turns until full, including across turn skips.
+local RECHARGE_INTERVALS = {3, 2, 3, 2}
+local function Schedule(state, spent)
+    if state.charges >= OVERSEER_MAX_CHARGES then
+        state.nextChargeTurn, state.rechargeStep = nil, nil
+    elseif not state.nextChargeTurn then
+        -- Convert the former all-at-once deadline without losing elapsed turns.
+        local start = state.rechargeReadyTurn and state.rechargeReadyTurn - OVERSEER_RECHARGE_TURNS
+            or spent or Turn()
+        state.rechargeStep = 1
+        state.nextChargeTurn = start + RECHARGE_INTERVALS[1]
     end
-    return state
+    state.rechargeReadyTurn = nil
+end
+
+local function AdvanceCharge(state)
+    state.charges = state.charges + 1
+    state.rechargeStep = state.rechargeStep % #RECHARGE_INTERVALS + 1
+    state.nextChargeTurn = state.nextChargeTurn + RECHARGE_INTERVALS[state.rechargeStep]
+    Schedule(state)
+end
+
+local function TrackOverseer(state, unit, charges)
+    state.unitID = unit:GetID()
+    state.x, state.y = unit:GetX(), unit:GetY()
+    state.damage = unit:GetDamage()
+    state.charges = charges or UnitCharges(unit)
+    state.killedInCombat, state.awaitingRespawn = false, false
+    local spent = unit.GetProperty and unit:GetProperty("A27_FIELD_REPAIR_TURN")
+    Schedule(state, spent)
+    if spent and unit.SetProperty then unit:SetProperty("A27_FIELD_REPAIR_TURN", nil) end
+end
+
+-- Awakening can retain the human's original civilization configuration.
+-- Use synchronized player state here, never the UI's local player.
+local function OverseerOwner(playerID)
+    local player = Players and Players[playerID]
+    if player and (R.IsActor(playerID) or player:GetProperty("A27_CITY01_MODE_PLAYER") == 1
+        or (player:IsHuman() and IsAwakeningMode())) then return player end
+end
+
+local function OverseerByID(playerID, unitID)
+    local player = OverseerOwner(playerID)
+    local unit = player and player:GetUnits():FindID(unitID)
+    if unit and IsOverseer(unit) then return unit end
 end
 
 function R.OnOverseerUnitMoved(playerID, unitID, x, y)
     if IsBootstrapping() then return end
-    local player = Players and Players[playerID]
-    local row = OverseerRow()
-    if not player or not row or not player.GetUnits then return end
-    local u = player:GetUnits():FindID(unitID)
-    if not u or not u.GetType or u:GetType() ~= row.Index then return end
+    local unit = OverseerByID(playerID, unitID)
+    if not unit then return end
     local state = ReadOverseerState(playerID)
-    state.unitID = unitID
-    state.x = x or u:GetX()
-    state.y = y or u:GetY()
-    state.charges = UnitCharges(u)
-    state.damage = u.GetDamage and u:GetDamage() or 0
-    state.killedInCombat = false
+    TrackOverseer(state, unit)
+    state.x, state.y = x or state.x, y or state.y
     SaveOverseerState(playerID, state)
 end
 
 function R.OnOverseerUnitKilled(killedPlayerID, killedUnitID)
+    if not OverseerOwner(killedPlayerID) then return end
     local state = ReadOverseerState(killedPlayerID)
     if state.unitID and state.unitID == killedUnitID then
         state.killedInCombat = true
@@ -1234,138 +1294,104 @@ function R.OnOverseerUnitKilled(killedPlayerID, killedUnitID)
     end
 end
 
-function R.OnOverseerChargesChanged(playerID, unitID, newCharges, oldCharges)
-    if IsBootstrapping() then return end
-    local player = Players and Players[playerID]
-    local row = OverseerRow()
-    if not player or not row or not player.GetUnits then return end
-    local u = player:GetUnits():FindID(unitID)
-    if not u or not u.GetType or u:GetType() ~= row.Index then return end
+-- A permanent charge modifier can synchronously publish UnitChargesChanged.
+-- The caller commits the updated deadline together with the verified count.
+local adjusting = false
+local function AdjustOverseer(unit, delta)
+    local ability = unit.GetAbility and unit:GetAbility()
+    if not ability or not ability.ChangeAbilityCount then return false end
+    adjusting = true
+    local ok, applied = pcall(A27ArchonRules.AdjustCharge, unit, delta)
+    adjusting = false
+    return ok and applied
+end
+
+function R.OnOverseerChargesChanged(playerID, unitID, newCharges)
+    if adjusting or IsBootstrapping() then return end
+    local unit = OverseerByID(playerID, unitID)
+    if not unit then return end
     local state = ReadOverseerState(playerID)
-    local turn = Turn()
-    local charges = tonumber(newCharges) or UnitCharges(u)
-    state.unitID = unitID
-    state.x, state.y = u:GetX(), u:GetY()
-    state.charges = charges
-    state.damage = u.GetDamage and u:GetDamage() or 0
-    state.killedInCombat = false
-    if charges < OVERSEER_MAX_CHARGES and state.rechargeReadyTurn == nil then
-        state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
-    end
-    if charges <= 0 then
-        state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
-        -- A field repair can leave a live Overseer at zero. Only an actual
-        -- removal (e.g. a native engineer build) should schedule redeployment.
-        state.awaitingRespawn = false
-        if Game and Game.AddWorldViewText then
-            pcall(Game.AddWorldViewText, 0,
-                "Overseer: Recharging (" .. tostring(OVERSEER_RECHARGE_TURNS) .. " turns)",
-                state.x, state.y, 0)
-        end
+    local previous = state.charges
+    TrackOverseer(state, unit, tonumber(newCharges))
+    if state.charges > 0 then
+        state.depletedTurn, state.lastBuildTurn = nil, nil
+    elseif previous ~= 0 then
+        state.depletedTurn = Turn()
     end
     SaveOverseerState(playerID, state)
 end
 
-function R.OnOverseerUnitRemoved(playerID, unitID)
-    if IsBootstrapping() then return end
+-- Some native builds remove the engineer before its final charge event.
+-- Remember a real build order, so disbanding a one-charge unit is not a refill.
+local function OnBuildStarted(playerID, unitID, operation)
+    if not UnitOperationTypes or not operation or DeferLoadEvent() then return end
+    if operation ~= UnitOperationTypes.BUILD_IMPROVEMENT
+        and operation ~= UnitOperationTypes.BUILD_ROUTE then return end
+    local unit = OverseerByID(playerID, unitID)
+    if not unit or UnitCharges(unit) ~= 1 then return end
     local state = ReadOverseerState(playerID)
-    if not state.unitID or state.unitID ~= unitID then return end
-    if state.killedInCombat then return end
-    -- Civ VI C++ consumes a Military Engineer when its last build charge reaches 0.
-    -- Preserve the Overseer by putting it on the 10-turn recharge cooldown instead of losing it.
-    if state.awaitingRespawn or (tonumber(state.charges) or OVERSEER_MAX_CHARGES) <= 1 then
-        state.awaitingRespawn = true
-        state.charges = 0
-        if state.rechargeReadyTurn == nil then
-            state.rechargeReadyTurn = Turn() + OVERSEER_RECHARGE_TURNS
-        end
-        SaveOverseerState(playerID, state)
+    TrackOverseer(state, unit)
+    state.lastBuildTurn = Turn()
+    SaveOverseerState(playerID, state)
+end
+
+-- Native engineer builds can consume the last-charge unit. Only replace a
+-- confirmed removal, never a surviving zero-charge unit or a combat loss.
+local function RecoverOverseer(player, state)
+    local pid = player:GetID()
+    local unit
+    if state.x and state.y then unit = Deployment.CreateAt(pid, OVERSEER_UNIT, state.x, state.y) end
+    if not unit then
+        local cap = player:GetCities():GetCapitalCity()
+        if cap then unit = Deployment.SpawnNear(pid, OVERSEER_UNIT, cap:GetX(), cap:GetY()) end
     end
+    if not unit then return end
+    local id = unit:GetID()
+    if state.damage and state.damage > 0 then unit:ChangeDamage(state.damage) end
+    if UnitManager.FinishMoves then UnitManager.FinishMoves(unit) end
+    -- An old save or delayed deployment can already be due a charge. Keep
+    -- earned charges instead of passing through zero again in that case.
+    state.charges = 0
+    Schedule(state)
+    while state.nextChargeTurn and Turn() >= state.nextChargeTurn do AdvanceCharge(state) end
+    for i = state.charges + 1, UnitCharges(unit) do
+        if not AdjustOverseer(unit, -1) then break end
+    end
+    return player:GetUnits():FindID(id)
+end
+
+function R.OnOverseerUnitRemoved(playerID, unitID)
+    if adjusting or IsBootstrapping() or not OverseerOwner(playerID) then return end
+    local state = ReadOverseerState(playerID)
+    if state.unitID ~= unitID or state.killedInCombat or state.awaitingRespawn then return end
+    if state.depletedTurn ~= Turn() and state.lastBuildTurn ~= Turn() then return end
+    state.depletedTurn, state.lastBuildTurn = nil, nil
+    state.awaitingRespawn = true
+    state.charges = 0
+    Schedule(state)
+    SaveOverseerState(playerID, state)
+    R.RechargeOverseer(Players[playerID])
 end
 
 function R.RechargeOverseer(player)
     if not player or not player:IsAlive() then return false end
-    local row = OverseerRow()
-    if not row then return false end
     local pid = player:GetID()
-    local turn = Turn()
     local state = ReadOverseerState(pid)
-    local units = FindOverseerUnits(player)
-
-    -- Case 1: Overseer was consumed by spending its final (4th) build charge -> redeploy after 10 turns.
-    if #units == 0 and state.awaitingRespawn then
-        if state.rechargeReadyTurn ~= nil and turn >= state.rechargeReadyTurn then
-            local sx, sy = state.x, state.y
-            local cap = player.GetCities and player:GetCities():GetCapitalCity()
-            if sx == nil or sy == nil then
-                if cap then sx, sy = cap:GetX(), cap:GetY() else return false end
-            end
-            local spawned = Deployment.CreateAt(pid, OVERSEER_UNIT, sx, sy)
-            if not spawned and cap then
-                spawned = Deployment.SpawnNear(pid, OVERSEER_UNIT, cap:GetX(), cap:GetY())
-            end
-            if spawned then
-                state.unitID = spawned.GetID and spawned:GetID() or nil
-                state.x, state.y = spawned:GetX(), spawned:GetY()
-                state.charges = OVERSEER_MAX_CHARGES
-                state.awaitingRespawn = false
-                state.rechargeReadyTurn = nil
-                state.killedInCombat = false
-                SaveOverseerState(pid, state)
-                if Game and Game.AddWorldViewText then
-                    pcall(Game.AddWorldViewText, 0, "+4 Build Charges (Overseer Recharged)",
-                        state.x, state.y, 0)
-                end
-                return true
-            end
-        end
-        return false
+    local unit = FindOverseerUnits(player)[1]
+    -- A removal callback can run before FindID stops returning the old unit.
+    if state.awaitingRespawn and unit and unit:GetID() == state.unitID then return false end
+    if not unit and state.awaitingRespawn and not state.killedInCombat then
+        unit = RecoverOverseer(player, state)
     end
-
-    -- Case 2: Overseer is on the map with spent charges (< 4) -> restore to 4 after 10 turns.
-    if #units > 0 then
-        local u = units[1]
-        local charges = UnitCharges(u)
-        state.unitID = u.GetID and u:GetID() or state.unitID
-        state.x, state.y = u:GetX(), u:GetY()
-        state.charges = charges
-        state.awaitingRespawn = false
-        local repairTurn = u.GetProperty and u:GetProperty("A27_FIELD_REPAIR_TURN")
-        if repairTurn then
-            if charges == 0 or not state.rechargeReadyTurn then
-                state.rechargeReadyTurn = repairTurn + OVERSEER_RECHARGE_TURNS
-            end
-            u:SetProperty("A27_FIELD_REPAIR_TURN", nil)
-            SaveOverseerState(pid, state)
-        end
-        if charges < OVERSEER_MAX_CHARGES then
-            if state.rechargeReadyTurn == nil then
-                state.rechargeReadyTurn = turn + OVERSEER_RECHARGE_TURNS
-                SaveOverseerState(pid, state)
-                return false
-            end
-            if turn >= state.rechargeReadyTurn then
-                -- Preserve identity, orders, damage and promotions on recharge.
-                for i = charges + 1, OVERSEER_MAX_CHARGES do
-                    if not A27ArchonRules.AdjustCharge(u, 1) then return false end
-                end
-                if UnitCharges(u) == OVERSEER_MAX_CHARGES then
-                    state.charges = OVERSEER_MAX_CHARGES
-                    state.rechargeReadyTurn = nil
-                    SaveOverseerState(pid, state)
-                    if Game and Game.AddWorldViewText then
-                        pcall(Game.AddWorldViewText, 0, "+4 Build Charges (Overseer Recharged)",
-                            state.x, state.y, 0)
-                    end
-                    return true
-                end
-            end
-        else
-            state.rechargeReadyTurn = nil
-            SaveOverseerState(pid, state)
-        end
+    if not unit then return false end
+    TrackOverseer(state, unit)
+    local before = state.charges
+    while state.nextChargeTurn and Turn() >= state.nextChargeTurn do
+        if not AdjustOverseer(unit, 1) then break end
+        AdvanceCharge(state) -- AdjustCharge verified the native count increased by one.
     end
-    return false
+    SaveOverseerState(pid, state)
+    return state.charges > before
 end
 
 function R.ApplyOverseerTileBoost(player)
@@ -1442,7 +1468,6 @@ end
 function R.ProcessOverseerTurn(player)
     if not player or not player:IsAlive() then return 0, 0, false end
     local recharged = R.RechargeOverseer(player)
-    SyncOverseerTracking(player)
     local prod, workers = R.ApplyOverseerTileBoost(player)
     return prod, workers, recharged
 end
@@ -1499,6 +1524,19 @@ function R.ChooseCustomHero(playerID, params)
     local anchor = CustomAnchor(player)
     if not anchor then return false end
     return Deployment.Choose(playerID, hero, CUSTOM_HEROES[hero], anchor:GetX(), anchor:GetY())
+end
+
+local function City01Number(city)
+    local name = city.GetName and city:GetName()
+    if type(name) ~= "string" then return nil end
+    -- Settled cities can retain their SQL keys even without gameplay localization.
+    if name == "LOC_A27_CITY01_NAME" then return 1 end
+    local digits = name:match("^City (%d+)$") or name:match("^LOC_CITY_NAME_A27_CITY(%d+)$")
+    if not digits and name:match("^LOC_") and Locale and Locale.Lookup then
+        local ok, text = pcall(Locale.Lookup, name)
+        if ok and type(text) == "string" then digits = text:match("^City (%d+)$") end
+    end
+    return tonumber(digits)
 end
 
 local function SyncCustomCity01Player(playerID)
@@ -1583,27 +1621,6 @@ local function SyncCustomCity01Player(playerID)
     -- Process Overseer 10-turn build-charge recharge and tile construction/worker boosts.
     R.ProcessOverseerTurn(player)
 
-    local function HasAnyColonyVariant(city)
-        local buildings = city and city.GetBuildings and city:GetBuildings()
-        if not buildings or not GameInfo or not GameInfo.Buildings then return false end
-        for _, variant in ipairs(COLONY_VARIANTS) do
-            local row = GameInfo.Buildings[variant]
-            if row and buildings:HasBuilding(row.Index) then return true end
-        end
-        return false
-    end
-
-    local function EnsureColonyVariant(city, pid)
-        if HasAnyColonyVariant(city) then return end
-        local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(pid)
-        local rawSeq = Game and Game.GetProperty and Game:GetProperty(seqKey)
-        local seq = tonumber(rawSeq) or 0
-        seq = seq + 1
-        if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
-        local idx = ((seq - 1) % #COLONY_VARIANTS) + 1
-        Building(city, COLONY_VARIANTS[idx], true)
-    end
-
     local function CountCompletedDistricts(city)
         if not city or not city.GetDistricts then return 0 end
         local api = city:GetDistricts()
@@ -1646,21 +1663,30 @@ local function SyncCustomCity01Player(playerID)
     if #cities > 0 then
         local capital = (player.GetCities and player:GetCities().GetCapitalCity
             and player:GetCities():GetCapitalCity()) or cities[1]
+        -- A transferred palace must not transfer the 01 sign. Retain the
+        -- original skyline even if its owner renamed the founding city.
+        local number = capital and City01Number(capital)
+        if number ~= 1 then
+            if number then capital = nil end
+            for _, city in ipairs(cities) do
+                local n = City01Number(city)
+                if n == 1 then
+                    capital = city
+                    break
+                elseif not n and city.GetProperty and city:GetProperty("A27_CITY01_CAPITAL_STAGE") then
+                    capital = city
+                end
+            end
+        end
         if capital then
             Building(capital, NODE, true)
             Building(capital, REACTOR, true)
-            for _, variant in ipairs(COLONY_VARIANTS) do Building(capital, variant, false) end
-            local stage = CustomCapitalStage(capital)
-            Building(capital, STAGE_1, stage == 1)
-            Building(capital, STAGE_2, stage == 2)
+            Deployment.ClearColonyVariants(capital, Building, CustomCapitalStage(capital))
         end
         for _, city in ipairs(cities) do
-            if city ~= capital then
-                Building(city, NODE, true)
+            if not capital or city:GetID() ~= capital:GetID() then
+                EnsureColonySkyline(city, playerID)
                 Building(city, REACTOR, true)
-                Building(city, STAGE_1, false)
-                Building(city, STAGE_2, false)
-                EnsureColonyVariant(city, playerID)
             end
             Building(city, "BUILDING_A27_RECRUIT_AI", true)
             Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
@@ -1683,6 +1709,39 @@ local function OnCustomCityAdded(playerID)
     SyncCustomCity01Player(playerID)
 end
 
+local function assignNextCity01Number(cities, city, isCapital)
+    -- With k numbered cities, at least one number from 2 through k + 2 is free.
+    local used, limit = {}, 2
+    for _, other in cities:Members() do
+        local number = City01Number(other)
+        if number then
+            used[number] = true
+            limit = limit + 1
+        end
+    end
+    local first = isCapital and 1 or 2
+    for n = first, limit do
+        if not used[n] then
+            city:SetName(string.format("City %02d", n))
+            return
+        end
+    end
+end
+
+local function OnCityAcquired(playerID, cityID)
+    if not R.IsActor(playerID) or DeferLoadEvent() then return end
+    local cities = Players[playerID]:GetCities()
+    local city = cities:FindID(cityID)
+    if not city or city:GetOwner() ~= playerID then return end
+    local capital = cities:GetCapitalCity()
+    local isCapital = capital and capital:GetID() == cityID
+    local number = City01Number(city)
+    if not isCapital or (number and number > 1) then
+        EnsureColonySkyline(city, playerID)
+    end
+    if not number then assignNextCity01Number(cities, city, isCapital) end
+end
+
 local function SettleLoad()
     if loadSettled then return end
     loadSettled = true
@@ -1700,7 +1759,14 @@ local function OnCustomTurnStarted()
         loadSettled = true
         postLoadDirty = false
     end
-    R.SyncCustomOverseer()
+    -- Awakening's own gameplay context need not share this Lua environment.
+    -- Synchronize its clock here as well, independently of the tile boost.
+    if IsAwakeningMode() then
+        local mode = Game:GetProperty("A27_CITY01_MODE_V1")
+        if mode and mode.bootstrapped then R.RechargeOverseer(Players[mode.playerID]) end
+    else
+        R.SyncCustomOverseer()
+    end
 end
 
 GameEvents.A27_City01Action.Add(R.Action)
@@ -1710,6 +1776,17 @@ end
 for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfered",
     "CityRemovedFromMap", "DiplomacyDeclareWar"}) do
     if Events[name] then Events[name].Add(R.Observe) end
+end
+-- Transfers include loyalty flips. A conquest can also fire both notifications.
+if Events.CityTransfered then
+    Events.CityTransfered.Add(function(playerID, cityID)
+        pcall(OnCityAcquired, playerID, cityID)
+    end)
+end
+if GameEvents.CityConquered then
+    GameEvents.CityConquered.Add(function(capturerID, oldOwnerID, cityID)
+        pcall(OnCityAcquired, capturerID, cityID)
+    end)
 end
 if Events and Events.CityAddedToMap then Events.CityAddedToMap.Add(OnCustomCityAdded) end
 if Events and Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnCustomCityAdded) end
@@ -1726,6 +1803,14 @@ if Events and Events.UnitChargesChanged then
     Events.UnitChargesChanged.Add(function(...)
         if DeferLoadEvent() then return end
         return R.OnOverseerChargesChanged(...)
+    end)
+end
+if Events and Events.UnitOperationStarted then Events.UnitOperationStarted.Add(OnBuildStarted) end
+if Events and Events.UnitOperationDeactivated then
+    -- A completed tile action can update the native count without notifying Lua.
+    Events.UnitOperationDeactivated.Add(function(playerID, unitID)
+        if DeferLoadEvent() then return end
+        R.OnOverseerChargesChanged(playerID, unitID)
     end)
 end
 if Events and Events.UnitRemovedFromMap then

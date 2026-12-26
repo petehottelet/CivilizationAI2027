@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="Ai2027ArchonRepairPanel" ConsumeMouse="0">
+    <!-- Native action size, with a fixed home above the bar until UnitPanel is ready. -->
+    <Container ID="RepairDock" Anchor="R,B" Offset="180,222" Size="44,53" ConsumeMouse="0">
+        <Button ID="FieldRepair" Anchor="L,T" Size="44,53" Texture="UnitPanel_ActionButton" Hidden="1">
+            <Image ID="RepairIcon" Anchor="C,C" Offset="0,-2" Size="38,38" ConsumeMouse="0"/>
+            <Image Anchor="C,T" Offset="0,-1" Texture="UnitPanel_RecommendedActionFrame"
+                   Color="255,211,105,255" ConsumeMouse="0"/>
+        </Button>
+    </Container>
+</Context>

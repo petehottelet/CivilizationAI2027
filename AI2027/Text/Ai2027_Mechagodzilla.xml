@@ -11,7 +11,7 @@
       <Text>Sovereign Aegis</Text>
     </Row>
     <Row Tag="LOC_ABILITY_A27_ARCHON_SOVEREIGN_DESCRIPTION" Language="en_US">
-      <Text>Can move after attacking and gains +7 [ICON_Strength] Combat Strength when defending. Adds 15 HP per turn to its own healing and that of adjacent friendly robotic land units. Archons benefit from this aura only inside their own borders.[NEWLINE]Repairs passively only inside friendly territory. Construction Humanoids and the Overseer may spend 1 build charge to field-repair Archons anywhere.</Text>
+      <Text>Can move after attacking and gains +7 [ICON_Strength] Combat Strength when defending. Adds 15 HP per turn to its own healing and that of adjacent friendly robotic land units. Archons benefit from this aura only inside their own borders.[NEWLINE]Repairs passively only inside friendly territory. On the same or an adjacent tile, the Overseer, a Construction Humanoid or a City 01 Builder can spend 1 Build Charge to restore up to 45 HP, even with no movement left.</Text>
     </Row>
     <Row Tag="LOC_A27_ARCHON_DEFENSE_PREVIEW" Language="en_US">
       <Text>+{Amount} Sovereign Aegis (Defending)</Text>
@@ -20,7 +20,7 @@
       <Text>Atomic Destruction Core</Text>
     </Row>
     <Row Tag="LOC_ABILITY_A27_MECHAGODZILLA_DESTRUCTION_DESCRIPTION" Language="en_US">
-      <Text>Gains +10 [ICON_Strength] Combat Strength when attacking and +17 [ICON_Strength] Combat Strength against District Defenses. Deals full damage to City Walls.[NEWLINE]Repairs passively only inside friendly territory. Construction Humanoids and the Overseer may spend 1 build charge to field-repair Archons anywhere.</Text>
+      <Text>Gains +10 [ICON_Strength] Combat Strength when attacking and +17 [ICON_Strength] Combat Strength against District Defenses. Deals full damage to City Walls.[NEWLINE]Repairs passively only inside friendly territory. On the same or an adjacent tile, the Overseer, a Construction Humanoid or a City 01 Builder can spend 1 Build Charge to restore up to 45 HP, even with no movement left.</Text>
     </Row>
     <Row Tag="LOC_A27_ARCHON_REPAIR_NAME" Language="en_US">
       <Text>Field Repair Archon</Text>
@@ -28,11 +28,11 @@
     <Row Tag="LOC_A27_OVERSEER_RECHARGE_NAME" Language="en_US">
       <Text>Overseer Recharge</Text>
     </Row>
-    <Row Tag="LOC_A27_ARCHON_REPAIR_BUTTON" Language="en_US">
-      <Text>FIELD REPAIR ARCHON (+45 HP · 1 CHARGE)</Text>
-    </Row>
     <Row Tag="LOC_A27_ARCHON_REPAIR_TOOLTIP" Language="en_US">
-      <Text>{1_Target} ({2_HP}/{3_Max} HP)[NEWLINE]Restore {4_Amount} HP. Costs 1 build charge and all remaining movement.[NEWLINE]Build charges remaining: {5_Charges}</Text>
+      <Text>Field Repair Archon: Spend 1 Build Charge to restore +{4_Amount} HP to {1_Target} ({2_HP}/{3_Max} HP).[NEWLINE]Build Charges remaining: {5_Charges}. No movement required.</Text>
+    </Row>
+    <Row Tag="LOC_A27_OVERSEER_NEXT_CHARGE" Language="en_US">
+      <Text>Turns until the next Build Charge: {1_Turns}</Text>
     </Row>
     <Row Tag="LOC_A27_ARCHON_REPAIRED" Language="en_US">
       <Text>+{1_Amount} HP REPAIRED</Text>

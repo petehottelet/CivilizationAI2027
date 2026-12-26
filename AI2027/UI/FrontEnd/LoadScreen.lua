@@ -112,6 +112,59 @@ local m_isTraitsFullDescriptions	:boolean = false;
 local m_hasCity01Rows				:boolean = false;
 local m_city01IntroState			:string = "closed";
 
+-- Portrait uses StretchMode="Auto", which would show the entire atlas.
+-- Borrow the fixed-size Image from the existing Firaxis icon instance in
+-- the very same container, behind the banner. Keep the still bound underneath
+-- and show exactly one of the two images to avoid doubling feathered edges.
+local idle, idleTime, idleFrame;
+
+local function StopOverseerIdle()
+	if idleTime == nil then return; end
+	ContextPtr:ClearUpdate();
+	idle.Top:SetHide(true);
+	idle.Icon:UnloadTexture();
+	idleTime = nil;
+end
+
+local function UpdateOverseerIdle(dt)
+	if idleTime == nil then return; end
+	idleTime = (idleTime + dt * 24) % 77;
+	local frame = math.floor(idleTime);
+	if frame ~= idleFrame then
+		-- One BC3 block of replicated pixels surrounds each 720x1080 cell.
+		idle.Icon:SetTextureOffsetVal(4 + (frame % 11) * 728, 4 + math.floor(frame / 11) * 1088);
+		idleFrame = frame;
+	end
+end
+
+local function StartOverseerIdle()
+	if m_city01IntroState == "closed" or m_isResyncLoad
+		or Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") == 0 then
+		StopOverseerIdle();
+		return;
+	end
+	if not idle then
+		local cell = {};
+		ContextPtr:BuildInstanceForControl("IconInfoInstance", cell, Controls.PortraitContainer);
+		cell.Top:SetHide(true);
+		cell.Top:SetAnchor("C,T");
+		cell.Top:SetSizeVal(720, 1080);
+		cell.TextStack:SetHide(true);
+		cell.Icon:SetOffsetVal(0, 0);
+		cell.Icon:SetSizeVal(720, 1080);
+		cell.Top:ReprocessAnchoring();
+		idle = cell;
+	end
+	if idleTime == nil then
+		idle.Icon:SetTexture(4, 4, "A27_Overseer_Idle.dds");
+		if not idle.Icon:HasTexture() then return; end
+		idleTime, idleFrame = 0, 0;
+		ContextPtr:SetUpdate(UpdateOverseerIdle);
+	end
+	idle.Top:SetHide(false);
+	Controls.Portrait:SetHide(true);
+end
+
 
 
 -- ===========================================================================
@@ -121,6 +174,7 @@ local m_city01IntroState			:string = "closed";
 -- ===========================================================================
 -- Closing also disarms late content-ready callbacks after a skip or invite.
 local function CloseCity01Intro()
+	StopOverseerIdle();
 	if m_city01IntroState == "playing" then
 		UI.PlaySound("Stop_A27_City01_DOM");
 	end
@@ -318,7 +372,7 @@ function OnLoadScreenContentReady()
 
 		local LEADER_CONTAINER_X = 512;
 		local offsetX = math.floor((Controls.Portrait:GetSizeX() - LEADER_CONTAINER_X)/2);
-		if (offsetX > 0) then
+		if leaderType ~= "LEADER_A27_CITY01" and offsetX > 0 then
 			Controls.Portrait:SetOffsetX(offsetX);
 		else
 			Controls.Portrait:SetOffsetX(0);
@@ -432,6 +486,15 @@ function OnLoadScreenContentReady()
 		local backgroundWidth, backgroundHeight = Controls.BackgroundImage:GetSizeVal();
 		local minWidth = math.min(backgroundWidth, screenWidth);
 		Controls.PortraitContainer:SetSizeX( (minWidth*0.5) - ribbonRunsPastCenter );
+		if leaderType == "LEADER_A27_CITY01" and portraitName == "A27_Leader_Overseer_Loading.dds" then
+			-- A missing template or optional animation must never block Begin Game.
+			if not pcall(StartOverseerIdle) then
+				StopOverseerIdle();
+				Controls.Portrait:SetHide(false);
+			end
+		else
+			StopOverseerIdle();
+		end
 
 		-- start the voiceover
 		local leaderID = playerConfig:GetLeaderTypeID();

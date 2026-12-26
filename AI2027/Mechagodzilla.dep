@@ -19,9 +19,20 @@
 			<ConsumerName text="Units"/>
 			<ArtDefDependencyPaths>
 				<Element text="Mechagodzilla.artdef"/>
+				<Element text="KaijuVFX.artdef"/>
 			</ArtDefDependencyPaths>
 			<LibraryDependencies>
 				<Element text="Unit"/>
+				<Element text="VFX"/>
+			</LibraryDependencies>
+			<LoadsLibraries>true</LoadsLibraries>
+		</Element>
+		<Element>
+			<ConsumerName text="VFX"/>
+			<ArtDefDependencyPaths>
+				<Element text="KaijuVFX.artdef"/>
+			</ArtDefDependencyPaths>
+			<LibraryDependencies>
 				<Element text="VFX"/>
 			</LibraryDependencies>
 			<LoadsLibraries>true</LoadsLibraries>
@@ -32,7 +43,12 @@
 			<ArtDefPath text="Mechagodzilla.artdef"/>
 			<ArtDefDependencyPaths>
 				<Element text="Mechagodzilla.artdef"/>
+				<Element text="KaijuVFX.artdef"/>
 			</ArtDefDependencyPaths>
+		</Element>
+		<Element>
+			<ArtDefPath text="KaijuVFX.artdef"/>
+			<ArtDefDependencyPaths/>
 		</Element>
 	</ArtDefDependencies>
 	<LibraryDependencies>
@@ -40,6 +56,12 @@
 			<LibraryName text="Unit"/>
 			<PackageDependencies>
 				<Element text="a27_mechagodzilla_archon.blp"/>
+			</PackageDependencies>
+		</Element>
+		<Element>
+			<LibraryName text="VFX"/>
+			<PackageDependencies>
+				<Element text="a27_kaiju_fx.blp"/>
 			</PackageDependencies>
 		</Element>
 	</LibraryDependencies>

@@ -8,7 +8,11 @@ local basePopulateNode = PopulateNode
 function PopulateNode(node, playerData)
     local result = basePopulateNode(node, playerData)
     local title = A27City01Names.NameForType(node.Type)
-    if not title then return result end
+    if not title then
+        -- Mod technologies can still have native improvement and yield text.
+        A27City01Names.TranslateControlTooltip(node.NodeButton)
+        return result
+    end
 
     -- Locked nodes can be visible, but hidden Future Era nodes must stay hidden.
     local live = playerData[DATA_FIELD_LIVEDATA][node.Type]

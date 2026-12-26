@@ -1,5 +1,5 @@
--- Gameplay-only runtime adapter for the City 01: Awakening game mode.
--- Loaded only when GAMEMODE_A27_CITY01 = 1. Idempotent across save/reload.
+-- Gameplay adapter for Awakening. Rome imports the settlement helpers without
+-- enabling the machine leader, scenario rules or Awakening event subscriptions.
 include("Ai2027Core")
 include("Ai2027Autonomy")
 include("Ai2027Endings")
@@ -16,15 +16,11 @@ local Auto = A27Autonomy
 local Endings = A27Endings
 
 local NODE = "BUILDING_A27_CITY01_NODE"
-local COLONY_VARIANTS = {
-    "BUILDING_A27_CITY01_COLONY_CROWN",
-    "BUILDING_A27_CITY01_COLONY_SPIRE",
-    "BUILDING_A27_CITY01_COLONY_GATE",
-    "BUILDING_A27_CITY01_COLONY_HALO",
-}
 local REACTOR = "BUILDING_A27_CITY01_REACTOR"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MODE_CORE = M.CORE_BUILDING
+local CITY01_STARTING_GOLD = 6000
+local STARTING_GOVERNOR_TITLES = 2
 local COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
 local ANTHROCOMPUTE_DISTRICT = "DISTRICT_A27_ANTHROCOMPUTE_TOWER"
@@ -326,13 +322,21 @@ local function GrantCivicRecursive(player, culture, civicName, seen, prereqs)
     end
 end
 
-local function GrantCivics(player, civicList)
+local function GrantStartingCivics(player)
     local culture = player and player.GetCulture and player:GetCulture()
     if not culture then return end
     local prereqs = GetCivicPrereqs()
     local seen = {}
-    for _, name in ipairs(civicList) do
+    for _, name in ipairs(M.LATE_CIVICS) do
         GrantCivicRecursive(player, culture, name, seen, prereqs)
+    end
+
+    -- Starting civics award titles, including any already granted by the selected era.
+    -- Adjust the total only during bootstrap so later rewards and spending survive reloads.
+    local governors = player.GetGovernors and player:GetGovernors()
+    if governors and governors.GetGovernorPoints and governors.ChangeGovernorPoints then
+        local delta = STARTING_GOVERNOR_TITLES - governors:GetGovernorPoints()
+        if delta ~= 0 then governors:ChangeGovernorPoints(delta) end
     end
 end
 
@@ -761,12 +765,12 @@ local function CheckFoundLegal(player, x, y)
     return true
 end
 
-local function FindRivalExpansionPlot(player, capital, occupied, city01Origin)
+local function FindRivalExpansionPlot(player, capital, occupied, city01Origin, rejected, maxDistance)
     local capX, capY = capital:GetX(), capital:GetY()
     local capPlot = Map.GetPlot(capX, capY)
     local capArea = capPlot and capPlot.GetArea and capPlot:GetArea() or nil
     local scored = {}
-    local radius = M.RULES.rivalMaxExpansionDist
+    local radius = maxDistance or M.RULES.rivalMaxExpansionDist
     local buffer = M.RULES.city01BufferDistance or 6
     for dx = -radius, radius do
         for dy = -radius, radius do
@@ -796,7 +800,7 @@ local function FindRivalExpansionPlot(player, capital, occupied, city01Origin)
     -- Lazily verify engine founding legality starting from the highest-scoring site.
     for i = 1, #scored do
         local site = scored[i].site
-        if CheckFoundLegal(player, site.x, site.y) then
+        if not (rejected and rejected[site.index]) and CheckFoundLegal(player, site.x, site.y) then
             return site
         end
     end
@@ -1051,13 +1055,14 @@ local function BootstrapRivals(humanID, city01Origin)
     for rank, id in ipairs(rivals) do
         local player = Players[id]
         GrantTechs(player, M.RIVAL_TECHS)
-        GrantCivics(player, M.LATE_CIVICS)
+        GrantStartingCivics(player)
         local capital = EnsureInitialCity(player)
         if capital then
             established = established + 1
             local stage = M.RivalAIStage(rank)
             occupied[#occupied + 1] = {id = capital:GetID(), x = capital:GetX(), y = capital:GetY(), owner = id}
-            while #Cities(player) < targetCities do
+            -- Limit native creation attempts even if the city list updates late.
+            for _ = #Cities(player) + 1, targetCities do
                 local site = FindRivalExpansionPlot(player, capital, occupied, city01Origin)
                 if not site then break end
                 local colony = player:GetCities():Create(site.x, site.y)
@@ -1335,6 +1340,21 @@ local function ChooseTSLCity01Plot(player, humanID, oldCities, occupied)
     end)
 end
 
+-- The Rome opening uses these native operations but has its own era, equipment
+-- and treasury. Protect every capital (including Rome) when choosing the enclave.
+R.EmpireSetup = {
+    Cities = Cities, Units = Units, EnsureInitialCity = EnsureInitialCity,
+    RemoveStartingSettlers = RemoveStartingSettlers, AllCitiesOnMap = AllCitiesOnMap,
+    FindExpansion = FindRivalExpansionPlot, CanFound = CheckFoundLegal,
+    GrantTechs = GrantTechs, GrantResource = GrantResource,
+    ExpandBorders = ExpandBorders, PlaceDistrict = PlaceDistrict,
+    SetBuilding = SetBuilding, ImproveTerritory = ImproveTerritory,
+    SetBootstrapping = SetBootstrapping, Refresh = RunPostBootstrapRefreshes,
+    ReserveEnclave = function(player, occupied)
+        return ChooseTSLCity01Plot(player, -1, {}, occupied) or FindBarrenCity01Plot(player, occupied)
+    end,
+}
+
 local function PreservedBarrenStartPlot(player, oldCities, oldUnits, occupied)
     if not Map or not Map.GetPlot then return nil end
     local candidates = {}
@@ -1416,7 +1436,7 @@ local function ClearStaleSpawnFog(playerID, originX, originY, oldSites)
 end
 R.ClearStaleSpawnFog = ClearStaleSpawnFog
 
-local function BootstrapCity01(humanID)
+local function BootstrapCity01(humanID, treasury)
     local player = Players[humanID]
     if not player or not player:IsAlive() then return nil end
 
@@ -1454,7 +1474,7 @@ local function BootstrapCity01(humanID)
     ExpandBorders(city, humanID, 2)
 
     GrantTechs(player, M.CITY01_TECHS)
-    GrantCivics(player, M.LATE_CIVICS)
+    GrantStartingCivics(player)
     GrantMachineConsensusGovernment(player)
     local city01LabDistrict = DistrictIndex(ANTHROCOMPUTE_DISTRICT) and ANTHROCOMPUTE_DISTRICT or DATACENTER_DISTRICT
     if not SetBuilding(city, NODE, true) or not SetBuilding(city, REACTOR, true)
@@ -1482,9 +1502,9 @@ local function BootstrapCity01(humanID)
     -- Re-hide stale fog-of-war revealed at the default Turn-1 spawn before relocation.
     ClearStaleSpawnFog(humanID, city:GetX(), city:GetY(), oldSites)
 
-    if player.GetTreasury and player:GetTreasury() then
-        player:GetTreasury():ChangeGoldBalance(M.RULES.city01Gold)
-    end
+    -- The saved bootstrap status guards this opening balance, including any era gold.
+    local delta = CITY01_STARTING_GOLD - treasury:GetGoldBalance()
+    if delta ~= 0 then treasury:ChangeGoldBalance(delta) end
     GrantResource(player, "RESOURCE_A27_COMPUTE", M.RULES.city01Compute)
     GrantResource(player, "RESOURCE_ALUMINUM", M.RULES.city01Aluminum)
     GrantResource(player, "RESOURCE_OIL", M.RULES.city01Oil)
@@ -1527,11 +1547,13 @@ function R.Bootstrap()
     if state.status ~= "PENDING" then return false end
     local humanID = PickHumanPlayer()
     if humanID == nil then return false end
-    -- Defer bootstrap if starting units/cities have not finished spawning yet.
+    -- Wait for the starting assets and treasury before consuming the one-time attempt.
     local humanPlayer = Players[humanID]
     if #Cities(humanPlayer) == 0 and #Units(humanPlayer) == 0 then
         return false
     end
+    local treasury = humanPlayer:GetTreasury()
+    if not treasury then return false end
 
     -- Persist the attempt before any world mutation. A rejected map, an
     -- interrupted load or a nested callback must never replay grants.
@@ -1541,7 +1563,7 @@ function R.Bootstrap()
     state.status = "STARTING"
     Save(state)
     local ok, nextState, recorded, reason = pcall(function()
-        local origin, failureReason = BootstrapCity01(humanID)
+        local origin, failureReason = BootstrapCity01(humanID, treasury)
         if not origin then return nil, false, failureReason end
         local rivalCount = BootstrapRivals(humanID, origin)
         local cityStateCount = BootstrapCityStates()
@@ -1723,8 +1745,11 @@ local function ApplyOverseerConstructionBoost(player)
     for _, unit in ipairs(allUnits) do
         if unit.GetType and unit:GetType() == overseerRow.Index then
             local boostKey = "A27_OVERSEER_BOOST_" .. tostring(unit:GetID())
+            local workerKey = "A27_OVERSEER_WBOOST_" .. tostring(unit:GetID())
             local lastTurn = Game and Game.GetProperty and Game:GetProperty(boostKey)
             if lastTurn ~= turn then
+                -- The worker can benefit even when the city has no active order.
+                local workerTurn = Game and Game.GetProperty and Game:GetProperty(workerKey)
                 local ux, uy = unit:GetX(), unit:GetY()
                 local plot = Map.GetPlot(ux, uy)
                 local hasWorker = false
@@ -1733,12 +1758,17 @@ local function ApplyOverseerConstructionBoost(player)
                     if other ~= unit and other:GetX() == ux and other:GetY() == uy
                         and ((workerRow and ot == workerRow.Index) or (builderRow and ot == builderRow.Index)) then
                         hasWorker = true
-                        if UnitManager and UnitManager.ChangeMovesRemaining then
-                            pcall(UnitManager.ChangeMovesRemaining, other, 1)
-                        elseif other.ChangeMovesRemaining then
-                            pcall(other.ChangeMovesRemaining, other, 1)
+                        if workerTurn ~= turn then
+                            if UnitManager and UnitManager.ChangeMovesRemaining then
+                                pcall(UnitManager.ChangeMovesRemaining, other, 1)
+                            elseif other.ChangeMovesRemaining then
+                                pcall(other.ChangeMovesRemaining, other, 1)
+                            end
                         end
                     end
+                end
+                if hasWorker and workerTurn ~= turn and Game and Game.SetProperty then
+                    Game:SetProperty(workerKey, turn)
                 end
                 if plot and plot:GetOwner() == playerID then
                     local city = PlotOwningCity(player, plot)
@@ -1778,7 +1808,7 @@ local function ApplyOverseerConstructionBoost(player)
 end
 R.ApplyOverseerConstructionBoost = ApplyOverseerConstructionBoost
 
-function R.Reconcile()
+function R.Reconcile(changedPlayerID)
     if busy or IsBootstrapping() or not IsModeEnabled() then return end
     local state = Saved()
     if not state then return end
@@ -1794,6 +1824,7 @@ function R.Reconcile()
         postLoadDirty = true
         return
     end
+    if changedPlayerID ~= nil and changedPlayerID ~= state.playerID then return end
     local player = Players[state.playerID]
     if not player or not player:IsAlive() then return end
     local coreState = Core.Read(player:GetProperty(Core.PROPERTY), player:GetProperty(Core.LEGACY_PROPERTY))
@@ -1806,31 +1837,16 @@ function R.Reconcile()
         EnsureIfMissing(originCity, NODE)
         EnsureIfMissing(originCity, REACTOR)
         EnsureIfMissing(originCity, MODE_CORE)
-        for _, variant in ipairs(COLONY_VARIANTS) do SetBuilding(originCity, variant, false) end
+        Deployment.ClearColonyVariants(originCity, SetBuilding)
     end
     local originPowered = originOwned and Intact(originCity, NODE) and Intact(originCity, REACTOR)
         and Intact(originCity, MODE_CORE) and CityPowered(originCity)
     local foundryUnlocked = false
     for _, city in ipairs(Cities(player)) do
-        if originOwned and city ~= originCity then
+        -- A bare NODE would briefly select the capital's 01 sign.
+        if originOwned and city:GetID() ~= originCity:GetID()
+            and Deployment.EnsureColonyVariant(city, state.playerID, SetBuilding) then
             EnsureIfMissing(city, NODE)
-            local hasColony = false
-            local buildings = city:GetBuildings()
-            for _, variant in ipairs(COLONY_VARIANTS) do
-                local row = GameInfo.Buildings[variant]
-                if row and buildings and buildings:HasBuilding(row.Index) then
-                    hasColony = true
-                    break
-                end
-            end
-            if not hasColony then
-                local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(state.playerID)
-                local rawSeq = Game and Game.GetProperty and Game:GetProperty(seqKey)
-                local seq = SafeNum(rawSeq)
-                seq = seq + 1
-                if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
-                EnsureIfMissing(city, COLONY_VARIANTS[((seq - 1) % #COLONY_VARIANTS) + 1])
-            end
         end
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
         if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
@@ -1915,7 +1931,8 @@ local function Initialize()
         if Events.CityAddedToMap then Events.CityAddedToMap.Add(R.Reconcile) end
         if Events.CityTransfered then
             Events.CityTransfered.Add(ClearTransferredFoundries)
-            Events.CityTransfered.Add(R.Reconcile)
+            -- The mode player can be on either side of the transfer.
+            Events.CityTransfered.Add(function() R.Reconcile() end)
         end
         if Events.CityPowerChanged then Events.CityPowerChanged.Add(R.Reconcile) end
         if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then

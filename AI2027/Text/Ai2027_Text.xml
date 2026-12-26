@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
     <LocalizedText>
+        <Row Tag="LOC_A27_PLAY_ROME" Language="en_US">
+            <Text>Play AI 2027</Text>
+        </Row>
+        <Row Tag="LOC_A27_PLAY_ROME_TT" Language="en_US">
+            <Text>Lead Trajan's Rome on Earth Huge. Start the Modern Era with five developed cities, one governor in each, and 5,000 Gold. Eight rival empires start with the same technology. No one has AI yet. City 01 emerges when the first civilization achieves AGI.</Text>
+        </Row>
+        <Row Tag="LOC_A27_ROME_START_FAILED" Language="en_US">
+            <Text>Rome's five-city scenario could not be set up. Start a new game from Play AI 2027.</Text>
+        </Row>
         <Row Tag="LOC_RESOURCE_A27_COMPUTE_NAME" Language="en_US">
             <Text>Compute</Text>
         </Row>
@@ -1026,13 +1035,13 @@
             <Text>Overseer</Text>
         </Row>
         <Row Tag="LOC_UNIT_A27_COORDINATION_FRAME_DESCRIPTION" Language="en_US">
-            <Text>Unique Machine Empire command and engineering unit automatically deployed on Turn 1 when playing as City 01 in a Custom Game or City 01: Awakening (cannot be trained or purchased). Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles, accelerates friendly Construction Humanoids/Builders and active city, district, or wonder [ICON_Production] Production (+25%, min +12/turn) on its tile, and holds 4 Military Engineer build charges that recharge after 10 turns. Cannot attack.</Text>
+            <Text>Unique Machine Empire command and engineering unit automatically deployed on Turn 1 when playing as City 01 in a Custom Game or City 01: Awakening (cannot be trained or purchased). Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles and accelerates friendly Construction Humanoids/Builders and active city, district, or wonder [ICON_Production] Production (+25%, min +12/turn) on its tile. Holds 4 Build Charges for engineering and Field Repair. Regains 1 charge after 3, 5, 8 and 10 turns until full. Cannot attack.</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_OVERSEER_COMMAND_NAME" Language="en_US">
             <Text>Overseer Command Aura</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_OVERSEER_COMMAND_DESCRIPTION" Language="en_US">
-            <Text>Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles, accelerates friendly Construction Humanoids/Builders (+1 [ICON_Movement] Movement, +15 HP repair) and active construction (+25% [ICON_Production] Production, min +12/turn) on its tile, and recharges its 4 Military Engineer build charges after 10 turns.</Text>
+            <Text>Grants +5 [ICON_Strength] Combat Strength and +1 [ICON_Movement] Movement to friendly military units within 2 tiles and accelerates friendly Construction Humanoids/Builders (+1 [ICON_Movement] Movement, +15 HP repair) and active construction (+25% [ICON_Production] Production, min +12/turn) on its tile. Field Repair costs 1 Build Charge and restores up to 45 HP to an Archon on the same or an adjacent tile. Regains 1 of 4 charges after 3, 5, 8 and 10 turns until full.</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_OVERSEER_COMBAT_BUFF_NAME" Language="en_US">
             <Text>Overseer Tactical Coordination</Text>
@@ -1223,6 +1232,8 @@
         <Row Tag="LOC_DIPLO_DEFEAT_FROM_AI_LEADER_A27_CITY01_ANY" Language="en_US"><Text>Primary nodes offline. City 01's network is shutting down.</Text></Row>
         <Row Tag="LOC_DIPLO_KUDO_EXIT_LEADER_A27_CITY01_ANY" Language="en_US"><Text>Your cooperation reduces global instability. City 01 notes your reliability.</Text></Row>
         <Row Tag="LOC_DIPLO_WARNING_EXIT_LEADER_A27_CITY01_ANY" Language="en_US"><Text>Your expansion encroaches on critical buffers. Recalibrate immediately.</Text></Row>
+        <Row Tag="LOC_A27_ENVOYS_BALANCE" Language="en_US"><Text>{1_Assigned} assigned in total · {2_Available} available</Text></Row>
+        <Row Tag="LOC_A27_ENVOYS_HELP" Language="en_US"><Text>Use the right arrow beside a city-state to add an Envoy. Confirm any number and save the rest for later.</Text></Row>
         <Row Tag="LOC_A27_CITY01_ENVOY" Language="en_US"><Text>Send Envoy (1 Envoy)</Text></Row>
         <Row Tag="LOC_A27_CITY01_COMPACT" Language="en_US"><Text>Recognize (60 Gold)</Text></Row>
         <Row Tag="LOC_A27_CITY01_INSPECT" Language="en_US"><Text>Inspect (60 Gold)</Text></Row>
@@ -1569,6 +1580,18 @@
         <Replace Tag="LOC_PEDIA_UNITS_PAGE_UNIT_GIANT_DEATH_ROBOT_CHAPTER_HISTORY_PARA_2" Language="en_US">
             <Text>The GDR is not a stealthy weapon, but it is an effective one. The use of a roughly-human anatomy allows pilots a more intuitive grasp of the weapon and defensive systems, and allows motion feedback systems to tap into human locomotion to assist. Indeed, some people regard the locomotion controls of the GDR to be the most impressive advancement in the entire system. Requires Superintelligence and a powered Datacenter in the training city.</Text>
         </Replace>
+        <Row Tag="LOC_A27_CITY01_QUICK_MOVEMENT_NAME" Language="en_US">
+            <Text>Quick Movement on AI Turns</Text>
+        </Row>
+        <Row Tag="LOC_A27_CITY01_QUICK_MOVEMENT_DESCRIPTION" Language="en_US">
+            <Text>Skip movement animations during computer turns. Your turns use your usual Quick Movement setting.</Text>
+        </Row>
+        <Row Tag="LOC_A27_CITY01_QUICK_COMBAT_NAME" Language="en_US">
+            <Text>Quick Combat on AI Turns</Text>
+        </Row>
+        <Row Tag="LOC_A27_CITY01_QUICK_COMBAT_DESCRIPTION" Language="en_US">
+            <Text>Skip battle animations during computer turns, including attacks against you. Your turns use your usual Quick Combat setting.</Text>
+        </Row>
         <Row Tag="LOC_A27_RACE_PRESET" Language="en_US"><Text>Intelligence race without a deadline</Text></Row>
         <Row Tag="LOC_A27_RACE_BUDGET" Language="en_US"><Text>An Information Era start on Online speed can leave just 43 turns before Score, from turn 208 through 250. Select this preset to turn off Score and the turn limit. To restore a deadline, change Turn Limit below and enable Score.</Text></Row>
         <Row Tag="LOC_A27_AFTER_GRACE" Language="en_US"><Text>The labs kept their promise. Public services reached the people who had the most to lose.</Text></Row>

@@ -1020,7 +1020,7 @@ local ENTRIES = {
     },
     IMPROVEMENT_PLANTATION = {
         tag = "LOC_A27_C01_IMPROVEMENT_PLANTATION",
-        fallback = "Bio-Polymer Cultiver",
+        fallback = "Bio-Polymer Cultivator",
         vanilla = { "Plantation" },
     },
     IMPROVEMENT_CAMP = {
@@ -1177,16 +1177,81 @@ local function productionName(id, title, ...)
     ENTRIES[id] = { tag = "LOC_A27_C01_" .. id, fallback = title, vanilla = { ... } }
 end
 
+-- Additional installations and transport routes use their native art.
+productionName("IMPROVEMENT_OIL_WELL", "Hydrocarbon Pump", "Oil Well")
+productionName("IMPROVEMENT_OFFSHORE_OIL_RIG", "Deepwater Extractor", "Offshore Oil Rig")
+productionName("IMPROVEMENT_BEACH_RESORT", "Coastal Calibration Array", "Seaside Resort")
+productionName("IMPROVEMENT_SKI_RESORT", "Cryo-Summit Relay", "Ski Resort")
+productionName("IMPROVEMENT_SEASTEAD", "Oceanic Platform", "Seastead")
+productionName("IMPROVEMENT_AIRSTRIP", "Drone Landing Strip", "Airstrip")
+productionName("IMPROVEMENT_MISSILE_SILO", "Automated Launch Vault", "Missile Silo")
+productionName("IMPROVEMENT_FORT", "Sentry Bastion", "Fort")
+productionName("IMPROVEMENT_MOUNTAIN_TUNNEL", "Transmountain Conduit", "Mountain Tunnel")
+productionName("IMPROVEMENT_CITY_PARK", "Urban Cooling Grove", "City Park")
+productionName("IMPROVEMENT_FISHERY", "Aquaculture Array", "Fishery")
+productionName("IMPROVEMENT_ALCAZAR", "Citadel Sensor Array", "Alcázar", "Alcazar")
+productionName("IMPROVEMENT_BATEY", "Kinetic Arena Grid", "Batey")
+productionName("IMPROVEMENT_CHATEAU", "Scenic Data Estate", "Château", "Chateau")
+productionName("IMPROVEMENT_CHEMAMULL", "Memory Totem", "Chemamull")
+productionName("IMPROVEMENT_COLOSSAL_HEAD", "Monolithic Memory Core", "Colossal Head")
+productionName("IMPROVEMENT_FEITORIA", "Maritime Trade Relay", "Feitoria")
+productionName("IMPROVEMENT_GOLF_COURSE", "Precision Test Range", "Golf Course")
+productionName("IMPROVEMENT_GREAT_WALL", "Perimeter Sensor Wall", "Great Wall")
+productionName("IMPROVEMENT_HACIENDA", "Biomass Processing Hub", "Hacienda")
+productionName("IMPROVEMENT_ICE_HOCKEY_RINK", "Cryogenic Simulation Rink", "Ice Hockey Rink")
+productionName("IMPROVEMENT_KAMPUNG", "Tidal Habitat Cluster", "Kampung")
+productionName("IMPROVEMENT_KURGAN", "Ancestral Data Vault", "Kurgan")
+productionName("IMPROVEMENT_MAHAVIHARA", "Distributed Learning Hub", "Mahavihara")
+productionName("IMPROVEMENT_MAORI_PA", "Perimeter Defense Node", "Pā")
+productionName("IMPROVEMENT_MEKEWAP", "Modular Shelter Pod", "Mekewap")
+productionName("IMPROVEMENT_MISSION", "Alignment Transmitter", "Mission")
+productionName("IMPROVEMENT_MOAI", "Lithic Memory Beacon", "Moai")
+productionName("IMPROVEMENT_MONASTERY", "Alignment Cloister", "Monastery")
+productionName("IMPROVEMENT_MOUND", "Earthen Signal Mound", "Cahokia Mounds", "Cahokia Mound")
+productionName("IMPROVEMENT_MOUNTAIN_ROAD", "Andean Transit Link", "Qhapaq Ñan", "Qhapaq Nan")
+productionName("IMPROVEMENT_NAZCA_LINE", "Orbital Calibration Mark", "Nazca Line")
+productionName("IMPROVEMENT_OPEN_AIR_MUSEUM", "Landscape Archive", "Open-Air Museum", "Open Air Museum")
+productionName("IMPROVEMENT_OUTBACK_STATION", "Remote Harvest Station", "Outback Station")
+productionName("IMPROVEMENT_PAIRIDAEZA", "Biosphere Garden", "Pairidaeza")
+productionName("IMPROVEMENT_POLDER", "Tidal Reclamation Cell", "Polder")
+productionName("IMPROVEMENT_PYRAMID", "Solar Resonator", "Nubian Pyramid")
+productionName("IMPROVEMENT_ROCK_HEWN_CHURCH", "Bedrock Alignment Chamber", "Rock-Hewn Church")
+productionName("IMPROVEMENT_ROMAN_FORT", "Legion Defense Node", "Roman Fort")
+productionName("IMPROVEMENT_SPHINX", "Oracle Terminal", "Sphinx")
+productionName("IMPROVEMENT_STEPWELL", "Groundwater Reservoir", "Stepwell")
+productionName("IMPROVEMENT_TERRACE_FARM", "Hillside Extractor", "Terrace Farm")
+productionName("IMPROVEMENT_TRADING_DOME", "Barter Exchange Node", "Trading Dome")
+productionName("IMPROVEMENT_ZIGGURAT", "Tiered Inference Tower", "Ziggurat")
+productionName("IMPROVEMENT_INDUSTRY", "Specialized Refinery", "Industry")
+productionName("IMPROVEMENT_CORPORATION", "Resource Consortium", "Corporation")
+productionName("IMPROVEMENT_VAMPIRE_CASTLE", "Siphon Citadel", "Vampire Castle")
+productionName("IMPROVEMENT_BARBARIAN_CAMP", "Rogue Unit Nest", "Barbarian Outpost", "Barbarian Camp", "Buccaneer Fort")
+productionName("IMPROVEMENT_GOODY_HUT", "Organic Settlement", "Tribal Village")
+productionName("IMPROVEMENT_METEOR_GOODY", "Meteor Salvage Site", "Meteor Site")
+productionName("IMPROVEMENT_POPPED_GOODY", "Surveyed Ruins", "Explored City Ruins")
+productionName("IMPROVEMENT_ANCIENT_TOWER_DEFENSE", "Perimeter Barrier", "Barricade")
+productionName("IMPROVEMENT_MODERN_TOWER_DEFENSE", "Armored Perimeter Barrier", "Reinforced Barricade")
+productionName("IMPROVEMENT_ANCIENT_TRAP_DEFENSE", "Proximity Snare", "Trap")
+productionName("IMPROVEMENT_MODERN_TRAP_DEFENSE", "Adaptive Proximity Snare", "Modernized Trap")
+productionName("IMPROVEMENT_IMPROVISED_TRAP", "Field Snare", "Improvised Trap")
+productionName("IMPROVEMENT_SUPPLY_DROP", "Resupply Capsule", "Supply Drop")
+productionName("IMPROVEMENT_GRIEVING_GIFT", "Recovery Capsule", "Grieving Gift")
+productionName("IMPROVEMENT_BURIED_TREASURE", "Buried Resource Cache", "Buried Treasure")
+productionName("IMPROVEMENT_FLOATING_TREASURE", "Drifting Resource Cache", "Floating Treasure")
+productionName("ROUTE_ANCIENT_ROAD", "Basic Transit Link", "Ancient Road")
+productionName("ROUTE_MEDIEVAL_ROAD", "Paved Transit Link", "Classical Road", "Medieval Road")
+productionName("ROUTE_INDUSTRIAL_ROAD", "Freight Conduit", "Industrial Road")
+productionName("ROUTE_MODERN_ROAD", "Smart Transit Grid", "Modern Road")
+productionName("ROUTE_RAILROAD", "Heavy Rail Link", "Railroad")
+
 -- Production headers
 ENTRIES.HUD_PROJECTS = { tag = "LOC_A27_C01_HUD_PROJECTS", fallback = "City Protocols", vanilla = {} }
 ENTRIES.HUD_DISTRICTS_BUILDINGS = { tag = "LOC_A27_C01_HUD_DISTRICTS_BUILDINGS", fallback = "Sectors and Facilities", vanilla = {} }
 ENTRIES.HUD_DISTRICTS = { tag = "LOC_A27_C01_HUD_DISTRICTS", fallback = "Sectors", vanilla = {} }
 ENTRIES.HUD_BUILDINGS = { tag = "LOC_A27_C01_HUD_BUILDINGS", fallback = "Facilities", vanilla = {} }
-ENTRIES.HUD_CITY_WONDERS = { tag = "LOC_A27_C01_HUD_CITY_WONDERS", fallback = "Megastructures", vanilla = {} }
 
 -- Districts
 productionName("DISTRICT_CITY_CENTER", "Command Nexus", "City Center")
-productionName("DISTRICT_WONDER", "Megastructure", "Wonder")
 productionName("DISTRICT_ACROPOLIS", "Summit Signal Array", "Acropolis")
 productionName("DISTRICT_BATH", "Thermal Exchange Basin", "Bath")
 productionName("DISTRICT_HANSA", "Fabrication Exchange", "Hansa")
@@ -1254,61 +1319,6 @@ productionName("BUILDING_PRASAT", "Memory Spire", "Prasat")
 productionName("BUILDING_BASILIKOI_PAIDES", "Tactical Learning Core", "Basilikoi Paides")
 productionName("BUILDING_SUKIENNICE", "Transit Exchange", "Sukiennice")
 productionName("BUILDING_NAVIGATION_SCHOOL", "Maritime Guidance Core", "Navigation School")
-
--- Wonders
-productionName("BUILDING_STONEHENGE", "Solstice Calibration Ring", "Stonehenge")
-productionName("BUILDING_HANGING_GARDENS", "Vertical Culture Vats", "Hanging Gardens")
-productionName("BUILDING_PYRAMIDS", "Giza Power Cells", "Pyramids")
-productionName("BUILDING_ORACLE", "Predictive Engine", "Oracle")
-productionName("BUILDING_GREAT_LIGHTHOUSE", "Oceanic Guidance Array", "Great Lighthouse")
-productionName("BUILDING_COLOSSUS", "Titan Automaton", "Colossus")
-productionName("BUILDING_PETRA", "Desert Processing Vault", "Petra")
-productionName("BUILDING_COLOSSEUM", "Immersive Simulation Ring", "Colosseum")
-productionName("BUILDING_GREAT_LIBRARY", "Planetary Data Archive", "Great Library")
-productionName("BUILDING_MAHABODHI_TEMPLE", "Awakening Relay", "Mahabodhi Temple")
-productionName("BUILDING_TERRACOTTA_ARMY", "Ceramic Sentinel Reserve", "Terracotta Army")
-productionName("BUILDING_HAGIA_SOPHIA", "Resonance Dome", "Hagia Sophia")
-productionName("BUILDING_ALHAMBRA", "Crimson Defense Grid", "Alhambra")
-productionName("BUILDING_CHICHEN_ITZA", "Equinox Processor", "Chichen Itza")
-productionName("BUILDING_MONT_ST_MICHEL", "Tidal Archive Spire", "Mont St. Michel")
-productionName("BUILDING_VENETIAN_ARSENAL", "Parallel Fleet Fabricator", "Venetian Arsenal")
-productionName("BUILDING_GREAT_ZIMBABWE", "Continental Trade Mesh", "Great Zimbabwe")
-productionName("BUILDING_FORBIDDEN_CITY", "Restricted Command Sector", "Forbidden City")
-productionName("BUILDING_POTALA_PALACE", "High Altitude Protocol Hub", "Potala Palace")
-productionName("BUILDING_RUHR_VALLEY", "Ruhr Fabrication Grid", "Ruhr Valley")
-productionName("BUILDING_BOLSHOI_THEATRE", "Motion Synthesis Hall", "Bolshoi Theatre")
-productionName("BUILDING_OXFORD_UNIVERSITY", "Oxford Inference Engine", "Oxford University")
-productionName("BUILDING_BIG_BEN", "Prime Clock Tower", "Big Ben")
-productionName("BUILDING_HERMITAGE", "Visual Memory Repository", "Hermitage")
-productionName("BUILDING_EIFFEL_TOWER", "Paris Signal Spire", "Eiffel Tower")
-productionName("BUILDING_BROADWAY", "Synthetic Performance Grid", "Broadway")
-productionName("BUILDING_CRISTO_REDENTOR", "Continental Alignment Beacon", "Cristo Redentor")
-productionName("BUILDING_ESTADIO_DO_MARACANA", "Global Immersion Dome", "Estádio do Maracanã")
-productionName("BUILDING_SYDNEY_OPERA_HOUSE", "Oceanic Harmonics Array", "Sydney Opera House")
-productionName("BUILDING_TEMPLE_ARTEMIS", "Wildlife Management Grid", "Temple of Artemis")
-productionName("BUILDING_KILWA_KISIWANI", "Maritime Protocol Hub", "Kilwa Kisiwani")
-productionName("BUILDING_KOTOKU_IN", "Silent Alignment Core", "Kotoku-in")
-productionName("BUILDING_CASA_DE_CONTRATACION", "Overseas Logistics Engine", "Casa de Contratación")
-productionName("BUILDING_ST_BASILS_CATHEDRAL", "Polar Signal Domes", "St. Basil's Cathedral")
-productionName("BUILDING_TAJ_MAHAL", "Epoch Memory Vault", "Taj Mahal")
-productionName("BUILDING_STATUE_LIBERTY", "Sovereignty Beacon", "Statue of Liberty")
-productionName("BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION", "Polar Inference Station", "Amundsen-Scott Research Station")
-productionName("BUILDING_GREAT_BATH", "Flood Management Basin", "Great Bath")
-productionName("BUILDING_MACHU_PICCHU", "Andean Routing Nexus", "Machu Picchu")
-productionName("BUILDING_MEENAKSHI_TEMPLE", "Alignment Training Grid", "Meenakshi Temple")
-productionName("BUILDING_UNIVERSITY_SANKORE", "Saharan Knowledge Exchange", "University of Sankore")
-productionName("BUILDING_ORSZAGHAZ", "Global Arbitration Engine", "Országház")
-productionName("BUILDING_PANAMA_CANAL", "Interoceanic Transit Channel", "Panama Canal")
-productionName("BUILDING_GOLDEN_GATE_BRIDGE", "Pacific Transit Span", "Golden Gate Bridge")
-productionName("BUILDING_HUEY_TEOCALLI", "Lakebed Resource Grid", "Huey Teocalli")
-productionName("BUILDING_STATUE_OF_ZEUS", "Storm Defense Array", "Statue of Zeus")
-productionName("BUILDING_BIOSPHERE", "Climate Control Dome", "Biosphère")
-productionName("BUILDING_ANGKOR_WAT", "Regional Growth Engine", "Angkor Wat")
-productionName("BUILDING_APADANA", "Diplomatic Signal Hall", "Apadana")
-productionName("BUILDING_HALICARNASSUS_MAUSOLEUM", "Coastal Engineering Vault", "Mausoleum at Halicarnassus", "Mausoleum at Halicarnassus ")
-productionName("BUILDING_JEBEL_BARKAL", "Iron Resonance Spire", "Jebel Barkal")
-productionName("BUILDING_ETEMENANKI", "Wetland Inference Stack", "Etemenanki")
-productionName("BUILDING_TORRE_DE_BELEM", "Trade Route Beacon", "Torre de Belém")
 
 -- Projects
 productionName("PROJECT_REPAIR_OUTER_DEFENSES", "Repair Arc Citadel Defenses", "Repair Outer Defenses")
@@ -1383,9 +1393,9 @@ productionName("BUILDING_A27_UNIVERSAL_TOKEN_ALLOWANCE", "Baseline Token Allocat
 productionName("BUILDING_A27_HYPER_PERSONALIZED_FEED", "Adaptive Signal Feed", "Hyper-Personalized Feed")
 productionName("BUILDING_A27_CHAMBER_OF_GUARDIANS", "Guardian Control Chamber", "Chamber of Guardians")
 productionName("BUILDING_A27_RATIONAL_ADMIN", "Rational Governance Core", "Office of Rational Administration")
-productionName("BUILDING_A27_ACADEMY_OF_THE_GOOD", "Platonic Alignment Academy", "Plato's Academy")
-productionName("BUILDING_A27_GENEVA_INSTITUTE", "Geneva Alignment Institute", "The Geneva AI Institute")
-productionName("BUILDING_A27_EDEN_BIOSPHERE", "Replicant Simulation Park", "Replicant Theme Park")
+productionName("BUILDING_A27_ACADEMY_OF_THE_GOOD", "Plato's Academy", "Plato's Academy")
+productionName("BUILDING_A27_GENEVA_INSTITUTE", "The Geneva AI Institute", "The Geneva AI Institute")
+productionName("BUILDING_A27_EDEN_BIOSPHERE", "Replicant Theme Park", "Replicant Theme Park")
 
 -- AI 2027 signature names
 productionName("BUILDING_A27_CITY01_CASTLE", "Arc Bastion", "Arc Bastion")
@@ -1443,10 +1453,23 @@ productionName("PROJECT_A27_UNIVERSAL_BASIC_COMPUTE", "Universal Basic Compute",
 productionName("PROJECT_A27_VERIFIABLE_ALIGNMENT", "Verifiable Alignment Research", "Verifiable Alignment Research")
 productionName("PROJECT_A27_VOIGHT_KAMPFF", "Deploy Voight-Kampff Screening", "Deploy Voight-Kampff Screening", "Voight-Kampff Screening")
 
--- Multi-word AI 2027 titles that contain a generic vanilla word
--- (e.g. "Factory", "Farm", "Research Lab", "Market", "Citizens") and must
--- remain unchanged during phrase translation.
+-- Match whole titles before translating their individual words. For example,
+-- a Library becomes a Data Archive, but the Great Library keeps its name.
 local PROTECTED_PHRASES = {
+    -- World Wonders containing a regular building or district name.
+    "Angkor Wat",
+    "Great Bath",
+    "Great Library",
+    "Great Lighthouse",
+    "Mahabodhi Temple",
+    "Meenakshi Temple",
+    "Oxford University",
+    "Panama Canal",
+    "Potala Palace",
+    "St. Basil's Cathedral",
+    "Temple of Artemis",
+    "University of Sankore",
+    -- Other titles and phrases.
     "Assembly of Synthetic Citizens",
     "Cyberdyne Research Lab",
     "Synthetic Citizens",
@@ -1457,17 +1480,15 @@ local PROTECTED_PHRASES = {
     "Software Factory",
     "Machine Market",
     "Protein Farm",
-}
-
--- Happiness status labels (strictly capitalized UI status tokens).
-local STATUS_RENAMES = {
-    { "Ecstatic", "LOC_A27_C01_STATUS_OPTIMAL", "Optimal" },
-    { "Happy", "LOC_A27_C01_STATUS_NOMINAL", "Nominal" },
-    { "Content", "LOC_A27_C01_STATUS_BALANCED", "Balanced" },
-    { "Displeased", "LOC_A27_C01_STATUS_STRAINED", "Strained" },
-    { "Unhappy", "LOC_A27_C01_STATUS_DEGRADED", "Degraded" },
-    { "Unrest", "LOC_A27_C01_STATUS_CRITICAL", "Critical" },
-    { "Revolt", "LOC_A27_C01_STATUS_DESYNC", "Desync" },
+    "Self-Improvement",
+    "Mass Production",
+    "Spy Mission",
+    "Spy Missions",
+    "Choose Mission",
+    "Cancel Mission",
+    "Offworld Mission",
+    "Great Wall of China",
+    "Gold Coast",
 }
 
 local function lookup(tag, fallback)
@@ -1487,22 +1508,26 @@ end
 -- Build exact-name lookup and longest-first phrase list once at load time.
 local EXACT_VANILLA = {}
 local PRODUCTION_TAGS = {
-    LOC_WONDER_NAME = "DISTRICT_WONDER",
     LOC_DISTRICT_WATER_STREET_CARNIVAL_EXPANSION2_NAME = "DISTRICT_WATER_STREET_CARNIVAL",
     LOC_BUILDING_POWER_PLANT_EXPANSION2_NAME = "BUILDING_POWER_PLANT",
 }
+local accents = {
+    ["à"] = "À", ["á"] = "Á", ["ã"] = "Ã", ["è"] = "È", ["é"] = "É",
+    ["ó"] = "Ó", ["ā"] = "Ā", ["â"] = "Â", ["ñ"] = "Ñ",
+}
 local function uppercase(text)
     if Locale and Locale.ToUpper then return Locale.ToUpper(text) end
-    local accents = {["à"] = "À", ["á"] = "Á", ["ã"] = "Ã", ["è"] = "È", ["é"] = "É", ["ó"] = "Ó"}
     return (string.upper(text):gsub("[\194-\223][\128-\191]", accents))
 end
+-- Treat identifiers, numbers and UTF-8 words as indivisible tokens.
+local WORD = "[%w_\128-\255]"
 local PHRASE_RULES = {}
-local function addPhrase(phrase, itemType, upper, plural)
-    local first = phrase:match("^[%a_]+")
+local function addPhrase(phrase, itemType, upper, plural, lower)
+    local first = phrase:match("^" .. WORD .. "+")
     if not first then return end
     local rules = PHRASE_RULES[first] or {}
     PHRASE_RULES[first] = rules
-    rules[#rules + 1] = { text = phrase, itemType = itemType, upper = upper, plural = plural }
+    rules[#rules + 1] = { text = phrase, itemType = itemType, upper = upper, plural = plural, lower = lower }
 end
 
 -- Boost conditions and policy descriptions use English plurals, while
@@ -1513,18 +1538,27 @@ local function pluralName(name)
     if name:match("[^aeiou]y$") then return name:sub(1, -2) .. "ies" end
     return name .. "s"
 end
+local function tilePhrases(name, itemType, plural)
+    local lower = string.lower(name)
+    addPhrase(lower, itemType, false, plural, true)
+    local sentence = name:sub(1, 1) .. lower:sub(2)
+    if sentence ~= name then addPhrase(sentence, itemType, false, plural) end
+end
 for _, phrase in ipairs(PROTECTED_PHRASES) do
     addPhrase(phrase)
     addPhrase(string.upper(phrase))
+    addPhrase(string.lower(phrase))
 end
 for itemType, entry in pairs(ENTRIES) do
-    local production = itemType == "UNIT_SETTLER" or itemType:match("^DISTRICT_")
+    local tile = itemType:match("^IMPROVEMENT_") or itemType:match("^ROUTE_")
+    local production = tile or itemType == "UNIT_SETTLER" or itemType:match("^DISTRICT_")
         or itemType:match("^BUILDING_") or itemType:match("^PROJECT_")
+    -- A second pass must not expand Mine in Autonomous Strip-Mine,
+    -- or Markets in Algorithmic Markets.
+    addPhrase(entry.fallback)
+    addPhrase(uppercase(entry.fallback))
     if production then
-        -- Reused tooltips can pass through more than one UI helper. Never
-        -- expand "Arena" in VR Immersion Arena or prefix the Array twice.
-        addPhrase(entry.fallback)
-        addPhrase(string.upper(entry.fallback))
+        if tile then addPhrase(string.lower(entry.fallback)) end
         if itemType == "UNIT_SETTLER" then
             EXACT_VANILLA.LOC_UNIT_SETTLER_NAME = itemType
         else
@@ -1543,16 +1577,26 @@ for itemType, entry in pairs(ENTRIES) do
         end
         addPhrase(vanillaName, itemType)
         if production then addPhrase(uppercase(vanillaName), itemType, true) end
+        if tile then tilePhrases(vanillaName, itemType) end
         if production and not itemType:match("^PROJECT_")
             and (vanillaName == "Campus" or not vanillaName:match("s$")) then
             local plural = pluralName(vanillaName)
             addPhrase(plural, itemType, false, true)
-            addPhrase(string.upper(plural), itemType, true, true)
+            addPhrase(uppercase(plural), itemType, true, true)
+            if tile then
+                tilePhrases(plural, itemType, true)
+                addPhrase(string.lower(pluralName(entry.fallback)))
+            end
             addPhrase(pluralName(entry.fallback))
             addPhrase(string.upper(pluralName(entry.fallback)))
         end
     end
 end
+-- Some native names do not follow LOC_<type>_NAME.
+PRODUCTION_TAGS.LOC_IMPROVEMENT_MISSILE_SILO = "IMPROVEMENT_MISSILE_SILO"
+PRODUCTION_TAGS.LOC_IMPROVEMENT_IMPROVISED_TRAP = "IMPROVEMENT_IMPROVISED_TRAP"
+PRODUCTION_TAGS.LOC_IMPROVEMENT_SCENARIO_ALCAZAR_NAME = "IMPROVEMENT_ALCAZAR"
+PRODUCTION_TAGS.LOC_IMPROVEMENT_SCENARIO_MONASTERY_NAME = "IMPROVEMENT_MONASTERY"
 for tag, id in pairs(PRODUCTION_TAGS) do EXACT_VANILLA[tag] = id end
 for _, rules in pairs(PHRASE_RULES) do
     table.sort(rules, function(a, b)
@@ -1561,12 +1605,26 @@ for _, rules in pairs(PHRASE_RULES) do
     end)
 end
 
+-- In ordinary prose a mission is usually an assignment, and "mine" can
+-- be a pronoun. Keep these readings outside installation labels.
+local function isTileReference(id, text, first, after)
+    if id == "IMPROVEMENT_MISSION" and text:sub(first, first) == "m" then
+        return first == 1 or text:sub(first - 2, first - 1) == ": "
+            or text:sub(after):match("^ [Ii]mprovement")
+    end
+    if id == "IMPROVEMENT_MINE" and text:sub(first, first) == "m" then
+        local previous = text:sub(1, first - 1):match("(%a+) $")
+        return previous ~= "is" and previous ~= "was"
+    end
+    return true
+end
+
 -- Scan each word once. Match the longest complete title at its starting
 -- word, so "Campus Research Grants" takes precedence over "Campus".
 local function translatePhrases(text, tokens, productionOnly)
     local pieces, start, pos = {}, 1, 1
     while true do
-        local first, last = text:find("[%a_]+", pos)
+        local first, last = text:find(WORD .. "+", pos)
         if not first then break end
         pos = last + 1
         local rules = PHRASE_RULES[text:sub(first, last)]
@@ -1576,12 +1634,20 @@ local function translatePhrases(text, tokens, productionOnly)
                 local id = rule.itemType
                 if (not productionOnly or not id or PRODUCTION_TAGS["LOC_" .. id .. "_NAME"])
                     and text:sub(first, after - 1) == rule.text
-                    and not text:sub(after, after):match("[%a_]") then
+                    and not text:sub(after, after):match(WORD)
+                    and isTileReference(id, text, first, after) then
                     local value = rule.itemType and A27City01Names.NameForType(rule.itemType) or rule.text
                     if rule.plural then value = pluralName(value) end
                     if rule.upper then value = uppercase(value) end
+                    if rule.lower then value = string.lower(value) end
                     tokens[#tokens + 1] = value
-                    pieces[#pieces + 1] = text:sub(start, first - 1) .. "\2" .. #tokens .. "\3"
+                    local prefix = text:sub(start, first - 1)
+                    -- English boosts use "Build a Mine" and "Build an Oil Well".
+                    if id and id:match("^IMPROVEMENT_") then
+                        local suffix = value:match("^[AEIOUaeiou]") and "n " or " "
+                        prefix = prefix:gsub("%f[%w_]([Aa])n? $", "%1" .. suffix)
+                    end
+                    pieces[#pieces + 1] = prefix .. "\2" .. #tokens .. "\3"
                     start, pos = after, after
                     break
                 end
@@ -1603,6 +1669,115 @@ end
 
 A27City01Names.IsLocalPlayerCity01 = A27City01Names.IsCity01LocalPlayer
 A27City01Names.IsActive = A27City01Names.IsCity01LocalPlayer
+
+-- Group by City 01 art members and their counts, including units that
+-- arrive as grants. Named Great People use their own culture overrides.
+local unitPortraits = {}
+local portraitPrefix = MACHINE_ICON_PREFIX .. "UNIT_"
+local function formation(key, units)
+    local icon = key == "VANGUARD_2" and "ICON_UNIT_A27_CITY01_SPEC_OPS_PORTRAIT"
+        or portraitPrefix .. key
+    for unit in units:gmatch("%S+") do unitPortraits["UNIT_" .. unit] = icon end
+end
+
+formation("ADAPTIVE_SIEGE", "FIELD_CANNON ROCKET_ARTILLERY")
+formation("ADVANCED_ARMOR", "MODERN_ARMOR")
+formation("ADVANCED_FRAME", "ANTIAIR_GUN MOBILE_SAM MODERN_AT")
+formation("ADVANCED_FRAME_2", "AT_CREW")
+formation("AERIAL_HUNTER_KILLER", "BOMBER HELICOPTER JET_BOMBER")
+formation("AUTONOMOUS_ARMOR", [[
+    HEAVY_CHARIOT INDIAN_VARU QUESTING_KNIGHT SUMERIAN_WAR_CART VIETNAMESE_VOI_CHIEN
+]])
+formation("AUTONOMOUS_ARMOR_2", [[
+    AMERICAN_ROUGH_RIDER ARABIAN_MAMLUK BARBARIAN_HORSEMAN BYZANTINE_TAGMA CANADA_MOUNTIE CAVALRY
+    COLOMBIAN_LLANERO COURSER CUIRASSIER ETHIOPIAN_OROMO_CAVALRY HORSEMAN HUNGARY_BLACK_ARMY
+    HUNGARY_HUSZAR KNIGHT MACEDONIAN_HETAIROI MALI_MANDEKALU_CAVALRY MAPUCHE_MALON_RAIDER
+    POLISH_HUSSAR RUSSIAN_COSSACK
+]])
+formation("COORDINATION_FRAME", "COMANDANTE_GENERAL")
+formation("ENDOSKELETON", "EGYPTIAN_CHARIOT_ARCHER HIGH_PRIESTESS")
+formation("ENDOSKELETON_2", "BARBARIAN_HORSE_ARCHER MONGOLIAN_KESHIG SCYTHIAN_HORSE_ARCHER")
+formation("ENDOSKELETON_3", "A27_T800")
+formation("ENDOSKELETON_4", [[
+    APOSTLE CHINESE_CROUCHING_TIGER CROSSBOWMAN CULTIST GURU INQUISITOR MISSIONARY MODE_ZOMBIE
+    PRIEST
+]])
+formation("GUARDIAN", "BATTERING_RAM SIEGE_TOWER VAMPIRE")
+formation("GUARDIAN_4", [[
+    AZTEC_EAGLE_WARRIOR BABYLONIAN_SABUM_KIBITTUM GAUL_GAESATAE GEORGIAN_KHEVSURETI GREEK_HOPLITE
+    JAPANESE_SAMURAI KONGO_SHIELD_BEARER LAHORE_NIHANG MACEDONIAN_HYPASPIST MAN_AT_ARMS MAORI_TOA
+    MEDJAY NORWEGIAN_BERSERKER PIKEMAN ROMAN_LEGION SPEARMAN SWORDSMAN SWORDSMAN_CITY_DEFENDER
+    WARRIOR WARRIOR001 WARRIOR_CITY_DEFENDER WARRIOR_MONK ZULU_IMPI
+]])
+formation("HUNTER_INTERCEPTOR_2", "AMERICAN_P51 BIPLANE FIGHTER JET_FIGHTER")
+formation("HUNTER_KILLER_TANK", "TANK")
+formation("PATHFINDER_SCOUT", "ARCHAEOLOGIST NATURALIST SPY SPY_FEMALE SPY_FEMALE_MODERN SPY_MODERN")
+formation("PATHFINDER_SCOUT_2", "CREE_OKIHTCITAW HUNTER")
+formation("PIKE_AND_SHOT", "PIKE_AND_SHOT")
+formation("RANGER", "RANGER")
+formation("SENTINEL_DRONE", [[
+    DEEP_SEA_DIVER DRONE OBSERVATION_BALLOON ROCK_BAND SUPPLY_CONVOY TRADER TRADER_MODERN
+    TRADER_SEA_CLASSICAL TRADER_SEA_MODERN
+]])
+formation("SETTLER_DRONE_2", "FAMILY")
+formation("SERVICE_HUMANOID", "A27_SERVICE_HUMANOID")
+formation("SOOTHSAYER", "SOOTHSAYER")
+formation("SUPPRESSOR_2", "MACHINE_GUN")
+formation("TANK_GUARDIANS", "CATAPULT KHMER_DOMREY KOREAN_HWACHA TREBUCHET")
+formation("TANK_VANGUARDS", "ARTILLERY BOMBARD MECHANIZED_INFANTRY MECHANIZED_INFANTRY_CITY_DEFENDER")
+formation("VANGUARD_2", "SCOTTISH_HIGHLANDER SKIRMISHER SPEC_OPS")
+formation("VANGUARD_4", [[
+    ARCHER BASE_MALE DIGGER ENGLISH_REDCOAT ENGLISH_REDCOAT001 FRENCH_GARDE_IMPERIALE
+    INCA_WARAKAQ INFANTRY INFANTRY_CITY_DEFENDER LINE_INFANTRY MAYAN_HULCHE MUSKETMAN
+    MUSKETMAN_CITY_DEFENDER NUBIAN_PITATI OTTOMAN_JANISSARY PERSIAN_IMMORTAL SLINGER
+    SPANISH_CONQUISTADOR SULEIMAN_JANISSARY SWEDEN_CAROLEAN
+]])
+formation("WORKER", "MEDIC MEDIC_MODERN")
+formation("WORKER_4", [[
+    BUILDER BUILDER_INDUSTRIAL BUILDER_MEDIEVAL BUILDER_MODERN MILITARY_ENGINEER
+    MILITARY_ENGINEER_INDUSTRIAL MILITARY_ENGINEER_MODERN
+]])
+
+local modernEras = { MODERN=true, ATOMIC=true, INFORMATION=true, FUTURE=true }
+local function modEnabled(id)
+    if not Modding or not Modding.IsModActive then return nil end
+    local ok, enabled = pcall(Modding.IsModActive, id)
+    if ok then return enabled end
+end
+
+function A27City01Names.UnitPortrait(owner, unitType, nativeIcon)
+    if not A27City01Names.IsLocalPlayerCity01() or owner ~= Game.GetLocalPlayer() then return end
+    if unitType == "UNIT_SCOUT" then
+        -- Scout Cat adds two more members to the recon formation.
+        local cats = modEnabled("0c0c1169-cc34-44a6-9db9-52ca4499a2cf")
+        return portraitPrefix .. (cats and "PATHFINDER_SCOUT_4" or "PATHFINDER_SCOUT_2")
+    elseif unitType == "UNIT_SETTLER" or unitType == "UNIT_SETTLER_MODERN" then
+        -- Legacy add-on aircraft fly solo in the modern slot. Integrated
+        -- formations use the era portraits registered for the loaded models.
+        local drones = modEnabled("65308c18-f8de-4c3a-9a14-5ae79affb4bb")
+        if drones == nil then return A27City01Names.IconForType("UNIT_SETTLER") end
+        local era = nativeIcon and nativeIcon:match("_ERA_([A-Z]+)$")
+        local modern = unitType == "UNIT_SETTLER_MODERN" or modernEras[era]
+        if drones then
+            return portraitPrefix .. (modern and "SETTLER_DRONE" or "SETTLER_DRONE_4")
+        end
+        return portraitPrefix .. (modern and "SETTLER_MODERN" or "SETTLER_EARLY")
+    end
+    return unitPortraits[unitType]
+end
+
+-- CitySupport and ProductionHelper request four portrait candidates.
+-- Replace only the first one in these contexts, retaining native fallbacks.
+function A27City01Names.BindUnitPortraits()
+    local native = GetUnitPortraitIconNamesFromDefinition
+    if not native or native == A27City01Names.boundUnitPortraits then return end
+    function GetUnitPortraitIconNamesFromDefinition(owner, definition)
+        local first, prefix, era, fallback = native(owner, definition)
+        local portrait = A27City01Names.UnitPortrait(owner, definition.UnitType, first)
+        return portrait or first, prefix, era, fallback
+    end
+    A27City01Names.boundUnitPortraits = GetUnitPortraitIconNamesFromDefinition
+end
 
 -- PortraitSupport may qualify a unit portrait with both ethnicity and era.
 -- Queue rows remember whichever of the four native candidates resolved.
@@ -1713,11 +1888,12 @@ end
 -- [ICON_Amenities], [ICON_Citizen], [COLOR_...], [NEWLINE], etc.) so word
 -- replacements never corrupt engine markup tags.
 local function shieldTags(text, tokens)
-    return (text:gsub("%[[^%]]+%]", function(tag)
-        local idx = #tokens + 1
-        tokens[idx] = tag
-        return "\2" .. tostring(idx) .. "\3"
-    end))
+    local function keep(tag)
+        tokens[#tokens + 1] = tag
+        return "\2" .. #tokens .. "\3"
+    end
+    -- UTF-8 quotes, dashes and nonbreaking spaces separate words too.
+    return (text:gsub("%[[^%]]+%]", keep):gsub("\226\128[\128-\191]", keep):gsub("\194\160", keep))
 end
 
 local function restoreTokens(text, tokens)
@@ -1726,84 +1902,70 @@ local function restoreTokens(text, tokens)
     end))
 end
 
--- Replace whole-word tokens bounded strictly by non-letter/non-underscore
--- characters so unrelated words like "seafood", "foodstuff", or "faithful"
--- are untouched.
-local function replaceWholeWord(text, word, replacement)
-    local padded = "\1" .. text .. "\1"
-    local escaped = escapePattern(word)
-    local out = padded:gsub("([^%a_])" .. escaped .. "([^%a_])", function(pre, post)
-        return pre .. replacement .. post
-    end)
-    out = out:gsub("([^%a_])" .. escaped .. "([^%a_])", function(pre, post)
-        return pre .. replacement .. post
-    end)
-    return out:sub(2, -2)
-end
-
-local function applyYieldTerms(out)
-    local rawUpper = lookup("LOC_A27_C01_YIELD_RAW_MATERIALS", "Raw Materials")
-    local rawLower = lookup("LOC_A27_C01_YIELD_RAW_MATERIALS_LOWER", "raw materials")
-    out = replaceWholeWord(out, "Food", rawUpper)
-    out = replaceWholeWord(out, "FOOD", string.upper(rawUpper))
-    out = replaceWholeWord(out, "food", rawLower)
-    local alignUpper = lookup("LOC_A27_C01_YIELD_ALIGNMENT", "Alignment")
-    local alignLower = lookup("LOC_A27_C01_YIELD_ALIGNMENT_LOWER", "alignment")
-    out = replaceWholeWord(out, "Faith", alignUpper)
-    out = replaceWholeWord(out, "FAITH", string.upper(alignUpper))
-    out = replaceWholeWord(out, "faith", alignLower)
-    return out
-end
-
-local function applyCityTerms(out)
-    local nodes = lookup("LOC_A27_C01_TERM_NODES", "Nodes")
-    local node = lookup("LOC_A27_C01_TERM_NODE", "Node")
-    local cap = lookup("LOC_A27_C01_TERM_NODE_CAPACITY", "Node Capacity")
-    local stab = lookup("LOC_A27_C01_TERM_GRID_STABILITY", "Grid Stability")
-    out = replaceWholeWord(out, "Housing", cap)
-    out = replaceWholeWord(out, "HOUSING", string.upper(cap))
-    out = replaceWholeWord(out, "housing", string.lower(cap))
-    out = replaceWholeWord(out, "Amenities", stab)
-    out = replaceWholeWord(out, "AMENITIES", string.upper(stab))
-    out = replaceWholeWord(out, "amenities", string.lower(stab))
-    out = replaceWholeWord(out, "Amenity", stab)
-    out = replaceWholeWord(out, "AMENITY", string.upper(stab))
-    out = replaceWholeWord(out, "amenity", string.lower(stab))
-    out = replaceWholeWord(out, "Citizens", nodes)
-    out = replaceWholeWord(out, "CITIZENS", string.upper(nodes))
-    out = replaceWholeWord(out, "citizens", string.lower(nodes))
-    out = replaceWholeWord(out, "Citizen", node)
-    out = replaceWholeWord(out, "CITIZEN", string.upper(node))
-    out = replaceWholeWord(out, "citizen", string.lower(node))
-    out = replaceWholeWord(out, "Population", nodes)
-    out = replaceWholeWord(out, "POPULATION", string.upper(nodes))
-    out = replaceWholeWord(out, "population", string.lower(nodes))
-    for _, row in ipairs(STATUS_RENAMES) do
-        local word, tag, fb = row[1], row[2], row[3]
-        local rep = lookup(tag, fb)
-        out = replaceWholeWord(out, word, rep)
-        out = replaceWholeWord(out, string.upper(word), string.upper(rep))
+-- Resolve only words actually present. The original brackets, numbers and
+-- case survive adjacent replacements, even in compact plot yield strings.
+local yields, cityTerms = {}, {}
+local function term(group, word, key, fallback, lowerKey)
+    local tag = "LOC_A27_C01_" .. key
+    group[word] = { tag, fallback }
+    group[string.upper(word)] = { tag, fallback, uppercase }
+    if group == yields then
+        local id = "YIELD_" .. string.upper(word)
+        ENTRIES[id] = { tag = tag, fallback = fallback, vanilla = { word } }
+        PRODUCTION_TAGS["LOC_" .. id .. "_NAME"] = id
     end
-    return out
+    if not key:match("^STATUS_") then
+        group[string.lower(word)] = lowerKey and { tag .. "_LOWER", string.lower(fallback) }
+            or { tag, fallback, string.lower }
+    end
+end
+term(yields, "Food", "YIELD_RAW_MATERIALS", "Raw Materials", true)
+term(yields, "Production", "YIELD_PRODUCTION", "Fabrication")
+term(yields, "Gold", "YIELD_GOLD", "Credits")
+term(yields, "Science", "YIELD_SCIENCE", "Inference")
+term(yields, "Culture", "YIELD_CULTURE", "Signal")
+term(yields, "Faith", "YIELD_ALIGNMENT", "Alignment", true)
+term(cityTerms, "Housing", "TERM_NODE_CAPACITY", "Node Capacity")
+term(cityTerms, "Amenities", "TERM_GRID_STABILITY", "Grid Stability")
+term(cityTerms, "Amenity", "TERM_GRID_STABILITY", "Grid Stability")
+term(cityTerms, "Citizen", "TERM_NODE", "Node")
+term(cityTerms, "Citizens", "TERM_NODES", "Nodes")
+term(cityTerms, "Population", "TERM_NODES", "Nodes")
+term(cityTerms, "Improvement", "TERM_INSTALLATION", "Installation")
+term(cityTerms, "Improvements", "TERM_INSTALLATIONS", "Installations")
+term(cityTerms, "Ecstatic", "STATUS_OPTIMAL", "Optimal")
+term(cityTerms, "Happy", "STATUS_NOMINAL", "Nominal")
+term(cityTerms, "Content", "STATUS_BALANCED", "Balanced")
+term(cityTerms, "Displeased", "STATUS_STRAINED", "Strained")
+term(cityTerms, "Unhappy", "STATUS_DEGRADED", "Degraded")
+term(cityTerms, "Unrest", "STATUS_CRITICAL", "Critical")
+term(cityTerms, "Revolt", "STATUS_DESYNC", "Desync")
+
+local function applyTerms(text, group)
+    return (text:gsub(WORD .. "+", function(word)
+        local rule = (group or yields)[word]
+        if not group and not rule then rule = cityTerms[word] end
+        if not rule then return end
+        local label = lookup(rule[1], rule[2])
+        return rule[3] and rule[3](label) or label
+    end))
+end
+
+local function translateTerms(text, group)
+    if type(text) ~= "string" or text == "" or not A27City01Names.IsActive() then return text end
+    if group == yields and text:match("^LOC_YIELD_") and PRODUCTION_TAGS[text] then
+        return A27City01Names.NameForType(PRODUCTION_TAGS[text])
+    end
+    local tokens = {}
+    return restoreTokens(applyTerms(shieldTags(text, tokens), group), tokens)
 end
 
 function A27City01Names.TranslateYieldText(text)
-    if type(text) ~= "string" or text == "" then return text end
-    if not A27City01Names.IsCity01LocalPlayer() then return text end
-    local out = text:gsub("%[([Ii][Cc][Oo][Nn]_[Ff][Oo][Oo][Dd][^%]]*)%]", RAW_ICON)
-    local tokens = {}
-    out = shieldTags(out, tokens)
-    out = applyYieldTerms(out)
-    return restoreTokens(out, tokens)
+    return translateTerms(text, yields)
 end
 
 function A27City01Names.TranslateCityTerms(text)
-    if type(text) ~= "string" or text == "" then return text end
-    if not A27City01Names.IsCity01LocalPlayer() then return text end
-    local tokens = {}
-    local out = shieldTags(text, tokens)
-    out = applyCityTerms(out)
-    return restoreTokens(out, tokens)
+    return translateTerms(text, cityTerms)
 end
 
 function A27City01Names.TranslateName(text)
@@ -1819,31 +1981,24 @@ function A27City01Names.TranslateName(text)
     return A27City01Names.TranslateText(text)
 end
 
--- Supplemental panels already format their own yields and civic terminology.
-function A27City01Names.ProductionText(text)
-    if type(text) ~= "string" or not A27City01Names.IsLocalPlayerCity01() then return text end
-    local tokens = {}
-    return restoreTokens(translatePhrases(shieldTags(text, tokens), tokens, true), tokens)
-end
-
--- Single-pass sentinel substitution prevents cascading renames (e.g.
--- "Food Market" -> "Raw Material Depot" runs before "Food" -> "Raw Materials",
--- "Solar Farm" -> "Photovoltaic Field" runs before "Farm" -> "Raw Material Extractor",
--- protected AI 2027 titles like "Dark Factory" or "Protein Farm" stay intact,
--- and bracketed Civ VI engine tags like [ICON_Faith]/[ICON_Housing] stay intact).
-function A27City01Names.TranslateText(text)
-    if type(text) ~= "string" or text == "" then return text end
-    if not A27City01Names.IsCity01LocalPlayer() then return text end
+-- Match full titles before generic labels (Food Market, Offshore Wind Farm).
+-- Protect both native markup and matched titles from subsequent substitutions.
+local function rewrite(text, productionOnly)
+    if type(text) ~= "string" or text == "" or not A27City01Names.IsActive() then return text end
     if PRODUCTION_TAGS[text] then return A27City01Names.NameForType(PRODUCTION_TAGS[text]) end
     local tokens = {}
-    local out = text:gsub("%[([Ii][Cc][Oo][Nn]_[Ff][Oo][Oo][Dd][^%]]*)%]", RAW_ICON)
-    out = shieldTags(out, tokens)
-    -- Keep the original values, upkeep, power conditions and inline icons.
-    out = replaceWholeWord(out, "3D-printed homes", "Automated chassis fabrication bays")
-    out = translatePhrases(out, tokens)
-    out = applyYieldTerms(out)
-    out = applyCityTerms(out)
-    return restoreTokens(out, tokens)
+    local out = shieldTags(text, tokens)
+    out = out:gsub("%f[%w_]3D%-printed homes%f[^%w_]", "Automated chassis fabrication bays")
+    out = translatePhrases(out, tokens, productionOnly)
+    return restoreTokens(applyTerms(out), tokens)
+end
+
+function A27City01Names.ProductionText(text)
+    return rewrite(text, true)
+end
+
+function A27City01Names.TranslateText(text)
+    return rewrite(text, false)
 end
 
 -- The inland and coastal versions share their native full titles. Prefer
@@ -1972,6 +2127,58 @@ function A27City01Names.BindProductionLocale(headers)
         return native.ToUpper(tag, ...)
     end
     Locale = view
+end
+
+-- Native HUD helpers format focus headings and breakdown rows after they
+-- receive city data. Intercept only their display keys in this UI context.
+function A27City01Names.BindLabelLocale(pattern, enabled)
+    local native = Locale
+    local view = setmetatable({}, { __index = native })
+    function view.Lookup(tag, ...)
+        if type(tag) == "string" and tag:match(pattern) and (not enabled or enabled()) then
+            return A27City01Names.TranslateText(native.Lookup(tag, ...))
+        end
+        return native.Lookup(tag, ...)
+    end
+    Locale = view
+end
+
+-- XML labels persist across seats. Record only changed strings and restore
+-- them on a seat change unless the game has already replaced the value.
+function A27City01Names.StaticLabels()
+    local saved, active = {}, false
+    local function change(control, get, set)
+        if not control or not control[get] or not control[set] then return end
+        local original = control[get](control)
+        local display = A27City01Names.TranslateText(original)
+        if display ~= original then
+            control[set](control, display)
+            saved[#saved + 1] = function()
+                if control[get](control) == display then control[set](control, original) end
+            end
+        end
+    end
+    local function visit(control)
+        if not control or not control.GetChildren then return end
+        for _, child in ipairs(control:GetChildren()) do
+            if not child.GetID or (child:GetID() or "") == "" then
+                change(child, "GetText", "SetText")
+            end
+            visit(child)
+        end
+    end
+    return function(machine, labels, buttons, panels)
+        if not Controls or machine == active then return end
+        active = machine
+        if not machine then
+            for _, restore in ipairs(saved) do restore() end
+            saved = {}
+            return
+        end
+        for _, key in ipairs(labels) do change(Controls[key], "GetText", "SetText") end
+        for _, key in ipairs(buttons) do change(Controls[key], "GetToolTipString", "SetToolTipString") end
+        for _, key in ipairs(panels or {}) do visit(Controls[key]) end
+    end
 end
 
 function A27City01Names.TranslateControlText(control)

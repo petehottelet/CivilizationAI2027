@@ -32,6 +32,8 @@
         <Element text="CityGenerators.artdef" />
         <Element text="Buildings.artdef" />
         <Element text="Landmarks.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="City01Improvements.artdef" />
       </ArtDefDependencyPaths>
       <LibraryDependencies>
         <Element text="CityBuildings" />
@@ -39,6 +41,52 @@
         <Element text="VFX" />
       </LibraryDependencies>
       <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="Improvements" />
+      <ArtDefDependencyPaths>
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="City01Improvements.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="Farms" />
+      <ArtDefDependencyPaths>
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="City01Improvements.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies>
+        <Element text="TileBase" />
+      </LibraryDependencies>
+      <LoadsLibraries>true</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="WorldView_Translate" />
+      <ArtDefDependencyPaths>
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="City01Improvements.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="StrategicView_Translate" />
+      <ArtDefDependencyPaths>
+        <Element text="Civilizations.artdef" />
+        <Element text="Cultures.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="City01Improvements.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
     </Element>
   </SystemDependencies>
   <ArtDefDependencies>
@@ -72,6 +120,20 @@
         <Element text="Landmarks.artdef" />
       </ArtDefDependencyPaths>
     </Element>
+    <Element>
+      <ArtDefPath text="City01ImprovementLandmarks.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="City01ImprovementLandmarks.artdef" />
+        <Element text="Civilizations.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
+    <Element>
+      <ArtDefPath text="City01Improvements.artdef" />
+      <ArtDefDependencyPaths>
+        <Element text="City01Improvements.artdef" />
+        <Element text="City01ImprovementLandmarks.artdef" />
+      </ArtDefDependencyPaths>
+    </Element>
   </ArtDefDependencies>
   <LibraryDependencies>
     <Element>
@@ -85,6 +147,8 @@
         <Element text="a27_city01_gate.blp" />
         <Element text="a27_city01_halo.blp" />
         <Element text="a27_city01_districts.blp" />
+        <Element text="a27_city01_broadcast.blp" />
+        <Element text="a27_city01_improvements.blp" />
       </PackageDependencies>
     </Element>
     <Element>

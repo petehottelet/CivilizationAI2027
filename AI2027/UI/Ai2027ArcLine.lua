@@ -127,7 +127,17 @@ local function changed()
     ContextPtr:RequestRefresh()
 end
 
+-- Only wall tiers affect the perimeter. Removals can omit the building ID.
+local function buildingChanged(_, _, buildingIndex)
+    local row = buildingIndex ~= nil and GameInfo.Buildings[buildingIndex]
+    if not row or not row.BuildingType then changed(); return end
+    for _, name in ipairs(tiers) do
+        if row.BuildingType == name then changed(); return end
+    end
+end
+
 local function visibilityChanged(x, y)
+    if not next(watched) then return end
     local plot = Map.GetPlot(x, y)
     if plot and watched[plot:GetIndex()] then changed() end
 end
@@ -146,7 +156,7 @@ local hooks = {
     {Events.LoadScreenClose, resume}, {Events.LoadGameViewStateDone, changed},
     {Events.CityTileOwnershipChanged, changed}, {Events.CityTransfered, changed},
     {Events.CityRemovedFromMap, changed}, {Events.CityAddedToMap, changed},
-    {Events.BuildingAddedToMap, changed}, {Events.BuildingRemovedFromMap, changed},
+    {Events.BuildingAddedToMap, buildingChanged}, {Events.BuildingRemovedFromMap, buildingChanged},
     {Events.ImprovementAddedToMap, changed}, {Events.ImprovementRemovedFromMap, changed},
     {Events.LocalPlayerTurnBegin, changed}, {Events.LocalPlayerChanged, changed},
     {Events.WorldRenderViewChanged, changed}, {Events.PlotVisibilityChanged, visibilityChanged},

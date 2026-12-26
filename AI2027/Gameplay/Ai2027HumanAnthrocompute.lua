@@ -114,13 +114,10 @@ function C.AdvanceLedger(saved, turn, speed, totalLevels)
     ledger.turn = turn
     local pace = math.max(25, math.min(1000, math.floor(Number(speed, 100))))
     local gain = C.TrustGain(totalLevels)
-    local earned = 0
-    ledger.budget = ledger.budget + 100
-    while ledger.budget >= pace do
-        ledger.budget = ledger.budget - pace
-        earned = earned + gain
-    end
-    return ledger, earned
+    -- Settle the whole saved balance in constant time, even after a speed change.
+    local budget = ledger.budget + 100
+    ledger.budget = budget % pace
+    return ledger, math.floor(budget / pace) * gain
 end
 
 -- Text key suffix for a city's status line: ACTIVE, or the dormancy reason.

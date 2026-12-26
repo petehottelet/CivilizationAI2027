@@ -2,11 +2,11 @@
   <h1><a href="https://civ2027.com/"><img src="branding/wordmark.svg" alt="Civilization: AI 2027" width="680"></a></h1>
   <p><strong>One civilization. Six endings.</strong></p>
   <p>
-    <a href="#requirements"><img src="branding/badges/playtest.svg" alt="Experimental playtest" width="60" height="20"></a>
+    <a href="#requirements"><img src="branding/badges/playtest.svg" alt="Version 1.0" width="60" height="20"></a>
     <a href="#requirements"><img src="branding/badges/gathering-storm.svg" alt="Requires Gathering Storm" width="108" height="20"></a>
     <a href="LICENSE"><img src="branding/badges/license.svg" alt="License: MIT" width="82" height="20"></a>
   </p>
-  <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="INSTALL.md">Install with your agent</a></p>
+  <p><a href="https://civ2027.com/">Explore the mod</a> · <a href="#install">Install</a> · <a href="INSTALL.md">Installation guide</a></p>
   <p><img src="branding/landing.gif" alt="A sailboat on a bay between sunlit gardens and an industrial port under storm clouds." width="720"></p>
 </div>
 
@@ -14,7 +14,7 @@
 your inventions wants a turn.**
 
 We built **Civilization: AI 2027** to bring the real-world AI race to
-**Civilization VI: Gathering Storm**. In this experimental mod, you get to play
+**Civilization VI: Gathering Storm**. In this mod, you get to play
 out what happens as AI moves from the lab into everyday life.
 
 Your first Datacenter comes online in Rome. Across the Mediterranean, Egypt is
@@ -52,7 +52,7 @@ We also thank the authors whose work inspired each ending.
 ## Requirements
 
 - Civilization VI with the Gathering Storm expansion.
-- Windows for this playtest distribution. The package includes Windows-specific
+- Windows for version 1.0. The package includes Windows-specific
   art; compatibility with macOS and Linux has not been verified.
 - A new campaign. Saves from earlier versions are not compatible; keep the
   matching older mod to continue them. Adding or removing this mod during an
@@ -62,10 +62,10 @@ We also thank the authors whose work inspired each ending.
 
 <p align="center"><img src="branding/guide/install.gif" alt="A researcher slots a blue processor into a tabletop machine, and the core lights up." width="720"></p>
 
-1. Close Civilization VI. For this build, choose **Code → Download ZIP** on
-   `main` and extract it to a temporary folder. For a
-   [published release](https://github.com/petehottelet/CivilizationAI2027/releases/latest),
-   use the playtest ZIP, checksum and instructions from that release.
+1. Close Civilization VI. Download **AI2027-IntelligenceVictory-playtest.zip**
+   and its matching **.sha256** file from the
+   [latest release](https://github.com/petehottelet/CivilizationAI2027/releases/latest).
+   Verify the checksum and extract the ZIP to a temporary folder.
 2. Find your game's user-data **Mods** directory. On Windows it is normally under
    **Documents / My Games / Sid Meier's Civilization VI / Mods**. Use your actual
    Documents location, including any redirection through OneDrive.
@@ -97,6 +97,14 @@ signature of authenticity. Record the GitHub commit to identify your version.
 ## Begin the AI race
 
 <p align="center"><img src="branding/guide/ai-race.gif" alt="The camera sweeps past cooling fans and glowing server racks to reveal a coastal datacenter in a storm." width="720"></p>
+
+Choose **Play AI 2027** on the main menu to lead Trajan on Earth Huge.
+Rome begins in the Modern Era with five developed cities, five governors and
+5,000 Gold. Eight rival empires have the same head start. The first civilization
+to reach AGI brings City 01 into the world.
+
+To lead the machines from the first turn, choose **City 01: Awakening** instead.
+For a custom campaign, start a new Gathering Storm game.
 
 Research **Electricity**, build a **Datacenter** and its **Datacenter Core**,
 and supply 6 Power. After researching **Computers**, spend 800 Production and

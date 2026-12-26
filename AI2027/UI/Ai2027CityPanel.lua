@@ -3,13 +3,19 @@
 -- and renames current production labels strictly for local City 01 players.
 include("CityPanel_Expansion2")
 include("Ai2027City01Names")
+A27City01Names.BindUnitPortraits()
+
+local labels = A27City01Names.StaticLabels()
+local localCity = false
+A27City01Names.BindLabelLocale("^LOC_HUD_CITY_YIELD_", function() return localCity end)
 
 local baseViewMain = ViewMain
 function ViewMain(data)
-    if not data or not A27City01Names or not A27City01Names.IsLocalPlayerCity01()
-        or (data.Owner and data.Owner ~= Game.GetLocalPlayer()) then
-        return baseViewMain(data)
-    end
+    localCity = data and A27City01Names.IsLocalOwner(data.Owner) or false
+    labels(localCity, {"AmenitiesLabel", "HousingLabel", "ReligionLabel"},
+        {"ManageCitizensCheck", "ProduceWithGoldCheck", "ProduceWithFaithCheck", "ChangeProductionCheck"})
+    if not localCity then return baseViewMain(data) end
+    -- All six breakdowns are translated before the native yield grids draw.
     baseViewMain(A27City01Names.ProductionView(data))
 
     -- Native ViewMain rebinds ProductionIcon on every city refresh, even
@@ -17,6 +23,8 @@ function ViewMain(data)
     local portrait = Controls and (Controls.ProductionIcon or Controls.CurrentProductionIcon)
     if portrait and data.CurrentProductionIcons then
         for _, icon in ipairs(data.CurrentProductionIcons) do
+            -- A resolved formation takes precedence over its stock fallbacks.
+            if icon:match("^ICON_A27_C01_UNIT_") then break end
             if A27City01Names.ApplyIconOverride(portrait, icon, 80) then
                 if portrait.SetHide then portrait:SetHide(false) end
                 break
@@ -32,30 +40,10 @@ function ViewMain(data)
         end
     end
 
-    if RealizeYield3WayCheck and YieldTypes and YieldTypes.FOOD ~= nil
-        and data.YieldFilters and data.FoodPerTurnToolTip then
-        RealizeYield3WayCheck(
-            data.YieldFilters[YieldTypes.FOOD],
-            YieldTypes.FOOD,
-            A27City01Names.TranslateText(data.FoodPerTurnToolTip)
-        )
-    elseif Controls and Controls.FoodCheck then
-        A27City01Names.TranslateControlTooltip(Controls.FoodCheck)
-    end
-
-    if RealizeYield3WayCheck and YieldTypes and YieldTypes.FAITH ~= nil
-        and data.YieldFilters and data.FaithPerTurnToolTip then
-        RealizeYield3WayCheck(
-            data.YieldFilters[YieldTypes.FAITH],
-            YieldTypes.FAITH,
-            A27City01Names.TranslateText(data.FaithPerTurnToolTip)
-        )
-    elseif Controls and Controls.FaithCheck then
-        A27City01Names.TranslateControlTooltip(Controls.FaithCheck)
-    end
-
     if Controls then
         A27City01Names.TranslateControlText(Controls.CurrentProductionName)
+        A27City01Names.TranslateControlText(Controls.ProductionLabel)
+        A27City01Names.TranslateControlText(Controls.GrowthLabel)
         for _, key in ipairs({
             "GrowthTurnsBar",
             "GrowthTurnsBarSmall",

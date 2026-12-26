@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context Name="A27GovernorRain">
-    <!-- Same continuous FlipAnim mode as the Firaxis ActionPanel turn indicator.
-         Each frame fits its host, with no scrolling geometry outside the portrait. -->
+    <!-- Same native UI clock as the Firaxis staging-room countdown. -->
+    <AlphaAnim ID="RainClock" Size="1,1" AlphaStart="0" AlphaEnd="0" ConsumeMouse="0"/>
     <Instance Name="GovernorCardRain">
-        <FlipAnim ID="Rain" Anchor="C,T" Size="188,192" ConsumeMouse="0"
-            Texture="A27_NoumenonRain_Sheet.dds" Columns="12" FrameCount="144" Speed="24" Stopped="0"/>
+        <Container ID="Rain" Anchor="C,T" Size="188,192" ConsumeMouse="0">
+            <Image ID="Stream" Size="188,192" Texture="A27_NoumenonRain_Sheet.dds" ConsumeMouse="0"/>
+        </Container>
     </Instance>
     <Instance Name="GovernorDetailRain">
         <Container ID="Rain" Anchor="C,T" Size="324,336" ConsumeMouse="0">
-            <FlipAnim Size="324,336" ConsumeMouse="0"
-                Texture="A27_NoumenonRain_Detail.dds" Columns="12" FrameCount="144" Speed="24" Stopped="0"/>
-            <!-- The native name plaque starts at y=271. -->
-            <Image ID="Bust" Anchor="C,T" Size="298,300" ConsumeMouse="0"/>
+            <Image ID="Stream" Size="324,336" Texture="A27_NoumenonRain_Detail.dds" ConsumeMouse="0"/>
+            <Image ID="Bust" Size="324,336" ConsumeMouse="0"/>
         </Container>
     </Instance>
     <Instance Name="GovernorBadgeRain">
         <Container ID="Rain" Anchor="C,C" Size="28,28" ConsumeMouse="0">
-            <FlipAnim Size="28,28" ConsumeMouse="0"
-                Texture="A27_NoumenonRain_Badge.dds" Columns="12" FrameCount="144" Speed="24" Stopped="0"/>
+            <Image ID="Stream" Size="28,28" Texture="A27_NoumenonRain_Badge.dds" ConsumeMouse="0"/>
             <Image ID="Bust" Anchor="C,C" Size="32,32" IconSize="32" ConsumeMouse="0"/>
         </Container>
     </Instance>

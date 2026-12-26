@@ -122,7 +122,16 @@ if GameInfo.Buildings[V.BUILDING] then
         if DeferLoadEvent() then return end
         RefreshAll()
     end)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnCityChanged) end
+    if Events.CityPowerChanged then
+        Events.CityPowerChanged.Add(function(playerID, cityID)
+            if DeferLoadEvent() then return end
+            local player = Players[playerID]
+            local cities = player and cityID ~= nil and player:GetCities()
+            -- Older notifications may omit the city. Keep the owner fallback.
+            local city = cities and cities.FindID and cities:FindID(cityID)
+            RefreshPlayer(playerID, city)
+        end)
+    end
     if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
         Events.LoadGameViewStateDone.Add(SettleLoad)
     end

@@ -67,6 +67,34 @@ local function TrainingRobot(city)
     return ok and hash and hash ~= 0 and GameInfo.Units and Robot(GameInfo.Units[hash]) or false
 end
 
+-- A government swap publishes one event per slot, often with the same
+-- final deck. Only the cards read by Lua can change this snapshot.
+function C.NeedsRefresh(player, previous, production, cityID)
+    local current = C.Policies(player)
+    if production and not current.UNMANNED_WARFARE then return false end
+    if not previous then return true end
+    for _, key in ipairs(cards) do
+        if current[key] ~= previous[key] then return true end
+    end
+    -- The training bonus also depends on the current order. A policy
+    -- notification can arrive without a separate production notification.
+    if not current.UNMANNED_WARFARE then return false end
+    local row = GameInfo.Buildings[prefix .. "UNMANNED_WARFARE"]
+    if not row then return false end
+    local function changed(city)
+        local buildings = city:GetBuildings()
+        local present = buildings:HasBuilding(row.Index)
+        return present ~= TrainingRobot(city) or (present and buildings:IsPillaged(row.Index))
+    end
+    local cities = player:GetCities()
+    local city = cityID ~= nil and cities:FindID(cityID)
+    if city then return changed(city) end
+    for _, other in cities:Members() do
+        if changed(other) then return true end
+    end
+    return false
+end
+
 function C.Clear(city, apply)
     for _, key in ipairs(markers) do
         if GameInfo.Buildings[prefix .. key] then apply(city, prefix .. key, false) end

@@ -77,8 +77,13 @@ function M.ShowVenues()
 end
 
 function M.Shutdown()
-    for _, event in ipairs(subscriptions) do event.Remove(M.Refresh) end
+    for _, hook in ipairs(subscriptions) do hook[1].Remove(hook[2]) end
     subscriptions = {}
+end
+
+local function RefreshLocal(playerID)
+    if playerID ~= nil and playerID ~= Game.GetLocalPlayer() then return end
+    M.Refresh()
 end
 
 Controls.ShowVenues:RegisterCallback(Mouse.eLClick, M.ShowVenues)
@@ -89,12 +94,15 @@ if Controls.TourCollapse and Controls.TourCollapse.RegisterCallback then
         ApplyCollapse()
     end)
 end
-for _, name in ipairs({"UnitSelectionChanged", "UnitMoveComplete", "UnitPromoted",
-    "UnitOperationDeactivated", "UnitRemovedFromMap", "LocalPlayerTurnBegin",
-    "LocalPlayerTurnEnd", "LocalPlayerChanged"}) do
-    if Events[name] then
-        Events[name].Add(M.Refresh)
-        subscriptions[#subscriptions + 1] = Events[name]
+for _, hook in ipairs({
+    {Events.UnitSelectionChanged, RefreshLocal}, {Events.UnitMoveComplete, RefreshLocal},
+    {Events.UnitPromoted, RefreshLocal}, {Events.UnitOperationDeactivated, RefreshLocal},
+    {Events.UnitRemovedFromMap, RefreshLocal}, {Events.LocalPlayerTurnBegin, M.Refresh},
+    {Events.LocalPlayerTurnEnd, M.Refresh}, {Events.LocalPlayerChanged, M.Refresh}
+}) do
+    if hook[1] then
+        hook[1].Add(hook[2])
+        subscriptions[#subscriptions + 1] = hook
     end
 end
 ContextPtr:SetInitHandler(M.Refresh)

@@ -40,3 +40,19 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('A27_AWAKENING_GRID', 'Amount', 1);
 INSERT INTO BuildingModifiers (BuildingType, ModifierId)
 VALUES ('BUILDING_A27_CITY01_MODE_CORE', 'A27_AWAKENING_GRID');
+
+-- CALENDAR_STANDARD_FROM_START_ERA reads the selected era's Year. Keep
+-- every starting era's gameplay bonuses intact while dating the awakening.
+UPDATE StartEras SET Year = 2027;
+
+-- Six months per turn. Collapse the historical intervals first because
+-- repeated turn counts would collide in the GameSpeed_Turns primary key.
+CREATE TEMP TABLE A27_AwakeningTurns AS
+SELECT GameSpeedType, SUM(TurnsPerIncrement) AS TotalTurns
+FROM GameSpeed_Turns
+GROUP BY GameSpeedType;
+
+DELETE FROM GameSpeed_Turns;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement)
+SELECT GameSpeedType, 6, TotalTurns FROM A27_AwakeningTurns;
+DROP TABLE A27_AwakeningTurns;

@@ -128,15 +128,21 @@ end
 
 local function SetMarker(city, name, desired)
     local row = GameInfo.Buildings[name]
-    if not row then return false end
+    if not row then return false, false end
     local buildings = city:GetBuildings()
-    if buildings:HasBuilding(row.Index) and (not desired or buildings:IsPillaged(row.Index)) then
+    local present = buildings:HasBuilding(row.Index)
+    if present then
+        if desired and not buildings:IsPillaged(row.Index) then return true, true end
         buildings:RemoveBuilding(row.Index)
+    elseif not desired then
+        return true, false
     end
-    if desired and not buildings:HasBuilding(row.Index) then
+    if desired and (not present or not buildings:HasBuilding(row.Index)) then
         city:GetBuildQueue():CreateBuilding(row.Index)
     end
-    return Intact(city, name) == desired
+    -- A native write can fail. Publish what actually survived the change.
+    local active = Intact(city, name)
+    return active == desired, active
 end
 
 local function IndustrialZoneOnline(city)
@@ -223,8 +229,8 @@ function U.SyncCity(city, currentTurn, hasTourHost, hosts)
             and (not spec.needsCenter or centerIntact)
             and (not spec.needsFactory or HasFactory(city))
             and (not spec.prereq or Intact(city, spec.prereq))
-        if not SetMarker(city, spec.service, online) then allOk = false end
-        local active = Intact(city, spec.service)
+        local ok, active = SetMarker(city, spec.service, online)
+        if not ok then allOk = false end
         SetActive(city, spec.property, active)
         activeMap[spec.building] = active
     end

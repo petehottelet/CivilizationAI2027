@@ -15,6 +15,14 @@
         <Criteria id="A27_GATHERING_STORM">
             <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
         </Criteria>
+        <Criteria id="A27_ROME_START">
+            <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+            <ConfigurationValueMatches>
+                <ConfigurationId>A27_ROME_START</ConfigurationId>
+                <Group>Game</Group>
+                <Value>1</Value>
+            </ConfigurationValueMatches>
+        </Criteria>
         <Criteria id="A27_CITY01_MODE">
             <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
             <ConfigurationValueMatches>
@@ -97,6 +105,9 @@
             <File>Moments/A27_Moment_NETWORK.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
             <File>Textures/A27_Leader_Overseer_Loading.dds</File>
+            <File>Textures/A27_Overseer_Idle.dds</File>
+            <File>Textures/A27_Overseer_Storm.dds</File>
+            <File>Textures/A27_Overseer_Storm_Still.dds</File>
             <File>Textures/A27_Leader_Overseer_BG.dds</File>
             <File>Textures/GOVERNMENT_A27_MACHINE_CONSENSUS.dds</File>
             <File>Textures/A27_Governor_Aegis.dds</File>
@@ -160,6 +171,14 @@
             <File>Icons/A27_Portraits_50.dds</File>
             <File>Icons/A27_Portraits_70.dds</File>
             <File>Icons/A27_Portraits_95.dds</File>
+            <File>Icons/A27_City01SpecOps_38.dds</File>
+            <File>Icons/A27_City01SpecOps_50.dds</File>
+            <File>Icons/A27_City01SpecOps_80.dds</File>
+            <File>Icons/A27_City01SpecOps_95.dds</File>
+            <File>Icons/A27_City01Units_38.dds</File>
+            <File>Icons/A27_City01Units_50.dds</File>
+            <File>Icons/A27_City01Units_80.dds</File>
+            <File>Icons/A27_City01Units_95.dds</File>
             <File>Icons/A27_Portraits_200.dds</File>
             <File>Icons/A27_Portraits_256.dds</File>
             <File>Icons/A27_City01SettlerDrone_22.dds</File>
@@ -546,8 +565,10 @@
             <File>Gameplay/Ai2027City01.lua</File>
             <File>Gameplay/Ai2027City01Deployment.lua</File>
             <File>Gameplay/Ai2027ArchonRules.lua</File>
-            <File>UI/Ai2027ArchonRepair.lua</File>
+            <File>UI/Ai2027ArchonRepairPanel.lua</File>
             <File>Gameplay/Ai2027City01Mode.lua</File>
+            <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
+            <File>UI/Ai2027RomeGovernors.lua</File>
             <File>Gameplay/Ai2027Patrol.lua</File>
             <File>Gameplay/Ai2027Glow.lua</File>
             <File>UI/Ai2027GlowPanel.lua</File>
@@ -559,6 +580,7 @@
             <File>UI/Ai2027Panel.lua</File>
             <File>UI/Ai2027WonderReveal.lua</File>
             <File>UI/Ai2027WonderMap.lua</File>
+            <File>UI/Ai2027ComputePlotBadges.lua</File>
             <File>UI/Ai2027ArcLine.lua</File>
             <File>UI/Ai2027PatrolPanel.lua</File>
             <File>UI/Ai2027PatrolPlanner.lua</File>
@@ -592,6 +614,13 @@
             <File>UI/TutorialLoader_Ai2027City01.lua</File>
             <File>UI/Ai2027City01Seat.lua</File>
             <File>UI/Ai2027AdvisorPopup.lua</File>
+            <File>UI/Ai2027AdvisorPortrait.lua</File>
+            <File>UI/Ai2027CityPanelCulture.lua</File>
+            <File>UI/Ai2027CityPanelPower.lua</File>
+            <File>UI/Ai2027DeclareWarPopup.lua</File>
+            <File>UI/Ai2027DiplomacyActionView.lua</File>
+            <File>UI/Ai2027NarrationPopup.lua</File>
+            <File>UI/Ai2027WorldViewIconsManager.lua</File>
             <File>UI/FrontEnd/LoadScreen.lua</File>
             <File>Gameplay/Ai2027DarkFactory.lua</File>
             <File>UI/Ai2027City01Names.lua</File>
@@ -615,7 +644,13 @@
             <File>UI/Ai2027CivicsChooser.lua</File>
             <File>UI/Ai2027GovernmentScreen.lua</File>
             <File>UI/Ai2027UnitPanel.lua</File>
+            <File>UI/Ai2027TopPanel.lua</File>
+            <File>UI/Ai2027CityStates.lua</File>
         </ImportFiles>
+        <AddGameplayScripts id="A27_BARBARIAN_CAP_SCRIPT">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Gameplay/Ai2027BarbarianCap.lua</File>
+        </AddGameplayScripts>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Gameplay/Ai2027Gameplay.lua</File>
@@ -648,6 +683,14 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027WonderMap.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_COMPUTE_PLOT_BADGES">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>100</LoadOrder>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027ComputePlotBadges.xml</File>
         </AddUserInterfaces>
         <AddUserInterfaces id="A27_ARC_LINE">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -709,7 +752,7 @@
             <Properties>
                 <Context>InGame</Context>
             </Properties>
-            <File>UI/Ai2027ArchonRepair.xml</File>
+            <File>UI/Ai2027ArchonRepairPanel.xml</File>
         </AddUserInterfaces>
         <AddUserInterfaces id="A27_CITY01_ARCHON_CHOICE">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -750,6 +793,14 @@
             <File>Icons/A27_Portraits_50.dds</File>
             <File>Icons/A27_Portraits_70.dds</File>
             <File>Icons/A27_Portraits_95.dds</File>
+            <File>Icons/A27_City01SpecOps_38.dds</File>
+            <File>Icons/A27_City01SpecOps_50.dds</File>
+            <File>Icons/A27_City01SpecOps_80.dds</File>
+            <File>Icons/A27_City01SpecOps_95.dds</File>
+            <File>Icons/A27_City01Units_38.dds</File>
+            <File>Icons/A27_City01Units_50.dds</File>
+            <File>Icons/A27_City01Units_80.dds</File>
+            <File>Icons/A27_City01Units_95.dds</File>
             <File>Icons/A27_Portraits_200.dds</File>
             <File>Icons/A27_Portraits_256.dds</File>
             <File>Icons/A27_City01SettlerDrone_22.dds</File>
@@ -918,6 +969,7 @@
             <File>Icons/A27_NoumenonRain_Sheet.dds</File>
             <File>Icons/A27_NoumenonRain_Detail.dds</File>
             <File>Icons/A27_NoumenonRain_Badge.dds</File>
+            <File>Icons/A27_NoumenonRain_Vignette.dds</File>
             <File>Icons/A27_Governors_32.dds</File>
             <File>Icons/A27_Governors_64.dds</File>
             <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
@@ -1310,6 +1362,7 @@
             <File>Textures/A27_Hook_Intelligence.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
             <File>Textures/A27_Leader_Overseer_Loading.dds</File>
+            <File>Textures/A27_Overseer_Idle.dds</File>
             <File>Textures/A27_Leader_Overseer_BG.dds</File>
             <File>Textures/GOVERNMENT_A27_MACHINE_CONSENSUS.dds</File>
             <File>Textures/A27_Governor_Aegis.dds</File>
@@ -1320,6 +1373,17 @@
             <File>Textures/A27_Governor_Ledger.dds</File>
             <File>Textures/A27_Governor_Synth.dds</File>
             <File>Textures/A27_City01_Advisor.dds</File>
+            <File>Textures/A27_City01_Advisor32.dds</File>
+            <File>Textures/A27_City01_Advisor64.dds</File>
+            <File>Textures/A27_City01_Advisor_Anim.dds</File>
+            <File>Textures/A27_City01_Advisor_AnimSmall.dds</File>
+            <File>Textures/A27_City01_Advisor_Rankings.dds</File>
+            <File>Textures/A27_Human_Advisor.dds</File>
+            <File>Textures/A27_Human_Advisor32.dds</File>
+            <File>Textures/A27_Human_Advisor64.dds</File>
+            <File>Textures/A27_Human_Advisor_Anim.dds</File>
+            <File>Textures/A27_Human_Advisor_AnimSmall.dds</File>
+            <File>Textures/A27_Human_Advisor_Rankings.dds</File>
             <File>Moments/A27_Moment_RETURN_TO_CAVE.dds</File>
             <File>Moments/A27_Moment_I_OBJECT.dds</File>
             <File>Moments/A27_Moment_PERSON_BEFORE_LAW.dds</File>
@@ -1557,6 +1621,20 @@
             </Properties>
             <File>Data/Ai2027_City01ModeRules.sql</File>
         </UpdateDatabase>
+        <AddGameplayScripts id="A27_ROME_START_SCRIPT">
+            <Criteria>A27_ROME_START</Criteria>
+            <Properties>
+                <LoadOrder>-10</LoadOrder>
+            </Properties>
+            <File>Gameplay/Ai2027RomeStart.lua</File>
+        </AddGameplayScripts>
+        <AddUserInterfaces id="A27_ROME_GOVERNORS">
+            <Criteria>A27_ROME_START</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027RomeGovernors.xml</File>
+        </AddUserInterfaces>
         <AddGameplayScripts id="A27_CITY01_MODE_SCRIPT">
             <Criteria>A27_CITY01_MODE</Criteria>
             <Properties>
@@ -1611,19 +1689,19 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>HumanAnthrocompute.dep</File>
         </UpdateArt>
-        <UpdateDatabase id="A27_GAMEPLAY_DATA_CONGRESS">
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_MECHAGODZILLA">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
                 <LoadOrder>133</LoadOrder>
             </Properties>
-            <File>Data/Ai2027_Congress.sql</File>
+            <File>Data/Ai2027_Mechagodzilla.sql</File>
         </UpdateDatabase>
-        <UpdateDatabase id="A27_GAMEPLAY_DATA_MECHAGODZILLA">
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_CONGRESS">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
                 <LoadOrder>134</LoadOrder>
             </Properties>
-            <File>Data/Ai2027_Mechagodzilla.sql</File>
+            <File>Data/Ai2027_Congress.sql</File>
         </UpdateDatabase>
         <UpdateDatabase id="A27_GAMEPLAY_DATA_CITY01_GOVERNORS">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -1652,6 +1730,13 @@
                 <LoadOrder>138</LoadOrder>
             </Properties>
             <File>Data/Ai2027_Anthrocompute.sql</File>
+        </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_BARBARIAN_CAP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>201</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_BarbarianCap.sql</File>
         </UpdateDatabase>
         <UpdateArt id="A27_MECHAGODZILLA_ART">
             <Properties>
@@ -2785,6 +2870,54 @@
                 <LuaReplace>UI/Ai2027AdvisorPopup.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_CITYPANELCULTURE">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>CityPanelCulture</LuaContext>
+                <LuaReplace>UI/Ai2027CityPanelCulture.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_CITYPANELPOWER">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>CityPanelPower</LuaContext>
+                <LuaReplace>UI/Ai2027CityPanelPower.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_DECLAREWARPOPUP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>DeclareWarPopup</LuaContext>
+                <LuaReplace>UI/Ai2027DeclareWarPopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_DIPLOMACYACTIONVIEW">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>DiplomacyActionView</LuaContext>
+                <LuaReplace>UI/Ai2027DiplomacyActionView.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_AUTOMATION_NARRATIONPOPUP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>Automation_NarrationPopup</LuaContext>
+                <LuaReplace>UI/Ai2027NarrationPopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_WORLDVIEWICONSMANAGER">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>WorldViewIconsManager</LuaContext>
+                <LuaReplace>UI/Ai2027WorldViewIconsManager.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
         <ReplaceUIScript id="A27_CITY01_PLOT_TOOLTIP">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <Properties>
@@ -2921,6 +3054,22 @@
                 <LuaReplace>UI/Ai2027UnitPanel.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_TOP_PANEL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>TopPanel</LuaContext>
+                <LuaReplace>UI/Ai2027TopPanel.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY_STATES">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>CityStates</LuaContext>
+                <LuaReplace>UI/Ai2027CityStates.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
     </InGameActions>
     <Files>
         <File>Data/Ai2027_Civics.sql</File>
@@ -2990,6 +3139,8 @@
         <File>UI/Ai2027WonderReveal.xml</File>
         <File>UI/Ai2027WonderMap.lua</File>
         <File>UI/Ai2027WonderMap.xml</File>
+        <File>UI/Ai2027ComputePlotBadges.lua</File>
+        <File>UI/Ai2027ComputePlotBadges.xml</File>
         <File>UI/Ai2027ArcLine.lua</File>
         <File>UI/Ai2027ArcLine.xml</File>
         <File>UI/EndGameMenu_Ai2027.lua</File>
@@ -3032,6 +3183,14 @@
         <File>Icons/A27_Portraits_50.dds</File>
         <File>Icons/A27_Portraits_70.dds</File>
         <File>Icons/A27_Portraits_95.dds</File>
+        <File>Icons/A27_City01SpecOps_38.dds</File>
+        <File>Icons/A27_City01SpecOps_50.dds</File>
+        <File>Icons/A27_City01SpecOps_80.dds</File>
+        <File>Icons/A27_City01SpecOps_95.dds</File>
+        <File>Icons/A27_City01Units_38.dds</File>
+        <File>Icons/A27_City01Units_50.dds</File>
+        <File>Icons/A27_City01Units_80.dds</File>
+        <File>Icons/A27_City01Units_95.dds</File>
         <File>Icons/A27_Portraits_200.dds</File>
         <File>Icons/A27_Portraits_256.dds</File>
         <File>Icons/A27_City01SettlerDrone_22.dds</File>
@@ -4792,6 +4951,9 @@
         <File>Textures/A27_Hook_Intelligence.dds</File>
         <File>Textures/A27_Leader_Overseer.dds</File>
         <File>Textures/A27_Leader_Overseer_Loading.dds</File>
+        <File>Textures/A27_Overseer_Idle.dds</File>
+        <File>Textures/A27_Overseer_Storm.dds</File>
+        <File>Textures/A27_Overseer_Storm_Still.dds</File>
         <File>ZeroOneArchon.dep</File>
         <File>ArtDefs/ZeroOneArchon.artdef</File>
         <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>
@@ -4830,10 +4992,14 @@
         <File>Data/Ai2027_City01Mode_Icons.sql</File>
         <File>Gameplay/Ai2027City01Mode.lua</File>
         <File>Gameplay/Ai2027City01ModeRuntime.lua</File>
+        <File>Gameplay/Ai2027RomeStart.lua</File>
+        <File>UI/Ai2027RomeGovernors.lua</File>
+        <File>UI/Ai2027RomeGovernors.xml</File>
         <File>Gameplay/Ai2027ArchonRules.lua</File>
         <File>Gameplay/Ai2027ArchonRepair.lua</File>
-        <File>UI/Ai2027ArchonRepair.xml</File>
-        <File>UI/Ai2027ArchonRepair.lua</File>
+        <File>Gameplay/Ai2027BarbarianCap.lua</File>
+        <File>UI/Ai2027ArchonRepairPanel.xml</File>
+        <File>UI/Ai2027ArchonRepairPanel.lua</File>
         <File>UI/Ai2027ArchonChoice.xml</File>
         <File>UI/Ai2027ArchonChoice.lua</File>
         <File>Text/Ai2027_City01Mode.xml</File>
@@ -5457,6 +5623,8 @@
         <File>ArtDefs/Civilizations.artdef</File>
         <File>ArtDefs/Cultures.artdef</File>
         <File>ArtDefs/CityGenerators.artdef</File>
+        <File>ArtDefs/City01ImprovementLandmarks.artdef</File>
+        <File>ArtDefs/City01Improvements.artdef</File>
         <File>Platforms/Windows/BLPs/a27_city01_fx.blp</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningGlow</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01LightningBoltTex</File>
@@ -5483,7 +5651,25 @@
         <File>UI/TutorialLoader_Ai2027City01.lua</File>
         <File>UI/Ai2027City01Seat.lua</File>
         <File>UI/Ai2027AdvisorPopup.lua</File>
+        <File>UI/Ai2027AdvisorPortrait.lua</File>
+        <File>UI/Ai2027CityPanelCulture.lua</File>
+        <File>UI/Ai2027CityPanelPower.lua</File>
+        <File>UI/Ai2027DeclareWarPopup.lua</File>
+        <File>UI/Ai2027DiplomacyActionView.lua</File>
+        <File>UI/Ai2027NarrationPopup.lua</File>
+        <File>UI/Ai2027WorldViewIconsManager.lua</File>
         <File>Textures/A27_City01_Advisor.dds</File>
+        <File>Textures/A27_City01_Advisor32.dds</File>
+        <File>Textures/A27_City01_Advisor64.dds</File>
+        <File>Textures/A27_City01_Advisor_Anim.dds</File>
+        <File>Textures/A27_City01_Advisor_AnimSmall.dds</File>
+        <File>Textures/A27_City01_Advisor_Rankings.dds</File>
+        <File>Textures/A27_Human_Advisor.dds</File>
+        <File>Textures/A27_Human_Advisor32.dds</File>
+        <File>Textures/A27_Human_Advisor64.dds</File>
+        <File>Textures/A27_Human_Advisor_Anim.dds</File>
+        <File>Textures/A27_Human_Advisor_AnimSmall.dds</File>
+        <File>Textures/A27_Human_Advisor_Rankings.dds</File>
         <File>UI/FrontEnd/LoadScreen.lua</File>
         <File>UI/Ai2027TechCivicCompletedPopup.lua</File>
         <File>UI/Ai2027EraCompletePopup.lua</File>
@@ -5509,6 +5695,7 @@
         <File>Icons/A27_NoumenonRain_Sheet.dds</File>
         <File>Icons/A27_NoumenonRain_Detail.dds</File>
         <File>Icons/A27_NoumenonRain_Badge.dds</File>
+        <File>Icons/A27_NoumenonRain_Vignette.dds</File>
         <File>Icons/A27_Governors_32.dds</File>
         <File>Icons/A27_Governors_64.dds</File>
         <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
@@ -6698,9 +6885,13 @@
         <File>UI/Ai2027CivicsChooser.lua</File>
         <File>UI/Ai2027GovernmentScreen.lua</File>
         <File>UI/Ai2027UnitPanel.lua</File>
+        <File>UI/Ai2027TopPanel.lua</File>
+        <File>UI/Ai2027CityStates.lua</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_City01BeamConeTex</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_01_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_01_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_beam_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_beam_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_binary_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_binary_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_overseer_burned_color_null</File>
@@ -6711,6 +6902,12 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_01_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_01_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_01_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_beam_opacity</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_binary_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_binary_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_binary_emission</File>
@@ -6725,6 +6922,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_overseer_opacity</File>
         <File>Anthrocompute.dep</File>
         <File>Data/Ai2027_Anthrocompute.sql</File>
+        <File>Data/Ai2027_BarbarianCap.sql</File>
         <File>Data/Ai2027_Anthrocompute_Icons.sql</File>
         <File>Text/Ai2027_Anthrocompute.xml</File>
         <File>Platforms/Windows/BLPs/a27_anthrocompute_tower.blp</File>
@@ -6824,117 +7022,172 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_HumanAnthrocompute_Deck_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_HumanAnthrocompute_Surface_BaseColor_null</File>
         <File>Platforms/Windows/BLPs/UI/a27_human_anthrocompute.blp</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_aerodrome_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_aerodrome_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_aqueduct_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_aqueduct_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_campus_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_campus_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_commercial_hub_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_commercial_hub_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_diplomatic_quarter_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_diplomatic_quarter_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_encampment_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_encampment_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_entertainment_complex_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_entertainment_complex_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_government_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_government_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_harbor_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_harbor_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_holy_site_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_holy_site_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_industrial_zone_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_industrial_zone_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_neighborhood_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_neighborhood_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_preserve_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_preserve_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_spaceport_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_spaceport_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_theater_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_theater_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_water_entertainment_complex_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_water_entertainment_complex_burned_BaseColor_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aerodrome_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aerodrome_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aerodrome_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aerodrome_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aerodrome_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aqueduct_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aqueduct_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aqueduct_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aqueduct_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_aqueduct_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_campus_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_campus_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_campus_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_campus_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_campus_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_commercial_hub_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_commercial_hub_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_commercial_hub_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_commercial_hub_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_commercial_hub_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_diplomatic_quarter_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_diplomatic_quarter_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_diplomatic_quarter_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_diplomatic_quarter_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_diplomatic_quarter_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_encampment_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_encampment_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_encampment_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_encampment_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_encampment_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_entertainment_complex_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_entertainment_complex_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_entertainment_complex_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_entertainment_complex_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_entertainment_complex_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_government_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_government_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_government_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_government_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_government_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_harbor_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_harbor_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_harbor_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_harbor_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_harbor_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_holy_site_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_holy_site_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_holy_site_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_holy_site_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_holy_site_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_industrial_zone_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_industrial_zone_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_industrial_zone_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_industrial_zone_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_industrial_zone_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_neighborhood_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_neighborhood_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_neighborhood_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_neighborhood_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_neighborhood_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_preserve_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_preserve_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_preserve_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_preserve_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_preserve_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_spaceport_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_spaceport_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_spaceport_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_spaceport_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_spaceport_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_theater_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_theater_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_theater_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_theater_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_theater_Normal1</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_water_entertainment_complex_Emissive</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_water_entertainment_complex_Gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_water_entertainment_complex_Metalness</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_water_entertainment_complex_Normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_water_entertainment_complex_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_imp_armor_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_imp_armor_burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_burned_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_imp_armor_burned_Gloss</File>
+        <File>Platforms/Windows/BLPs/a27_city01_improvements.blp</File>
+        <File>ArtDefs/KaijuVFX.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_kaiju_fx.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_KaijuGlow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_armor_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dist_armor_burned_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_armor_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_armor_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_armor_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_armor_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dist_armor_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_astrolabe_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_astrolabe_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_atom_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_atom_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_cascade_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_cascade_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_crest_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_crest_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_iris_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_iris_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_lattice_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_lattice_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_optic_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_optic_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_sweep_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_sweep_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_telemetry_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_telemetry_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_astrolabe_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_atom_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_cascade_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_crest_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_iris_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_lattice_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_optic_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_sweep_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_telemetry_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_transmission_center_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_transmission_center_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_ao</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_broadcast_mast_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_broadcast_mast_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_broadcast_mast_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_broadcast_mast_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_broadcast_mast_Metalness</File>
+        <File>Platforms/Windows/BLPs/a27_city01_broadcast.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_glints_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_glints_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_noumenon_far_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_noumenon_far_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_noumenon_near_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_holo_noumenon_near_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_glints_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_far_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_holo_noumenon_near_opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_drone_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_Death</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_Idle</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_Move</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_MoveBackward</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_MoveStart</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_MoveStop</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_TurnLeft</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_TurnRight</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_settler_flight_Work</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_settler_drone_material_0_BaseColor_a27_settler_drone_material_0_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_settler_drone_material_1_BaseColor_a27_settler_drone_material_1_TintMask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_0_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Normal1</File>
+        <File>Platforms/Windows/BLPs/a27_settler_drone.blp</File>
+        <File>Platforms/Windows/BLPs/a27_settler_flight.blp</File>
     </Files>
 </Mod>

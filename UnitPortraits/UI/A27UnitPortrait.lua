@@ -9,6 +9,15 @@ local function selected()
     local unit = UI.GetHeadSelectedUnit()
     if not unit or unit:GetOwner() ~= Game.GetLocalPlayer() then return end
     local row = GameInfo.Units[unit:GetUnitType()]
+    -- The single Model 800 loop would cover City 01's three-member squad.
+    -- Keep animating on older installs without the group portrait.
+    if row and row.UnitType == "UNIT_A27_T800" and IconManager and IconManager.FindIconAtlas then
+        local cfg = PlayerConfigurations and PlayerConfigurations[unit:GetOwner()]
+        if cfg and cfg:GetCivilizationTypeName() == "CIVILIZATION_A27_CITY01" then
+            local _, _, sheet = IconManager:FindIconAtlas("ICON_A27_C01_UNIT_ENDOSKELETON_3", 95)
+            if sheet and sheet ~= "" then return end
+        end
+    end
     if row and A27PortraitRoster[row.UnitType] then return row.UnitType end
 end
 

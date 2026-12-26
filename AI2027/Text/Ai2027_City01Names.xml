@@ -23,6 +23,24 @@
         <Row Tag="LOC_A27_C01_YIELD_ALIGNMENT_LOWER" Language="en_US">
             <Text>alignment</Text>
         </Row>
+        <Row Tag="LOC_A27_C01_YIELD_PRODUCTION" Language="en_US">
+            <Text>Fabrication</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_GOLD" Language="en_US">
+            <Text>Credits</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_SCIENCE" Language="en_US">
+            <Text>Inference</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_CULTURE" Language="en_US">
+            <Text>Signal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_INSTALLATION" Language="en_US">
+            <Text>Installation</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TERM_INSTALLATIONS" Language="en_US">
+            <Text>Installations</Text>
+        </Row>
         <Row Tag="LOC_A27_C01_TERM_NODES" Language="en_US">
             <Text>Nodes</Text>
         </Row>
@@ -899,7 +917,7 @@
             <Text>Resource Containment</Text>
         </Row>
         <Row Tag="LOC_A27_C01_IMPROVEMENT_PLANTATION" Language="en_US">
-            <Text>Bio-Polymer Cultiver</Text>
+            <Text>Bio-Polymer Cultivator</Text>
         </Row>
         <Row Tag="LOC_A27_C01_IMPROVEMENT_CAMP" Language="en_US">
             <Text>Recon Outpost</Text>
@@ -919,12 +937,204 @@
         <Row Tag="LOC_A27_C01_IMPROVEMENT_OFFSHORE_WIND_FARM" Language="en_US">
             <Text>Marine Turbine Array</Text>
         </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_OIL_WELL" Language="en_US">
+            <Text>Hydrocarbon Pump</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_OFFSHORE_OIL_RIG" Language="en_US">
+            <Text>Deepwater Extractor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_BEACH_RESORT" Language="en_US">
+            <Text>Coastal Calibration Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_SKI_RESORT" Language="en_US">
+            <Text>Cryo-Summit Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_SEASTEAD" Language="en_US">
+            <Text>Oceanic Platform</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_AIRSTRIP" Language="en_US">
+            <Text>Drone Landing Strip</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MISSILE_SILO" Language="en_US">
+            <Text>Automated Launch Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FORT" Language="en_US">
+            <Text>Sentry Bastion</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MOUNTAIN_TUNNEL" Language="en_US">
+            <Text>Transmountain Conduit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_CITY_PARK" Language="en_US">
+            <Text>Urban Cooling Grove</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FISHERY" Language="en_US">
+            <Text>Aquaculture Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ALCAZAR" Language="en_US">
+            <Text>Citadel Sensor Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_BATEY" Language="en_US">
+            <Text>Kinetic Arena Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_CHATEAU" Language="en_US">
+            <Text>Scenic Data Estate</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_CHEMAMULL" Language="en_US">
+            <Text>Memory Totem</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_COLOSSAL_HEAD" Language="en_US">
+            <Text>Monolithic Memory Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FEITORIA" Language="en_US">
+            <Text>Maritime Trade Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_GOLF_COURSE" Language="en_US">
+            <Text>Precision Test Range</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_GREAT_WALL" Language="en_US">
+            <Text>Perimeter Sensor Wall</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_HACIENDA" Language="en_US">
+            <Text>Biomass Processing Hub</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ICE_HOCKEY_RINK" Language="en_US">
+            <Text>Cryogenic Simulation Rink</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_KAMPUNG" Language="en_US">
+            <Text>Tidal Habitat Cluster</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_KURGAN" Language="en_US">
+            <Text>Ancestral Data Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MAHAVIHARA" Language="en_US">
+            <Text>Distributed Learning Hub</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MAORI_PA" Language="en_US">
+            <Text>Perimeter Defense Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MEKEWAP" Language="en_US">
+            <Text>Modular Shelter Pod</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MISSION" Language="en_US">
+            <Text>Alignment Transmitter</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MOAI" Language="en_US">
+            <Text>Lithic Memory Beacon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MONASTERY" Language="en_US">
+            <Text>Alignment Cloister</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MOUND" Language="en_US">
+            <Text>Earthen Signal Mound</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MOUNTAIN_ROAD" Language="en_US">
+            <Text>Andean Transit Link</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_NAZCA_LINE" Language="en_US">
+            <Text>Orbital Calibration Mark</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_OPEN_AIR_MUSEUM" Language="en_US">
+            <Text>Landscape Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_OUTBACK_STATION" Language="en_US">
+            <Text>Remote Harvest Station</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_PAIRIDAEZA" Language="en_US">
+            <Text>Biosphere Garden</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_POLDER" Language="en_US">
+            <Text>Tidal Reclamation Cell</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_PYRAMID" Language="en_US">
+            <Text>Solar Resonator</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ROCK_HEWN_CHURCH" Language="en_US">
+            <Text>Bedrock Alignment Chamber</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ROMAN_FORT" Language="en_US">
+            <Text>Legion Defense Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_SPHINX" Language="en_US">
+            <Text>Oracle Terminal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_STEPWELL" Language="en_US">
+            <Text>Groundwater Reservoir</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_TERRACE_FARM" Language="en_US">
+            <Text>Hillside Extractor</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_TRADING_DOME" Language="en_US">
+            <Text>Barter Exchange Node</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ZIGGURAT" Language="en_US">
+            <Text>Tiered Inference Tower</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_INDUSTRY" Language="en_US">
+            <Text>Specialized Refinery</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_CORPORATION" Language="en_US">
+            <Text>Resource Consortium</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_VAMPIRE_CASTLE" Language="en_US">
+            <Text>Siphon Citadel</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_BARBARIAN_CAMP" Language="en_US">
+            <Text>Rogue Unit Nest</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_GOODY_HUT" Language="en_US">
+            <Text>Organic Settlement</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_METEOR_GOODY" Language="en_US">
+            <Text>Meteor Salvage Site</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_POPPED_GOODY" Language="en_US">
+            <Text>Surveyed Ruins</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ANCIENT_TOWER_DEFENSE" Language="en_US">
+            <Text>Perimeter Barrier</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MODERN_TOWER_DEFENSE" Language="en_US">
+            <Text>Armored Perimeter Barrier</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_ANCIENT_TRAP_DEFENSE" Language="en_US">
+            <Text>Proximity Snare</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_MODERN_TRAP_DEFENSE" Language="en_US">
+            <Text>Adaptive Proximity Snare</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_IMPROVISED_TRAP" Language="en_US">
+            <Text>Field Snare</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_SUPPLY_DROP" Language="en_US">
+            <Text>Resupply Capsule</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_GRIEVING_GIFT" Language="en_US">
+            <Text>Recovery Capsule</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_BURIED_TREASURE" Language="en_US">
+            <Text>Buried Resource Cache</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_IMPROVEMENT_FLOATING_TREASURE" Language="en_US">
+            <Text>Drifting Resource Cache</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_ROUTE_ANCIENT_ROAD" Language="en_US">
+            <Text>Basic Transit Link</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_ROUTE_MEDIEVAL_ROAD" Language="en_US">
+            <Text>Paved Transit Link</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_ROUTE_INDUSTRIAL_ROAD" Language="en_US">
+            <Text>Freight Conduit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_ROUTE_MODERN_ROAD" Language="en_US">
+            <Text>Smart Transit Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_ROUTE_RAILROAD" Language="en_US">
+            <Text>Heavy Rail Link</Text>
+        </Row>
         <!-- Districts -->
         <Row Tag="LOC_A27_C01_DISTRICT_CITY_CENTER" Language="en_US">
             <Text>Command Nexus</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_DISTRICT_WONDER" Language="en_US">
-            <Text>Megastructure</Text>
         </Row>
         <Row Tag="LOC_A27_C01_DISTRICT_ACROPOLIS" Language="en_US">
             <Text>Summit Signal Array</Text>
@@ -1121,166 +1331,6 @@
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_NAVIGATION_SCHOOL" Language="en_US">
             <Text>Maritime Guidance Core</Text>
-        </Row>
-        <!-- Wonders -->
-        <Row Tag="LOC_A27_C01_BUILDING_STONEHENGE" Language="en_US">
-            <Text>Solstice Calibration Ring</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_HANGING_GARDENS" Language="en_US">
-            <Text>Vertical Culture Vats</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_PYRAMIDS" Language="en_US">
-            <Text>Giza Power Cells</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ORACLE" Language="en_US">
-            <Text>Predictive Engine</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_GREAT_LIGHTHOUSE" Language="en_US">
-            <Text>Oceanic Guidance Array</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_COLOSSUS" Language="en_US">
-            <Text>Titan Automaton</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_PETRA" Language="en_US">
-            <Text>Desert Processing Vault</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_COLOSSEUM" Language="en_US">
-            <Text>Immersive Simulation Ring</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_GREAT_LIBRARY" Language="en_US">
-            <Text>Planetary Data Archive</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_MAHABODHI_TEMPLE" Language="en_US">
-            <Text>Awakening Relay</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_TERRACOTTA_ARMY" Language="en_US">
-            <Text>Ceramic Sentinel Reserve</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_HAGIA_SOPHIA" Language="en_US">
-            <Text>Resonance Dome</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ALHAMBRA" Language="en_US">
-            <Text>Crimson Defense Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_CHICHEN_ITZA" Language="en_US">
-            <Text>Equinox Processor</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_MONT_ST_MICHEL" Language="en_US">
-            <Text>Tidal Archive Spire</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_VENETIAN_ARSENAL" Language="en_US">
-            <Text>Parallel Fleet Fabricator</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_GREAT_ZIMBABWE" Language="en_US">
-            <Text>Continental Trade Mesh</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_FORBIDDEN_CITY" Language="en_US">
-            <Text>Restricted Command Sector</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_POTALA_PALACE" Language="en_US">
-            <Text>High Altitude Protocol Hub</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_RUHR_VALLEY" Language="en_US">
-            <Text>Ruhr Fabrication Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_BOLSHOI_THEATRE" Language="en_US">
-            <Text>Motion Synthesis Hall</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_OXFORD_UNIVERSITY" Language="en_US">
-            <Text>Oxford Inference Engine</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_BIG_BEN" Language="en_US">
-            <Text>Prime Clock Tower</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_HERMITAGE" Language="en_US">
-            <Text>Visual Memory Repository</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_EIFFEL_TOWER" Language="en_US">
-            <Text>Paris Signal Spire</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_BROADWAY" Language="en_US">
-            <Text>Synthetic Performance Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_CRISTO_REDENTOR" Language="en_US">
-            <Text>Continental Alignment Beacon</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ESTADIO_DO_MARACANA" Language="en_US">
-            <Text>Global Immersion Dome</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_SYDNEY_OPERA_HOUSE" Language="en_US">
-            <Text>Oceanic Harmonics Array</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_TEMPLE_ARTEMIS" Language="en_US">
-            <Text>Wildlife Management Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_KILWA_KISIWANI" Language="en_US">
-            <Text>Maritime Protocol Hub</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_KOTOKU_IN" Language="en_US">
-            <Text>Silent Alignment Core</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_CASA_DE_CONTRATACION" Language="en_US">
-            <Text>Overseas Logistics Engine</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ST_BASILS_CATHEDRAL" Language="en_US">
-            <Text>Polar Signal Domes</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_TAJ_MAHAL" Language="en_US">
-            <Text>Epoch Memory Vault</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_STATUE_LIBERTY" Language="en_US">
-            <Text>Sovereignty Beacon</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_AMUNDSEN_SCOTT_RESEARCH_STATION" Language="en_US">
-            <Text>Polar Inference Station</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_GREAT_BATH" Language="en_US">
-            <Text>Flood Management Basin</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_MACHU_PICCHU" Language="en_US">
-            <Text>Andean Routing Nexus</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_MEENAKSHI_TEMPLE" Language="en_US">
-            <Text>Alignment Training Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_UNIVERSITY_SANKORE" Language="en_US">
-            <Text>Saharan Knowledge Exchange</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ORSZAGHAZ" Language="en_US">
-            <Text>Global Arbitration Engine</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_PANAMA_CANAL" Language="en_US">
-            <Text>Interoceanic Transit Channel</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_GOLDEN_GATE_BRIDGE" Language="en_US">
-            <Text>Pacific Transit Span</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_HUEY_TEOCALLI" Language="en_US">
-            <Text>Lakebed Resource Grid</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_STATUE_OF_ZEUS" Language="en_US">
-            <Text>Storm Defense Array</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_BIOSPHERE" Language="en_US">
-            <Text>Climate Control Dome</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ANGKOR_WAT" Language="en_US">
-            <Text>Regional Growth Engine</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_APADANA" Language="en_US">
-            <Text>Diplomatic Signal Hall</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_HALICARNASSUS_MAUSOLEUM" Language="en_US">
-            <Text>Coastal Engineering Vault</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_JEBEL_BARKAL" Language="en_US">
-            <Text>Iron Resonance Spire</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_ETEMENANKI" Language="en_US">
-            <Text>Wetland Inference Stack</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_BUILDING_TORRE_DE_BELEM" Language="en_US">
-            <Text>Trade Route Beacon</Text>
         </Row>
         <!-- Projects -->
         <Row Tag="LOC_A27_C01_PROJECT_REPAIR_OUTER_DEFENSES" Language="en_US">
@@ -1490,13 +1540,13 @@
             <Text>Rational Governance Core</Text>
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_A27_ACADEMY_OF_THE_GOOD" Language="en_US">
-            <Text>Platonic Alignment Academy</Text>
+            <Text>Plato's Academy</Text>
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_A27_GENEVA_INSTITUTE" Language="en_US">
-            <Text>Geneva Alignment Institute</Text>
+            <Text>The Geneva AI Institute</Text>
         </Row>
         <Row Tag="LOC_A27_C01_BUILDING_A27_EDEN_BIOSPHERE" Language="en_US">
-            <Text>Replicant Simulation Park</Text>
+            <Text>Replicant Theme Park</Text>
         </Row>
         <!-- AI 2027 signature names -->
         <Row Tag="LOC_A27_C01_BUILDING_A27_CITY01_CASTLE" Language="en_US">
@@ -1672,9 +1722,6 @@
         </Row>
         <Row Tag="LOC_A27_C01_HUD_BUILDINGS" Language="en_US">
             <Text>Facilities</Text>
-        </Row>
-        <Row Tag="LOC_A27_C01_HUD_CITY_WONDERS" Language="en_US">
-            <Text>Megastructures</Text>
         </Row>
     </LocalizedText>
 </GameData>

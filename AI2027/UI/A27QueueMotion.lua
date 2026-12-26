@@ -1,4 +1,5 @@
 include("Ai2027City01Names")
+A27City01Names.BindUnitPortraits()
 
 -- The production header includes a full native tooltip. Supply a display
 -- copy before the engine binds the icon, even if the icon has no getter.
@@ -34,6 +35,12 @@ local function renameRow(row, entry)
         end
     end
     A27City01Names.ApplyIconOverride(row.ProductionIcon, id)
+    -- Resolved drone portraits can represent several different units.
+    -- Label the queue by its actual training entry without repainting it.
+    if entry and entry.UnitType and GameInfo.Units then
+        local unit = GameInfo.Units[entry.UnitType]
+        if unit then id = unit.UnitType end
+    end
     local renamed = id and A27City01Names.NameForType(id)
     for _, key in ipairs({ "CurrentProductionName", "ProductionName", "LabelText", "ItemName" }) do
         local label = row[key]

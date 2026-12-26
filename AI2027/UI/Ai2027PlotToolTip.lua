@@ -1,6 +1,5 @@
 -- City 01-only PlotToolTip wrapper chaining Expansion 2.
--- Translates Food -> Raw Materials ([ICON_A27_RAW_MATERIALS]) and standard
--- district/building names strictly when the local player is City 01.
+-- Keep foreign titles intact. Yield labels describe the local player's map.
 include("PlotTooltip_Expansion2")
 include("Ai2027City01Names")
 
@@ -12,7 +11,7 @@ function GetDetails(data)
     end
     -- Expansion 2 appends the construction or pillage label to the localized
     -- name. Resolve the district by type while retaining that exact suffix.
-    local localPlot = A27City01Names.IsLocalOwner(data and data.Owner)
+    local localPlot = data and data.Owner == -1 or A27City01Names.IsLocalOwner(data and data.Owner)
     local id = localPlot and data and data.DistrictType
     local title = id and A27City01Names.NameForType(id)
     local district = title and GameInfo and GameInfo.Districts and GameInfo.Districts[id]
@@ -23,7 +22,12 @@ function GetDetails(data)
         if type(line) == "string" and name and (line == name or line:find(name .. " ", 1, true) == 1) then
             line = title .. line:sub(#name + 1)
         end
-        translated[i] = localPlot and A27City01Names.TranslateText(line) or line
+        if localPlot then
+            line = A27City01Names.TranslateText(line)
+        elseif type(line) == "string" and line:find("[ICON_", 1, true) then
+            line = A27City01Names.TranslateYieldText(line)
+        end
+        translated[i] = line
     end
     -- PlotDetails is a text label. Add an inline portrait only on the
     -- selected local Settler's tile or a local city center training one.
