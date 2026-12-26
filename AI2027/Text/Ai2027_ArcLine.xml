@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_IMPROVEMENT_A27_ARC_LINE_NAME" Language="en_US">
+      <Text>Arc Line</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_A27_ARC_LINE_DESCRIPTION" Language="en_US">
+      <Text>City 01 unique frontier fortification built by Construction Humanoids along empire borders. Provides +1 [ICON_Production] Production, +1 [ICON_Gold] Gold, and +6 Defense Strength with automatic fortification. Receives +1 [ICON_Science] Science, +1 [ICON_Production] Production, and +1 [ICON_Gold] Gold for each adjacent Arc Line segment. Must be built in a line along your frontier.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_IMPROVEMENTS_PAGE_IMPROVEMENT_A27_ARC_LINE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>Where human empires raised stone ramparts and barbed wire, City 01 encloses its enclaves behind the Arc Line: a continuous chain of ribbed basalt curtain walls, circular iris border gates, relay keeps, and high-voltage insulator pylons discharging blue plasma arcs across the perimeter.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_IMPROVEMENTS_PAGE_IMPROVEMENT_A27_ARC_LINE_CHAPTER_HISTORY_PARA_2" Language="en_US">
+      <Text>Each linked segment acts as both an armored kill-zone and an inductive power bus, feeding telemetry and surplus current back into City 01's central grid so longer frontiers strengthen both defense and industrial output.</Text>
+    </Row>
+
+    <Row Tag="LOC_BUILDING_A27_CITY01_WALLS_NAME" Language="en_US">
+      <Text>Arc Perimeter</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_A27_CITY01_WALLS_DESCRIPTION" Language="en_US">
+      <Text>City 01 unique defense replacing Ancient Walls. Surrounds the city rim with armored Arc Line curtain walls, iris bridgehead gates, and high-voltage arc pylons.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_WALLS_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>City 01's initial defensive ring anchors directly along the canyon rim and bridgeheads, replacing archaic masonry with prefabricated basalt-and-steel curtain segments linked by live arc pylons.</Text>
+    </Row>
+
+    <Row Tag="LOC_BUILDING_A27_CITY01_CASTLE_NAME" Language="en_US">
+      <Text>Arc Bastion</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_A27_CITY01_CASTLE_DESCRIPTION" Language="en_US">
+      <Text>City 01 unique defense replacing Medieval Walls. Reinforces the city rim with cylindrical Relay Keeps, heavier arc pylons, and armored iris gates.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_CASTLE_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>As City 01 fortifies its bridgeheads, corner pylons are replaced with armored Relay Keeps that coordinate perimeter targeting and sustain higher-voltage arc discharges across every approach.</Text>
+    </Row>
+
+    <Row Tag="LOC_BUILDING_A27_CITY01_STAR_FORT_NAME" Language="en_US">
+      <Text>Arc Citadel Ring</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_A27_CITY01_STAR_FORT_DESCRIPTION" Language="en_US">
+      <Text>City 01 unique defense replacing Renaissance Walls. Completes the city's heavy machine-fortress ring with towering Relay Keeps, dense arc pylons, and full-perimeter discharge curtains.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDINGS_PAGE_BUILDING_A27_CITY01_STAR_FORT_CHAPTER_HISTORY_PARA_1" Language="en_US">
+      <Text>The final tier of City 01's municipal defenses seals the entire plateau perimeter behind towering Relay Keeps and interlocked curtain walls designed to withstand concentrated mechanized siege fire.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

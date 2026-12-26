@@ -1302,6 +1302,14 @@
         <Row Tag="LOC_A27_CITY01_NOTICE_ENDED" Language="en_US"><Text>City 01 has lost its founding city. Its network and global administration attempt have ended.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_NODE_NAME" Language="en_US"><Text>Fabrication Core</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_NODE_DESCRIPTION" Language="en_US"><Text>City 01's industrial and computational center. Produces 24 [ICON_Gold] Gold and 12 [ICON_Production] Production. Requires 6 [ICON_Power] Power for its additional 20 [ICON_Science] Science. Powered machine capacity generates Fabrication for growth and expansion.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_CROWN_NAME" Language="en_US"><Text>Crown Skyline Grid</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_CROWN_DESCRIPTION" Language="en_US"><Text>Architectural blueprint for a machine colony: twelve equal supertall towers ringing an open reactor plaza.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_SPIRE_NAME" Language="en_US"><Text>Spire Skyline Grid</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_SPIRE_DESCRIPTION" Language="en_US"><Text>Architectural blueprint for a machine colony: one stepped central megaspire ringed by sixteen perimeter towers.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_GATE_NAME" Language="en_US"><Text>Gate Skyline Grid</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_GATE_DESCRIPTION" Language="en_US"><Text>Architectural blueprint for a machine colony: twin supertall gate towers linked by skybridges and flanked by descending pairs.</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_HALO_NAME" Language="en_US"><Text>Halo Skyline Grid</Text></Row>
+        <Row Tag="LOC_BUILDING_A27_CITY01_COLONY_HALO_DESCRIPTION" Language="en_US"><Text>Architectural blueprint for a machine colony: seven towers suspending a single illuminated horizontal halo ring.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_NAME" Language="en_US"><Text>Autonomous Power Plant</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_REACTOR_DESCRIPTION" Language="en_US"><Text>Supplies 6 [ICON_Power] Power to a machine settlement. Costs 4 [ICON_Gold] Gold per turn.</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_EMBASSY_NAME" Language="en_US"><Text>City 01 Research Embassy</Text></Row>

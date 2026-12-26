@@ -14,6 +14,12 @@ local Auto = A27Autonomy
 local Endings = A27Endings
 
 local NODE = "BUILDING_A27_CITY01_NODE"
+local COLONY_VARIANTS = {
+    "BUILDING_A27_CITY01_COLONY_CROWN",
+    "BUILDING_A27_CITY01_COLONY_SPIRE",
+    "BUILDING_A27_CITY01_COLONY_GATE",
+    "BUILDING_A27_CITY01_COLONY_HALO",
+}
 local REACTOR = "BUILDING_A27_CITY01_REACTOR"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MODE_CORE = M.CORE_BUILDING
@@ -1162,8 +1168,8 @@ local function BootstrapCity01(humanID)
     if site.id and Game and Game.SetProperty then
         Game:SetProperty("A27_CITY01_ENCLAVE", site.id)
     end
-    SetBuilding(city, "BUILDING_WALLS", true)
-    SetBuilding(city, "BUILDING_CASTLE", true)
+    SetBuilding(city, "BUILDING_A27_CITY01_WALLS", true)
+    SetBuilding(city, "BUILDING_A27_CITY01_CASTLE", true)
 
     -- Keep the player's original assets until the new lab actually exists.
     for _, unit in ipairs(oldUnits) do KillUnit(unit) end
@@ -1471,11 +1477,31 @@ function R.Reconcile()
         EnsureIfMissing(originCity, NODE)
         EnsureIfMissing(originCity, REACTOR)
         EnsureIfMissing(originCity, MODE_CORE)
+        for _, variant in ipairs(COLONY_VARIANTS) do SetBuilding(originCity, variant, false) end
     end
     local originPowered = originOwned and Intact(originCity, NODE) and Intact(originCity, REACTOR)
         and Intact(originCity, MODE_CORE) and CityPowered(originCity)
     local foundryUnlocked = false
     for _, city in ipairs(Cities(player)) do
+        if originOwned and city ~= originCity then
+            EnsureIfMissing(city, NODE)
+            local hasColony = false
+            local buildings = city:GetBuildings()
+            for _, variant in ipairs(COLONY_VARIANTS) do
+                local row = GameInfo.Buildings[variant]
+                if row and buildings and buildings:HasBuilding(row.Index) then
+                    hasColony = true
+                    break
+                end
+            end
+            if not hasColony then
+                local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(state.playerID)
+                local seq = (Game and Game.GetProperty and tonumber(Game:GetProperty(seqKey))) or 0
+                seq = seq + 1
+                if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
+                EnsureIfMissing(city, COLONY_VARIANTS[((seq - 1) % #COLONY_VARIANTS) + 1])
+            end
+        end
         local allowed = M.WarFoundryAllowed(state, coreState, originOwned, originPowered, CityPowered(city))
         if SetBuilding(city, WAR_FOUNDRY, allowed) and allowed then foundryUnlocked = true end
     end

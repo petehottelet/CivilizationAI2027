@@ -3,6 +3,12 @@
 A27City01Runtime = {}
 local R, M, Core, E = A27City01Runtime, A27City01, A27Core, A27Endings
 local NODE, REACTOR = "BUILDING_A27_CITY01_NODE", "BUILDING_A27_CITY01_REACTOR"
+local COLONY_VARIANTS = {
+    "BUILDING_A27_CITY01_COLONY_CROWN",
+    "BUILDING_A27_CITY01_COLONY_SPIRE",
+    "BUILDING_A27_CITY01_COLONY_GATE",
+    "BUILDING_A27_CITY01_COLONY_HALO",
+}
 local DIPLOMACY = "BUILDING_A27_CITY01_DIPLOMACY"
 local WAR_FOUNDRY = "BUILDING_A27_CITY01_WAR_FOUNDRY"
 local MARKET_CORE = "BUILDING_A27_CITY01_MARKET_CORE"
@@ -537,9 +543,17 @@ local function SetupCity(city, number)
     city:SetName(name)
     if city:GetPopulation() < 2 then city:ChangePopulation(2 - city:GetPopulation()) end
     -- The node also selects the machine-city landmark immediately at founding.
+    -- City 01 (number == 1) always keeps its base skyline; colonies (City 02+) cycle
+    -- through Crown, Spire, Gate, and Halo variants.
     Building(city, NODE, true)
     Building(city, REACTOR, true)
-    if number == 1 then Building(city, DIPLOMACY, true) end
+    if number == 1 then
+        for _, variant in ipairs(COLONY_VARIANTS) do Building(city, variant, false) end
+        Building(city, DIPLOMACY, true)
+    elseif number and number >= 2 then
+        local idx = ((number - 2) % #COLONY_VARIANTS) + 1
+        Building(city, COLONY_VARIANTS[idx], true)
+    end
     Building(city, "BUILDING_A27_STAGE_AGI", true)
     Building(city, "BUILDING_A27_RECRUIT_AI", true)
     Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
@@ -1040,24 +1054,45 @@ local function SyncCustomCity01Player(playerID)
         end
     end
 
-    -- Ensure the first founded city (capital) receives the City 01 Canyon Citadel
-    -- model (BUILDING_A27_CITY01_NODE) + Reactor (+6 free Power), and every City 01
-    -- city keeps Applied + Agentic robot recruitment online by default.
+    local function HasAnyColonyVariant(city)
+        local buildings = city and city.GetBuildings and city:GetBuildings()
+        if not buildings or not GameInfo or not GameInfo.Buildings then return false end
+        for _, variant in ipairs(COLONY_VARIANTS) do
+            local row = GameInfo.Buildings[variant]
+            if row and buildings:HasBuilding(row.Index) then return true end
+        end
+        return false
+    end
+
+    local function EnsureColonyVariant(city, pid)
+        if HasAnyColonyVariant(city) then return end
+        local seqKey = "A27_CITY01_COLONY_SEQ_" .. tostring(pid)
+        local seq = (Game and Game.GetProperty and tonumber(Game:GetProperty(seqKey))) or 0
+        seq = seq + 1
+        if Game and Game.SetProperty then Game:SetProperty(seqKey, seq) end
+        local idx = ((seq - 1) % #COLONY_VARIANTS) + 1
+        Building(city, COLONY_VARIANTS[idx], true)
+    end
+
+    -- Ensure the first founded city (capital = City 01) receives the base City 01
+    -- skyline (BUILDING_A27_CITY01_NODE + Reactor, never a colony variant), while
+    -- every subsequent machine city (City 02+) receives NODE + Reactor + a rotating
+    -- Crown/Spire/Gate/Halo skyline variant.
     local cities = Cities(player)
     if #cities > 0 then
-        local hasNode = false
-        for _, city in ipairs(cities) do
-            if Intact(city, NODE) then hasNode = true; break end
+        local capital = (player.GetCities and player:GetCities().GetCapitalCity
+            and player:GetCities():GetCapitalCity()) or cities[1]
+        if capital then
+            Building(capital, NODE, true)
+            Building(capital, REACTOR, true)
+            for _, variant in ipairs(COLONY_VARIANTS) do Building(capital, variant, false) end
         end
-        if not hasNode then
-            local capital = (player.GetCities and player:GetCities().GetCapitalCity
-                and player:GetCities():GetCapitalCity()) or cities[1]
-            if capital then
-                Building(capital, NODE, true)
-                Building(capital, REACTOR, true)
+        for _, city in ipairs(cities) do
+            if city ~= capital then
+                Building(city, NODE, true)
+                Building(city, REACTOR, true)
+                EnsureColonyVariant(city, playerID)
             end
-        end
-        for _, city in ipairs(cities) do
             Building(city, "BUILDING_A27_RECRUIT_AI", true)
             Building(city, "BUILDING_A27_RECRUIT_AGENTIC", true)
             Building(city, "BUILDING_A27_LOCAL_AI", true)

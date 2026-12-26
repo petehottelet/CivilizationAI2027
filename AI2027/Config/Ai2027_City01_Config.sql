@@ -73,6 +73,15 @@ INSERT INTO PlayerItems (
     'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_NAME',
     'LOC_BUILDING_A27_CITY01_WAR_FOUNDRY_DESCRIPTION',
     20
+), (
+    'Players:Expansion2_Players',
+    'CIVILIZATION_A27_CITY01',
+    'LEADER_A27_CITY01',
+    'IMPROVEMENT_A27_ARC_LINE',
+    'ICON_IMPROVEMENT_A27_ARC_LINE',
+    'LOC_IMPROVEMENT_A27_ARC_LINE_NAME',
+    'LOC_IMPROVEMENT_A27_ARC_LINE_DESCRIPTION',
+    25
 );
 
 -- Register Overseer (City 01) on Firaxis's True Start Location Earth maps in an

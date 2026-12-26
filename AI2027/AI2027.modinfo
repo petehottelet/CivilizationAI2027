@@ -66,6 +66,7 @@
             <File>Text/Ai2027_City01Governors.xml</File>
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
+            <File>Text/Ai2027_ArcLine.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -75,6 +76,7 @@
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
+            <File>Data/Ai2027_ArcLine_Icons.sql</File>
         </UpdateIcons>
         <UpdateIcons id="A27_CITY01_MODE_FRONTEND_ICONS">
             <Properties>
@@ -261,6 +263,13 @@
             <File>Icons/A27_Mechagodzilla_Symbol_24.dds</File>
             <File>Icons/A27_Mechagodzilla_Symbol_32.dds</File>
             <File>Icons/A27_Mechagodzilla_Symbol_128.dds</File>
+            <File>Icons/A27_ArcLine_32.dds</File>
+            <File>Icons/A27_ArcLine_38.dds</File>
+            <File>Icons/A27_ArcLine_50.dds</File>
+            <File>Icons/A27_ArcLine_80.dds</File>
+            <File>Icons/A27_ArcLine_128.dds</File>
+            <File>Icons/A27_ArcLine_200.dds</File>
+            <File>Icons/A27_ArcLine_256.dds</File>
         </ImportFiles>
         <ImportFiles id="A27_FRONTEND_UI">
             <File>UI/FrontEnd/MainMenu.lua</File>
@@ -403,6 +412,7 @@
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_DarkFactory.xml</File>
+            <File>Text/Ai2027_ArcLine.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -412,6 +422,7 @@
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
+            <File>Data/Ai2027_ArcLine_Icons.sql</File>
         </UpdateIcons>
         <UpdateIcons id="A27_CITY01_MODE_GAMEPLAY_ICONS">
             <Properties>
@@ -720,6 +731,13 @@
             <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
+            <File>Icons/A27_ArcLine_32.dds</File>
+            <File>Icons/A27_ArcLine_38.dds</File>
+            <File>Icons/A27_ArcLine_50.dds</File>
+            <File>Icons/A27_ArcLine_80.dds</File>
+            <File>Icons/A27_ArcLine_128.dds</File>
+            <File>Icons/A27_ArcLine_200.dds</File>
+            <File>Icons/A27_ArcLine_256.dds</File>
         </ImportFiles>
         <UpdateArt id="A27_CYBERDYNE_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -1341,12 +1359,23 @@
             </Properties>
             <File>Data/Ai2027_City01Governors.sql</File>
         </UpdateDatabase>
+        <UpdateDatabase id="A27_GAMEPLAY_DATA_ARC_LINE">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>136</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_ArcLine.sql</File>
+        </UpdateDatabase>
         <UpdateArt id="A27_MECHAGODZILLA_ART">
             <Properties>
                 <LoadOrder>1010</LoadOrder>
             </Properties>
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Mechagodzilla.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_ARC_LINE_ART">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>ArcLine.dep</File>
         </UpdateArt>
     </InGameActions>
     <Files>
@@ -2570,8 +2599,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_gold_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_graphite_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_graphite_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_paving_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_paving_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_road_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_road_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_roof_burned_color_null</File>
@@ -2610,10 +2637,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_normal0</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_opaque</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_paving_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_paving_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_paving_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_paving_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_road_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_road_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_road_gloss</File>
@@ -2967,19 +2990,10 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_precision_drone_vtol_vtol_material_0_Normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_collector_glass_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_collector_glass_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_transmission_center_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_transmission_center_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_collector_glass_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_collector_glass_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_collector_glass_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_collector_glass_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_ao</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_transmission_center_normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_suppressor_material_1_BaseColor_a27_si_suppressor_material_1_TintMask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_AO</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_suppressor_material_1_Emissive</File>
@@ -3695,8 +3709,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_filament_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_flow_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_flow_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_induction_burned_color_null</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_induction_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_ion_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_cobalt_burned_gloss</File>
@@ -3714,13 +3726,6 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_emission</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_flow_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_burned_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_burned_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_emission</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_gloss</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_metal</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_normal0</File>
-        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_induction_normal1</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_burned_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_burned_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_ion_emission</File>
@@ -3895,5 +3900,137 @@
         <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
         <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
         <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_beacon_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_beacon_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_blockwork_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_blockwork_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dark_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_dark_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_deckplate_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_deckplate_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_facade_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_facade_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_rooftop_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_rooftop_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_spine_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_spine_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_basalt_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_beacon_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_beacon_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_beacon_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_beacon_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_beacon_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_blockwork_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_dark_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_deckplate_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_facade_normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_rooftop_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_rooftop_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_rooftop_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_rooftop_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_spine_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_spine_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_spine_emission</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_spine_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_spine_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_canyon_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_canyon_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_city01_canyon_normal1</File>
+        <File>Platforms/Windows/BLPs/a27_city01_crown.blp</File>
+        <File>Platforms/Windows/BLPs/a27_city01_gate.blp</File>
+        <File>Platforms/Windows/BLPs/a27_city01_halo.blp</File>
+        <File>Platforms/Windows/BLPs/a27_city01_spire.blp</File>
+        <File>ArcLine.dep</File>
+        <File>ArtDefs/Walls.artdef</File>
+        <File>ArtDefs/Improvements.artdef</File>
+        <File>Platforms/Windows/BLPs/a27_arc_line.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Dark</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Dull</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_Glow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_Metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_End_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_Glow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_Metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Gate_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_Glow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_Metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Keep_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Opaque</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_Glow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_Metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Pylon_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Glow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLine_Wall_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_End_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_End_Color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Gate_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Gate_Color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Keep_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Keep_Color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Pylon_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Pylon_Color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Wall_Burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_ArcLine_Wall_Color_null</File>
+        <File>Platforms/Windows/BLPs/a27_arc_line_fx.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningBoltTex</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_ArcLineLightningGlow</File>
+        <File>Data/Ai2027_ArcLine.sql</File>
+        <File>Data/Ai2027_ArcLine_Icons.sql</File>
+        <File>Text/Ai2027_ArcLine.xml</File>
+        <File>Icons/A27_ArcLine_32.dds</File>
+        <File>Icons/A27_ArcLine_38.dds</File>
+        <File>Icons/A27_ArcLine_50.dds</File>
+        <File>Icons/A27_ArcLine_80.dds</File>
+        <File>Icons/A27_ArcLine_128.dds</File>
+        <File>Icons/A27_ArcLine_200.dds</File>
+        <File>Icons/A27_ArcLine_256.dds</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_lake_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_lake_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_lake_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_lake_burned_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_lake_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_lake_metal</File>
     </Files>
 </Mod>
