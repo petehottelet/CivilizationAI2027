@@ -2,12 +2,30 @@
 include("Ai2027PopCultureUpgrades")
 local U = A27PopCultureUpgrades
 local syncing = false
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local postLoadDirty = false
+local initialTurnSeen = nil
 
 local function IsBootstrapping()
     if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
     if Game and Game.GetProperty then
         local v = Game:GetProperty("A27_BOOTSTRAPPING")
         return v == 1 or v == true
+    end
+    return false
+end
+
+local function DeferLoadEvent()
+    if IsBootstrapping() then return true end
+    if not loadSettled then
+        postLoadDirty = true
+        return true
     end
     return false
 end
@@ -89,23 +107,46 @@ local function RefreshAll()
     for _, id in ipairs(ids) do RefreshPlayer(id) end
 end
 
+local function SettleLoad()
+    if loadSettled then return end
+    loadSettled = true
+    if postLoadDirty then
+        postLoadDirty = false
+        RefreshAll()
+    end
+end
+
+local function OnTurnStarted()
+    local currentTurn = CurrentTurn()
+    if initialTurnSeen == nil then
+        initialTurnSeen = currentTurn
+    elseif not loadSettled and currentTurn > initialTurnSeen then
+        loadSettled = true
+        postLoadDirty = false
+    end
+    RefreshAll()
+end
+
 local function OnBuildingTrigger(playerID, _, buildingIndex)
+    if DeferLoadEvent() then return end
     local row = GameInfo.Buildings[buildingIndex]
     if row and (WATCHED[row.BuildingType] or U.FACTORIES[row.BuildingType]) then RefreshPlayer(playerID) end
 end
 
 local function OnPopulationChanged(playerID, cityID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     local player = Players[playerID]
     local city = player and player:GetCities():FindID(cityID)
     if city and city:GetProperty("A27_DARK_FACTORIES_ACTIVE") == 1 then RefreshPlayer(playerID) end
 end
 
 local function OnBuildingChanged(_, _, buildingIndex, playerID)
+    if DeferLoadEvent() then return end
     OnBuildingTrigger(playerID, nil, buildingIndex)
 end
 
 local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
+    if DeferLoadEvent() then return end
     if playerID ~= nil then
         OnBuildingTrigger(playerID, nil, buildingIndex)
         return
@@ -145,23 +186,44 @@ local function OnProjectCompleted(playerID, cityID, projectID, _, _, _, cancelle
 end
 
 if GameInfo.Buildings[U.WETWARE_EXCHANGE] then
-    GameEvents.OnGameTurnStarted.Add(RefreshAll)
+    GameEvents.OnGameTurnStarted.Add(OnTurnStarted)
     GameEvents.BuildingConstructed.Add(OnBuildingTrigger)
     GameEvents.BuildingPillageStateChanged.Add(OnBuildingTrigger)
     Events.BuildingChanged.Add(OnBuildingChanged)
     Events.BuildingAddedToMap.Add(OnBuildingChanged)
     Events.BuildingRemovedFromMap.Add(OnBuildingRemovedFromMap)
-    Events.CityAddedToMap.Add(RefreshPlayer)
-    Events.CityRemovedFromMap.Add(RefreshPlayer)
-    Events.CityTransfered.Add(RefreshAll)
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(RefreshPlayer) end
+    local function OnPlayerMapEvent(playerID)
+        if DeferLoadEvent() then return end
+        RefreshPlayer(playerID)
+    end
+    Events.CityAddedToMap.Add(OnPlayerMapEvent)
+    Events.CityRemovedFromMap.Add(OnPlayerMapEvent)
+    Events.CityTransfered.Add(function()
+        if DeferLoadEvent() then return end
+        RefreshAll()
+    end)
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(OnPlayerMapEvent) end
     if Events.CityPopulationChanged then Events.CityPopulationChanged.Add(OnPopulationChanged) end
-    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(RefreshPlayer) end
-    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(RefreshPlayer) end
+    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(OnPlayerMapEvent) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(OnPlayerMapEvent) end
     Events.CityProjectCompleted.Add(OnProjectCompleted)
+    if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+        Events.LoadGameViewStateDone.Add(SettleLoad)
+    end
+    if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+        Events.LoadScreenClose.Add(SettleLoad)
+    end
+    if Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+        Events.LocalPlayerTurnBegin.Add(SettleLoad)
+    end
     if ExposedMembers then
         ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
-        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = RefreshAll
+        ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = function()
+            if DeferLoadEvent() then return end
+            RefreshAll()
+        end
+        ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+        ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = SettleLoad
     end
-    RefreshAll()
+    if loadSettled then RefreshAll() else postLoadDirty = true end
 end

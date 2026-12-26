@@ -39,6 +39,15 @@ local COMPUTE_CENTER = "BUILDING_A27_COMPUTE_CENTER"
 local DATACENTER_DISTRICT = "DISTRICT_A27_DATACENTER"
 
 local busy = false
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local postLoadDirty = false
+local initialTurnSeen = nil
 
 -- Pre-indexed lookup caches built lazily once per session to avoid scanning
 -- GameInfo SQLite tables inside recursive/per-city/per-tile loops during Bootstrap.
@@ -47,6 +56,47 @@ local civicPrereqCache = nil
 local terrainNameCache = nil
 local districtReplaceCache = nil
 local resourceImpCache = nil
+local buildingIndexCache = {}
+local districtIndexCache = {}
+local unitIndexCache = {}
+local foodYieldIndexCache = nil
+
+local function BuildingIndex(name)
+    if name == nil then return nil end
+    local idx = buildingIndexCache[name]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo and GameInfo.Buildings and GameInfo.Buildings[name]
+    idx = row and row.Index or false
+    buildingIndexCache[name] = idx
+    return idx or nil
+end
+
+local function DistrictIndex(name)
+    if name == nil then return nil end
+    local idx = districtIndexCache[name]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo and GameInfo.Districts and GameInfo.Districts[name]
+    idx = row and row.Index or false
+    districtIndexCache[name] = idx
+    return idx or nil
+end
+
+local function UnitIndex(name)
+    if name == nil then return nil end
+    local idx = unitIndexCache[name]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo and GameInfo.Units and GameInfo.Units[name]
+    idx = row and row.Index or false
+    unitIndexCache[name] = idx
+    return idx or nil
+end
+
+local function FoodYieldIndex()
+    if foodYieldIndexCache ~= nil then return foodYieldIndexCache end
+    foodYieldIndexCache = (GameInfo and GameInfo.Yields and GameInfo.Yields.YIELD_FOOD
+        and GameInfo.Yields.YIELD_FOOD.Index) or 0
+    return foodYieldIndexCache
+end
 
 local function SafeNum(v)
     return tonumber(v) or 0
@@ -147,52 +197,52 @@ local function Info(city)
 end
 
 local function Intact(city, name)
-    local row = GameInfo and GameInfo.Buildings and GameInfo.Buildings[name]
-    if not row or not city or not city.GetBuildings then return false end
+    local idx = BuildingIndex(name)
+    if idx == nil or not city or not city.GetBuildings then return false end
     local buildings = city:GetBuildings()
-    return buildings:HasBuilding(row.Index)
-        and (not buildings.IsPillaged or not buildings:IsPillaged(row.Index))
+    return buildings:HasBuilding(idx)
+        and (not buildings.IsPillaged or not buildings:IsPillaged(idx))
 end
 
 local function SetBuilding(city, name, desired)
-    local row = GameInfo and GameInfo.Buildings and GameInfo.Buildings[name]
-    if not row or not city or not city.GetBuildings then return false end
+    local idx = BuildingIndex(name)
+    if idx == nil or not city or not city.GetBuildings then return false end
     local buildings = city:GetBuildings()
-    local has = buildings:HasBuilding(row.Index)
-    if desired and has and buildings.IsPillaged and buildings:IsPillaged(row.Index) then
-        pcall(buildings.RemoveBuilding, buildings, row.Index)
+    local has = buildings:HasBuilding(idx)
+    if desired and has and buildings.IsPillaged and buildings:IsPillaged(idx) then
+        pcall(buildings.RemoveBuilding, buildings, idx)
         has = false
     end
     if desired and not has then
         if name == NODE then
-            local monument = GameInfo.Buildings.BUILDING_MONUMENT
-            if monument and buildings:HasBuilding(monument.Index) then
-                pcall(buildings.RemoveBuilding, buildings, monument.Index)
+            local monumentIdx = BuildingIndex("BUILDING_MONUMENT")
+            if monumentIdx ~= nil and buildings:HasBuilding(monumentIdx) then
+                pcall(buildings.RemoveBuilding, buildings, monumentIdx)
             end
         end
         local queue = city:GetBuildQueue()
         if queue and queue.CreateBuilding then
-            pcall(queue.CreateBuilding, queue, row.Index)
+            pcall(queue.CreateBuilding, queue, idx)
         end
     elseif not desired and has then
-        pcall(buildings.RemoveBuilding, buildings, row.Index)
+        pcall(buildings.RemoveBuilding, buildings, idx)
     end
-    return buildings:HasBuilding(row.Index) == desired
-        and (not desired or not buildings.IsPillaged or not buildings:IsPillaged(row.Index))
+    return buildings:HasBuilding(idx) == desired
+        and (not desired or not buildings.IsPillaged or not buildings:IsPillaged(idx))
 end
 
 local function HasDistrict(city, districtType)
-    local row = GameInfo and GameInfo.Districts and GameInfo.Districts[districtType]
-    if not row or not city or not city.GetDistricts then return false end
+    local idx = DistrictIndex(districtType)
+    if idx == nil or not city or not city.GetDistricts then return false end
     local districts = city:GetDistricts()
     if not districts then return false end
     if districts.HasDistrict then
-        local ok, has = pcall(districts.HasDistrict, districts, row.Index)
+        local ok, has = pcall(districts.HasDistrict, districts, idx)
         if ok and has == true then return true end
     end
     if districts.Members then
         for _, d in districts:Members() do
-            if d and d.GetType and d:GetType() == row.Index then return true end
+            if d and d.GetType and d:GetType() == idx then return true end
         end
     end
     return false
@@ -315,9 +365,9 @@ local function GrantResource(player, resourceName, amount)
 end
 
 local function SpawnUnit(playerID, unitName, x, y, range)
-    local row = GameInfo and GameInfo.Units and GameInfo.Units[unitName]
-    if not row or not UnitManager or not UnitManager.InitUnitValidPlot then return nil end
-    local ok, unit = pcall(UnitManager.InitUnitValidPlot, playerID, row.Index, x, y, range or 2)
+    local idx = UnitIndex(unitName)
+    if idx == nil or not UnitManager or not UnitManager.InitUnitValidPlot then return nil end
+    local ok, unit = pcall(UnitManager.InitUnitValidPlot, playerID, idx, x, y, range or 2)
     return ok and unit or nil
 end
 
@@ -474,6 +524,10 @@ end
 
 local function OnCityTileOwnershipChanged(owner, cityID)
     if busy or IsBootstrapping() or not IsModeEnabled() then return end
+    if not loadSettled then
+        postLoadDirty = true
+        return
+    end
     local state = Saved()
     if not state or not state.bootstrapped or owner ~= state.playerID then return end
     local player = Players and Players[owner]
@@ -657,8 +711,7 @@ local function FarmableTerrain(plot)
     if not plot or not plot.GetTerrainType or not GameInfo or not GameInfo.Terrains then
         return true
     end
-    local tRow = GameInfo.Terrains[plot:GetTerrainType()]
-    local tName = tRow and tRow.TerrainType or nil
+    local tName = TerrainTypeName(plot)
     return tName == "TERRAIN_GRASS" or tName == "TERRAIN_PLAINS"
 end
 
@@ -752,8 +805,7 @@ local function GatherPlotMetrics(plot, occupied, originX, originY, originArea)
     end
     if minDist < M.RULES.minCitySpacing then return nil end
 
-    local foodIdx = GameInfo and GameInfo.Yields and GameInfo.Yields.YIELD_FOOD
-        and GameInfo.Yields.YIELD_FOOD.Index or 0
+    local foodIdx = FoodYieldIndex()
     local rawFert = plot.GetYield and plot:GetYield(foodIdx)
     local fertility = SafeNum(rawFert)
     local resources = (plot.GetResourceCount and plot:GetResourceCount() > 0) and 1 or 0
@@ -1612,7 +1664,11 @@ end
 -- A captured marker cannot grant another civilization Archon production.
 -- Run on reload and ownership changes, not on each power event.
 local function ClearTransferredFoundries()
-    if busy or not IsModeEnabled() then return end
+    if busy or IsBootstrapping() or not IsModeEnabled() then return end
+    if not loadSettled then
+        postLoadDirty = true
+        return
+    end
     local state = Saved()
     if not state or not state.bootstrapped then return end
     local ids = PlayerManager.GetAliveIDs and PlayerManager.GetAliveIDs() or PlayerManager.GetAliveMajorIDs()
@@ -1783,13 +1839,20 @@ end
 R.ApplyOverseerConstructionBoost = ApplyOverseerConstructionBoost
 
 function R.Reconcile()
-    if busy or not IsModeEnabled() then return end
+    if busy or IsBootstrapping() or not IsModeEnabled() then return end
     local state = Saved()
     if not state then return end
     if not state.bootstrapped then
         R.Bootstrap()
         state = Saved()
         if not state or not state.bootstrapped then return end
+        if not loadSettled then
+            postLoadDirty = true
+            return
+        end
+    elseif not loadSettled then
+        postLoadDirty = true
+        return
     end
     local player = Players[state.playerID]
     if not player or not player:IsAlive() then return end
@@ -1866,13 +1929,34 @@ function R.ChooseHero(playerID, params)
     return true
 end
 
+local function SettleLoad()
+    if loadSettled then return end
+    loadSettled = true
+    if postLoadDirty then
+        postLoadDirty = false
+        ClearTransferredFoundries()
+        R.Reconcile()
+    end
+end
+
+local function OnTurnStarted()
+    local currentTurn = Turn()
+    if initialTurnSeen == nil then
+        initialTurnSeen = currentTurn
+    elseif not loadSettled and currentTurn > initialTurnSeen then
+        loadSettled = true
+        postLoadDirty = false
+    end
+    R.Reconcile()
+end
+
 local function Initialize()
     if not IsModeEnabled() then return end
     if GameEvents and GameEvents.A27ChooseCity01Hero then
         GameEvents.A27ChooseCity01Hero.Add(R.ChooseHero)
     end
     if GameEvents and GameEvents.OnGameTurnStarted then
-        GameEvents.OnGameTurnStarted.Add(R.Reconcile)
+        GameEvents.OnGameTurnStarted.Add(OnTurnStarted)
     end
     if Events then
         if Events.CityProjectCompleted then Events.CityProjectCompleted.Add(R.Reconcile) end
@@ -1885,9 +1969,22 @@ local function Initialize()
         if Events.CityTileOwnershipChanged then
             Events.CityTileOwnershipChanged.Add(OnCityTileOwnershipChanged)
         end
+        if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+            Events.LoadGameViewStateDone.Add(SettleLoad)
+        end
+        if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+            Events.LoadScreenClose.Add(SettleLoad)
+        end
+        if Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+            Events.LocalPlayerTurnBegin.Add(SettleLoad)
+        end
     end
     if GameEvents and GameEvents.BuildingPillageStateChanged then
         GameEvents.BuildingPillageStateChanged.Add(R.Reconcile)
+    end
+    if ExposedMembers then
+        ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+        ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = SettleLoad
     end
     ClearTransferredFoundries()
     R.Reconcile()

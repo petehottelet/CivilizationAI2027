@@ -134,15 +134,83 @@ local function SpeedMultiplier()
     return row and row.CostMultiplier or 100
 end
 
+local buildingIndexCache, buildingTypeCache = {}, {}
+local districtIndexCache, districtTypeCache = {}, {}
+local yieldIndexCache = {}
+local unitTypeCache = {}
+
+local function BuildingIndex(buildingType)
+    if buildingType == nil then return nil end
+    local idx = buildingIndexCache[buildingType]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo.Buildings and GameInfo.Buildings[buildingType]
+    idx = row and row.Index or false
+    buildingIndexCache[buildingType] = idx
+    if idx then buildingTypeCache[idx] = buildingType end
+    return idx or nil
+end
+
+local function BuildingTypeByIndex(buildingIndex)
+    if buildingIndex == nil then return nil end
+    local bType = buildingTypeCache[buildingIndex]
+    if bType ~= nil then return bType or nil end
+    local row = GameInfo.Buildings and GameInfo.Buildings[buildingIndex]
+    bType = row and row.BuildingType or false
+    buildingTypeCache[buildingIndex] = bType
+    return bType or nil
+end
+
+local function DistrictIndex(districtType)
+    if districtType == nil then return nil end
+    local idx = districtIndexCache[districtType]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo.Districts and GameInfo.Districts[districtType]
+    idx = row and row.Index or false
+    districtIndexCache[districtType] = idx
+    if idx then districtTypeCache[idx] = districtType end
+    return idx or nil
+end
+
+local function DistrictTypeByIndex(districtIndex)
+    if districtIndex == nil then return nil end
+    local dType = districtTypeCache[districtIndex]
+    if dType ~= nil then return dType or nil end
+    local row = GameInfo.Districts and GameInfo.Districts[districtIndex]
+    dType = row and row.DistrictType or false
+    districtTypeCache[districtIndex] = dType
+    return dType or nil
+end
+
+local function YieldIndex(yieldType)
+    if yieldType == nil then return nil end
+    local idx = yieldIndexCache[yieldType]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo.Yields and GameInfo.Yields[yieldType]
+    idx = row and row.Index or false
+    yieldIndexCache[yieldType] = idx
+    return idx or nil
+end
+
+local function UnitTypeByIndex(unitIndex)
+    if unitIndex == nil then return nil end
+    local uType = unitTypeCache[unitIndex]
+    if uType ~= nil then return uType or nil end
+    local row = GameInfo.Units and GameInfo.Units[unitIndex]
+    uType = row and row.UnitType or false
+    unitTypeCache[unitIndex] = uType
+    return uType or nil
+end
+
 local function HasBuildingAny(city, buildingType)
-    local row = GameInfo.Buildings[buildingType]
-    return row ~= nil and city:GetBuildings():HasBuilding(row.Index)
+    local idx = BuildingIndex(buildingType)
+    return idx ~= nil and city:GetBuildings():HasBuilding(idx)
 end
 
 local function HasIntact(city, buildingType)
-    local row = GameInfo.Buildings[buildingType]
-    return row ~= nil and city:GetBuildings():HasBuilding(row.Index)
-        and not city:GetBuildings():IsPillaged(row.Index)
+    local idx = BuildingIndex(buildingType)
+    if idx == nil then return false end
+    local buildings = city:GetBuildings()
+    return buildings:HasBuilding(idx) and not buildings:IsPillaged(idx)
 end
 
 local districtReplacements = nil
@@ -204,14 +272,14 @@ local function HasIntactBuildingOrReplacement(city, baseType)
 end
 
 local function HasIntactDistrict(city, districtType)
-    local row = GameInfo.Districts and GameInfo.Districts[districtType]
+    local idx = DistrictIndex(districtType)
     if not city or not city.GetDistricts then return false end
     local districts = city:GetDistricts()
     if not districts then return false end
     if districts.Members then
         for _, d in districts:Members() do
-            local dRow = d and GameInfo.Districts and GameInfo.Districts[d:GetType()]
-            if dRow and BaseDistrictType(dRow.DistrictType) == districtType
+            local dType = d and DistrictTypeByIndex(d:GetType())
+            if dType and BaseDistrictType(dType) == districtType
                 and (not d.IsComplete or d:IsComplete())
                 and (not d.IsPillaged or not d:IsPillaged()) then
                 return true
@@ -219,18 +287,18 @@ local function HasIntactDistrict(city, districtType)
         end
         return false
     end
-    if row and districts.HasDistrict then
+    if idx ~= nil and districts.HasDistrict then
         -- 2nd arg is bIncludeUnderConstruction (false = completed only), 3rd is bExcludePillaged.
-        local ok, has = pcall(districts.HasDistrict, districts, row.Index, false, true)
+        local ok, has = pcall(districts.HasDistrict, districts, idx, false, true)
         if ok and has == true then return true end
     end
     InitDistrictReplacements()
     local replacements = districtReplacementsByBase[districtType]
     if replacements and districts.HasDistrict then
         for _, uniqueType in ipairs(replacements) do
-            local repRow = GameInfo.Districts and GameInfo.Districts[uniqueType]
-            if repRow then
-                local ok, has = pcall(districts.HasDistrict, districts, repRow.Index, false, true)
+            local repIdx = DistrictIndex(uniqueType)
+            if repIdx ~= nil then
+                local ok, has = pcall(districts.HasDistrict, districts, repIdx, false, true)
                 if ok and has == true then return true end
             end
         end
@@ -244,8 +312,8 @@ local function IndustrialZoneInfo(city)
     if not districts then return false, nil, nil end
     if districts.Members then
         for _, d in districts:Members() do
-            local row = d and GameInfo.Districts and GameInfo.Districts[d:GetType()]
-            if row and BaseDistrictType(row.DistrictType) == "DISTRICT_INDUSTRIAL_ZONE"
+            local dType = d and DistrictTypeByIndex(d:GetType())
+            if dType and BaseDistrictType(dType) == "DISTRICT_INDUSTRIAL_ZONE"
                 and (not d.IsComplete or d:IsComplete())
                 and (not d.IsPillaged or not d:IsPillaged()) then
                 local x = d.GetX and d:GetX() or city:GetX()
@@ -258,10 +326,11 @@ local function IndustrialZoneInfo(city)
     if HasIntactDistrict(city, "DISTRICT_INDUSTRIAL_ZONE") then
         return true, city:GetX(), city:GetY()
     end
-    if GameInfo.DistrictReplaces then
-        for row in GameInfo.DistrictReplaces() do
-            if row.ReplacesDistrictType == "DISTRICT_INDUSTRIAL_ZONE"
-                and HasIntactDistrict(city, row.CivUniqueDistrictType) then
+    InitDistrictReplacements()
+    local replacements = districtReplacementsByBase["DISTRICT_INDUSTRIAL_ZONE"]
+    if replacements then
+        for _, uniqueType in ipairs(replacements) do
+            if HasIntactDistrict(city, uniqueType) then
                 return true, city:GetX(), city:GetY()
             end
         end
@@ -284,9 +353,9 @@ local function ColossusPowered(city)
 end
 
 local function Yield(city, yieldType)
-    local row = GameInfo.Yields and GameInfo.Yields[yieldType]
-    if row and city.GetYield then
-        local ok, value = pcall(city.GetYield, city, row.Index)
+    local idx = YieldIndex(yieldType)
+    if idx ~= nil and city.GetYield then
+        local ok, value = pcall(city.GetYield, city, idx)
         if ok and tonumber(value) ~= nil then
             return math.max(0, math.floor(tonumber(value)))
         end
@@ -318,44 +387,105 @@ local function ReadCity(city)
     local machine = A27City01Runtime.IsNode(city)
     local powered = (tonumber(powerProperty) or 0) > 0
     if machine then powered = A27City01Runtime.Powered(city) end
-    local izIntact, izX, izY = IndustrialZoneInfo(city)
+
+    local buildings = city:GetBuildings()
+    local function hasAny(buildingType)
+        local idx = BuildingIndex(buildingType)
+        return idx ~= nil and buildings:HasBuilding(idx)
+    end
+    local function hasIntact(buildingType)
+        local idx = BuildingIndex(buildingType)
+        return idx ~= nil and buildings:HasBuilding(idx) and not buildings:IsPillaged(idx)
+    end
+    local function hasIntactOrRep(baseType)
+        if hasIntact(baseType) then return true end
+        InitBuildingReplacements()
+        local replacements = buildingReplacementsByBase[baseType]
+        if replacements then
+            for _, uniqueType in ipairs(replacements) do
+                if hasIntact(uniqueType) then return true end
+            end
+        end
+        return false
+    end
+
+    local cx, cy = city:GetX(), city:GetY()
+    local izIntact, izX, izY = false, nil, nil
+    local hasBroadcastArray, hasDatacenterDistrict, hasSpaceport = false, false, false
+    local hasProteinFarm, hasCampus, hasPreserve = false, false, false
+    local districts = city.GetDistricts and city:GetDistricts()
+    if districts and districts.Members then
+        InitDistrictReplacements()
+        for _, d in districts:Members() do
+            local dType = d and DistrictTypeByIndex(d:GetType())
+            if dType and (not d.IsComplete or d:IsComplete())
+                and (not d.IsPillaged or not d:IsPillaged()) then
+                local baseType = districtReplacements[dType] or dType
+                if baseType == "DISTRICT_INDUSTRIAL_ZONE" then
+                    if not izIntact then
+                        izIntact = true
+                        izX = d.GetX and d:GetX() or cx
+                        izY = d.GetY and d:GetY() or cy
+                    end
+                elseif baseType == "DISTRICT_A27_BROADCAST_ARRAY" then
+                    hasBroadcastArray = true
+                elseif baseType == "DISTRICT_A27_DATACENTER" then
+                    hasDatacenterDistrict = true
+                elseif baseType == "DISTRICT_SPACEPORT" then
+                    hasSpaceport = true
+                elseif baseType == "DISTRICT_A27_PROTEIN_FARM" then
+                    hasProteinFarm = true
+                elseif baseType == "DISTRICT_CAMPUS" then
+                    hasCampus = true
+                elseif baseType == "DISTRICT_PRESERVE" then
+                    hasPreserve = true
+                end
+            end
+        end
+    else
+        izIntact, izX, izY = IndustrialZoneInfo(city)
+        hasBroadcastArray = HasIntactDistrict(city, "DISTRICT_A27_BROADCAST_ARRAY")
+        hasDatacenterDistrict = HasIntactDistrict(city, "DISTRICT_A27_DATACENTER")
+        hasSpaceport = HasIntactDistrict(city, "DISTRICT_SPACEPORT")
+        hasProteinFarm = HasIntactDistrict(city, "DISTRICT_A27_PROTEIN_FARM")
+        hasCampus = HasIntactDistrict(city, "DISTRICT_CAMPUS")
+        hasPreserve = HasIntactDistrict(city, "DISTRICT_PRESERVE")
+    end
+
     return {
-        id = city:GetID(), x = city:GetX(), y = city:GetY(),
-        coreBuilt = not machine and HasBuildingAny(city, CENTER),
-        population = city:GetPopulation(), center = machine or HasIntact(city, CENTER), powered = powered,
-        transmitter = HasIntact(city, TRANSMITTER)
-            and HasIntactDistrict(city, "DISTRICT_A27_BROADCAST_ARRAY")
-            and HasIntactDistrict(city, "DISTRICT_A27_DATACENTER"),
-        quantumDatacenter = HasIntact(city, QUANTUM_DATACENTER),
-        cyberdyne = HasIntact(city, CYBERDYNE_LAB),
-        spaceport = HasIntactDistrict(city, "DISTRICT_SPACEPORT"),
-        hasDatacenterDistrict = HasIntactDistrict(city, "DISTRICT_A27_DATACENTER"),
-        hasTerafab = HasBuildingAny(city, Terafab.BUILDING),
-        terafabIntact = HasIntact(city, Terafab.BUILDING),
+        id = city:GetID(), x = cx, y = cy,
+        coreBuilt = not machine and hasAny(CENTER),
+        population = city:GetPopulation(), center = machine or hasIntact(CENTER), powered = powered,
+        transmitter = hasIntact(TRANSMITTER) and hasBroadcastArray and hasDatacenterDistrict,
+        quantumDatacenter = hasIntact(QUANTUM_DATACENTER),
+        cyberdyne = hasIntact(CYBERDYNE_LAB),
+        spaceport = hasSpaceport,
+        hasDatacenterDistrict = hasDatacenterDistrict,
+        hasTerafab = hasAny(Terafab.BUILDING),
+        terafabIntact = hasIntact(Terafab.BUILDING),
         izIntact = izIntact, izX = izX, izY = izY,
         terafabPowered = TerafabPowered(city),
-        colossus = HasIntact(city, Wonders.COLOSSUS),
+        colossus = hasIntact(Wonders.COLOSSUS),
         colossusPowered = ColossusPowered(city),
-        helios = HasIntact(city, Wonders.HELIOS),
-        spaceElevator = HasIntact(city, Wonders.SPACE_ELEVATOR),
-        geneva = HasIntact(city, Wonders.GENEVA),
-        luminousSphere = HasIntact(city, Wonders.LUMINOUS_SPHERE),
-        svalbardVault = HasIntact(city, Wonders.SVALBARD_VAULT),
-        neoArcology = HasIntact(city, Wonders.NEO_ARCOLOGY),
-        replicantPark = HasIntact(city, Wonders.REPLICANT_THEME_PARK),
-        academy = HasIntact(city, Wonders.ACADEMY_OF_THE_GOOD),
-        hasSimulacrum = HasIntact(city, "BUILDING_A27_VR_SIMULACRUM"),
-        hasDomesticRobots = HasIntact(city, "BUILDING_A27_DOMESTIC_ROBOTS"),
-        hasProteinFarm = HasIntactDistrict(city, "DISTRICT_A27_PROTEIN_FARM"),
-        hasCampus = HasIntactDistrict(city, "DISTRICT_CAMPUS"),
-        hasZooOrPreserve = HasIntactBuildingOrReplacement(city, "BUILDING_ZOO")
-            or HasIntactDistrict(city, "DISTRICT_PRESERVE"),
-        hasFactory = HasIntactBuildingOrReplacement(city, "BUILDING_FACTORY"),
-        hasLongevityClinic = HasIntact(city, "BUILDING_A27_LONGEVITY_CLINIC"),
-        hasNeuralLink = HasIntact(city, "BUILDING_A27_NEURAL_LINK_CLINIC"),
-        hasWetware = HasIntact(city, A27PopCultureUpgrades.WETWARE_EXCHANGE),
-        hasHoloCompanion = HasIntact(city, "BUILDING_A27_HOLO_COMPANION"),
-        hasBaselineBureau = HasIntact(city, "BUILDING_A27_BASELINE_BUREAU"),
+        helios = hasIntact(Wonders.HELIOS),
+        spaceElevator = hasIntact(Wonders.SPACE_ELEVATOR),
+        geneva = hasIntact(Wonders.GENEVA),
+        luminousSphere = hasIntact(Wonders.LUMINOUS_SPHERE),
+        svalbardVault = hasIntact(Wonders.SVALBARD_VAULT),
+        neoArcology = hasIntact(Wonders.NEO_ARCOLOGY),
+        replicantPark = hasIntact(Wonders.REPLICANT_THEME_PARK),
+        academy = hasIntact(Wonders.ACADEMY_OF_THE_GOOD),
+        hasSimulacrum = hasIntact("BUILDING_A27_VR_SIMULACRUM"),
+        hasDomesticRobots = hasIntact("BUILDING_A27_DOMESTIC_ROBOTS"),
+        hasProteinFarm = hasProteinFarm,
+        hasCampus = hasCampus,
+        hasZooOrPreserve = hasIntactOrRep("BUILDING_ZOO") or hasPreserve,
+        hasFactory = hasIntactOrRep("BUILDING_FACTORY"),
+        hasLongevityClinic = hasIntact("BUILDING_A27_LONGEVITY_CLINIC"),
+        hasNeuralLink = hasIntact("BUILDING_A27_NEURAL_LINK_CLINIC"),
+        hasWetware = hasIntact(A27PopCultureUpgrades.WETWARE_EXCHANGE),
+        hasHoloCompanion = hasIntact("BUILDING_A27_HOLO_COMPANION"),
+        hasBaselineBureau = hasIntact("BUILDING_A27_BASELINE_BUREAU"),
         science = Yield(city, "YIELD_SCIENCE"), culture = Yield(city, "YIELD_CULTURE"),
     }
 end
@@ -679,23 +809,24 @@ local function VerifiedTreaty(sponsorID)
 end
 
 local function SetBuilding(city, buildingType, desired)
-    local row = GameInfo.Buildings[buildingType]
+    local row = GameInfo.Buildings and GameInfo.Buildings[buildingType]
     if not row then return false end
+    local idx = row.Index
     local buildings = city:GetBuildings()
-    local current = buildings:HasBuilding(row.Index)
-    if current == desired and (not current or not buildings:IsPillaged(row.Index)) then
+    local current = buildings:HasBuilding(idx)
+    if current == desired and (not current or not buildings:IsPillaged(idx)) then
         return true
     end
-    if desired and current and buildings:IsPillaged(row.Index) then
-        buildings:RemoveBuilding(row.Index)
+    if desired and current and buildings:IsPillaged(idx) then
+        buildings:RemoveBuilding(idx)
         current = false
     end
     if desired and not current then
-        city:GetBuildQueue():CreateBuilding(row.Index)
+        city:GetBuildQueue():CreateBuilding(idx)
     elseif not desired and current then
-        buildings:RemoveBuilding(row.Index)
+        buildings:RemoveBuilding(idx)
     end
-    return buildings:HasBuilding(row.Index) == desired and (not desired or not buildings:IsPillaged(row.Index)), true
+    return buildings:HasBuilding(idx) == desired and (not desired or not buildings:IsPillaged(idx)), true
 end
 
 local function ComputeStockpile(player)
@@ -1669,7 +1800,33 @@ end
 local refreshingCities = false
 local conquestPending = false
 local awaitingFirstTurn = true
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local postLoadDirty = false
+local initialTurnSeen = nil
 local OnCityChanged
+
+local function DeferLoadEvent()
+    if IsBootstrapping() then return true end
+    if not loadSettled then
+        postLoadDirty = true
+        return true
+    end
+    return false
+end
+
+local function DeferrableCompatible(callback)
+    return function(...)
+        if DeferLoadEvent() then return end
+        if not CampaignReady() then return end
+        return callback(...)
+    end
+end
 
 local function RefreshAll(preserveHold, settlement)
     if IsBootstrapping() or refreshingCities or not CampaignReady() then return end
@@ -1685,42 +1842,58 @@ local function RefreshAll(preserveHold, settlement)
     if not ok then print("A27_REFRESH_ALL_ERROR: " .. tostring(err)) end
 end
 
+local function SettleLoad()
+    if loadSettled then return end
+    loadSettled = true
+    if postLoadDirty then
+        postLoadDirty = false
+        RefreshAll(true)
+    end
+end
+
+local PREREQ_BUILDING_SET = {
+    BUILDING_ARMORY = true,
+    [CENTER] = true,
+    BUILDING_FACTORY = true,
+    BUILDING_ZOO = true,
+    BUILDING_A27_CYBERDYNE_LAB = true,
+    [QUANTUM_DATACENTER] = true,
+    [TRANSMITTER] = true,
+    [Terafab.BUILDING] = true,
+    [Wonders.COLOSSUS] = true,
+    [Wonders.HELIOS] = true,
+    [Wonders.SPACE_ELEVATOR] = true,
+    [Wonders.GENEVA] = true,
+    [Wonders.LUMINOUS_SPHERE] = true,
+    [Wonders.SVALBARD_VAULT] = true,
+    [Wonders.NEO_ARCOLOGY] = true,
+    [A27PopCultureUpgrades.SYNTHETIC_CINEMA] = true,
+    [Wonders.REPLICANT_THEME_PARK] = true,
+    BUILDING_A27_VR_SIMULACRUM = true,
+    BUILDING_A27_NEURAL_LINK_CLINIC = true,
+    [A27PopCultureUpgrades.WETWARE_EXCHANGE] = true,
+    BUILDING_A27_HOLO_COMPANION = true,
+    BUILDING_A27_BASELINE_BUREAU = true,
+    BUILDING_A27_LONGEVITY_CLINIC = true,
+    BUILDING_A27_DOMESTIC_ROBOTS = true,
+    BUILDING_A27_SOLAR_ROOFS = true,
+    BUILDING_A27_AUTONOMOUS_VEHICLES = true,
+    BUILDING_A27_TERRAFOAM_HOUSING = true,
+    [Wonders.ACADEMY_OF_THE_GOOD] = true,
+}
+if MachineRights and MachineRights.INSTITUTIONS then
+    if MachineRights.INSTITUTIONS.CHAMBER then PREREQ_BUILDING_SET[MachineRights.INSTITUTIONS.CHAMBER] = true end
+    if MachineRights.INSTITUTIONS.OFFICE then PREREQ_BUILDING_SET[MachineRights.INSTITUTIONS.OFFICE] = true end
+    if MachineRights.INSTITUTIONS.ASSEMBLY then PREREQ_BUILDING_SET[MachineRights.INSTITUTIONS.ASSEMBLY] = true end
+end
+
 local function OnPrerequisiteChanged(playerID, _, buildingIndex, preserveHold)
-    if IsBootstrapping() then return end
-    local row = GameInfo.Buildings[buildingIndex]
+    if DeferLoadEvent() then return end
+    local bType = BuildingTypeByIndex(buildingIndex)
     -- Native construction and removal can happen between turns. Only
     -- visible prerequisites trigger this refresh; our hidden marker writes must
     -- never recurse into SyncBenefits.
-    if row and (row.BuildingType == "BUILDING_ARMORY" or row.BuildingType == CENTER
-        or BaseBuildingType(row.BuildingType) == "BUILDING_FACTORY"
-        or BaseBuildingType(row.BuildingType) == "BUILDING_ZOO"
-        or row.BuildingType == "BUILDING_A27_CYBERDYNE_LAB"
-        or row.BuildingType == QUANTUM_DATACENTER
-        or row.BuildingType == TRANSMITTER
-        or row.BuildingType == Terafab.BUILDING
-        or row.BuildingType == Wonders.COLOSSUS
-        or row.BuildingType == Wonders.HELIOS
-        or row.BuildingType == Wonders.SPACE_ELEVATOR
-        or row.BuildingType == Wonders.GENEVA
-        or row.BuildingType == Wonders.LUMINOUS_SPHERE
-        or row.BuildingType == Wonders.SVALBARD_VAULT
-        or row.BuildingType == Wonders.NEO_ARCOLOGY
-        or row.BuildingType == A27PopCultureUpgrades.SYNTHETIC_CINEMA
-        or row.BuildingType == Wonders.REPLICANT_THEME_PARK
-        or row.BuildingType == "BUILDING_A27_VR_SIMULACRUM"
-        or row.BuildingType == "BUILDING_A27_NEURAL_LINK_CLINIC"
-        or row.BuildingType == A27PopCultureUpgrades.WETWARE_EXCHANGE
-        or row.BuildingType == "BUILDING_A27_HOLO_COMPANION"
-        or row.BuildingType == "BUILDING_A27_BASELINE_BUREAU"
-        or row.BuildingType == "BUILDING_A27_LONGEVITY_CLINIC"
-        or row.BuildingType == "BUILDING_A27_DOMESTIC_ROBOTS"
-        or row.BuildingType == "BUILDING_A27_SOLAR_ROOFS"
-        or row.BuildingType == "BUILDING_A27_AUTONOMOUS_VEHICLES"
-        or row.BuildingType == "BUILDING_A27_TERRAFOAM_HOUSING"
-        or row.BuildingType == Wonders.ACADEMY_OF_THE_GOOD
-        or (MachineRights and (row.BuildingType == MachineRights.INSTITUTIONS.CHAMBER
-            or row.BuildingType == MachineRights.INSTITUTIONS.OFFICE
-            or row.BuildingType == MachineRights.INSTITUTIONS.ASSEMBLY))) then
+    if bType and (PREREQ_BUILDING_SET[bType] or PREREQ_BUILDING_SET[BaseBuildingType(bType)]) then
         Refresh(playerID, preserveHold == true)
     end
 end
@@ -1912,12 +2085,12 @@ local function OnBuildingConstructed(playerID, cityID, buildingIndex)
 end
 
 local function OnBuildingChanged(_, _, buildingIndex, playerID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     OnPrerequisiteChanged(playerID, nil, buildingIndex, awaitingFirstTurn)
 end
 
 local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     if playerID ~= nil then
         OnPrerequisiteChanged(playerID, nil, buildingIndex)
         return
@@ -1935,15 +2108,16 @@ local function OnBuildingRemovedFromMap(x, y, buildingIndex, playerID)
 end
 
 local function OnBuildingPillageStateChanged(playerID, cityID, buildingIndex, pillaged)
-    local row = GameInfo.Buildings[buildingIndex]
-    if row and pillaged == true and (row.BuildingType == Terafab.SUPPLY_1
-        or row.BuildingType == Terafab.SUPPLY_2 or row.BuildingType == Terafab.CORE_DISCOUNT
-        or row.BuildingType == Wonders.COLOSSUS_BOOST
-        or row.BuildingType == Wonders.COLOSSUS_TERAFAB_SYNERGY
-        or row.BuildingType == Wonders.HELIOS_POWER
-        or row.BuildingType == Wonders.HELIOS_CORE_BONUS
-        or row.BuildingType == Wonders.RETURNING_SERIAL
-        or row.BuildingType == QUANTUM_OPERATING) then
+    if DeferLoadEvent() then return end
+    local bType = BuildingTypeByIndex(buildingIndex)
+    if bType and pillaged == true and (bType == Terafab.SUPPLY_1
+        or bType == Terafab.SUPPLY_2 or bType == Terafab.CORE_DISCOUNT
+        or bType == Wonders.COLOSSUS_BOOST
+        or bType == Wonders.COLOSSUS_TERAFAB_SYNERGY
+        or bType == Wonders.HELIOS_POWER
+        or bType == Wonders.HELIOS_CORE_BONUS
+        or bType == Wonders.RETURNING_SERIAL
+        or bType == QUANTUM_OPERATING) then
         Refresh(playerID)
         return
     end
@@ -1951,7 +2125,7 @@ local function OnBuildingPillageStateChanged(playerID, cityID, buildingIndex, pi
 end
 
 OnCityChanged = function(playerID, preserveHold)
-    if IsBootstrapping() or refreshingCities or not CampaignReady() then return end
+    if DeferLoadEvent() or refreshingCities or not CampaignReady() then return end
     refreshingCities = true
     local ok, err = pcall(Refresh, playerID, preserveHold == true)
     refreshingCities = false
@@ -1959,23 +2133,23 @@ OnCityChanged = function(playerID, preserveHold)
 end
 
 local function OnPowerChanged(playerID, cityID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     local city = cityID ~= nil and FindCity(playerID, cityID)
     if not CityStillSynced(playerID, city) then OnCityChanged(playerID) end
 end
 
 local function OnLoadBulkChanged(playerID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     OnCityChanged(playerID, awaitingFirstTurn)
 end
 
 local function OnDistrictChanged(playerID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     OnCityChanged(playerID)
 end
 
 local function OnDistrictBuildProgressChanged(playerID, _, _, _, _, _, _, arg8, arg9)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     local percent = arg9 ~= nil and arg9 or arg8
     if percent ~= nil and tonumber(percent) and tonumber(percent) < 100 then return end
     OnCityChanged(playerID)
@@ -1993,14 +2167,13 @@ local function OnCombatOccurred()
 end
 
 local function CheckTouringPerformer(playerID, unitID, x, y, isCreated)
-    if IsBootstrapping() or A27City01Runtime.IsActor(playerID) then return end
+    if DeferLoadEvent() or A27City01Runtime.IsActor(playerID) then return end
     local player = Players[playerID]
     if not player or not player:IsAlive() or not player:IsMajor() then return end
     local units = player.GetUnits and player:GetUnits()
     local unit = units and units.FindID and units:FindID(unitID)
     if not unit or not unit.GetType then return end
-    local unitRow = GameInfo.Units and GameInfo.Units[unit:GetType()]
-    if not unitRow or unitRow.UnitType ~= "UNIT_A27_HYPEBOT" then return end
+    if UnitTypeByIndex(unit:GetType()) ~= "UNIT_A27_HYPEBOT" then return end
     if not CampaignReady() then return end
     -- The Luminous Sphere grants +1 starting promotion level to newly created 2P4C units.
     if isCreated and not awaitingFirstTurn and unit.GetExperience and unit.GetProperty and unit.SetProperty
@@ -2473,6 +2646,13 @@ end
 
 local function OnTurnStarted()
     awaitingFirstTurn = false
+    local currentTurn = Game.GetCurrentGameTurn()
+    if initialTurnSeen == nil then
+        initialTurnSeen = currentTurn
+    elseif not loadSettled and currentTurn > initialTurnSeen then
+        loadSettled = true
+        postLoadDirty = false
+    end
     A27City01Runtime.Tick()
     local ids = PlayerManager.GetAliveMajorIDs()
     table.sort(ids)
@@ -2672,35 +2852,46 @@ local function Initialize()
         local function RefreshPolicies(id)
             if id and Players[id] then OnCityChanged(id, awaitingFirstTurn) end
         end
-        if GameEvents.PolicyChanged then GameEvents.PolicyChanged.Add(Compatible(RefreshPolicies)) end
-        if Events.GovernmentPolicyChanged then Events.GovernmentPolicyChanged.Add(Compatible(RefreshPolicies)) end
-        if Events.GovernmentChanged then Events.GovernmentChanged.Add(Compatible(RefreshPolicies)) end
+        if GameEvents.PolicyChanged then GameEvents.PolicyChanged.Add(DeferrableCompatible(RefreshPolicies)) end
+        if Events.GovernmentPolicyChanged then Events.GovernmentPolicyChanged.Add(DeferrableCompatible(RefreshPolicies)) end
+        if Events.GovernmentChanged then Events.GovernmentChanged.Add(DeferrableCompatible(RefreshPolicies)) end
         if Events.CityProductionChanged then
-            Events.CityProductionChanged.Add(Compatible(function(id)
+            Events.CityProductionChanged.Add(DeferrableCompatible(function(id)
                 if Players[id] and Civics.Policies(Players[id]).UNMANNED_WARFARE then RefreshPolicies(id) end
             end))
         end
     end
     Events.CityProjectCompleted.Add(Compatible(OnProjectCompleted))
     GameEvents.OnGameTurnStarted.Add(Compatible(OnTurnStarted))
-    Events.CityAddedToMap.Add(Compatible(OnLoadBulkChanged))
-    Events.CityRemovedFromMap.Add(Compatible(OnCityChanged))
-    Events.CityTransfered.Add(Compatible(function() RefreshAll() end))
-    if Events.CityPowerChanged then Events.CityPowerChanged.Add(Compatible(OnPowerChanged)) end
-    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(Compatible(OnLoadBulkChanged)) end
-    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(Compatible(OnDistrictChanged)) end
-    if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(Compatible(OnDistrictBuildProgressChanged)) end
-    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(Compatible(OnDistrictChanged)) end
-    Events.BuildingChanged.Add(Compatible(OnBuildingChanged))
-    Events.BuildingAddedToMap.Add(Compatible(OnBuildingChanged))
-    Events.BuildingRemovedFromMap.Add(Compatible(OnBuildingRemovedFromMap))
+    Events.CityAddedToMap.Add(DeferrableCompatible(OnLoadBulkChanged))
+    Events.CityRemovedFromMap.Add(DeferrableCompatible(OnCityChanged))
+    Events.CityTransfered.Add(DeferrableCompatible(function()
+        RefreshAll()
+    end))
+    if Events.CityPowerChanged then Events.CityPowerChanged.Add(DeferrableCompatible(OnPowerChanged)) end
+    if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(DeferrableCompatible(OnLoadBulkChanged)) end
+    if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(DeferrableCompatible(OnDistrictChanged)) end
+    if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(DeferrableCompatible(OnDistrictBuildProgressChanged)) end
+    if GameEvents.DistrictPillageStateChanged then GameEvents.DistrictPillageStateChanged.Add(DeferrableCompatible(OnDistrictChanged)) end
+    Events.BuildingChanged.Add(DeferrableCompatible(OnBuildingChanged))
+    Events.BuildingAddedToMap.Add(DeferrableCompatible(OnBuildingChanged))
+    Events.BuildingRemovedFromMap.Add(DeferrableCompatible(OnBuildingRemovedFromMap))
     -- Gameplay pillage/repair uses GameEvents, as in the native Black Death scenario.
     GameEvents.BuildingConstructed.Add(Compatible(OnBuildingConstructed))
-    GameEvents.BuildingPillageStateChanged.Add(Compatible(OnBuildingPillageStateChanged))
+    GameEvents.BuildingPillageStateChanged.Add(DeferrableCompatible(OnBuildingPillageStateChanged))
     GameEvents.CityConquered.Add(Compatible(OnCityConquered))
     GameEvents.OnCombatOccurred.Add(Compatible(OnCombatOccurred))
     if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(OnUnitAddedToMap) end
     if Events.UnitMoved then Events.UnitMoved.Add(OnUnitMoved) end
+    if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+        Events.LoadGameViewStateDone.Add(Compatible(SettleLoad))
+    end
+    if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+        Events.LoadScreenClose.Add(Compatible(SettleLoad))
+    end
+    if Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+        Events.LocalPlayerTurnBegin.Add(Compatible(SettleLoad))
+    end
     -- Report buttons arrive as networked player operations (PlayerOperations.EXECUTE_SCRIPT).
     GameEvents.A27_AutonomyResponse.Add(Compatible(OnAutonomyResponse))
     GameEvents.A27_AutonomyDirective.Add(Compatible(OnAutonomyDirective))
@@ -2709,12 +2900,19 @@ local function Initialize()
     if ExposedMembers then
         ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
         ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = function()
+            if DeferLoadEvent() then return end
             RefreshAll(true)
         end
+        ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+        ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = Compatible(SettleLoad)
     end
     -- Initial synchronization restores the read-only HUD after load without advancing a turn
     -- or wiping an active proof hold before native modifiers re-evaluate.
-    RefreshAll(true)
+    if loadSettled then
+        RefreshAll(true)
+    else
+        postLoadDirty = true
+    end
 end
 
 Initialize()

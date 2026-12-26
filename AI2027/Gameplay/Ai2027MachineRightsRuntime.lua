@@ -480,9 +480,30 @@ local function CanStartAcademy(city, player)
     return AcademySite(city, row, player:GetID()) ~= nil
 end
 
+local function IsBootstrapping()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local v = Game:GetProperty("A27_BOOTSTRAPPING")
+        return v == 1 or v == true
+    end
+    return false
+end
+
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local function SettleLoad()
+    loadSettled = true
+end
+
 -- The AI selects plots without using WorldInput. Correct an illegal new
 -- start before any production is spent. Never move finished or saved work.
 local function OnAcademyPlaced(x, y, index, owner, progress)
+    if IsBootstrapping() or not loadSettled then return end
     local row = GameInfo.Buildings[MR.ACADEMY]
     if not row or index ~= row.Index or progress ~= 0 then return end
     local plot = Map.GetPlot(x, y)
@@ -500,6 +521,19 @@ end
 
 if GameInfo.Buildings[MR.ACADEMY] then
     Events.BuildingAddedToMap.Add(OnAcademyPlaced)
+    if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+        Events.LoadGameViewStateDone.Add(SettleLoad)
+    end
+    if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+        Events.LoadScreenClose.Add(SettleLoad)
+    end
+    if Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+        Events.LocalPlayerTurnBegin.Add(SettleLoad)
+    end
+    if ExposedMembers then
+        ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+        ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = SettleLoad
+    end
 end
 
 -- Enforce one active Citadel across queues and builds, and sync every marker,

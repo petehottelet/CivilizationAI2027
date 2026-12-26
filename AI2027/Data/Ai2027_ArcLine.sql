@@ -4,10 +4,28 @@
 -- so every other civilization keeps its stock stone walls untouched.
 
 INSERT INTO Types (Type, Kind) VALUES
+('TRAIT_A27_CITY01_INTERNAL', 'KIND_TRAIT'),
 ('IMPROVEMENT_A27_ARC_LINE', 'KIND_IMPROVEMENT'),
 ('BUILDING_A27_CITY01_WALLS', 'KIND_BUILDING'),
 ('BUILDING_A27_CITY01_CASTLE', 'KIND_BUILDING'),
 ('BUILDING_A27_CITY01_STAR_FORT', 'KIND_BUILDING');
+
+-- Internal-only trait for City 01's 3 city-wall replacements so BuildingReplaces
+-- replaces human stone walls without crowding the Loading Screen Features list.
+INSERT INTO Traits (TraitType, InternalOnly) VALUES
+('TRAIT_A27_CITY01_INTERNAL', 1);
+
+INSERT INTO CivilizationTraits (CivilizationType, TraitType) VALUES
+('CIVILIZATION_A27_CITY01', 'TRAIT_A27_CITY01_INTERNAL');
+
+-- Bind Overseer and War Foundry to TRAIT_A27_CITY01 so the Loading Screen
+-- displays City 01's 4 iconic exclusives: Zero One Archon, Overseer,
+-- Zero One War Foundry, and Arc Line.
+UPDATE Units SET TraitType = 'TRAIT_A27_CITY01'
+WHERE UnitType = 'UNIT_A27_COORDINATION_FRAME';
+
+UPDATE Buildings SET TraitType = 'TRAIT_A27_CITY01'
+WHERE BuildingType = 'BUILDING_A27_CITY01_WAR_FOUNDRY';
 
 -- =============================================================================
 -- Frontier Improvement: Arc Line (City 01 / Overseer exclusive)
@@ -92,7 +110,7 @@ SELECT
     'LOC_BUILDING_A27_CITY01_WALLS_DESCRIPTION',
     b.PrereqTech, b.PrereqDistrict, b.Cost, b.PurchaseYield, b.Maintenance,
     b.AdvisorType, b.ObsoleteEra, b.OuterDefenseHitPoints, b.OuterDefenseStrength,
-    'TRAIT_A27_CITY01'
+    'TRAIT_A27_CITY01_INTERNAL'
 FROM Buildings b WHERE b.BuildingType = 'BUILDING_WALLS';
 
 INSERT INTO Buildings (
@@ -106,7 +124,7 @@ SELECT
     'LOC_BUILDING_A27_CITY01_CASTLE_DESCRIPTION',
     b.PrereqTech, b.PrereqDistrict, b.Cost, b.PurchaseYield, b.Maintenance,
     b.AdvisorType, b.ObsoleteEra, b.OuterDefenseHitPoints, b.OuterDefenseStrength,
-    'TRAIT_A27_CITY01'
+    'TRAIT_A27_CITY01_INTERNAL'
 FROM Buildings b WHERE b.BuildingType = 'BUILDING_CASTLE';
 
 INSERT INTO Buildings (
@@ -120,7 +138,7 @@ SELECT
     'LOC_BUILDING_A27_CITY01_STAR_FORT_DESCRIPTION',
     b.PrereqTech, b.PrereqDistrict, b.Cost, b.PurchaseYield, b.Maintenance,
     b.AdvisorType, b.ObsoleteEra, b.OuterDefenseHitPoints, b.OuterDefenseStrength,
-    'TRAIT_A27_CITY01'
+    'TRAIT_A27_CITY01_INTERNAL'
 FROM Buildings b WHERE b.BuildingType = 'BUILDING_STAR_FORT';
 
 INSERT INTO BuildingReplaces (CivUniqueBuildingType, ReplacesBuildingType) VALUES

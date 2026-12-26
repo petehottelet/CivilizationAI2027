@@ -1,4 +1,5 @@
 include("A27Motion")
+include("Ai2027City01Names")
 
 -- Follow the parent's actual allocations. Extra description and page controls
 -- do not have a corresponding unlock and must retain their own textures.
@@ -18,8 +19,16 @@ function PopulateUnlockablesForTech(player, tech, manager, callback)
     if count and count > 0 then
         local info = GameInfo.Technologies[tech]
         local items = info and GetUnlockablesForTech_Cached(info.TechnologyType, player)
+        local city01 = A27City01Names and A27City01Names.IsActive()
         for i, item in ipairs(items or {}) do
-            local icon = rows[i] and rows[i].Icon
+            local row = rows[i]
+            local icon = row and row.Icon
+            if city01 and row then
+                A27City01Names.TranslateControlTooltip(row.UnlockIcon)
+                A27City01Names.TranslateControlTooltip(row.Icon)
+                A27City01Names.TranslateControlTooltip(row.Button)
+                A27City01Names.TranslateControlTooltip(row.Background)
+            end
             if icon and not icon:IsHidden() and A27AnimatedIcons[item[1]] then
                 if A27OnTree then assignments[icon] = item[1] end
                 A27Motion.play(icon, item[1], 38)

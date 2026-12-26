@@ -18,6 +18,26 @@ local SINGULARITY_CORE = "BUILDING_A27_CITY01_SINGULARITY_CORE"
 local busy = false
 local scopedWorldCache = nil
 local scopedWorldActive = false
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local postLoadDirty = false
+local initialTurnSeen = nil
+local buildingIndexCache = {}
+
+local function BuildingIndex(name)
+    if name == nil then return nil end
+    local idx = buildingIndexCache[name]
+    if idx ~= nil then return idx or nil end
+    local row = GameInfo and GameInfo.Buildings and GameInfo.Buildings[name]
+    idx = row and row.Index or false
+    buildingIndexCache[name] = idx
+    return idx or nil
+end
 
 local function IsAwakeningMode()
     if Game and Game.GetProperty and Game:GetProperty("A27_CITY01_MODE_ACTIVE") == 1 then
@@ -85,29 +105,31 @@ local function Cities(player)
 end
 local function Info(city) return {id = city:GetID(), x = city:GetX(), y = city:GetY()} end
 local function Intact(city, name)
-    local row = GameInfo.Buildings[name]
-    return row and city:GetBuildings():HasBuilding(row.Index) and not city:GetBuildings():IsPillaged(row.Index)
+    local idx = BuildingIndex(name)
+    if idx == nil then return false end
+    local buildings = city:GetBuildings()
+    return buildings:HasBuilding(idx) and not buildings:IsPillaged(idx)
 end
 local function Building(city, name, desired)
-    local row = GameInfo.Buildings[name]
-    if not row then return false end
+    local idx = BuildingIndex(name)
+    if idx == nil then return false end
     local buildings = city:GetBuildings()
-    local has = buildings:HasBuilding(row.Index)
-    if desired and has and buildings.IsPillaged and buildings:IsPillaged(row.Index) then
-        buildings:RemoveBuilding(row.Index)
+    local has = buildings:HasBuilding(idx)
+    if desired and has and buildings.IsPillaged and buildings:IsPillaged(idx) then
+        buildings:RemoveBuilding(idx)
         has = false
     end
     if desired and not has then
         if name == NODE then
-            local monument = GameInfo.Buildings and GameInfo.Buildings.BUILDING_MONUMENT
-            if monument and buildings:HasBuilding(monument.Index) then
-                buildings:RemoveBuilding(monument.Index)
+            local monumentIdx = BuildingIndex("BUILDING_MONUMENT")
+            if monumentIdx ~= nil and buildings:HasBuilding(monumentIdx) then
+                buildings:RemoveBuilding(monumentIdx)
             end
         end
-        city:GetBuildQueue():CreateBuilding(row.Index)
-    elseif not desired and has then buildings:RemoveBuilding(row.Index) end
-    return buildings:HasBuilding(row.Index) == desired
-        and (not desired or not buildings.IsPillaged or not buildings:IsPillaged(row.Index))
+        city:GetBuildQueue():CreateBuilding(idx)
+    elseif not desired and has then buildings:RemoveBuilding(idx) end
+    return buildings:HasBuilding(idx) == desired
+        and (not desired or not buildings.IsPillaged or not buildings:IsPillaged(idx))
 end
 local function Yield(city, name)
     local row = GameInfo.Yields[name]
@@ -906,8 +928,17 @@ local function IsBootstrapping()
     return false
 end
 
+local function DeferLoadEvent()
+    if IsBootstrapping() then return true end
+    if not loadSettled then
+        postLoadDirty = true
+        return true
+    end
+    return false
+end
+
 function R.Observe()
-    if IsBootstrapping() or IsCity01ModeActive() then return end
+    if DeferLoadEvent() or IsCity01ModeActive() then return end
     if not CampaignReady() then return end
     if busy then return end
     local state = Saved()
@@ -1694,17 +1725,17 @@ function R.SyncCustomOverseer()
 end
 
 local function OnCustomCityAdded(playerID)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     SyncCustomCity01Player(playerID)
 end
 
 local function OnCity01BuildingAdded(x, y, buildingID, playerID)
-    if IsBootstrapping() or not R.IsActor(playerID) then return end
+    if DeferLoadEvent() or not R.IsActor(playerID) then return end
     if not GameInfo or not GameInfo.Buildings then return end
     local isWall = false
     for _, bType in ipairs(ARC_LINE_WALL_BUILDINGS) do
-        local row = GameInfo.Buildings[bType]
-        if row and row.Index == buildingID then
+        local idx = BuildingIndex(bType)
+        if idx ~= nil and idx == buildingID then
             isWall = true
             break
         end
@@ -1721,7 +1752,7 @@ local function OnCity01BuildingAdded(x, y, buildingID, playerID)
 end
 
 local function OnCustomTileOwnershipChanged(owner, cityID)
-    if IsBootstrapping() or IsAwakeningMode() or not R.IsActor(owner) then return end
+    if DeferLoadEvent() or IsAwakeningMode() or not R.IsActor(owner) then return end
     local player = Players and Players[owner]
     if not player or not player:IsAlive() then return end
     local city = nil
@@ -1744,6 +1775,26 @@ local function OnCustomTileOwnershipChanged(owner, cityID)
 end
 R.OnCityTileOwnershipChanged = OnCustomTileOwnershipChanged
 
+local function SettleLoad()
+    if loadSettled then return end
+    loadSettled = true
+    if postLoadDirty then
+        postLoadDirty = false
+        R.SyncCustomOverseer()
+    end
+end
+
+local function OnCustomTurnStarted()
+    local currentTurn = Turn()
+    if initialTurnSeen == nil then
+        initialTurnSeen = currentTurn
+    elseif not loadSettled and currentTurn > initialTurnSeen then
+        loadSettled = true
+        postLoadDirty = false
+    end
+    R.SyncCustomOverseer()
+end
+
 GameEvents.A27_City01Action.Add(R.Action)
 for _, name in ipairs({"CityPowerChanged", "CityPopulationChanged", "CityTransfered",
     "CityRemovedFromMap", "DiplomacyDeclareWar"}) do
@@ -1758,13 +1809,50 @@ if Events and Events.CityPopulationChanged then Events.CityPopulationChanged.Add
 if Events and Events.DistrictBuildProgressChanged then
     Events.DistrictBuildProgressChanged.Add(OnCustomCityAdded)
 end
-if Events and Events.UnitMoved then Events.UnitMoved.Add(R.OnOverseerUnitMoved) end
-if Events and Events.UnitChargesChanged then Events.UnitChargesChanged.Add(R.OnOverseerChargesChanged) end
-if Events and Events.UnitRemovedFromMap then Events.UnitRemovedFromMap.Add(R.OnOverseerUnitRemoved) end
-if Events and Events.UnitKilledInCombat then Events.UnitKilledInCombat.Add(R.OnOverseerUnitKilled) end
+if Events and Events.UnitMoved then
+    Events.UnitMoved.Add(function(...)
+        if DeferLoadEvent() then return end
+        return R.OnOverseerUnitMoved(...)
+    end)
+end
+if Events and Events.UnitChargesChanged then
+    Events.UnitChargesChanged.Add(function(...)
+        if DeferLoadEvent() then return end
+        return R.OnOverseerChargesChanged(...)
+    end)
+end
+if Events and Events.UnitRemovedFromMap then
+    Events.UnitRemovedFromMap.Add(function(...)
+        if DeferLoadEvent() then return end
+        return R.OnOverseerUnitRemoved(...)
+    end)
+end
+if Events and Events.UnitKilledInCombat then
+    Events.UnitKilledInCombat.Add(function(...)
+        if DeferLoadEvent() then return end
+        return R.OnOverseerUnitKilled(...)
+    end)
+end
+if Events and Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+    Events.LoadGameViewStateDone.Add(SettleLoad)
+end
+if Events and Events.LoadScreenClose and Events.LoadScreenClose.Add then
+    Events.LoadScreenClose.Add(SettleLoad)
+end
+if Events and Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+    Events.LocalPlayerTurnBegin.Add(SettleLoad)
+end
+if ExposedMembers then
+    ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+    ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = SettleLoad
+end
 if GameEvents and GameEvents.OnGameTurnStarted then
-    GameEvents.OnGameTurnStarted.Add(R.SyncCustomOverseer)
+    GameEvents.OnGameTurnStarted.Add(OnCustomTurnStarted)
 end
 GameEvents.BuildingPillageStateChanged.Add(R.Observe)
-R.SyncCustomOverseer()
+if loadSettled then
+    R.SyncCustomOverseer()
+else
+    postLoadDirty = true
+end
 return R

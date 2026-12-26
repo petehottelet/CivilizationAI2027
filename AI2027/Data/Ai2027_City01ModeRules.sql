@@ -18,12 +18,13 @@ WHERE PrereqProjectType IN (
     'PROJECT_A27_SOFTWARE_FACTORY'
 );
 
--- 2. Allow the human City 01 player (regardless of chosen leader slot) to train
---    both Zero One Archon forms (Sapien Form and Kaiju Form) in powered cities
---    with BUILDING_A27_CITY01_WAR_FOUNDRY online.
+-- 2. Keep UNIT_A27_ZERO_ONE_ARCHON on TRAIT_A27_CITY01 so it displays cleanly
+--    on the Loading Screen Features & Abilities list for City 01 / Overseer,
+--    while keeping the Kaiju Form trainable via War Foundry without duplicating
+--    an extra unit slot on the Loading Screen.
 UPDATE Units
 SET TraitType = NULL
-WHERE UnitType IN ('UNIT_A27_ZERO_ONE_ARCHON', 'UNIT_A27_MECHAGODZILLA');
+WHERE UnitType = 'UNIT_A27_MECHAGODZILLA';
 
 -- The ordinary power property is attached to Datacenter Cores. A powered
 -- satellite without a Datacenter is also eligible in Awakening. Observe the

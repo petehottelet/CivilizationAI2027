@@ -4,6 +4,11 @@
 include("TechCivicCompletedPopup")
 
 local function ShouldSuppressCity01Turn1Popup()
+    if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
+    if Game and Game.GetProperty then
+        local b = Game:GetProperty("A27_BOOTSTRAPPING")
+        if b == 1 or b == true then return true end
+    end
     if not Game or not Game.GetCurrentGameTurn then return false end
     local startTurn = (GameConfiguration and GameConfiguration.GetStartTurn
         and GameConfiguration.GetStartTurn()) or 1

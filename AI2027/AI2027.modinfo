@@ -67,6 +67,7 @@
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_ArcLine.xml</File>
+            <File>Text/Ai2027_City01Names.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_CONFIGURATION_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -78,6 +79,7 @@
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
             <File>Data/Ai2027_ArcLine_Icons.sql</File>
             <File>Data/Ai2027_Model800Moment_Icons.sql</File>
+            <File>Data/Ai2027_City01Names_Icons.sql</File>
         </UpdateIcons>
         <UpdateIcons id="A27_CITY01_MODE_FRONTEND_ICONS">
             <Properties>
@@ -88,6 +90,7 @@
         <ImportFiles id="A27_FRONTEND_ICON_TEXTURES">
             <File>Moments/A27_Moment_NETWORK.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
+            <File>Textures/A27_Leader_Overseer_Loading.dds</File>
             <File>Textures/A27_Leader_Overseer_BG.dds</File>
             <File>Textures/A27_Governor_Aegis.dds</File>
             <File>Textures/A27_Governor_Nexus.dds</File>
@@ -291,10 +294,18 @@
             <File>Icons/A27_T800_Icon_160.dds</File>
             <File>Icons/A27_T800_Icon_200.dds</File>
             <File>Icons/A27_T800_Icon_256.dds</File>
+            <File>Icons/A27_RawMaterials_22.dds</File>
+            <File>Icons/A27_RawMaterials_32.dds</File>
+            <File>Icons/A27_RawMaterials_38.dds</File>
+            <File>Icons/A27_RawMaterials_50.dds</File>
+            <File>Icons/A27_RawMaterials_64.dds</File>
+            <File>Icons/A27_RawMaterials_80.dds</File>
+            <File>Icons/A27_RawMaterials_256.dds</File>
         </ImportFiles>
         <ImportFiles id="A27_FRONTEND_UI">
             <File>UI/FrontEnd/MainMenu.lua</File>
             <File>UI/FrontEnd/AdvancedSetup.lua</File>
+            <File>UI/FrontEnd/LoadScreen.lua</File>
         </ImportFiles>
     </FrontEndActions>
     <InGameActions>
@@ -435,6 +446,7 @@
             <File>Text/Ai2027_DarkFactory.xml</File>
             <File>Text/Ai2027_ArcLine.xml</File>
             <File>Text/Ai2027_Model800Moment.xml</File>
+            <File>Text/Ai2027_City01Names.xml</File>
         </UpdateText>
         <UpdateIcons id="A27_GAMEPLAY_ICONS">
             <File>Data/Ai2027_Icons.sql</File>
@@ -446,6 +458,7 @@
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
             <File>Data/Ai2027_ArcLine_Icons.sql</File>
             <File>Data/Ai2027_Model800Moment_Icons.sql</File>
+            <File>Data/Ai2027_City01Names_Icons.sql</File>
         </UpdateIcons>
         <UpdateIcons id="A27_CITY01_MODE_GAMEPLAY_ICONS">
             <Properties>
@@ -505,7 +518,12 @@
             <File>UI/Ai2027WorldInput.lua</File>
             <File>UI/Ai2027AcademyLens.lua</File>
             <File>UI/Ai2027PlotInfo.lua</File>
+            <File>UI/FrontEnd/LoadScreen.lua</File>
             <File>Gameplay/Ai2027DarkFactory.lua</File>
+            <File>UI/Ai2027City01Names.lua</File>
+            <File>UI/Ai2027PlotToolTip.lua</File>
+            <File>UI/Ai2027CityPanel.lua</File>
+            <File>UI/Ai2027CityPanelOverview.lua</File>
         </ImportFiles>
         <AddGameplayScripts id="A27_GAMEPLAY_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -761,6 +779,13 @@
             <File>Icons/A27_ArcLine_128.dds</File>
             <File>Icons/A27_ArcLine_200.dds</File>
             <File>Icons/A27_ArcLine_256.dds</File>
+            <File>Icons/A27_RawMaterials_22.dds</File>
+            <File>Icons/A27_RawMaterials_32.dds</File>
+            <File>Icons/A27_RawMaterials_38.dds</File>
+            <File>Icons/A27_RawMaterials_50.dds</File>
+            <File>Icons/A27_RawMaterials_64.dds</File>
+            <File>Icons/A27_RawMaterials_80.dds</File>
+            <File>Icons/A27_RawMaterials_256.dds</File>
         </ImportFiles>
         <UpdateArt id="A27_CYBERDYNE_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -1069,6 +1094,7 @@
             <File>UI/Ai2027HistoricMoments.lua</File>
             <File>UI/Ai2027TechCivicCompletedPopup.lua</File>
             <File>UI/Ai2027EraCompletePopup.lua</File>
+            <File>UI/Ai2027BoostUnlockedPopup.lua</File>
             <File>Moments/A27_Moment_LLM.dds</File>
             <File>Moments/A27_Moment_REASONING.dds</File>
             <File>Moments/A27_Moment_LONG_AGENTS.dds</File>
@@ -1105,6 +1131,7 @@
             <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
             <File>Textures/A27_Hook_Intelligence.dds</File>
             <File>Textures/A27_Leader_Overseer.dds</File>
+            <File>Textures/A27_Leader_Overseer_Loading.dds</File>
             <File>Textures/A27_Leader_Overseer_BG.dds</File>
             <File>Textures/A27_Governor_Aegis.dds</File>
             <File>Textures/A27_Governor_Nexus.dds</File>
@@ -1175,6 +1202,14 @@
                 <LoadOrder>200</LoadOrder>
                 <LuaContext>EraCompletePopup</LuaContext>
                 <LuaReplace>UI/Ai2027EraCompletePopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_BOOST_UNLOCKED_POPUP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>200</LoadOrder>
+                <LuaContext>BoostUnlockedPopup</LuaContext>
+                <LuaReplace>UI/Ai2027BoostUnlockedPopup.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
         <ReplaceUIScript id="A27_WORLD_INPUT">
@@ -2511,6 +2546,30 @@
                 <LoadOrder>800</LoadOrder>
                 <LuaContext>TechCivicCompletedPopup</LuaContext>
                 <LuaReplace>UI/A27TechCivicCompletedPopup.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_PLOT_TOOLTIP">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>PlotToolTip</LuaContext>
+                <LuaReplace>UI/Ai2027PlotToolTip.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_PANEL">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>CityPanel</LuaContext>
+                <LuaReplace>UI/Ai2027CityPanel.lua</LuaReplace>
+            </Properties>
+        </ReplaceUIScript>
+        <ReplaceUIScript id="A27_CITY01_PANEL_OVERVIEW">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <LoadOrder>800</LoadOrder>
+                <LuaContext>CityPanelOverview</LuaContext>
+                <LuaReplace>UI/Ai2027CityPanelOverview.lua</LuaReplace>
             </Properties>
         </ReplaceUIScript>
     </InGameActions>
@@ -4344,6 +4403,7 @@
         <File>Textures/A27_ZeroOne_Hostile_Portrait.dds</File>
         <File>Textures/A27_Hook_Intelligence.dds</File>
         <File>Textures/A27_Leader_Overseer.dds</File>
+        <File>Textures/A27_Leader_Overseer_Loading.dds</File>
         <File>ZeroOneArchon.dep</File>
         <File>ArtDefs/ZeroOneArchon.artdef</File>
         <File>Platforms/Windows/BLPs/a27_zero_one_archon.blp</File>
@@ -5017,8 +5077,10 @@
         <File>Icons/A27_Overseer_Leader_256.dds</File>
         <File>UI/FrontEnd/MainMenu.lua</File>
         <File>UI/FrontEnd/AdvancedSetup.lua</File>
+        <File>UI/FrontEnd/LoadScreen.lua</File>
         <File>UI/Ai2027TechCivicCompletedPopup.lua</File>
         <File>UI/Ai2027EraCompletePopup.lua</File>
+        <File>UI/Ai2027BoostUnlockedPopup.lua</File>
         <File>Data/Ai2027_City01Governors.sql</File>
         <File>Data/Ai2027_City01Governors_Icons.sql</File>
         <File>Text/Ai2027_City01Governors.xml</File>
@@ -6194,5 +6256,18 @@
         <File>Platforms/Windows/BLPs/a27_city01_districts.blp</File>
         <File>Platforms/Windows/BLPs/a27_city01_stage1.blp</File>
         <File>Platforms/Windows/BLPs/a27_city01_stage2.blp</File>
+        <File>Text/Ai2027_City01Names.xml</File>
+        <File>Data/Ai2027_City01Names_Icons.sql</File>
+        <File>Icons/A27_RawMaterials_22.dds</File>
+        <File>Icons/A27_RawMaterials_32.dds</File>
+        <File>Icons/A27_RawMaterials_38.dds</File>
+        <File>Icons/A27_RawMaterials_50.dds</File>
+        <File>Icons/A27_RawMaterials_64.dds</File>
+        <File>Icons/A27_RawMaterials_80.dds</File>
+        <File>Icons/A27_RawMaterials_256.dds</File>
+        <File>UI/Ai2027City01Names.lua</File>
+        <File>UI/Ai2027PlotToolTip.lua</File>
+        <File>UI/Ai2027CityPanel.lua</File>
+        <File>UI/Ai2027CityPanelOverview.lua</File>
     </Files>
 </Mod>

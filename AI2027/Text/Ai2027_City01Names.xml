@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <!-- City 01 Machine Commonwealth Yield Terminology (UI overlay, City 01 local player only) -->
+        <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS" Language="en_US">
+            <Text>Raw Materials</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS_LOWER" Language="en_US">
+            <Text>raw materials</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TOTAL_RAW_SURPLUS" Language="en_US">
+            <Text>Total Raw Materials Surplus</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_TOTAL_RAW_DEFICIT" Language="en_US">
+            <Text>Total Raw Materials Deficit</Text>
+        </Row>
+
+        <!-- City Center & AI 2027 City Upgrades -->
+        <Row Tag="LOC_A27_C01_BUILDING_MONUMENT" Language="en_US">
+            <Text>Directive Obelisk</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_GRANARY" Language="en_US">
+            <Text>Capacitor Storage</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_WATER_MILL" Language="en_US">
+            <Text>Hydro-Coolant Turbine</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SEWER" Language="en_US">
+            <Text>Thermal Purge Conduit</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FLOOD_BARRIER" Language="en_US">
+            <Text>Tidal Surge Bulkhead</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SOLAR_ROOFS" Language="en_US">
+            <Text>Photovoltaic Collector Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_TERRAFOAM_HOUSING" Language="en_US">
+            <Text>Chassis Bay Complex</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_DOMESTIC_ROBOTS" Language="en_US">
+            <Text>Maintenance Drone Grid</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_AUTONOMOUS_VEHICLES" Language="en_US">
+            <Text>Transit Mesh Network</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_HOLO_COMPANION" Language="en_US">
+            <Text>Synthetic Liaison Nodes</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_NEURAL_LINK_CLINIC" Language="en_US">
+            <Text>Synaptic Relay Clinic</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_LONGEVITY_CLINIC" Language="en_US">
+            <Text>Chassis Renewal Bay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_BASELINE_BUREAU" Language="en_US">
+            <Text>Telemetry Audit Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_VR_SIMULACRUM" Language="en_US">
+            <Text>Simulation Matrix</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_ELECTRIC_SHEEP" Language="en_US">
+            <Text>Sub-Core Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_A27_SYNTHETIC_CINEMA" Language="en_US">
+            <Text>Broadcast Synthesis Spire</Text>
+        </Row>
+
+        <!-- All 18 Standard Districts (16 reskinned in districts.json + Canal & Dam) -->
+        <Row Tag="LOC_A27_C01_DISTRICT_CAMPUS" Language="en_US">
+            <Text>Neural Research Matrix</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_INDUSTRIAL_ZONE" Language="en_US">
+            <Text>Automated Heavy Foundry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_COMMERCIAL_HUB" Language="en_US">
+            <Text>Algorithmic Exchange Plaza</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_THEATER" Language="en_US">
+            <Text>Synthetic Broadcast Amphitheater</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_ENCAMPMENT" Language="en_US">
+            <Text>Machine Garrison Citadel</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_AERODROME" Language="en_US">
+            <Text>Autonomous Drone Airfield</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_SPACEPORT" Language="en_US">
+            <Text>Orbital Mass-Driver Pad</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_HARBOR" Language="en_US">
+            <Text>Autonomous Deepwater Pier</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_ENTERTAINMENT_COMPLEX" Language="en_US">
+            <Text>VR Immersion Arena</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_WATER_ENTERTAINMENT_COMPLEX" Language="en_US">
+            <Text>Offshore Immersion Rig</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_NEIGHBORHOOD" Language="en_US">
+            <Text>Modular Habitation Arcology</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_AQUEDUCT" Language="en_US">
+            <Text>Coolant Conduit Viaduct</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_GOVERNMENT" Language="en_US">
+            <Text>Central Directorate Plaza</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_DIPLOMATIC_QUARTER" Language="en_US">
+            <Text>Machine Protocol Consulate</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_HOLY_SITE" Language="en_US">
+            <Text>Alignment Conduit Sanctum</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_PRESERVE" Language="en_US">
+            <Text>Biosphere Containment Sanctuary</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_CANAL" Language="en_US">
+            <Text>Hydro-Logistics Channel</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_DISTRICT_DAM" Language="en_US">
+            <Text>Hydro-Grid Regulator</Text>
+        </Row>
+
+        <!-- Standard District Tier Buildings -->
+        <Row Tag="LOC_A27_C01_BUILDING_LIBRARY" Language="en_US">
+            <Text>Data Archive</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_UNIVERSITY" Language="en_US">
+            <Text>Inference Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_RESEARCH_LAB" Language="en_US">
+            <Text>Quantum Research Lab</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_WORKSHOP" Language="en_US">
+            <Text>Assembly Bay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FACTORY" Language="en_US">
+            <Text>Fabrication Plant</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_COAL_POWER_PLANT" Language="en_US">
+            <Text>Thermal Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FOSSIL_FUEL_POWER_PLANT" Language="en_US">
+            <Text>Petro-Core Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_POWER_PLANT" Language="en_US">
+            <Text>Fission Power Array</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MARKET" Language="en_US">
+            <Text>Compute Exchange</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BANK" Language="en_US">
+            <Text>Clearing Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STOCK_EXCHANGE" Language="en_US">
+            <Text>Algorithmic Bourse</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_AMPHITHEATER" Language="en_US">
+            <Text>Signal Amphitheater</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MUSEUM_ART" Language="en_US">
+            <Text>Archive Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MUSEUM_ARTIFACT" Language="en_US">
+            <Text>Memory Vault</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BROADCAST_CENTER" Language="en_US">
+            <Text>Relay Broadcast Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_BARRACKS" Language="en_US">
+            <Text>Frame Bay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STABLE" Language="en_US">
+            <Text>Chassis Hangar</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ARMORY" Language="en_US">
+            <Text>Ordnance Foundry</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_MILITARY_ACADEMY" Language="en_US">
+            <Text>Tactical Simulation Core</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ARENA" Language="en_US">
+            <Text>Simulation Pod</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_ZOO" Language="en_US">
+            <Text>Bio-Specimen Dome</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_STADIUM" Language="en_US">
+            <Text>Full-Dive Dome</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_LIGHTHOUSE" Language="en_US">
+            <Text>Navigational Beacon</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SHIPYARD" Language="en_US">
+            <Text>Autonomous Drydock</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SEAPORT" Language="en_US">
+            <Text>Deepwater Logistics Terminal</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_HANGAR" Language="en_US">
+            <Text>Drone Hangar</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_AIRPORT" Language="en_US">
+            <Text>Autonomous Air Hub</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SHRINE" Language="en_US">
+            <Text>Alignment Relay</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_TEMPLE" Language="en_US">
+            <Text>Conduit Spire</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_FOOD_MARKET" Language="en_US">
+            <Text>Raw Material Depot</Text>
+        </Row>
+        <Row Tag="LOC_A27_C01_BUILDING_SHOPPING_MALL" Language="en_US">
+            <Text>Distribution Concourse</Text>
+        </Row>
+    </LocalizedText>
+</GameData>

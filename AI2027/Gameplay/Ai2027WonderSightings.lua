@@ -3,12 +3,32 @@
 include("Ai2027WonderSites")
 local W = A27WonderSites
 local observers, sightings, candidates = {}, {}, {}
+local wonderDistrictIdx = GameInfo and GameInfo.Districts and GameInfo.Districts.DISTRICT_WONDER
+    and GameInfo.Districts.DISTRICT_WONDER.Index or nil
+local hasLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+    or Events.LocalPlayerTurnBegin ~= nil
+)
+local loadSettled = not hasLoadLifecycle
+local postLoadDirty = false
+local initialTurnSeen = nil
 
 local function IsBootstrapping()
     if ExposedMembers and ExposedMembers.A27_BOOTSTRAPPING then return true end
     if Game and Game.GetProperty then
         local v = Game:GetProperty("A27_BOOTSTRAPPING")
         return v == 1 or v == true
+    end
+    return false
+end
+
+local function DeferLoadEvent()
+    if IsBootstrapping() then return true end
+    if not loadSettled then
+        postLoadDirty = true
+        return true
     end
     return false
 end
@@ -63,7 +83,7 @@ local function refreshAll()
 end
 
 local function refreshPlot(x, y)
-    if IsBootstrapping() then return end
+    if DeferLoadEvent() then return end
     local plot = x and y and Map.GetPlot(x, y)
     if not plot then return end
     local site = track(plot)
@@ -74,17 +94,22 @@ local function refreshPlot(x, y)
 end
 
 local function districtChanged(_, _, _, x, y, kind)
-    if kind == GameInfo.Districts.DISTRICT_WONDER.Index then refreshPlot(x, y) end
+    if DeferLoadEvent() then return end
+    local wIdx = wonderDistrictIdx or (GameInfo.Districts and GameInfo.Districts.DISTRICT_WONDER
+        and GameInfo.Districts.DISTRICT_WONDER.Index)
+    if wIdx ~= nil and kind == wIdx then refreshPlot(x, y) end
 end
 
 local function indexDistricts(districts, ownerView)
     if not districts or not districts.Members then return end
+    local wIdx = wonderDistrictIdx or (GameInfo.Districts and GameInfo.Districts.DISTRICT_WONDER
+        and GameInfo.Districts.DISTRICT_WONDER.Index)
     for _, district in districts:Members() do
         local x, y = district:GetX(), district:GetY()
         -- If even the owner lacks sight, retain just the coordinates. Never
         -- ask about the kind of a district hidden from the indexing player.
         if not ownerView or not ownerView.IsVisible or not ownerView:IsVisible(x, y)
-                or district:GetType() == GameInfo.Districts.DISTRICT_WONDER.Index then
+                or (wIdx ~= nil and district:GetType() == wIdx) then
             local plot = Map.GetPlot(x, y)
             if plot then track(plot) end
         end
@@ -125,24 +150,69 @@ local function rebuild()
     refreshAll()
 end
 
-local function checkSight(id) refreshPlayer(id, true) end
+local function checkSight(id)
+    if DeferLoadEvent() then return end
+    refreshPlayer(id, true)
+end
+
+local function onDeferredRefreshAll()
+    if DeferLoadEvent() then return end
+    refreshAll()
+end
+
+local function SettleLoad()
+    if loadSettled then return end
+    loadSettled = true
+    if postLoadDirty then
+        postLoadDirty = false
+        rebuild()
+    end
+end
+
+local function onTurnStarted()
+    local currentTurn = Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn() or 0
+    if initialTurnSeen == nil then
+        initialTurnSeen = currentTurn
+    elseif not loadSettled and currentTurn > initialTurnSeen then
+        loadSettled = true
+        postLoadDirty = false
+    end
+    rebuild()
+end
 
 -- PlotVisibilityChanged is local to the UI. Use synchronized gameplay events.
-GameEvents.OnGameTurnStarted.Add(rebuild)
+GameEvents.OnGameTurnStarted.Add(onTurnStarted)
 GameEvents.BuildingConstructed.Add(function(_, _, building)
+    if DeferLoadEvent() then return end
     if W.Kind(building) then rebuild() end
 end)
 if Events.DistrictAddedToMap then Events.DistrictAddedToMap.Add(districtChanged) end
 if Events.DistrictBuildProgressChanged then Events.DistrictBuildProgressChanged.Add(districtChanged) end
-if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(refreshAll) end
+if Events.DistrictRemovedFromMap then Events.DistrictRemovedFromMap.Add(onDeferredRefreshAll) end
 if Events.WonderCompleted then Events.WonderCompleted.Add(refreshPlot) end
-if Events.CityTransfered then Events.CityTransfered.Add(refreshAll) end
+if Events.CityTransfered then Events.CityTransfered.Add(onDeferredRefreshAll) end
 if Events.CityAddedToMap then Events.CityAddedToMap.Add(checkSight) end
 if Events.UnitMoved then Events.UnitMoved.Add(checkSight) end
 if Events.UnitMoveComplete then Events.UnitMoveComplete.Add(checkSight) end
 if Events.UnitAddedToMap then Events.UnitAddedToMap.Add(checkSight) end
+if hasLoadLifecycle then
+    if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
+        Events.LoadGameViewStateDone.Add(SettleLoad)
+    end
+    if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+        Events.LoadScreenClose.Add(SettleLoad)
+    end
+    if Events.LocalPlayerTurnBegin and Events.LocalPlayerTurnBegin.Add then
+        Events.LocalPlayerTurnBegin.Add(SettleLoad)
+    end
+end
 if ExposedMembers then
     ExposedMembers.A27_POST_BOOTSTRAP = ExposedMembers.A27_POST_BOOTSTRAP or {}
-    ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = rebuild
+    ExposedMembers.A27_POST_BOOTSTRAP[#ExposedMembers.A27_POST_BOOTSTRAP + 1] = function()
+        if DeferLoadEvent() then return end
+        rebuild()
+    end
+    ExposedMembers.A27_SETTLE_LOAD = ExposedMembers.A27_SETTLE_LOAD or {}
+    ExposedMembers.A27_SETTLE_LOAD[#ExposedMembers.A27_SETTLE_LOAD + 1] = SettleLoad
 end
-rebuild()
+if loadSettled then rebuild() else postLoadDirty = true end

@@ -29,7 +29,7 @@
       <Text>Zero One Genesis Core</Text>
     </Row>
     <Row Tag="LOC_BUILDING_A27_CITY01_MODE_CORE_DESCRIPTION" Language="en_US">
-      <Text>Autonomous life-support and sovereign loyalty relays installed at City 01's founding site. Provides +4 Food, +6 Housing, +2 Amenities, +8 Free Power, and +30 Loyalty per turn.</Text>
+      <Text>Autonomous life-support and sovereign loyalty relays installed at City 01's founding site. Provides +210 Food, +120 Housing, +60 Amenities, +8 Free Power, and +30 Loyalty per turn to sustain a 100-Population machine citadel.</Text>
     </Row>
     <Row Tag="LOC_A27_CITY01_MODE_TITLE" Language="en_US">
       <Text>City 01: Awakening</Text>

@@ -2942,8 +2942,35 @@ for control, action in pairs({
         end)
     end
 end
+local hasPanelLoadLifecycle = ExposedMembers ~= nil and Events ~= nil
+    and Events.A27_NONEXISTENT_PROBE == nil and (
+    Events.LoadGameViewStateDone ~= nil
+    or Events.LoadScreenClose ~= nil
+)
+local loadSettledSent = not hasPanelLoadLifecycle
+local function NotifyGameplayLoadSettled()
+    if loadSettledSent then return end
+    loadSettledSent = true
+    if GameConfiguration and GameConfiguration.IsAnyMultiplayer
+        and GameConfiguration.IsAnyMultiplayer() then
+        return
+    end
+    local hooks = ExposedMembers and ExposedMembers.A27_SETTLE_LOAD
+    if type(hooks) == "table" then
+        for _, fn in ipairs(hooks) do
+            if type(fn) == "function" then
+                pcall(fn)
+            end
+        end
+    end
+end
 local function ForceRefresh() Refresh(true) end
+local function OnLoadViewStateDone()
+    NotifyGameplayLoadSettled()
+    ForceRefresh()
+end
 local function ThrottledRefresh()
+    if not loadSettledSent then return end
     if Game and Game.GetProperty then
         local b = Game:GetProperty("A27_BOOTSTRAPPING")
         if b == 1 or b == true then return end
@@ -3001,7 +3028,10 @@ Events.GameCoreEventPublishComplete.Add(ThrottledRefresh)
 Events.LocalPlayerChanged.Add(HideTray)
 if Events.SystemUpdateUI then Events.SystemUpdateUI.Add(OnSystemUpdateUI) end
 if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Add then
-    Events.LoadGameViewStateDone.Add(ForceRefresh)
+    Events.LoadGameViewStateDone.Add(OnLoadViewStateDone)
+end
+if Events.LoadScreenClose and Events.LoadScreenClose.Add then
+    Events.LoadScreenClose.Add(OnLoadViewStateDone)
 end
 if LuaEvents then
     if LuaEvents.PartialScreenHooks_Realize and LuaEvents.PartialScreenHooks_Realize.Add then
@@ -3029,7 +3059,10 @@ ContextPtr:SetShutdown(function()
     Events.LocalPlayerChanged.Remove(HideTray)
     if Events.SystemUpdateUI then Events.SystemUpdateUI.Remove(OnSystemUpdateUI) end
     if Events.LoadGameViewStateDone and Events.LoadGameViewStateDone.Remove then
-        Events.LoadGameViewStateDone.Remove(ForceRefresh)
+        Events.LoadGameViewStateDone.Remove(OnLoadViewStateDone)
+    end
+    if Events.LoadScreenClose and Events.LoadScreenClose.Remove then
+        Events.LoadScreenClose.Remove(OnLoadViewStateDone)
     end
     if LuaEvents then
         ListenForNativeTrays(false)

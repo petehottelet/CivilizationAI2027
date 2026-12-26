@@ -139,7 +139,7 @@ M.TSL_EARTH_ENCLAVES = {
 }
 
 M.RULES = {
-    city01Population = 4,
+    city01Population = 100,
     city01Gold = 500,
     city01Compute = 30,
     city01Aluminum = 80,
