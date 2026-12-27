@@ -12442,12 +12442,12 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_ground_proteinfarm_burned_null",
       "size": 175104,
-      "sha256": "0619578532fecf83f23396309748bc090554396535bb75da142f2076ad054368"
+      "sha256": "bc945fa3d7258fbd22d5563508e396cad36670df5290adf9deb05b2a2c7f53b3"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_ground_proteinfarm_color_null",
       "size": 175104,
-      "sha256": "5fb7db321c7d49d94244543e98b886d188bc7a02842ef1d6de4df02d506fe23c"
+      "sha256": "5ba09bbd6f4482259ff6ab4b9c2c763f31cd94a8e1c8024539b7b27c67a15d92"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_guardian_material_0_BaseColor_a27_guardian_material_0_TintMask",
@@ -16222,22 +16222,22 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_burned",
       "size": 349696,
-      "sha256": "f6da6bd42d48de65e71ca3837c4531adb5e537dafacdc180df9097662cfb6e8b"
+      "sha256": "af37e2c166d9ef54910f3fdde3f9864ccb6a24197abb959fadca05a1fdca5cca"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_color",
       "size": 349696,
-      "sha256": "de5cbec539032d296f22c77b6d64739b190e7473a52e0f1d1368ff546a08f9b5"
+      "sha256": "083967697cb7d770d20cde9cc29819a54157dff617c4a8c51e02fcf43fb1c81c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_fog",
       "size": 349696,
-      "sha256": "840f5fe21958946a370a30ea9b450f3c03cbb8a7c11430f4b54ad449495a3506"
+      "sha256": "4347af3d0c1980b22a20936ea4c367ff81b8676418db415a468bfc30ed9c506d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_height",
       "size": 349696,
-      "sha256": "539f52384fd3af48a8f854c484a45303c290480195c721ca8399229dad9f9469"
+      "sha256": "4253b5d892250fa023363b63c07867d1c9a7424af83040976fad9d398e9ba276"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_guardian_material_0_AO",
