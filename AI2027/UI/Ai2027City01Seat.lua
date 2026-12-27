@@ -8,10 +8,13 @@ function A27City01Seat.IsLocalPlayer()
         and cfg:GetCivilizationTypeName() == "CIVILIZATION_A27_CITY01" or false
 end
 
-function A27City01Seat.IsOpeningTurn()
-    if not A27City01Seat.IsLocalPlayer() then return false end
+function A27City01Seat.IsFirstGameTurn()
+    local turn = Game and Game.GetCurrentGameTurn and Game.GetCurrentGameTurn()
     local start = GameConfiguration and GameConfiguration.GetStartTurn
         and GameConfiguration.GetStartTurn() or 1
-    local turn = Game.GetCurrentGameTurn and Game.GetCurrentGameTurn()
     return turn ~= nil and turn <= start
+end
+
+function A27City01Seat.IsOpeningTurn()
+    return A27City01Seat.IsLocalPlayer() and A27City01Seat.IsFirstGameTurn()
 end

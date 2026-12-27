@@ -580,6 +580,7 @@
             <File>UI/Ai2027Panel.lua</File>
             <File>UI/Ai2027WonderReveal.lua</File>
             <File>UI/Ai2027WonderMap.lua</File>
+            <File>UI/Ai2027MachineWonders.lua</File>
             <File>UI/Ai2027ComputePlotBadges.lua</File>
             <File>UI/Ai2027ArcLine.lua</File>
             <File>UI/Ai2027PatrolPanel.lua</File>
@@ -683,6 +684,13 @@
                 <Context>InGame</Context>
             </Properties>
             <File>UI/Ai2027WonderMap.xml</File>
+        </AddUserInterfaces>
+        <AddUserInterfaces id="A27_MACHINE_WONDERS">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <Properties>
+                <Context>InGame</Context>
+            </Properties>
+            <File>UI/Ai2027MachineWonders.xml</File>
         </AddUserInterfaces>
         <AddUserInterfaces id="A27_COMPUTE_PLOT_BADGES">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -1539,6 +1547,10 @@
         <UpdateArt id="A27_WONDERS_ART">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Wonders.dep</File>
+        </UpdateArt>
+        <UpdateArt id="A27_MACHINE_WONDERS_ART">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>MachineWonders.dep</File>
         </UpdateArt>
         <UpdateDatabase id="A27_GAMEPLAY_DATA_POP_CULTURE_UPGRADES">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -3139,6 +3151,8 @@
         <File>UI/Ai2027WonderReveal.xml</File>
         <File>UI/Ai2027WonderMap.lua</File>
         <File>UI/Ai2027WonderMap.xml</File>
+        <File>UI/Ai2027MachineWonders.lua</File>
+        <File>UI/Ai2027MachineWonders.xml</File>
         <File>UI/Ai2027ComputePlotBadges.lua</File>
         <File>UI/Ai2027ComputePlotBadges.xml</File>
         <File>UI/Ai2027ArcLine.lua</File>
@@ -4707,6 +4721,7 @@
         <File>Gameplay/Ai2027Wonders.lua</File>
         <File>Text/Ai2027_Wonders.xml</File>
         <File>Wonders.dep</File>
+        <File>MachineWonders.dep</File>
         <File>ArtDefs/WonderBuildings.artdef</File>
         <File>ArtDefs/WonderMovie.artdef</File>
         <File>Platforms/Windows/BLPs/a27_precision_drone_vtol.blp</File>
@@ -7195,5 +7210,107 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_color</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_fog</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_height</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_academy_of_the_good_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_helios_fusion_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_space_elevator_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_AO</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Metalness</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Normal0</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Normal1</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_svalbard_vault_Opacity</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_academy_of_the_good_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_colossus_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_helios_fusion_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_space_elevator_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_svalbard_vault_BaseColor_null</File>
+        <File>Platforms/Windows/BLPs/a27_machine_wonders.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_bronze_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_bronze_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_copper_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_copper_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_flash_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_garden_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_garden_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_glint_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_glow_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_lip_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_lip_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_mirror_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_mirror_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_paving_basecolor_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_pilot_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_pixels_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ring_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ring_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_scan_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_trace_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_window_burned_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_window_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_bronze_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_bronze_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_bronze_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_copper_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_copper_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_copper_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_flash_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_glint_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_glint_mask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_glow_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_glow_mask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_lip_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_lip_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_lip_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_mirror_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_mirror_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_mirror_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_paving_basecolor</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_paving_fowcolor</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_paving_heightmap</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_pilot_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_pixels_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_pixels_mask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_scan_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_scan_mask</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_signal_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_signal_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_trace_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_window_burned_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_window_gloss</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_window_light</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_window_metal</File>
     </Files>
 </Mod>

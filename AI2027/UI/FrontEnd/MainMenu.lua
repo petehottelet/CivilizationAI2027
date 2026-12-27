@@ -130,6 +130,7 @@ local function StartRomeScenario()
 		{"TRAJAN", "ROME"}, {"T_ROOSEVELT", "AMERICA"}, {"PEDRO", "BRAZIL"},
 		{"PACHACUTI", "INCA"}, {"PETER_GREAT", "RUSSIA"}, {"CLEOPATRA", "EGYPT"},
 		{"MVEMBA", "KONGO"}, {"GANDHI", "INDIA"}, {"QIN", "CHINA"},
+		{"A27_CITY01", "A27_CITY01"},
 	};
 	local earth = "{4873eb62-8ccc-4574-b784-dda455e74e68}Maps/EarthMaps/TSLWorldMapHuge_XP2.Civ6Map";
 	GameConfiguration.SetToDefaults();
@@ -143,7 +144,7 @@ local function StartRomeScenario()
 	BuildHeadlessGameSetup();
 	GameSetup_RefreshParameters();
 
-	-- Huge defaults to twelve players. Keep spare major slots for the independent city.
+	-- Give the independent machine a real major seat before the map is generated.
 	GameConfiguration.SetParticipatingPlayerCount(#roster);
 	for i, civ in ipairs(roster) do
 		local slot = PlayerConfigurations[i - 1];

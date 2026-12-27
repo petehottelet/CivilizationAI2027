@@ -483,8 +483,31 @@ local function MajorSlotLimit(manager)
     return limit
 end
 
+-- The Rome shortcut assigns the Overseer a full computer major before map
+-- generation. Revalidate that exact, unused seat on activation and on retries.
+-- A stale reservation must never fall through to the WorldBuilder allocator.
+local function RomeSeat(state)
+    local opening = Game:GetProperty("A27_ROME_OPENING")
+    if not opening or opening.machineSeat == nil then return nil end
+    local id = opening.machineSeat
+    if opening.status ~= "READY" or id ~= 9 or not opening.enclave
+        or (state and state.actor >= 0 and state.actor ~= id) then return false end
+    local actor, config = Players[id], PlayerConfigurations and PlayerConfigurations[id]
+    if not actor or not actor:IsMajor() or actor:IsHuman() or not R.IsActor(id)
+        or not config.GetLeaderTypeName or config:GetLeaderTypeName() ~= M.LEADER
+        or #Cities(actor) ~= 0 then return false end
+    local team = actor:GetTeam()
+    if not team or team < 0 then return false end
+    for _, other in ipairs(PlayerManager.GetAliveMajorIDs()) do
+        if other ~= id and Players[other]:GetTeam() == team then return false end
+    end
+    return actor
+end
+
 -- Non-mutating capability probe so SIGNAL is never broadcast if mid-game spawning is unavailable.
 local function CanSpawnActor(state)
+    local seat = RomeSeat(state)
+    if seat ~= nil then return seat ~= false, seat and "READY" or "NO_SLOT" end
     if not WorldBuilder or not WorldBuilder.PlayerManager
         or not GameInfo.Civilizations or not GameInfo.Civilizations[M.CIV]
         or not GameInfo.Leaders or not GameInfo.Leaders[M.LEADER]
@@ -528,6 +551,9 @@ end
 R.CanSpawnActor = CanSpawnActor
 
 local function PrepareActor(state)
+    local seat = RomeSeat(state)
+    if seat == false then return nil, "NO_SLOT" end
+    if seat then return seat end
     if not WorldBuilder or not WorldBuilder.PlayerManager or not GameInfo.Civilizations[M.CIV]
         or not GameInfo.Leaders[M.LEADER] then return nil, "UNAVAILABLE" end
     local manager = WorldBuilder.PlayerManager()

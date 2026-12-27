@@ -110,7 +110,14 @@ local function FoundCapital(player)
     return Setup.EnsureInitialCity(player)
 end
 
-local function Establish(ids)
+local function Establish(ids, machineSeat)
+    -- All full majors receive Modern units, including the reserved leader.
+    -- Remove only its initial units, before selecting the future capital tile.
+    if machineSeat then
+        local machine = Players[machineSeat]
+        for _, unit in ipairs(Setup.Units(machine)) do UnitManager.Kill(unit) end
+        if #Setup.Units(machine) > 0 then return nil, "MACHINE_UNITS" end
+    end
     local capitals = {}
     for _, id in ipairs(ids) do
         local player = Players[id]
@@ -146,7 +153,7 @@ local function Establish(ids)
         SetOpeningBalances(player)
     end
     return {status = "READY", turn = Game.GetCurrentGameTurn(), cities = romanCities, pendingUpkeep = 1,
-        enclave = {x = enclave.x, y = enclave.y}}
+        machineSeat = machineSeat, enclave = {x = enclave.x, y = enclave.y}}
 end
 
 -- The engine charges upkeep, feeds cities and awards era titles after setup.
@@ -180,8 +187,19 @@ end
 local function Start()
     if Game:GetProperty(PROPERTY) ~= nil then return end
     local ids = PlayerManager.GetAliveMajorIDs()
-    if #ids ~= 9 or not Players[0] or not Players[0]:IsHuman() then return end
+    if not Players[0] or not Players[0]:IsHuman() then return end
     table.sort(ids)
+    local machineSeat
+    if #ids == 10 then
+        local machine = Players[9]
+        local config = PlayerConfigurations and PlayerConfigurations[9]
+        if ids[10] ~= 9 or not machine or machine:IsHuman() or not machine:IsMajor()
+            or not config or config:GetCivilizationTypeName() ~= "CIVILIZATION_A27_CITY01"
+            or config:GetLeaderTypeName() ~= "LEADER_A27_CITY01"
+            or #Setup.Cities(machine) > 0 then return end
+        machineSeat = table.remove(ids)
+    end
+    if #ids ~= 9 then return end
     for _, id in ipairs(ids) do
         local player = Players[id]
         if not player or not player:GetTreasury() or not player:GetGovernors()
@@ -191,7 +209,7 @@ local function Start()
     -- Record the attempt first. Nested events and reloads must never reissue grants.
     Game:SetProperty(PROPERTY, {status = "STARTING"})
     Setup.SetBootstrapping(true)
-    local ok, opening, reason = pcall(Establish, ids)
+    local ok, opening, reason = pcall(Establish, ids, machineSeat)
     Setup.SetBootstrapping(false)
     if not ok or not opening then
         Game:SetProperty(PROPERTY, {status = "FAILED", reason = ok and reason or "NATIVE_API"})
