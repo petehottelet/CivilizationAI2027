@@ -7189,5 +7189,11 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_settler_drone_material_1_Normal1</File>
         <File>Platforms/Windows/BLPs/a27_settler_drone.blp</File>
         <File>Platforms/Windows/BLPs/a27_settler_flight.blp</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_ground_proteinfarm_burned_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_ground_proteinfarm_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_burned</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_color</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_fog</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_ground_proteinfarm_height</File>
     </Files>
 </Mod>
