@@ -184,7 +184,7 @@
             <Text>Fabricator</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_FORGE_DESCRIPTION" Language="en_US">
-            <Text>FORGE-4 adds 1 Production and 1 Raw Materials to Mines, Quarries, Industrial Zones and Dark Factories. Harvesting resources and removing features yield 50% more. Promotions boost construction, power output and regional Production.</Text>
+            <Text>FORGE-4 adds 1 Production and 1 Biomass to Mines, Quarries, Industrial Zones and Dark Factories. Harvesting resources and removing features yield 50% more. Promotions boost construction, power output and regional Production.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_EXTRACTION_NAME" Language="en_US">
             <Text>Closed-Loop Salvage</Text>

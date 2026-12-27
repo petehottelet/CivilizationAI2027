@@ -1,6 +1,6 @@
 -- City 01-only CityPanelOverview wrapper chaining Expansion 2.
--- Translates district & building breakdown names and Food surplus/deficit
--- labels & icons to Machine Commonwealth Raw Materials strictly for City 01.
+-- City 01 uses machine district and building names and shows the Food
+-- surplus or deficit as Biomass.
 include("CityPanelOverview_Expansion2")
 include("Ai2027City01Names")
 A27City01Names.BindUnitPortraits()

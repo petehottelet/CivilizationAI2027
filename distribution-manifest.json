@@ -19166,8 +19166,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_City01Governors.xml",
-      "size": 22083,
-      "sha256": "a9ac78b6f8cdc4556b15914b2e01382a2bc42f94a5093d62f313b41df0fd2660"
+      "size": 22077,
+      "sha256": "92263d650a8116b084873dc66357de257f06c7cb04c9cff3bf0778d069e0b448"
     },
     {
       "path": "AI2027/Text/Ai2027_City01Mode.xml",
@@ -19176,8 +19176,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_City01Names.xml",
-      "size": 75461,
-      "sha256": "6e359c90541b852dac3dc5f391c6f1afa63fcb1e0880701fbe532b17124b81ea"
+      "size": 75437,
+      "sha256": "9cb73d356071a066cc7f2cf407237ae8cafeccdc469f8bb5b087b563ebad08e1"
     },
     {
       "path": "AI2027/Text/Ai2027_Civics.xml",
@@ -20236,8 +20236,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027City01Names.lua",
-      "size": 103253,
-      "sha256": "dc2105be82f24b494e8fab4d81e8d50a8f2e21d922ed1cd5046b76fdaafb5ccf"
+      "size": 103241,
+      "sha256": "9affee0de188614dc038254ec93f968545672271d5c11691751f8177d93e053c"
     },
     {
       "path": "AI2027/UI/Ai2027City01Seat.lua",
@@ -20246,8 +20246,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027CityPanel.lua",
-      "size": 2646,
-      "sha256": "9de465eedbe91408ec30616201d35a0e6e02d1bfbba7df1615a24aabe3497e4b"
+      "size": 2629,
+      "sha256": "683a1e0d140d94656ffff591bbd2dc03ad4efeb3aa0e37d2c1df15ca39e8ae81"
     },
     {
       "path": "AI2027/UI/Ai2027CityPanelCulture.lua",
@@ -20256,8 +20256,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027CityPanelOverview.lua",
-      "size": 5183,
-      "sha256": "558abddb5ac1dba98e6e7644edd27432d124b24a11ce54bc1bb7f5a8b3f0b37a"
+      "size": 5135,
+      "sha256": "01f1d5b760706d0b89e575c7474a56839053008b561d465d1e52ee662caced71"
     },
     {
       "path": "AI2027/UI/Ai2027CityPanelPower.lua",

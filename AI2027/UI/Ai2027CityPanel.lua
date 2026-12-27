@@ -1,5 +1,5 @@
 -- City 01-only CityPanel wrapper.
--- Replaces Food yield icon & tooltip with [ICON_A27_RAW_MATERIALS] Raw Materials
+-- Displays Food as Biomass with the existing City 01 yield icon
 -- and renames current production labels strictly for local City 01 players.
 include("CityPanel_Expansion2")
 include("Ai2027City01Names")

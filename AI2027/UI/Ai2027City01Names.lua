@@ -1,5 +1,5 @@
 -- City 01 Machine Commonwealth UI nomenclature, Technologies, Civics, Policy Cards,
--- Improvements, City Panel terminology & Raw Materials yield overlay.
+-- Improvements, City Panel terminology & Biomass yield overlay.
 -- Strictly scoped to local CIVILIZATION_A27_CITY01 players; Trajan and all
 -- human civilizations always receive 100% vanilla / base AI 2027 names.
 
@@ -1919,7 +1919,7 @@ local function term(group, word, key, fallback, lowerKey)
             or { tag, fallback, string.lower }
     end
 end
-term(yields, "Food", "YIELD_RAW_MATERIALS", "Raw Materials", true)
+term(yields, "Food", "YIELD_RAW_MATERIALS", "Biomass", true)
 term(yields, "Production", "YIELD_PRODUCTION", "Fabrication")
 term(yields, "Gold", "YIELD_GOLD", "Credits")
 term(yields, "Science", "YIELD_SCIENCE", "Inference")

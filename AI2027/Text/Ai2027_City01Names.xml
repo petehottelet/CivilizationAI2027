@@ -6,16 +6,16 @@
         </Row>
         <!-- City 01 Machine Commonwealth Yield & City Panel Terminology (UI overlay, City 01 local player only) -->
         <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS" Language="en_US">
-            <Text>Raw Materials</Text>
+            <Text>Biomass</Text>
         </Row>
         <Row Tag="LOC_A27_C01_YIELD_RAW_MATERIALS_LOWER" Language="en_US">
-            <Text>raw materials</Text>
+            <Text>biomass</Text>
         </Row>
         <Row Tag="LOC_A27_C01_TOTAL_RAW_SURPLUS" Language="en_US">
-            <Text>Total Raw Materials Surplus</Text>
+            <Text>Total Biomass Surplus</Text>
         </Row>
         <Row Tag="LOC_A27_C01_TOTAL_RAW_DEFICIT" Language="en_US">
-            <Text>Total Raw Materials Deficit</Text>
+            <Text>Total Biomass Deficit</Text>
         </Row>
         <Row Tag="LOC_A27_C01_YIELD_ALIGNMENT" Language="en_US">
             <Text>Alignment</Text>
