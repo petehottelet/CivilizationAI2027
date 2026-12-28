@@ -6511,6 +6511,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_pixels_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ring_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ring_color_null</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ripples_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_scan_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_trace_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_window_burned_color_null</File>
@@ -6545,6 +6546,7 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_light</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_metal</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ripples_mask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_scan_light</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_scan_mask</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_signal_gloss</File>

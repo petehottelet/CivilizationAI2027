@@ -16,8 +16,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 476822,
-      "sha256": "7780a78898c1d6865c0701da3b9f878ff3bd93fd98790d8076add393a566c5dc"
+      "size": 477014,
+      "sha256": "cd422825af0fb9a238b5f45f644471c8d7419954a104f64895775430bcef7655"
     },
     {
       "path": "AI2027/Ai2027.dep",
@@ -10360,6 +10360,11 @@
       "sha256": "46e4e5554691419e71ef478e0058d26c8f0536a6af92b8f33395737ef0d0b83b"
     },
     {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_ripples_color_null",
+      "size": 175104,
+      "sha256": "0285e3be3f6b7b39481aa8c07601f7d0c2a05ffeb738ed483c8862b233342ca2"
+    },
+    {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_scan_color_null",
       "size": 175104,
       "sha256": "22d57b59cdfba3432c75309ee38f8cde3273c81b34ded7f247af61627477b0f9"
@@ -14203,6 +14208,11 @@
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ring_metal",
       "size": 512,
       "sha256": "f9bfb269ebc7dd25471918b7927f78a2514a21395cd4ad0e250f5b219f515202"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_ripples_mask",
+      "size": 175104,
+      "sha256": "880122acee66d93f4726565c4fef0a382d5626abb891f3e82d84d6f5fd199397"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_scan_light",
@@ -18711,8 +18721,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_datacenter.blp",
-      "size": 15488512,
-      "sha256": "3553f117a6c0f19a709821b7d11fbc59470ff9b4f502b0107307dd272bc66bb0"
+      "size": 15496704,
+      "sha256": "c99df6802b7376724b91696c49007ec37cefdfa0bcb886f989ef6ec0b85380d5"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_endoskeleton.blp",
