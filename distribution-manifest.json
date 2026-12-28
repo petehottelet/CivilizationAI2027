@@ -18671,8 +18671,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_city01_districts.blp",
-      "size": 7132160,
-      "sha256": "27df9b1dea827151d275d10ce761eb5d668859817e3f1146ca1c8321a2221157"
+      "size": 7094784,
+      "sha256": "dcce56d41df8dc87e16657783b50669a9575e87177806b5dff5693112236e6f9"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_city01_fx.blp",
