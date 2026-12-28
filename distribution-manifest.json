@@ -197,7 +197,7 @@
     {
       "path": "AI2027/ArtDefs/Units.artdef",
       "size": 1424566,
-      "sha256": "555b5df64c6f67a46a43629cc94d70947f86ed28379bb6e1c4c2931085b89f45"
+      "sha256": "52494ceeee32f9c4c693ab0a85cf4fc3e6623bf08098dec65259dddf3ecb5e6a"
     },
     {
       "path": "AI2027/ArtDefs/WonderBuildings.artdef",
@@ -6442,67 +6442,67 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Attack",
       "size": 29696,
-      "sha256": "1c5634342d77c3e8f06e67bc68731b2fb8af95e10a75efcd649485c37ddf0c7f"
+      "sha256": "4ff3bc0f826e498f5e6f0369e1989da89b25f76572443b55f260978bce312e1c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Death",
-      "size": 32256,
-      "sha256": "c252a1a404465f65ab09178ab146fde2bf8b2673bd45894ded55dbd8d0d12702"
+      "size": 31744,
+      "sha256": "f98e1708afa7b2b61767d1d648bf4937d97dd90d8d86cf69557c2696f634ea79"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Fortify",
       "size": 30208,
-      "sha256": "bb4013702a9099a41ecb406fc523c2f6531c2e7c4d9063e20e383c337c41aab7"
+      "sha256": "5d8bbe8b192e14e9c54a0fb0d21a5e631e2897eec6cfe3d71514e140d8ece2e4"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Hit",
-      "size": 29184,
-      "sha256": "244d0c3c46dd9c75e06ea9790c0d60c4489f42623e3c3bc34e263bdce024e0bf"
+      "size": 29696,
+      "sha256": "8a0455e3d6067e804f1cc9ab93ccbed320010fe9424008e0d7954829a4284ca0"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Idle",
       "size": 29184,
-      "sha256": "fc2fca18c855e1155184330ec4992e30fd5d407c2a461ecbf18a219183a25b2a"
+      "sha256": "19b4b2a7890e3e650e45cd25432f59aa10e22b82f15e4eab97a1e9966a23e57d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Move",
-      "size": 67584,
-      "sha256": "059f76d3ac67f2b65fb32351fb3b00a2ce57fce44b184ac779eabd8fa4f59bcf"
+      "size": 66560,
+      "sha256": "a4222129668a59f2dad3731bb1f4796dccacfd44c89f9cc3984b3784ae1da7f0"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_MoveBackward",
-      "size": 65536,
-      "sha256": "2c305e25dd476435ff2ded2c314811b4eabb6c56e06090607c420aa61b644a12"
+      "size": 64000,
+      "sha256": "0124d51911ddfeca5a41fe031c1e1c5ec9965b7e1ff7b7ae681e2350f75eb1db"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_MoveStart",
-      "size": 71680,
-      "sha256": "a47c691cb3277c79d443d380d354af956ebffb98240780d88eeda2a87ccb98cf"
+      "size": 67072,
+      "sha256": "2ca159f4650fe7a29380547a44e9662ff48b620286581867cd07b1b64c5b0cd7"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_MoveStop",
-      "size": 73216,
-      "sha256": "810d21ade3699037ccb3d80eb552455846d86fee4cf45e226be350e65e6cd335"
+      "size": 61952,
+      "sha256": "14ce24f22004a530d1605bb0fe45483f0cae7656a42408dfa0f1cbbf9aa1c81e"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_TurnLeft",
-      "size": 66560,
-      "sha256": "1c20d9a820641fc93668ac19cafcb005afecc0de1a807bbefd7c95db4883f627"
+      "size": 65536,
+      "sha256": "e24562a1791b83c6b577cf17a7c976d15cb3ec262d0a440e37511cd406aea2c7"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_TurnRight",
-      "size": 66560,
-      "sha256": "d186bcb879933a14fc37bd1a6b0baddee1e6567edeeb274ab34e06a8344694f9"
+      "size": 65536,
+      "sha256": "2f9afa40fdcd4dbb66c1a1742b4f65ef04f98f3709f7dcd63ff456974c8b9b12"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Victory",
       "size": 29696,
-      "sha256": "ca2c86f7786fd8dda281a23a5d24272662a5ff3d754a1af494e93cdc0c8a9f5c"
+      "sha256": "c782f3e89840937bd86271a3adf7652db2e98c9fabd1c7308e7e53b2a76f7b8c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_hunter_killer_tank_Work",
       "size": 30208,
-      "sha256": "46cd5e6442ca709d187591cfd2dc3402563d034bf1ea164352d409e3fc9b1a67"
+      "sha256": "c402298903bd000e47da873f1b6d606bf10fcbfbf026b9bb8af96d7e261738cd"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_logistics_Death",
@@ -11286,13 +11286,13 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_hunter_killer_tank_material_0_BaseColor_a27_hunter_killer_tank_material_0_TintMask",
-      "size": 1398272,
-      "sha256": "af9cdb609c0ca341f19a3dcb13800c0f4b593b07b0348fc05e702a65b018a457"
+      "size": 5592576,
+      "sha256": "28537f976a04407ed04bb839042ab8ee668dcb758740ab03aa7cb2e7bb11e3bb"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_hunter_killer_tank_material_1_BaseColor_a27_hunter_killer_tank_material_1_TintMask",
       "size": 349696,
-      "sha256": "f65aa610232a853841e2d5263f601892c2f331e9efc6f51fb84691497ed21824"
+      "sha256": "6103cf0c45507275996bc00e9a4e29db963dc100b84a64f770bb84d0de497977"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_hunter_killer_tank_material_2_BaseColor_a27_hunter_killer_tank_material_2_TintMask",
@@ -16446,28 +16446,28 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_0_Emissive",
-      "size": 699392,
-      "sha256": "2633adbf652805ea6c7db4773e07a6d74d8592e7cabc8243ec14e0e09ba1f221"
+      "size": 2796544,
+      "sha256": "1aecd624d44af278d3709365b21e5d770611be13d52ff5ccfa56bc18dde50b59"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_0_Gloss",
-      "size": 699392,
-      "sha256": "fe4f2a66fb67c9a3bbaee388263795cbe59063095e4ffdf31c10f05c7bfb8d31"
+      "size": 2796544,
+      "sha256": "df32b11db2fe3702452b110d97cba29663d3745a677b63d3c8f34427e4f79cf8"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_0_Metalness",
-      "size": 699392,
-      "sha256": "d6e7411e750646842a922f4e745d151bfb5c7b16277d613ff04b20eba0ba436a"
+      "size": 2796544,
+      "sha256": "2f27de1263e0c96cf995aed1dbbd3168129a9b35e068060e6d512e29cb017a11"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_0_Normal0",
-      "size": 1398272,
-      "sha256": "1e88bae0b7655fd55018e37e0948cb487beb5f17a49ccfd0fddb799bf7738883"
+      "size": 5592576,
+      "sha256": "6cded1f2bc5f4a150734c1a3b5a75ebefb156627a1d73c68de5cef80a652c236"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_0_Normal1",
-      "size": 175104,
-      "sha256": "008dd2a1d2bf265e851a25fdcc91d883b2f4b74f272d7e25e0416483f7ac3b61"
+      "size": 699392,
+      "sha256": "642bc08cc67ba4e210b3022a2b514d2da9bf0fbab968c9e2f5568ad231624214"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_1_AO",
@@ -16482,22 +16482,22 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_1_Gloss",
       "size": 175104,
-      "sha256": "61f125b4f32ffe52fbdfd1d4fa27d6358b3c34be2df706adcc4cb53c4a20da8d"
+      "sha256": "50a3b1c8141665526ec78339670b57b6aa9425644df08214e7c0bbe06435b572"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_1_Metalness",
       "size": 175104,
-      "sha256": "bf6b187c65b04e5c1e15472beed633f6cfca7380d563d3818db9d0f8b6c260dd"
+      "sha256": "58ea389b984ec2a70e7e657956a4e212a77e12775e0ce860326554de1794d73f"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_1_Normal0",
       "size": 349696,
-      "sha256": "c79851f57f5fba7cbdfaa8c60ca3e8a8c422970eeee895b135dd0e03f979cc86"
+      "sha256": "91ec24363172dcb4823251d9300c6d59e143375ffa20f76eade28cae76c1a025"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_1_Normal1",
       "size": 44032,
-      "sha256": "25103212984b00c91477a1a1a507d6b691d9339b4cf707e42a9243a9e21aabbf"
+      "sha256": "eb6c3f13eaaaf1e023969d93c7dee8859148d0d99cf3362dac15face3ed61f9f"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_hunter_killer_tank_material_2_AO",
@@ -18776,8 +18776,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_hunter_killer_tank.blp",
-      "size": 856064,
-      "sha256": "fdd581008a64657a1b577f4bc9492847d3f6e439166814c5ca03c5b4b32aef64"
+      "size": 2402816,
+      "sha256": "191568030e1d77b0fd978c473a8070c98fad5cac3cdb7defc1c836b711fb6f5f"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_kaiju_fx.blp",

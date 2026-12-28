@@ -25902,7 +25902,7 @@
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>2.193231</m_fValue>
+							<m_fValue>2.176733</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
