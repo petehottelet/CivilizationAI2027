@@ -13,13 +13,11 @@ if productionInfo then
 end
 
 local refresh, create = RefreshCurrentProduction, CreateQueueInstance
-local function animate(row, filled, size)
+local function applyArt(row, filled, size)
     if not row or not row.ProductionIcon then return end
     local icon = filled and row[FIELD_ICON_TEXTURE]
     local id = icon and icon:match("^ICON_(.+)$")
-    A27Motion.play(row.ProductionIcon, A27City01Names.IconRestoreType(id), size, function()
-        return row[FIELD_ICON_TEXTURE] == icon
-    end)
+    A27Motion.play(row.ProductionIcon, A27City01Names.IconRestoreType(id), size)
 end
 
 local function renameRow(row, entry)
@@ -66,6 +64,7 @@ local enableMouseIcon = EnableMouseIcon
 if enableMouseIcon then
     function EnableMouseIcon(icon)
         enableMouseIcon(icon)
+        A27Motion.play(Controls.MovingIcon, A27City01Names.IconRestoreType(icon), 38)
         A27City01Names.ApplyIconOverride(Controls.MovingIcon, icon, 38)
     end
 end
@@ -73,7 +72,7 @@ end
 function RefreshCurrentProduction(row, player, city)
     local filled = refresh(row, player, city)
     if player and player ~= Game.GetLocalPlayer() then return filled end
-    animate(row, filled, 50)
+    applyArt(row, filled, 50)
     if filled then renameRow(row) end
     return filled
 end
@@ -81,7 +80,7 @@ end
 function CreateQueueInstance(manager, parent, player, city, index, entry)
     local row = create(manager, parent, player, city, index, entry)
     if player and player ~= Game.GetLocalPlayer() then return row end
-    animate(row, entry, 38)
+    applyArt(row, entry, 38)
     renameRow(row, entry)
     return row
 end

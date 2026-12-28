@@ -3,6 +3,7 @@
 -- and renames current production labels strictly for local City 01 players.
 include("CityPanel_Expansion2")
 include("Ai2027City01Names")
+include("A27Motion")
 A27City01Names.BindUnitPortraits()
 
 local labels = A27City01Names.StaticLabels()
@@ -14,13 +15,17 @@ function ViewMain(data)
     localCity = data and A27City01Names.IsLocalOwner(data.Owner) or false
     labels(localCity, {"AmenitiesLabel", "HousingLabel", "ReligionLabel"},
         {"ManageCitizensCheck", "ProduceWithGoldCheck", "ProduceWithFaithCheck", "ChangeProductionCheck"})
-    if not localCity then return baseViewMain(data) end
     -- All six breakdowns are translated before the native yield grids draw.
-    baseViewMain(A27City01Names.ProductionView(data))
+    local result = baseViewMain(localCity and A27City01Names.ProductionView(data) or data)
 
     -- Native ViewMain rebinds ProductionIcon on every city refresh, even
     -- when the production hash hasn't changed or animations are disabled.
     local portrait = Controls and (Controls.ProductionIcon or Controls.CurrentProductionIcon)
+    local current = data and data.CurrentProductionIcons and data.CurrentProductionIcons[1]
+    if current == "ICON_PROJECT_A27_DEVELOP_LLM" then
+        A27Motion.play(portrait, "PROJECT_A27_DEVELOP_LLM", 80)
+    end
+    if not localCity then return result end
     if portrait and data.CurrentProductionIcons then
         for _, icon in ipairs(data.CurrentProductionIcons) do
             -- A resolved formation takes precedence over its stock fallbacks.

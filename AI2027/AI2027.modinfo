@@ -72,6 +72,8 @@
             <File>Text/Ai2027_Text.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
             <File>Text/Ai2027_City01Governors.xml</File>
+            <File>Text/Ai2027_GridGovernor.xml</File>
+            <File>Text/Ai2027_HiivGovernor.xml</File>
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_ArcLine.xml</File>
@@ -87,6 +89,8 @@
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
+            <File>Data/Ai2027_GridGovernor_Icons.sql</File>
+            <File>Data/Ai2027_HiivGovernor_Icons.sql</File>
             <File>Data/Ai2027_City01Governments_Icons.sql</File>
             <File>Data/Ai2027_ArcLine_Icons.sql</File>
             <File>Data/Ai2027_Anthrocompute_Icons.sql</File>
@@ -117,6 +121,8 @@
             <File>Textures/A27_Governor_Terra.dds</File>
             <File>Textures/A27_Governor_Ledger.dds</File>
             <File>Textures/A27_Governor_Synth.dds</File>
+            <File>Textures/A27_Governor_Grid.dds</File>
+            <File>Textures/A27_Governor_Hiiv.dds</File>
             <File>Icons/A27_City01Medals_38.dds</File>
             <File>Icons/A27_City01Medals_46.dds</File>
             <File>Icons/A27_GameMode_City01_32.dds</File>
@@ -140,6 +146,18 @@
             <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
+            <File>Icons/A27_Grid_32.dds</File>
+            <File>Icons/A27_Hiiv_32.dds</File>
+            <File>Icons/A27_Grid_64.dds</File>
+            <File>Icons/A27_Hiiv_64.dds</File>
+            <File>Icons/A27_Grid_Fill22.dds</File>
+            <File>Icons/A27_Hiiv_Fill22.dds</File>
+            <File>Icons/A27_Grid_Fill32.dds</File>
+            <File>Icons/A27_Hiiv_Fill32.dds</File>
+            <File>Icons/A27_Grid_Slot22.dds</File>
+            <File>Icons/A27_Hiiv_Slot22.dds</File>
+            <File>Icons/A27_Grid_Slot32.dds</File>
+            <File>Icons/A27_Hiiv_Slot32.dds</File>
             <File>Icons/A27_Symbols_16.dds</File>
             <File>Icons/A27_Symbols_22.dds</File>
             <File>Icons/A27_Symbols_24.dds</File>
@@ -382,6 +400,16 @@
             <File>UI/FrontEnd/AdvancedSetup.lua</File>
             <File>UI/FrontEnd/LoadScreen.lua</File>
         </ImportFiles>
+        <ImportFiles id="A27_FRONTEND_COMMONWEALTH_SCENE">
+            <File>UI/FrontEnd/A27CommonwealthLoad.lua</File>
+            <File>UI/FrontEnd/A27CommonwealthLoad.xml</File>
+            <File>Textures/A27_Commonwealth_Begin.dds</File>
+            <File>Textures/A27_Commonwealth_Continue.dds</File>
+            <File>Textures/A27_Commonwealth_Intercept.dds</File>
+            <File>Textures/A27_Commonwealth_Loading.dds</File>
+            <File>Textures/A27_Commonwealth_Scene.dds</File>
+            <File>Textures/A27_Commonwealth_Star.dds</File>
+        </ImportFiles>
     </FrontEndActions>
     <InGameActions>
         <UpdateDatabase id="A27_GAMEPLAY_DATA">
@@ -517,6 +545,8 @@
             <File>Text/Ai2027_Civics.xml</File>
             <File>Text/Ai2027_City01Mode.xml</File>
             <File>Text/Ai2027_City01Governors.xml</File>
+            <File>Text/Ai2027_GridGovernor.xml</File>
+            <File>Text/Ai2027_HiivGovernor.xml</File>
             <File>Text/Ai2027_Mechagodzilla.xml</File>
             <File>Text/Ai2027_MachineRights.xml</File>
             <File>Text/Ai2027_DarkFactory.xml</File>
@@ -534,6 +564,8 @@
             <File>Data/Ai2027_DarkFactory_Icons.sql</File>
             <File>Data/Ai2027_Civics_Icons.sql</File>
             <File>Data/Ai2027_City01Governors_Icons.sql</File>
+            <File>Data/Ai2027_GridGovernor_Icons.sql</File>
+            <File>Data/Ai2027_HiivGovernor_Icons.sql</File>
             <File>Data/Ai2027_City01Governments_Icons.sql</File>
             <File>Data/Ai2027_ArcLine_Icons.sql</File>
             <File>Data/Ai2027_Anthrocompute_Icons.sql</File>
@@ -707,6 +739,14 @@
             </Properties>
             <File>UI/Ai2027ArcLine.xml</File>
         </AddUserInterfaces>
+        <AddGameplayScripts id="A27_GRID_GOVERNOR">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Gameplay/Ai2027GridGovernor.lua</File>
+        </AddGameplayScripts>
+        <AddGameplayScripts id="A27_HIIV_GOVERNOR">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>Gameplay/Ai2027HiivGovernor.lua</File>
+        </AddGameplayScripts>
         <AddGameplayScripts id="A27_GOVERNOR_SCRIPT">
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Gameplay/Ai2027GovernorRuntime.lua</File>
@@ -978,12 +1018,26 @@
             <File>Icons/A27_NoumenonRain_Detail.dds</File>
             <File>Icons/A27_NoumenonRain_Badge.dds</File>
             <File>Icons/A27_NoumenonRain_Vignette.dds</File>
+            <File>Icons/A27_Grid_Panels.dds</File>
+            <File>Icons/A27_Hiiv_Panels.dds</File>
             <File>Icons/A27_Governors_32.dds</File>
             <File>Icons/A27_Governors_64.dds</File>
             <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
             <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
             <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
+            <File>Icons/A27_Grid_32.dds</File>
+            <File>Icons/A27_Hiiv_32.dds</File>
+            <File>Icons/A27_Grid_64.dds</File>
+            <File>Icons/A27_Hiiv_64.dds</File>
+            <File>Icons/A27_Grid_Fill22.dds</File>
+            <File>Icons/A27_Hiiv_Fill22.dds</File>
+            <File>Icons/A27_Grid_Fill32.dds</File>
+            <File>Icons/A27_Hiiv_Fill32.dds</File>
+            <File>Icons/A27_Grid_Slot22.dds</File>
+            <File>Icons/A27_Hiiv_Slot22.dds</File>
+            <File>Icons/A27_Grid_Slot32.dds</File>
+            <File>Icons/A27_Hiiv_Slot32.dds</File>
             <File>Icons/A27_ArcLine_32.dds</File>
             <File>Icons/A27_ArcLine_38.dds</File>
             <File>Icons/A27_ArcLine_50.dds</File>
@@ -1392,6 +1446,8 @@
             <File>Textures/A27_Governor_Terra.dds</File>
             <File>Textures/A27_Governor_Ledger.dds</File>
             <File>Textures/A27_Governor_Synth.dds</File>
+            <File>Textures/A27_Governor_Grid.dds</File>
+            <File>Textures/A27_Governor_Hiiv.dds</File>
             <File>Textures/A27_City01_Advisor.dds</File>
             <File>Textures/A27_City01_Advisor32.dds</File>
             <File>Textures/A27_City01_Advisor64.dds</File>
@@ -1733,6 +1789,8 @@
                 <LoadOrder>135</LoadOrder>
             </Properties>
             <File>Data/Ai2027_City01Governors.sql</File>
+            <File>Data/Ai2027_GridGovernor.sql</File>
+            <File>Data/Ai2027_HiivGovernor.sql</File>
         </UpdateDatabase>
         <UpdateDatabase id="A27_GAMEPLAY_DATA_ARC_LINE">
             <Criteria>A27_GATHERING_STORM</Criteria>
@@ -2712,8 +2770,27 @@
             <Criteria>A27_GATHERING_STORM</Criteria>
             <File>Gameplay/Ai2027MachineFarm.lua</File>
         </AddGameplayScripts>
+        <ImportFiles id="A27_INGAME_COMMONWEALTH_SCENE">
+            <Criteria>A27_GATHERING_STORM</Criteria>
+            <File>UI/FrontEnd/A27CommonwealthLoad.lua</File>
+            <File>UI/FrontEnd/A27CommonwealthLoad.xml</File>
+            <File>Textures/A27_Commonwealth_Begin.dds</File>
+            <File>Textures/A27_Commonwealth_Continue.dds</File>
+            <File>Textures/A27_Commonwealth_Intercept.dds</File>
+            <File>Textures/A27_Commonwealth_Loading.dds</File>
+            <File>Textures/A27_Commonwealth_Scene.dds</File>
+            <File>Textures/A27_Commonwealth_Star.dds</File>
+        </ImportFiles>
     </InGameActions>
     <Files>
+        <File>UI/FrontEnd/A27CommonwealthLoad.lua</File>
+        <File>UI/FrontEnd/A27CommonwealthLoad.xml</File>
+        <File>Textures/A27_Commonwealth_Begin.dds</File>
+        <File>Textures/A27_Commonwealth_Continue.dds</File>
+        <File>Textures/A27_Commonwealth_Intercept.dds</File>
+        <File>Textures/A27_Commonwealth_Loading.dds</File>
+        <File>Textures/A27_Commonwealth_Scene.dds</File>
+        <File>Textures/A27_Commonwealth_Star.dds</File>
         <File>Data/Ai2027_Civics.sql</File>
         <File>Data/Ai2027_Congress.sql</File>
         <File>Text/Ai2027_Civics.xml</File>
@@ -2774,6 +2851,8 @@
         <File>UI/Ai2027GovernorProduction.lua</File>
         <File>UI/Ai2027GovernorPanel.lua</File>
         <File>Gameplay/Ai2027GovernorRuntime.lua</File>
+        <File>Gameplay/Ai2027GridGovernor.lua</File>
+        <File>Gameplay/Ai2027HiivGovernor.lua</File>
         <File>UI/Ai2027GovernorPanel.xml</File>
         <File>Text/Ai2027_Governor.xml</File>
         <File>UI/Ai2027Panel.xml</File>
@@ -5334,11 +5413,17 @@
         <File>UI/Ai2027EraCompletePopup.lua</File>
         <File>UI/Ai2027BoostUnlockedPopup.lua</File>
         <File>Data/Ai2027_City01Governors.sql</File>
+        <File>Data/Ai2027_GridGovernor.sql</File>
+        <File>Data/Ai2027_HiivGovernor.sql</File>
         <File>Data/Ai2027_City01Governors_Icons.sql</File>
+        <File>Data/Ai2027_GridGovernor_Icons.sql</File>
+        <File>Data/Ai2027_HiivGovernor_Icons.sql</File>
         <File>Data/Ai2027_City01Governments.sql</File>
         <File>Data/Ai2027_City01Governments_Icons.sql</File>
         <File>Textures/GOVERNMENT_A27_MACHINE_CONSENSUS.dds</File>
         <File>Text/Ai2027_City01Governors.xml</File>
+        <File>Text/Ai2027_GridGovernor.xml</File>
+        <File>Text/Ai2027_HiivGovernor.xml</File>
         <File>UI/Ai2027RobotGovernorsPanel.lua</File>
         <File>UI/Ai2027RobotGovernorDetails.lua</File>
         <File>UI/Ai2027RobotGovernorAssignment.lua</File>
@@ -5351,16 +5436,32 @@
         <File>Textures/A27_Governor_Terra.dds</File>
         <File>Textures/A27_Governor_Ledger.dds</File>
         <File>Textures/A27_Governor_Synth.dds</File>
+        <File>Textures/A27_Governor_Grid.dds</File>
+        <File>Textures/A27_Governor_Hiiv.dds</File>
         <File>Icons/A27_NoumenonRain_Sheet.dds</File>
         <File>Icons/A27_NoumenonRain_Detail.dds</File>
         <File>Icons/A27_NoumenonRain_Badge.dds</File>
         <File>Icons/A27_NoumenonRain_Vignette.dds</File>
+        <File>Icons/A27_Grid_Panels.dds</File>
+        <File>Icons/A27_Hiiv_Panels.dds</File>
         <File>Icons/A27_Governors_32.dds</File>
         <File>Icons/A27_Governors_64.dds</File>
         <File>Icons/A27_GovernorsCityBannerFill22.dds</File>
         <File>Icons/A27_GovernorsCityBannerFill32.dds</File>
         <File>Icons/A27_GovernorsCityBannerSlot22.dds</File>
         <File>Icons/A27_GovernorsCityBannerSlot32.dds</File>
+        <File>Icons/A27_Grid_32.dds</File>
+        <File>Icons/A27_Hiiv_32.dds</File>
+        <File>Icons/A27_Grid_64.dds</File>
+        <File>Icons/A27_Hiiv_64.dds</File>
+        <File>Icons/A27_Grid_Fill22.dds</File>
+        <File>Icons/A27_Hiiv_Fill22.dds</File>
+        <File>Icons/A27_Grid_Fill32.dds</File>
+        <File>Icons/A27_Hiiv_Fill32.dds</File>
+        <File>Icons/A27_Grid_Slot22.dds</File>
+        <File>Icons/A27_Hiiv_Slot22.dds</File>
+        <File>Icons/A27_Grid_Slot32.dds</File>
+        <File>Icons/A27_Hiiv_Slot32.dds</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_beacon_burned_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_beacon_color_null</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_city01_blockwork_burned_color_null</File>

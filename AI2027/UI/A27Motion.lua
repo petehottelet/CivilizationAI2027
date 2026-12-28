@@ -22,19 +22,30 @@ function A27Motion.clear()
     for image in pairs(running) do A27Motion.cancel(image, true) end
 end
 
+local function showFrame(image, sheet, pitch, frame)
+    -- Bind both texture and offset. Non-multiple-of-four cells have DDS padding.
+    image:SetTexture(frame % 8 * pitch, math.floor(frame / 8) * pitch, sheet)
+end
+
 function A27Motion.play(image, id, size, valid, original)
     if not image then return end
+    A27Motion.cancel(image, false)
     local source = A27AnimatedIcons[id]
-    if not source or not source.sizes[size] or not A27Motion.enabled() then
-        A27Motion.cancel(image, false)
-        return
-    end
-    if image:GetSizeX() ~= size or image:GetSizeY() ~= size then
-        A27Motion.cancel(image, false)
-        return
-    end
+    if not source or not source.sizes[size] then return end
+
+    -- Small controls retain the native icon chosen by the parent, including
+    -- local civilization overrides. Never put them on the animation clock.
+    local lens = source.index == A27AnimatedIcons.PROJECT_A27_DEVELOP_LLM.index
+    if not lens and (size <= 80 or not A27Motion.enabled()) then return end
+    if image:GetSizeX() ~= size or image:GetSizeY() ~= size then return end
+    local pitch = math.ceil(size / 4) * 4
     local sheet = "A27_LiveArt_" .. source.index .. "_" .. size .. ".dds"
-    running[image] = {id = id, size = size, pitch = math.ceil(size / 4) * 4,
+    if lens then
+        -- The project and its aliases use the same bright red still at every size.
+        showFrame(image, sheet, pitch, 20)
+        return
+    end
+    running[image] = {id = id, size = size, pitch = pitch,
         sheet = sheet, valid = valid, original = original, time = 0, frame = -1}
 end
 
@@ -53,9 +64,7 @@ local function step(image, track, dt)
     end
     local frame = math.floor(track.time * 64 / 6)
     if frame == track.frame then return end
-    local x, y = frame % 8 * track.pitch, math.floor(frame / 8) * track.pitch
-    -- The HUD redraws native atlases during play. Bind both texture and offset.
-    image:SetTexture(x, y, track.sheet)
+    showFrame(image, track.sheet, track.pitch, frame)
     track.frame = frame
 end
 

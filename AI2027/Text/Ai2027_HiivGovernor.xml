@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_GOVERNOR_A27_HIIV_NAME" Language="en_US">
+            <Text>HIIV-1</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_HIIV_TITLE" Language="en_US">
+            <Text>The Pollinator</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_HIIV_SHORT_TITLE" Language="en_US">
+            <Text>Pollinator</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_HIIV_DESCRIPTION" Language="en_US">
+            <Text>HIIV-1 helps young colonies grow. The swarm trains a construction crew at 6 Nodes. A powered Protein Farm lets it supply other colonies along domestic trade routes.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_SEED_NAME" Language="en_US">
+            <Text>Seed Stock</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_SEED_DESCRIPTION" Language="en_US">
+            <Text>Gain 2 Node Capacity. Below 8 Nodes, this city also gains 4 Biomass per turn.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_GERMINATION_NAME" Language="en_US">
+            <Text>Fast Germination</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_GERMINATION_DESCRIPTION" Language="en_US">
+            <Text>This city grows 25% faster while it has fewer than 8 Nodes.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_HABITAT_NAME" Language="en_US">
+            <Text>Starter Habitat</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_HABITAT_DESCRIPTION" Language="en_US">
+            <Text>Gain 2 more Node Capacity and +30% Fabrication toward a Protein Farm.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_ROOTS_NAME" Language="en_US">
+            <Text>Root Network</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_ROOTS_DESCRIPTION" Language="en_US">
+            <Text>A powered Protein Farm adds 3 Fabrication and 1 Grid Stability to this city.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_CREW_NAME" Language="en_US">
+            <Text>First Crew</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_CREW_DESCRIPTION" Language="en_US">
+            <Text>Gain a Construction Humanoid when this city first reaches 6 Nodes with HIIV-1 established here. Once per city.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_CONVOY_NAME" Language="en_US">
+            <Text>Seed Convoy</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HIIV_CONVOY_DESCRIPTION" Language="en_US">
+            <Text>Powered Protein Farm sends +4 [ICON_Food] and +3 [ICON_Production] to your 3 smallest trade-linked cities under 8 Nodes.</Text>
+        </Row>
+    </LocalizedText>
+</GameData>

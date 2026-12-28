@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="A27CommonwealthLoad" Size="parent,parent">
+    <Box ID="Curtain" Size="parent,parent" Color="8,6,25,255" Hidden="1">
+        <Container ID="Stage" Anchor="C,C" Size="1920,1080">
+            <Image ID="Scene" Size="parent,parent" StretchMode="Fill" Sampler="Linear"/>
+            <Container ID="Viewport" Anchor="L,T" Hidden="1">
+                <Group Size="parent,parent" Clip="1">
+                    <Image ID="Film" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+                </Group>
+            </Container>
+            <Image ID="Waiting" StretchMode="Fill" Sampler="Linear"/>
+            <Image ID="Star" StretchMode="Fill" Sampler="Linear"/>
+            <Image ID="Action" Hidden="1" StretchMode="Fill" Sampler="Linear"/>
+            <Button ID="Start" Hidden="1"/>
+            <Image ID="OrbFrame" Anchor="L,T" Size="91,92" Texture="Shell_BeginButtonBacking" Hidden="1">
+                <Button ID="Orb" Anchor="C,C" Size="80,80" Texture="Shell_BeginButton" StateOffsetIncrement="0,80"/>
+            </Image>
+        </Container>
+    </Box>
+</Context>

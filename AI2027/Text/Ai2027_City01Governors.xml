@@ -16,58 +16,58 @@
             <Text>Sentinel</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_AEGIS_DESCRIPTION" Language="en_US">
-            <Text>Military defense and robotics garrison AI that establishes in 3 turns. Overcharges Arc Line defenses, scrambles robotic garrisons with bonus XP and powered nanite repairs, accelerates autonomous war-machine production, and intercepts enemy air strikes.</Text>
+            <Text>AEGIS-7 protects the frontier. Keep the walls standing and the city powered to shelter defenders, repair robots and save the outer defenses before they fall.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_REDOUBT_NAME" Language="en_US">
             <Text>Arc Overcharge</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_REDOUBT_DESCRIPTION" Language="en_US">
-            <Text>+5 [ICON_Strength] for units on or next to Arc Lines in your territory.[NEWLINE]+5 city defense and +25% [ICON_Production] toward military units here.</Text>
+            <Text>+5 city defense. With walls, defenders on this city's[NEWLINE]tiles within 2 tiles of its center gain +3 [ICON_Strength] Strength.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_GARRISON_NAME" Language="en_US">
             <Text>Volley Matrix</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_GARRISON_DESCRIPTION" Language="en_US">
-            <Text>+1 [ICON_Ranged] city strike per turn. Units defending this city's territory gain +5 [ICON_Strength] Combat Strength.</Text>
+            <Text>The city can fire one extra ranged strike per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_REPAIR_NAME" Language="en_US">
-            <Text>Autonomous Scramble</Text>
+            <Text>Nanite Triage</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_REPAIR_DESCRIPTION" Language="en_US">
-            <Text>Immune to siege. Robots trained here gain +15% XP. With power, friendly units here heal +15 HP per turn.</Text>
+            <Text>With power, your damaged robots within 2 tiles heal up to 15 HP at turn start.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_AIR_SHIELD_NAME" Language="en_US">
-            <Text>Orbital Interception</Text>
+            <Text>Sky Shield</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_AIR_SHIELD_DESCRIPTION" Language="en_US">
-            <Text>Anti-air support units here gain +25 [ICON_AntiAir_Large] against air and nuclear strikes.</Text>
+            <Text>Local anti-air support gains +25 [ICON_Strength] against air and nuclear strikes.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_CALIBRATION_NAME" Language="en_US">
-            <Text>Combat Calibration</Text>
+            <Text>Sealed Stores</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_CALIBRATION_DESCRIPTION" Language="en_US">
-            <Text>Military units trained here keep +4 [ICON_Strength] Combat Strength permanently.</Text>
+            <Text>The city cannot be besieged. Robots trained here gain +15% experience.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_ARSENAL_NAME" Language="en_US">
-            <Text>Autonomous Arsenal</Text>
+            <Text>Last Redoubt</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_AEGIS_ARSENAL_DESCRIPTION" Language="en_US">
-            <Text>+25% [ICON_Production] toward military units. +1 Strategic Resource per turn from each local source.</Text>
+            <Text>With power and walls below half HP, restore 25% of max HP. Once per 10 turns. Cannot rebuild walls.</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_AEGIS_TRAINED_COMBAT_NAME" Language="en_US">
-            <Text>AEGIS-7 Calibration</Text>
+            <Text>FORGE-4 Calibration</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_AEGIS_TRAINED_COMBAT_DESCRIPTION" Language="en_US">
-            <Text>+4 [ICON_Strength] Combat Strength from AEGIS-7 tactical calibration.</Text>
+            <Text>+2 [ICON_Strength] Combat Strength from FORGE-4 calibration.</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_AEGIS_TRAINED_COMBAT_PREVIEW" Language="en_US">
-            <Text>+{Amount} AEGIS-7 Combat Calibration</Text>
+            <Text>+{Amount} FORGE-4 Calibration</Text>
         </Row>
         <Row Tag="LOC_A27_GOV_AEGIS_ARC_OVERCHARGE_PREVIEW" Language="en_US">
             <Text>+{Amount} AEGIS-7 Arc Overcharge</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_AEGIS_ROBOT_XP_NAME" Language="en_US">
-            <Text>Autonomous Scramble</Text>
+            <Text>Sealed Stores</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_AEGIS_ROBOT_XP_DESCRIPTION" Language="en_US">
             <Text>+15% Combat Experience from AEGIS-7 tactical training.</Text>
@@ -84,43 +84,43 @@
             <Text>Envoy</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_NEXUS_DESCRIPTION" Language="en_US">
-            <Text>Synthetic system-agent diplomat and espionage intelligence capable of deploying directly to City-States. Replicates friendly spy networks, locks down foreign intrusion, and overrides City-State subroutines for Compute and Science.</Text>
+            <Text>SMYTHE-9 secures a city at home or represents you in a city-state. Protect secrets at home or turn suzerainty into Diplomatic Favor and Compute abroad.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_RELAY_NAME" Language="en_US">
-            <Text>Signal Relay</Text>
+            <Text>Diplomatic Cover</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_RELAY_DESCRIPTION" Language="en_US">
-            <Text>SMYTHE-9 counts as 2 [ICON_Envoy] Envoys in a City-State.[NEWLINE]Your cities within 9 tiles gain +4 Loyalty per turn.</Text>
+            <Text>SMYTHE-9 gains 1 Favor per turn. Count as 2 Envoys[NEWLINE]in a city-state or cut enemy spy levels by 1 at home.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_CONSENSUS_NAME" Language="en_US">
-            <Text>Consensus Protocol</Text>
+            <Text>Public Mandate</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_CONSENSUS_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_Favor] Diplomatic Favor per turn while established.</Text>
+            <Text>Your cities within 9 tiles of this posting gain +3 Loyalty per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_EXCHANGE_NAME" Language="en_US">
-            <Text>Data Clearinghouse</Text>
+            <Text>Listening Post</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_EXCHANGE_DESCRIPTION" Language="en_US">
-            <Text>Each international [ICON_TradeRoute] route from here earns +2 [ICON_Gold] Gold and +2 [ICON_Science] Science.</Text>
+            <Text>+4 Inference per turn. Gain 4 more as suzerain of the host city-state.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_FIREWALL_NAME" Language="en_US">
-            <Text>Agent Replication</Text>
+            <Text>Mutual Recognition</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_FIREWALL_DESCRIPTION" Language="en_US">
-            <Text>Your spies gain 2 levels on offense. Enemy spies lose 2 levels in this city.</Text>
+            <Text>As suzerain of the host city-state, gain +2 Diplomatic Favor and +2 Compute per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_BROADCAST_NAME" Language="en_US">
-            <Text>Cultural Signal</Text>
+            <Text>Double Agent</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_BROADCAST_DESCRIPTION" Language="en_US">
-            <Text>Within 9 tiles, your cities gain 2 extra Loyalty per turn and foreign cities lose 2.</Text>
+            <Text>At home, enemy spies lose 3 levels in total. Abroad, your offensive spies gain 1 level.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_SYNCHRONIZER_NAME" Language="en_US">
-            <Text>Subroutine Override</Text>
+            <Text>Proxy Vote</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_NEXUS_SYNCHRONIZER_DESCRIPTION" Language="en_US">
-            <Text>Gain +2 Compute and +4 [ICON_Science] Science per turn. Double your [ICON_Envoy] Envoys in the host City-State.</Text>
+            <Text>Double permanent Envoys before adding 2. At home, catching a spy earns 1 Envoy once per 10 turns.</Text>
         </Row>
 
         <!-- HEURIST-0: The Neural Core -->
@@ -134,43 +134,43 @@
             <Text>Neural Core</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_HEURIST_DESCRIPTION" Language="en_US">
-            <Text>Research and recursive AI coordinator. Multiplies metropolitan Science and Culture, doubles Great Person output, scales powered Datacenter, Anthrocompute Tower, and Campus buildings, and accelerates Space Race and AI projects.</Text>
+            <Text>HEURIST-0 rewards research specialists and powered projects. Staff research districts and keep the Compute Center online to maximize Inference.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_SYNAPSE_NAME" Language="en_US">
             <Text>Cognitive Matrix</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_SYNAPSE_DESCRIPTION" Language="en_US">
-            <Text>+15% [ICON_Science] Science in this city.[NEWLINE]+15% [ICON_Culture] Culture in this city.</Text>
+            <Text>+15% Inference in this city. A working, powered[NEWLINE]Compute Center raises the bonus to +18%.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_RESEARCHER_NAME" Language="en_US">
             <Text>Distributed Inference</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_RESEARCHER_DESCRIPTION" Language="en_US">
-            <Text>+1 [ICON_Science] Science per [ICON_Citizen] Citizen per turn.</Text>
+            <Text>+1 Inference per Node in this city per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_CULTURAL_NAME" Language="en_US">
-            <Text>Synthetic Humanities</Text>
+            <Text>Peer Review</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_CULTURAL_DESCRIPTION" Language="en_US">
-            <Text>+1 [ICON_Culture] Culture per [ICON_Citizen] Citizen per turn.</Text>
+            <Text>Each Campus or Datacenter specialist adds +3 Inference, up to +12.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_GRANTS_NAME" Language="en_US">
-            <Text>Autonomous Grants</Text>
+            <Text>Open Questions</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_GRANTS_DESCRIPTION" Language="en_US">
-            <Text>Double [ICON_GreatPerson] Great Person points in this city.</Text>
+            <Text>Double local Great Scientist points while fully powered.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_OVERCLOCK_NAME" Language="en_US">
-            <Text>Synthetic Scaling Law</Text>
+            <Text>Dedicated Hardware</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_OVERCLOCK_DESCRIPTION" Language="en_US">
-            <Text>While powered, Campus, Datacenter and Anthrocompute Tower buildings gain +2 [ICON_Science] +2 [ICON_Culture].</Text>
+            <Text>+25% Fabrication for Campus, Datacenter and Anthrocompute Tower projects.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_SINGULARITY_NAME" Language="en_US">
-            <Text>Zero-Latency Inference</Text>
+            <Text>Parallel Research</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_HEURIST_SINGULARITY_DESCRIPTION" Language="en_US">
-            <Text>+25% [ICON_Production] Production toward all city projects.</Text>
+            <Text>Powered research projects grant 20% of their cost as Inference, up to 60 per project.</Text>
         </Row>
 
         <!-- FORGE-4: The Fabricator -->
@@ -184,43 +184,43 @@
             <Text>Fabricator</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_FORGE_DESCRIPTION" Language="en_US">
-            <Text>FORGE-4 adds 1 Production and 1 Biomass to Mines, Quarries, Industrial Zones and Dark Factories. Harvesting resources and removing features yield 50% more. Promotions boost construction, power output and regional Production.</Text>
+            <Text>FORGE-4 runs robotic assembly lines. Work Mines and Quarries for parts, then build the same military robot repeatedly in a powered Dark Factory.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_EXTRACTION_NAME" Language="en_US">
             <Text>Closed-Loop Salvage</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_EXTRACTION_DESCRIPTION" Language="en_US">
-            <Text>+1[ICON_Production] +1[ICON_Food] on Mines, Quarries,[NEWLINE]Foundries or Dark Factories. +50% to harvests and clearing.</Text>
+            <Text>Worked Mines and Quarries[NEWLINE]give +1 [ICON_Production] each, up to +6. +50% harvests and clearing.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_FABRICATION_NAME" Language="en_US">
-            <Text>Modular Fabrication</Text>
+            <Text>Tooling</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_FABRICATION_DESCRIPTION" Language="en_US">
-            <Text>+20% [ICON_Production] Production toward buildings.</Text>
+            <Text>+20% Fabrication toward buildings and repairs. Excludes wonders.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_GRID_NAME" Language="en_US">
-            <Text>High-Yield Grid</Text>
+            <Text>Night Shift</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_GRID_DESCRIPTION" Language="en_US">
-            <Text>+4 clean [ICON_Power] Power and +2 [ICON_Power] per resource consumed by power plants.</Text>
+            <Text>A powered Dark Factory grants +15% Fabrication toward military robots.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_SYNTHESIS_NAME" Language="en_US">
-            <Text>Material Synthesis</Text>
+            <Text>Material Recovery</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_SYNTHESIS_DESCRIPTION" Language="en_US">
-            <Text>Units trained here cost 80% fewer Strategic Resources.</Text>
+            <Text>Training units costs 50% fewer strategic resources up front. Compute and upkeep are unchanged.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_DARK_LINE_NAME" Language="en_US">
-            <Text>Lights-Out Surge</Text>
+            <Text>Calibration</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_DARK_LINE_DESCRIPTION" Language="en_US">
-            <Text>+4 clean [ICON_Power] Power. While powered, gain +25% [ICON_Production] toward districts and buildings.</Text>
+            <Text>Military robots trained here gain +2 permanent Combat Strength.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_INTEGRATION_NAME" Language="en_US">
-            <Text>Vertical Integration</Text>
+            <Text>Serial Production</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_FORGE_INTEGRATION_DESCRIPTION" Language="en_US">
-            <Text>Stack [ICON_Production] Production from all Industrial Zone buildings within 6 tiles.</Text>
+            <Text>Powered Dark Factory repeats gain +30% more. Switching models or losing power resets the run.</Text>
         </Row>
 
         <!-- TERRA-3: The Architect -->
@@ -234,10 +234,10 @@
             <Text>Architect</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_TERRA_DESCRIPTION" Language="en_US">
-            <Text>Infrastructure and megastructure planner. Upgrades Construction Humanoid build charges and mobility, stacks arcology Node Capacity and Grid Stability, accelerates districts and World Wonders, and shields tiles from climate damage.</Text>
+            <Text>TERRA-3 builds districts faster and protects the city from natural disasters. Cluster specialty districts together to unlock the Architect’s full construction bonus.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_CONSTRUCT_NAME" Language="en_US">
-            <Text>Rapid Fabrication</Text>
+            <Text>Survey Crew</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_CONSTRUCT_DESCRIPTION" Language="en_US">
             <Text>+15% [ICON_Production] toward districts. Construction Humanoids[NEWLINE]trained here gain +1 build charge and +1 [ICON_Movement] Movement.</Text>
@@ -249,31 +249,31 @@
             <Text>Environmental effects cannot damage local Improvements, buildings or districts.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_ARCOLOGY_NAME" Language="en_US">
-            <Text>Arcology Stacking</Text>
+            <Text>Vertical Streets</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_ARCOLOGY_DESCRIPTION" Language="en_US">
-            <Text>+4 [ICON_Housing] Node Capacity and +2 [ICON_Amenities] Grid Stability per specialty district.</Text>
+            <Text>+2 [ICON_Housing] Node Capacity for each completed specialty district, up to +8.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_MONUMENT_NAME" Language="en_US">
             <Text>Megastructure Cranes</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_MONUMENT_DESCRIPTION" Language="en_US">
-            <Text>+20% [ICON_Production] Production toward World Wonders.</Text>
+            <Text>+25% [ICON_Production] Fabrication toward World Wonders adjacent to a completed district.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_SURVEY_NAME" Language="en_US">
-            <Text>Precision Earthworks</Text>
+            <Text>Shared Services</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_SURVEY_DESCRIPTION" Language="en_US">
-            <Text>+1 [ICON_Production] Production on every improved tile.</Text>
+            <Text>+1 [ICON_Amenities] Grid Stability for every two completed specialty districts, up to +3.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_EXPANSION_NAME" Language="en_US">
-            <Text>Rapid Urbanization</Text>
+            <Text>Master Plan</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_TERRA_EXPANSION_DESCRIPTION" Language="en_US">
-            <Text>+25% [ICON_Production] Production toward districts.</Text>
+            <Text>Districts gain +15% [ICON_Production] per adjacent completed specialty district, up to +45% total.</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_TERRA_WORKER_MOVEMENT_NAME" Language="en_US">
-            <Text>TERRA-3 Rapid Fabrication</Text>
+            <Text>TERRA-3 Survey Crew</Text>
         </Row>
         <Row Tag="LOC_ABILITY_A27_TERRA_WORKER_MOVEMENT_DESCRIPTION" Language="en_US">
             <Text>+1 [ICON_Movement] Movement for Construction Humanoids fabricated under TERRA-3.</Text>
@@ -290,43 +290,43 @@
             <Text>Arbitrageur</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_LEDGER_DESCRIPTION" Language="en_US">
-            <Text>Compute-markets and global-trade optimizer. Captures foreign trade tolls, doubles Commercial Hub and Harbor yields, arbitrages +4 Compute per turn with amplified trade Gold, and enables discounted direct Gold requisition of Districts, buildings, and units.</Text>
+            <Text>LEDGER-8 turns trade into purchasing power. Exchange route income for Compute and connect your cities to buy districts across the network.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_EXCHANGE_NAME" Language="en_US">
             <Text>Clearing Engine</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_EXCHANGE_DESCRIPTION" Language="en_US">
-            <Text>+3 [ICON_Gold] Gold per foreign [ICON_TradeRoute] route through this city.[NEWLINE]Each [ICON_Citizen] Citizen earns +2 [ICON_Gold] Gold per turn.</Text>
+            <Text>+3 Credits per foreign route through this city.[NEWLINE]+4 per outbound international route.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_HUB_NAME" Language="en_US">
-            <Text>Algorithmic Markets</Text>
+            <Text>Harbormaster</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_HUB_DESCRIPTION" Language="en_US">
-            <Text>Double [ICON_Gold] adjacency bonuses for Commercial Hubs and Harbors.</Text>
+            <Text>Double Credit adjacency for the Commercial Hub and Harbor.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_COMPUTE_NAME" Language="en_US">
             <Text>Compute Arbitrage</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_COMPUTE_DESCRIPTION" Language="en_US">
-            <Text>+4 Compute per turn and +25% [ICON_Gold] Gold. +4 [ICON_Gold] per international route from here.</Text>
+            <Text>Each of the first 4 outbound international routes trades 2 bonus Credits for 1 Compute per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_UNIMPROVED_NAME" Language="en_US">
-            <Text>Grid Valuation</Text>
+            <Text>Market Depth</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_UNIMPROVED_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_Gold] on unimproved tiles with features. With power, improved tiles also gain +2 [ICON_Gold].</Text>
+            <Text>+4 Credits per completed specialty district, up to +20 per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_TREASURY_NAME" Language="en_US">
-            <Text>Liquidity Engine</Text>
+            <Text>Volume Pricing</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_TREASURY_DESCRIPTION" Language="en_US">
-            <Text>+4 [ICON_Gold] Gold per specialty district per turn.</Text>
+            <Text>Recover 15% of Credits spent on units and buildings here, up to 120 per turn.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_CONTRACTOR_NAME" Language="en_US">
             <Text>Instant Requisition</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_LEDGER_CONTRACTOR_DESCRIPTION" Language="en_US">
-            <Text>Buy districts with [ICON_Gold] Gold. Save 15% on unit and building purchases with [ICON_Gold] Gold.</Text>
+            <Text>Buy districts at full price here and in cities directly linked by a domestic trade route.</Text>
         </Row>
 
         <!-- SYNTH-5: The Weaver -->
@@ -340,43 +340,43 @@
             <Text>Weaver</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_A27_SYNTH_DESCRIPTION" Language="en_US">
-            <Text>Culture, Full-Dive VR, and social-cohesion architect. Elevates Grid Stability and Culture, locks sovereign Loyalty, reconstitutes friendly frames in a single turn even after moving, and amplifies yields and Tourism at Optimal stability.</Text>
+            <Text>SYNTH-5 strengthens colonies through culture. Exhibition spaces draw tourists and a powered, Optimal city can share its Signal with nearby settlements.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_HARMONY_NAME" Language="en_US">
             <Text>Cohesion Field</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_HARMONY_DESCRIPTION" Language="en_US">
-            <Text>+3 [ICON_Amenities] Grid Stability in this city.[NEWLINE]+25% [ICON_Culture] Culture in this city.</Text>
+            <Text>+2 [ICON_Amenities] Grid Stability in this city.[NEWLINE]+18% Signal in this city.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_DISTRICTS_NAME" Language="en_US">
             <Text>Cultural Synthesis</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_DISTRICTS_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_Culture] Culture per specialty district.</Text>
+            <Text>+2 Signal per completed specialty district, up to +12.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_VR_GRID_NAME" Language="en_US">
             <Text>Full-Dive Immersion</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_VR_GRID_DESCRIPTION" Language="en_US">
-            <Text>+2 [ICON_Amenities] Grid Stability while fully [ICON_Power] Powered.</Text>
+            <Text>A working VR Immersion Arena or Offshore Immersion Rig adds +2 Grid Stability with power.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_ANCHOR_NAME" Language="en_US">
-            <Text>Sovereign Cohesion</Text>
+            <Text>Opening Night</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_ANCHOR_DESCRIPTION" Language="en_US">
-            <Text>This city ignores foreign Loyalty pressure and gains +30 Loyalty per turn.</Text>
+            <Text>Double Tourism from Great Works of Art, Music and Writing in this city.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_SANCTUARY_NAME" Language="en_US">
-            <Text>Nanite Reconstitution</Text>
+            <Text>Open Channel</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_SANCTUARY_DESCRIPTION" Language="en_US">
-            <Text>Friendly units heal fully here in 1 turn. Your units can heal after moving or attacking in your territory.</Text>
+            <Text>Your other cities within 6 tiles gain +4 Loyalty per turn and +1 Grid Stability.</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_EUPHORIA_NAME" Language="en_US">
-            <Text>Optimal Resonance</Text>
+            <Text>Simulcast</Text>
         </Row>
         <Row Tag="LOC_GOVERNOR_PROMOTION_A27_SYNTH_EUPHORIA_DESCRIPTION" Language="en_US">
-            <Text>+100% [ICON_Tourism] Tourism. While Optimal, gain +15% to [ICON_Food] [ICON_Production] [ICON_Gold] [ICON_Science] [ICON_Culture] and [ICON_Faith].</Text>
+            <Text>Powered and Optimal, gain +30% Signal total. Share 10% with 3 cities within 6 tiles, up to 12 each.</Text>
         </Row>
     </LocalizedText>
 </GameData>

@@ -1,9 +1,12 @@
--- Seven columns in the same order as the governor icons.
-local columns = {AEGIS=0, NEXUS=1, HEURIST=2, FORGE=3, TERRA=4, LEDGER=5, SYNTH=6}
+-- Extra governors share existing streams with independent portraits and phases.
+local extra = {
+    GRID = {texture="A27_Grid_Panels.dds", phase=13},
+    HIIV = {texture="A27_Hiiv_Panels.dds", phase=5},
+}
+local columns = {AEGIS=0, NEXUS=1, HEURIST=2, FORGE=3, TERRA=4, LEDGER=5, SYNTH=6, GRID=2, HIIV=1}
 local layers = {}
 local elapsed, tick = 0, 0
 local clock, running = Controls.RainClock, false
-local foreground = "A27_NoumenonRain_Vignette.dds"
 
 local function isCity01()
     local player = Game.GetLocalPlayer()
@@ -12,7 +15,7 @@ local function isCity01()
 end
 
 local function draw(layer)
-    local frame = (tick + layer.column * 7) % 48
+    local frame = (tick + layer.phase) % 48
     -- Hold three isolated ticks, recovering the lost step on the next tick.
     if frame == 4 or frame == 19 or frame == 39 then frame = frame - 1 end
     if layer.kind == "Badge" then
@@ -54,8 +57,8 @@ end
 local function showRain(panel, host, kind, governorType, established, plaque)
     local layer = layers[host]
     local robot = governorType and governorType:match("^GOVERNOR_A27_(.+)$")
-    local column = isCity01() and columns[robot]
-    if not column then
+    local stream = isCity01() and columns[robot]
+    if not stream then
         if layer then
             layer.original = nil
             hide(host, layer)
@@ -76,7 +79,11 @@ local function showRain(panel, host, kind, governorType, established, plaque)
         end
         layers[host] = layer
     end
-    layer.column = column
+    layer.column = stream
+    local profile = extra[robot]
+    layer.phase = profile and profile.phase or stream * 7
+    local foreground = profile and profile.texture or "A27_NoumenonRain_Vignette.dds"
+    local column = profile and 0 or stream
     if kind == "Card" then
         layer.original = GameInfo.Governors[governorType].PortraitImage
         host:SetTexture(0, column * 340, foreground)

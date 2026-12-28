@@ -1200,7 +1200,7 @@
         <Row Tag="LOC_A27_CITY01_LOADING_TEXT" Language="en_US"><Text>Overseer, your War Foundry stands ready. Choose a free Zero One Archon in Sapien Form for open battle or Kaiju Form for siege.</Text></Row>
         <Row Tag="LOC_LOADING_INFO_LEADER_A27_CITY01" Language="en_US"><Text>Overseer, your War Foundry stands ready. Choose a free Zero One Archon in Sapien Form for open battle or Kaiju Form for siege.</Text></Row>
         <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_NAME" Language="en_US"><Text>The Machine Commonwealth</Text></Row>
-        <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Seven Robot Governors run City 01. The city supplies its own Compute and Aluminum as the Arc Line expands with your borders.</Text></Row>
+        <Row Tag="LOC_TRAIT_CIVILIZATION_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Nine Robot Governors run City 01. The city supplies its own Compute and Aluminum as the Arc Line expands with your borders.</Text></Row>
         <Row Tag="LOC_TRAIT_LEADER_A27_CITY01_NAME" Language="en_US"><Text>Overseer</Text></Row>
         <Row Tag="LOC_TRAIT_LEADER_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Nearby units gain +5 Combat Strength and +1 Movement. The Overseer builds improvements with 4 recharging charges.</Text></Row>
         <Row Tag="LOC_CITY_NAME_A27_CITY02" Language="en_US"><Text>City 02</Text></Row>

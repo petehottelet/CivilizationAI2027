@@ -4287,7 +4287,7 @@
 										<m_Fields>
 											<m_Values>
 												<Element class="AssetObjects..FloatValue">
-													<m_fValue>0.550000</m_fValue>
+													<m_fValue>0.412500</m_fValue>
 													<m_ParamName text="Scale" />
 												</Element>
 												<Element class="AssetObjects..BoolValue">
@@ -25748,7 +25748,7 @@
 							<m_ParamName text="EaseOut" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">
-							<m_fValue>2.486946</m_fValue>
+							<m_fValue>3.282595</m_fValue>
 							<m_ParamName text="TotalTime" />
 						</Element>
 						<Element class="AssetObjects..FloatValue">

@@ -172,8 +172,45 @@ end
 -- ===========================================================================
 
 -- ===========================================================================
--- Closing also disarms late content-ready callbacks after a skip or invite.
+-- Keep the stock banner intact underneath the custom scene. If the context
+-- or a texture is missing, the stock Begin Game button is still available.
+local commonwealth, sceneVisible;
+
+local function HideCommonwealth()
+	if commonwealth and sceneVisible then
+		commonwealth:SetHide(true);
+		sceneVisible = false;
+	end
+end
+
+local function PresentCommonwealth()
+	local language = Locale.GetCurrentLanguage();
+	if not language or language.Type ~= "en_US" then return false; end
+	if not commonwealth then
+		commonwealth = ContextPtr:LoadNewContext("A27CommonwealthLoad", Controls.Background);
+		if not commonwealth then return false; end
+	end
+	commonwealth:SetHide(false);
+	local request = {
+		ready = m_isLoadComplete,
+		saved = GameConfiguration.IsSavedGame(),
+		motion = Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") ~= 0,
+		activate = OnActivateButtonClicked,
+	};
+	LuaEvents.A27CommonwealthScene(request);
+	return request.visible;
+end
+
+local function TryCommonwealth()
+	local ok, visible = pcall(PresentCommonwealth);
+	sceneVisible = ok and visible;
+	if commonwealth and not sceneVisible then commonwealth:SetHide(true); end
+	Controls.BackgroundImage:SetHide(sceneVisible == true);
+	return sceneVisible;
+end
+
 local function CloseCity01Intro()
+	HideCommonwealth();
 	StopOverseerIdle();
 	if m_city01IntroState == "playing" then
 		UI.PlaySound("Stop_A27_City01_DOM");
@@ -256,6 +293,7 @@ end
 --	UI Event
 -- ===========================================================================
 function OnShow()
+	HideCommonwealth();
 	if m_city01IntroState == "closed" then
 		m_city01IntroState = "ready";
 	end
@@ -486,13 +524,19 @@ function OnLoadScreenContentReady()
 		local backgroundWidth, backgroundHeight = Controls.BackgroundImage:GetSizeVal();
 		local minWidth = math.min(backgroundWidth, screenWidth);
 		Controls.PortraitContainer:SetSizeX( (minWidth*0.5) - ribbonRunsPastCenter );
-		if leaderType == "LEADER_A27_CITY01" and portraitName == "A27_Leader_Overseer_Loading.dds" then
+		local overseer = leaderType == "LEADER_A27_CITY01" and portraitName == "A27_Leader_Overseer_Loading.dds";
+		if overseer and not isChallengeActive and not m_isResyncLoad and m_city01IntroState ~= "closed"
+			and TryCommonwealth() then
+			StopOverseerIdle();
+		elseif overseer then
+			HideCommonwealth();
 			-- A missing template or optional animation must never block Begin Game.
 			if not pcall(StartOverseerIdle) then
 				StopOverseerIdle();
 				Controls.Portrait:SetHide(false);
 			end
 		else
+			HideCommonwealth();
 			StopOverseerIdle();
 		end
 
@@ -666,6 +710,7 @@ function OnLoadGameViewStateDone()
 		Controls.StartLabelButton:SetText(strGameButtonName);
 		Controls.ActivateButton:SetHide(false);
 		Controls.LoadingContainer:SetHide(true);
+		if sceneVisible then TryCommonwealth(); end
 		Controls.FadeAnim:SetToBeginning();
 		Controls.FadeAnim:Play();
 		UI.PlaySound("Game_Begin_Button_Appear");

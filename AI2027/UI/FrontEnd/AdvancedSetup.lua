@@ -1177,16 +1177,17 @@ end
 -- one opaque atlas cell is visible, below the frame's side and foot fades.
 -- Keep the original leader bound beneath it for the static fallback.
 local storm;
+local stormColumns, stormFrames = 24, 192;
 
 local function SetStormFrame(frame)
 	storm.frame = frame;
 	-- Four replicated pixels surround each 328x936 frame.
-	storm.image:SetTextureOffsetVal(4 + frame % 16 * 336, 4 + math.floor(frame / 16) * 944 + storm.crop);
+	storm.image:SetTextureOffsetVal(4 + frame % stormColumns * 336, 4 + math.floor(frame / stormColumns) * 944 + storm.crop);
 end
 
 local function ResizeOverseerStorm()
 	local height = math.min(935, Controls.BasicPlacardContainer:GetSizeY() - 25);
-	-- Keep at least 88 pixels of sky above the helmet when cropping short panels.
+	-- Keep the floating tail fins and both boots inside the shortest placard.
 	storm.crop = math.min(120, 936 - height);
 	storm.portrait:SetSizeY(height);
 	storm.image:SetSizeVal(328, height);
@@ -1205,7 +1206,7 @@ end
 
 local function UpdateOverseerStorm(dt)
 	if not storm or not storm.animated then return; end
-	storm.time = (storm.time + dt * 24) % 128;
+	storm.time = (storm.time + dt * 24) % stormFrames;
 	local frame = math.floor(storm.time);
 	if frame ~= storm.frame then SetStormFrame(frame); end
 end

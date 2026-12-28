@@ -1,5 +1,5 @@
 -- Thin GovernorPanel wrapper for City 01 bespoke Robot Governors.
--- When playing as City 01 (CIVILIZATION_A27_CITY01), show ONLY the 7 Robot Governors
+-- When playing as City 01 (CIVILIZATION_A27_CITY01), show only Robot Governors
 -- (GOVERNOR_A27_*) and hide the 7 vanilla human governors (preserving Secret Societies).
 -- When playing any other civilization, hide GOVERNOR_A27_* (TraitType also enforces this).
 

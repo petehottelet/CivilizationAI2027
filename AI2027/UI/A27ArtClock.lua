@@ -44,22 +44,6 @@ local function refresh()
         return production == A27Motion.production(UI.GetHeadSelectedCity())
     end
     bind("city", visible("/InGame/HUD/CityPanel/ProductionIcon"), production, 80, current)
-    local base = "/InGame/PartialScreens/Ai2027Panel/"
-    local function choice()
-        for route, suffix in pairs(routes) do
-            if route ~= "ZERO_ONE" and visible(base .. "VictoryCardSelect_" .. route) then
-                return "VICTORY_A27_" .. suffix
-            end
-        end
-    end
-    local selected = choice()
-    for route, suffix in pairs(routes) do
-        local id = "VICTORY_A27_" .. suffix
-        local medal = visible(base .. "VictoryCardIcon_" .. route)
-        bind(route, medal, id, 38)
-    end
-    bind("selected", visible(base .. "EndingSelectedIcon"), selected, 64, function() return choice() == selected end)
-
     local popup = "/InGame/WorldPopups/TechCivicCompletedPopup/"
     local name = visible(popup .. "ResearchName")
     local tech = name and GameInfo.Technologies.TECH_A27_QUANTUM_COMPUTING
@@ -101,7 +85,6 @@ local function badge(slot, context, id)
     -- Leave room for the collapse button, including longer localized titles.
     if not panel or not title or title:GetSizeX() + 112 > panel:GetSizeX() then
         if icon then icon:SetHide(true) end
-        bind(slot, nil)
         return
     end
     if not icon then
@@ -109,10 +92,11 @@ local function badge(slot, context, id)
         ContextPtr:BuildInstanceForControl("A27Badge", instance, panel)
         icon = instance.Badge
         if not icon then return end
+        -- This panel creates its own badge, so there is no parent icon to retain.
+        icon:SetIcon("ICON_" .. id)
         badges[slot] = icon
     end
     icon:SetHide(false)
-    bind(slot, icon, id, 40)
 end
 
 local function details()

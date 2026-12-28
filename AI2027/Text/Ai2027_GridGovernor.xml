@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+    <LocalizedText>
+        <Row Tag="LOC_GOVERNOR_A27_GRID_NAME" Language="en_US">
+            <Text>GRID-6</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_GRID_TITLE" Language="en_US">
+            <Text>The Dispatcher</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_GRID_SHORT_TITLE" Language="en_US">
+            <Text>Dispatcher</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_A27_GRID_DESCRIPTION" Language="en_US">
+            <Text>GRID-6 brings isolated colonies back online. Establish him near a power shortage to restart a Dark Factory, then extend the grid to a second city without burning fuel.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_START_NAME" Language="en_US">
+            <Text>Black Start</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_START_DESCRIPTION" Language="en_US">
+            <Text>Generate 4 clean Power. Once fully powered, send 3 to the nearest shortage within 6 tiles.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_TURBINE_NAME" Language="en_US">
+            <Text>Spare Turbines</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_TURBINE_DESCRIPTION" Language="en_US">
+            <Text>Generate 2 more clean Power here, for a total of 6.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_LINES_NAME" Language="en_US">
+            <Text>Long Lines</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_LINES_DESCRIPTION" Language="en_US">
+            <Text>Extend transmission range from 6 to 9 tiles between city centers.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_PEAK_NAME" Language="en_US">
+            <Text>Peak Load</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_PEAK_DESCRIPTION" Language="en_US">
+            <Text>Local solar, wind and geothermal improvements supply 1 more Power each, up to 3.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_FEED_NAME" Language="en_US">
+            <Text>Heavy Feed</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_FEED_DESCRIPTION" Language="en_US">
+            <Text>Each outgoing line now supplies 5 Power.</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_SPLIT_NAME" Language="en_US">
+            <Text>Split Circuit</Text>
+        </Row>
+        <Row Tag="LOC_GOVERNOR_PROMOTION_A27_GRID_SPLIT_DESCRIPTION" Language="en_US">
+            <Text>Supply a second city. Lines serve the nearest cities with shortages and stay connected after power returns.</Text>
+        </Row>
+    </LocalizedText>
+</GameData>

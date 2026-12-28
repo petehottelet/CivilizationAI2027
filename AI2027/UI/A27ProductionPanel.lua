@@ -63,8 +63,7 @@ function PopulateGenericItemData(instance, item)
     local result = populate(instance, item)
     if instance and item then
         if instance.Icon then
-            -- Use the displayed subject for playback too. A machine medal
-            -- must never be overwritten by frames of its human counterpart.
+            -- Resolve the displayed subject before applying any static artwork.
             A27Motion.play(instance.Icon, A27City01Names.IconRestoreType(item.Type),
                 instance.Icon:GetSizeX())
         end
