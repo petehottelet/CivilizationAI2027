@@ -28,10 +28,15 @@ local function collect(wanted, visibility)
                 local index = plot and plot:GetIndex()
                 if index then watched[index] = true end
                 -- During capture the district may still be on the former owner's list.
-                if index and visibility:IsVisible(x, y) and machine(plot:GetOwner()) then
+                if index and visibility:IsVisible(x, y) then
+                    local projected = machine(plot:GetOwner())
                     local kind, complete = sites.AtPlot(plot)
-                    if complete and complete ~= 0 and skins[kind] then
-                        wanted[index] = {asset = skins[kind], x = x, y = y}
+                    -- Only the Academy needs a standard frame. The two frames
+                    -- are mutually exclusive, including on a change of owner.
+                    if complete and complete ~= 0 and skins[kind]
+                        and (projected or kind == "BUILDING_A27_ACADEMY_OF_THE_GOOD") then
+                        wanted[index] = {asset = skins[kind], x = x, y = y,
+                            state = projected and "Worked" or "Unworked"}
                     end
                 end
             end
@@ -51,7 +56,8 @@ local function refresh()
     end
     -- Destroy only handles created here. Other systems may draw on this same tile.
     for index, instance in pairs(live) do
-        if not wanted[index] or instance.asset ~= wanted[index].asset then
+        if not wanted[index] or instance.asset ~= wanted[index].asset
+            or instance.state ~= wanted[index].state then
             AssetPreview.Destroy(instance.id)
             live[index] = nil
         end
@@ -61,7 +67,7 @@ local function refresh()
             local x, y = UI.GridToWorld(site.x, site.y)
             local id = AssetPreview.Create(site.asset, x, y)
             if id and id >= 0 then
-                AssetPreview.SetInstanceAssetState(id, "Worked")
+                AssetPreview.SetInstanceAssetState(id, site.state)
                 site.id = id
                 live[index] = site
             elseif not warned then

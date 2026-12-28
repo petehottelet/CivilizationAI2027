@@ -1,20 +1,20 @@
 -- Loaded by the native EndGameMenu_ extension point.
 -- Register the new victories without replacing the endgame screen.
 local routes = {
-    VICTORY_A27_INTELLIGENCE = {route = "GRACE", art = "ABUNDANCE"},
-    VICTORY_A27_AUTOPIA = {route = "CAGE", art = "NETWORK"},
-    VICTORY_A27_AWARENESS = {route = "AWARENESS", art = "SI"},
-    VICTORY_A27_CURSE = {route = "CURSE", art = "TERAFAB"},
-    VICTORY_A27_ACCORD = {route = "ACCORD", art = "COMPUTE_TREATY"},
-    VICTORY_A27_REPUBLIC = {route = "REPUBLIC", art = "WE_THE_PEOPLE"},
+    VICTORY_A27_INTELLIGENCE = "GRACE",
+    VICTORY_A27_AUTOPIA = "CAGE",
+    VICTORY_A27_AWARENESS = "AWARENESS",
+    VICTORY_A27_CURSE = "CURSE",
+    VICTORY_A27_ACCORD = "ACCORD",
+    VICTORY_A27_REPUBLIC = "REPUBLIC",
 }
 
 -- Use the recorded slot, not the first player on a winning team. Observers and
 -- old saves without a matching result keep the native blurb.
 local function Epilogue(data, team, victoryType)
-    local style = routes[victoryType]
+    local route = routes[victoryType]
     local result = Game:GetProperty("A27_FINISH")
-    if not style or type(result) ~= "table" or result.victory ~= victoryType
+    if not route or type(result) ~= "table" or result.victory ~= victoryType
         or not Players or not Game.GetLocalPlayer then return end
     local viewerID = Game.GetLocalPlayer()
     local viewer, winner = Players[viewerID], Players[result.winner]
@@ -23,7 +23,7 @@ local function Epilogue(data, team, victoryType)
     if viewerID == result.winner then
         local report = viewer:GetProperty("A27_SITE_REPORT")
         for _, site in ipairs(report and report.sites or {}) do
-            if (style.route == "CAGE" and site.origin) or (style.route ~= "CAGE" and site.lead) then
+            if (route == "CAGE" and site.origin) or (route ~= "CAGE" and site.lead) then
                 local city = viewer:GetCities():FindID(site.id)
                 if city and city:GetX() == site.x and city:GetY() == site.y then
                     parts[#parts + 1] = Locale.Lookup(city:GetName())
@@ -51,7 +51,7 @@ local function Epilogue(data, team, victoryType)
         parts[#parts + 1] = Locale.Lookup("LOC_A27_AFTER_NEAREST",
             Locale.Lookup(cfg:GetCivilizationShortDescription()), turns)
     end
-    local last = viewer:GetProperty("A27_BREAK_" .. style.route)
+    local last = viewer:GetProperty("A27_BREAK_" .. route)
     if last then
         parts[#parts + 1] = Locale.Lookup("LOC_A27_AFTER_BREAK", last.turn, last.hold, last.required)
     end
@@ -60,7 +60,7 @@ local function Epilogue(data, team, victoryType)
             .. "[NEWLINE]" .. Locale.Lookup("LOC_A27_AFTER_REPUBLIC")
             .. "[NEWLINE]" .. table.concat(parts, " · ")
     else
-        data.VictoryBlurb = Locale.Lookup("LOC_A27_AFTER_" .. style.route)
+        data.VictoryBlurb = Locale.Lookup("LOC_A27_AFTER_" .. route)
             .. "[NEWLINE]" .. table.concat(parts, " · ")
     end
 end
@@ -68,25 +68,17 @@ end
 if Styles then
     local base = Styles.GENERIC_VICTORY or Styles.VICTORY_SCORE
     if base then
-        for victoryType, icon in pairs({
-            VICTORY_A27_INTELLIGENCE = "ICON_VICTORY_A27_INTELLIGENCE",
-            VICTORY_A27_AUTOPIA = "ICON_VICTORY_A27_AUTOPIA",
-            VICTORY_A27_AWARENESS = "ICON_VICTORY_A27_AWARENESS",
-            VICTORY_A27_CURSE = "ICON_VICTORY_A27_CURSE",
-            VICTORY_A27_ACCORD = "ICON_VICTORY_A27_ACCORD",
-            VICTORY_A27_REPUBLIC = "ICON_VICTORY_A27_REPUBLIC",
-        }) do
+        for victoryType in pairs(routes) do
             local style = {}
             for key, value in pairs(base) do style[key] = value end
-            style.RibbonIcon = icon
-            style.Background = "A27_Moment_" .. routes[victoryType].art .. ".dds"
-            -- Optional external Bink movie hook for Republic; nil falls back cleanly to static art.
-            local movie = nil
-            if victoryType == "VICTORY_A27_REPUBLIC" and Game and Game.GetProperty then
-                local custom = Game:GetProperty("A27_REPUBLIC_MOVIE")
-                if type(custom) == "string" and custom ~= "" then movie = custom end
-            end
-            style.Movie = movie
+            local film = victoryType:match("^VICTORY_A27_(.+)$")
+            style.RibbonIcon = "ICON_" .. victoryType
+            style.A27Film = film
+            style.Background = "A27_EndGame_" .. film .. ".dds"
+            style.Movie = "A27_Victory_" .. film .. ".bk2"
+            -- The Bink files carry their own stereo mix. Clear both native
+            -- sound slots so hotseat cannot replay the last winner's dialogue.
+            style.SndStart, style.SndStop = " ", " "
             Styles[victoryType] = style
         end
     end

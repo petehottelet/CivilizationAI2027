@@ -129,6 +129,12 @@ INSERT INTO BuildingModifiers (BuildingType, ModifierId)
 VALUES ('BUILDING_A27_CYBERDYNE_PRODUCTION', 'A27_CYBERDYNE_PROD_UNIT_A27_MECHAGODZILLA');
 
 -- =============================================================================
+-- An exact tie between ranged and bombard prevents the game from finding
+-- ground targets. Prefer ranged fire for Sapien, the inverse of Kaiju's
+-- siege profile. Leave melee and the active ranged strike at full strength.
+UPDATE Units SET Bombard = RangedCombat - 1
+WHERE UnitType = 'UNIT_A27_ZERO_ONE_ARCHON' AND Bombard = RangedCombat AND RangedCombat > 0;
+
 -- Asymmetric Hero Abilities:
 --   1. Zero One Archon (Well-Rounded Sovereign): Move after attacking, +7 Defense,
 --      and +15 HP/turn Autonomous Field Repair to self and adjacent robotic units.
