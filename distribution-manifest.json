@@ -16,8 +16,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 477014,
-      "sha256": "cd422825af0fb9a238b5f45f644471c8d7419954a104f64895775430bcef7655"
+      "size": 477204,
+      "sha256": "65f550daccab3d59e1638c73c6ef4f33a5327916434768158f2273cc9f4f262a"
     },
     {
       "path": "AI2027/Ai2027.dep",
@@ -196,8 +196,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Units.artdef",
-      "size": 1424566,
-      "sha256": "52494ceeee32f9c4c693ab0a85cf4fc3e6623bf08098dec65259dddf3ecb5e6a"
+      "size": 1444548,
+      "sha256": "0db4354be1a565af690ef509e46c69b08b3bd94bdb18109cd4fe14907de52b35"
     },
     {
       "path": "AI2027/ArtDefs/WonderBuildings.artdef",
@@ -5508,6 +5508,16 @@
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Attack",
       "size": 23040,
       "sha256": "e576c0ab5f5ee4e13daeb881bd6f6b48a88f2b847baa0d19d3122def3ba98306"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_AttackFar",
+      "size": 24064,
+      "sha256": "f70acc303a62cb7336e10d2c987b1e43ebd89d83b1fdb0d749c8cb8013140d34"
+    },
+    {
+      "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_AttackLow",
+      "size": 24576,
+      "sha256": "51d121ce3d3cc73f713ad534e18d23dd1cd393d5f93626582f8921ab49eafbc3"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Death",
@@ -18587,7 +18597,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_adaptive_siege.blp",
       "size": 812544,
-      "sha256": "d1d4038b0d729457d0e3f8bc623c1bf6f9d1478195f13a6f377ec7e3149e9bd1"
+      "sha256": "5ac445eb1335e4691835ecdb63c39e8c35bdbe481cb7291dad1280eeaeecb748"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_adi_swarm.blp",
@@ -18786,8 +18796,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_laser_fx.blp",
-      "size": 841216,
-      "sha256": "d1724632aaafc29a0e7a21153de988e08dec2caa061952291987844c613ac2dc"
+      "size": 840704,
+      "sha256": "fbd528e219f987b78581c577491fc729e1bfeccd43273233d5202fa7e5d5d970"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_logistics.blp",

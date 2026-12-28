@@ -2947,6 +2947,8 @@
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_gloss</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_cyb_tile_metal</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Attack</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_AttackLow</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_AttackFar</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Death</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Fortify</File>
         <File>Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Hit</File>
