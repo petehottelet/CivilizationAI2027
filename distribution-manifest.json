@@ -5636,28 +5636,28 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Idle",
-      "size": 23040,
-      "sha256": "401f106751e8b3f703797da2dc4fefd8a7893254c4887d7bd70a4bb8b9a9b999"
+      "size": 25088,
+      "sha256": "14edd316250c2086b2152d4276a66a893635d863d4f859ba74820a752a10f55b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_Move",
       "size": 27136,
-      "sha256": "9c1fe6a5824a4dea7b3618d893a84178e1601a435b782c4546eaa5c31715ea29"
+      "sha256": "dbd7127cdab1d11ced76534b37bd13bc6e73763fa7aa48e5eb953e6d02557e25"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_MoveBackward",
       "size": 27136,
-      "sha256": "7a2ea2459de91ee9db417dfb0f4c733cd0884a4efafe753cf712378cc23e9244"
+      "sha256": "fe66c24cc2488625892a85337a55eaaf181c8488099cb3c60f0eff677e2eba2b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_MoveStart",
-      "size": 25600,
-      "sha256": "22af3c31f199e00ad52a9a6f8f5e93839db4aaf4e972f81e778e9a1559920781"
+      "size": 25088,
+      "sha256": "720f6ec3cbde905bd54f96fa8b38cb04c7fef3dfef80fbbf86bcb1caff634484"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_MoveStop",
       "size": 25600,
-      "sha256": "e5b1b230b2248abcb70f0a0cfc131b80881516a5e93a0e6ccf69443f95222547"
+      "sha256": "d2c92e28c0687879deac5578ca5044c52e3d75a17843957bbff80d269685c5db"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_adaptive_siege_TurnLeft",
