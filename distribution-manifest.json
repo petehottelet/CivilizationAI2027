@@ -12266,13 +12266,13 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_garden_burned_color_null",
-      "size": 512,
-      "sha256": "10e0b862c7ac8970dbe1f7efee15c5f60dc4084531bd94f1523e9565390dcae7"
+      "size": 175104,
+      "sha256": "75e30611245e572cb74b7dc7a1fb4b9f7aa4cf97a663bf88e65574dcf3231210"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_garden_color_null",
-      "size": 512,
-      "sha256": "004ac5995fa992bbe201a2f97e059cafd90acdec6816bf788b9c4a45b45aa5ff"
+      "size": 175104,
+      "sha256": "db6511349d06d5fe45a315efe3e50b8bae3129c577e4b44f3ade315be29cb82c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_dc_ab_glint_color_null",
@@ -15641,18 +15641,18 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_burned_gloss",
-      "size": 512,
-      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+      "size": 175104,
+      "sha256": "1019e1d55e083efc5e4622a69b64ef0ecd93fff968c380560566722f768b9ca7"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_gloss",
-      "size": 512,
-      "sha256": "6014ad857bd8d4bf4bf5d7c7f6593a7fa5e90479aa642083ccdd7a3933b92f39"
+      "size": 175104,
+      "sha256": "315f3552c05f33a96cc433d688dd49e49fb69d5b684c6242d47fcda1995dbbc2"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_garden_metal",
-      "size": 512,
-      "sha256": "5bbcbb4d8a71c1013ee0d25c5c3416bc487f4dcd3401b2f27490a01a76a5decf"
+      "size": 175104,
+      "sha256": "7bd3fba5e7d9e48cdeba9d5f8554fd7682a88e33ae8814b160737a4608c670bc"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_dc_ab_glint_light",
@@ -19421,8 +19421,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_datacenter.blp",
-      "size": 14872576,
-      "sha256": "eae76240fbc72cb661f737d65662b0e9086e8de883e89b19d9902bd33daa64de"
+      "size": 15544832,
+      "sha256": "7d6786a14dbd36bb206f4fb83249135bc27a4c03dd6856765afb425fc0d91f1b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_endoskeleton.blp",
