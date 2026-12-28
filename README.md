@@ -2,7 +2,7 @@
   <h1><a href="https://civ2027.com/"><img src="branding/wordmark.svg" alt="Civilization: AI 2027" width="680"></a></h1>
   <p><strong>One civilization. Six endings.</strong></p>
   <p>
-    <a href="#requirements"><img src="branding/badges/playtest.svg" alt="Version 1.0" width="60" height="20"></a>
+    <a href="#requirements"><img src="branding/badges/playtest.svg" alt="Version 1.1" width="60" height="20"></a>
     <a href="#requirements"><img src="branding/badges/gathering-storm.svg" alt="Requires Gathering Storm" width="108" height="20"></a>
     <a href="LICENSE"><img src="branding/badges/license.svg" alt="License: MIT" width="82" height="20"></a>
   </p>
@@ -52,7 +52,7 @@ We also thank the authors whose work inspired each ending.
 ## Requirements
 
 - Civilization VI with the Gathering Storm expansion.
-- Windows for version 1.0. The package includes Windows-specific
+- Windows for version 1.1. The package includes Windows-specific
   art; compatibility with macOS and Linux has not been verified.
 - A new campaign. Saves from earlier versions are not compatible; keep the
   matching older mod to continue them. Adding or removing this mod during an

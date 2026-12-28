@@ -6311,18 +6311,18 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Attack",
-      "size": 23040,
-      "sha256": "e4e161b02a17e1f1e34329c633fa2523dd53f0360c45645380fa19f1a9d9a2d4"
+      "size": 25600,
+      "sha256": "c5d5183d35ed623d2410c3897736f6ae6b31c1eee1ac2cc3ceee283aaffb6392"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Death",
       "size": 26624,
-      "sha256": "01c19d914503996d05f6f864f994c2f06982d0c442ddfc7509108371bdca9748"
+      "sha256": "831379b560202baeda6ad2863db4b7f7ca117c04038623a18b73622425d15b1f"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Fortify",
-      "size": 22528,
-      "sha256": "67d8463c2336297f5e9d19fdedcfa7d5ef5a6d5729edd25ae8c2a712d6f764a4"
+      "size": 24576,
+      "sha256": "937fcb088d48bd453a203180856050b22b84fa0aee68b958c043cde0595ed6fb"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Hit",
@@ -6337,42 +6337,42 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Move",
       "size": 22528,
-      "sha256": "e01bbf7b264cc2977feb6f9f8caf06849d1448c9ed96ceca71a4cc3193fc590a"
+      "sha256": "7ef245779bd59d9a1c538f8eefa85ba30a20ee39134233dc8d592711b63e970a"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_MoveBackward",
       "size": 22528,
-      "sha256": "b0b590691cc0ad944d012f474ecf6890f6b0a9a9ca8c7b77987fb7566b7cafc6"
+      "sha256": "8e281a861eac887ec667a4d6e57d14b96f0f211a9356452425d8c18f92414efb"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_MoveStart",
       "size": 22016,
-      "sha256": "f175e3d1936a3d789dc3e7058f4e984d543ba0787b7969dc4d4f50c1cda9f4dd"
+      "sha256": "473bf41a28fcfbaab0245df4861b2bcec168e85ced3846db9bbeae9df6e69a02"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_MoveStop",
       "size": 22016,
-      "sha256": "b52923795a5505fa15f6c524d21170c6dd6c004db945085dbeb25707aa5a1d3e"
+      "sha256": "8189585412c50199be7687e2cb133349ecbe273b1aa98d9b078ff0a077c3d304"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_TurnLeft",
-      "size": 23040,
-      "sha256": "8f4d06bf5ac2d99b85dd29ba3da94f72c526204998b77ec6ecaa73505ebed3b3"
+      "size": 22528,
+      "sha256": "cedbe22a66f41578d6a34afb93a1bfb46843e973cbf61cf8652a95d873390722"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_TurnRight",
-      "size": 23040,
-      "sha256": "e98b04fdbf9d4ca1b3f6f5362679adcce4632653f4cbce948c642d99d7544ec0"
+      "size": 22528,
+      "sha256": "76f01feda6471f10115533f3ef0ea787ba4524da077fd76b65556699e95eae5c"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Victory",
       "size": 21504,
-      "sha256": "a005ad1260729cbde406d4f7da2283e2b9ab00b18f4d3abbae8fc8b887bda34f"
+      "sha256": "f6cf2d29ec89d525d09a2dbda7e7ffead1f554630c7e2d7d371b7b89c7bf8976"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_guardian_Work",
-      "size": 23040,
-      "sha256": "c8a1d202a5391fac8a47262cd18ff6e26dc0e15536ca1eb8658d4914d58de97c"
+      "size": 24576,
+      "sha256": "1e6b506ef5d35203f3851780c6adb5b5e67fb48cd4309ded395e0e23677b22db"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/ANIMATION_a27_harbinger_Attack",
@@ -18846,8 +18846,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_guardian.blp",
-      "size": 1226240,
-      "sha256": "4838694dd3a37997300b364173b232742fce40075274c97fccec44a2835d0898"
+      "size": 1495040,
+      "sha256": "8251fcf2d6591c5667315e6417cebd32ac2dadb5639bad1f9cd26865e177b88a"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_guardian_citadel.blp",
@@ -21025,5 +21025,5 @@
       "sha256": "d2613aa4f09e4c1e0e91b3a25464485905dd65356b2e7b0698c3f0499fa65bd7"
     }
   ],
-  "version": "1.0"
+  "version": "1.1"
 }
