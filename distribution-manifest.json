@@ -10492,17 +10492,17 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Emissive",
       "size": 699392,
-      "sha256": "4f8665758923f0029edeb5799bbec96a68c11d910e38124157866dd904f43c19"
+      "sha256": "4c217dd8c55f73edfcbad01ff37af72223d0bb45c19ceb8cddb414e82a6bb515"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Gloss",
       "size": 699392,
-      "sha256": "60e5403addd203244ef4e870148905a9deeeee24919ab4e692ca122a58d8dfd9"
+      "sha256": "2ffd63f065895bf4d130ff27bb3c3a360056ef028b2e239399ee9e8c23e5d274"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Metalness",
       "size": 699392,
-      "sha256": "c9d58855fde3a4294271f6d48fecc0ebb7edce8b4b0a2772274812cdf170d542"
+      "sha256": "9ad7def7008e623e2dcab0b353b0485fa7565e8c759360b728fce891061fb6d6"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_MW_colossus_Normal0",
@@ -11392,7 +11392,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_colossus_BaseColor_null",
       "size": 699392,
-      "sha256": "29d756cd83747f4c77c8bac12fd383f4bcdb4d7879f190d41a09038cf69f57e5"
+      "sha256": "6eec39347c82e90c68872f745040d37553567bf80134cfb60c515b66dc0472a4"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_MW_helios_fusion_BaseColor_null",
@@ -19496,8 +19496,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_machine_wonders.blp",
-      "size": 14562816,
-      "sha256": "3562257b5acc182b485522b923358d94ceb87e4c1d3e250ac1d91585fae74b98"
+      "size": 17189888,
+      "sha256": "9d6861dff838e6022cd15e4353876ed8ffced146d70ee5c8367b75b58c669987"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_mechagodzilla_archon.blp",
@@ -19611,8 +19611,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_wonder_movies.blp",
-      "size": 19799040,
-      "sha256": "97b15a250adb897de0eb4c3110157b9703267b61791c3e4d67fd1faf5f306ca5"
+      "size": 22385664,
+      "sha256": "bec6928856d503f08c538224a801847ce0512923dce88b9482ec4161e4ebf6b9"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_wonder_sprites.blp",
