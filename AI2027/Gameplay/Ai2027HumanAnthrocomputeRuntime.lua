@@ -1,4 +1,4 @@
--- Native GameplayScript adapter for the Anthrocompute Commons.
+-- Native GameplayScript adapter for the Anthrocompute Center.
 -- Supplies and withdraws the participation tiers decided by Ai2027HumanAnthrocompute and
 -- credits the empire's Trust once per turn. Nothing runs until the load has settled.
 include("Ai2027Core")
@@ -82,7 +82,7 @@ local function Speed()
     return row and row.CostMultiplier or 100
 end
 
--- Empire-wide facts every Commons of one player shares.
+-- Empire-wide facts every Center of one player shares.
 local function ReadEmpire(playerID, player)
     local state = Core.Read(player:GetProperty(Core.PROPERTY),
         player:GetProperty(Core.LEGACY_PROPERTY))
@@ -205,7 +205,7 @@ local function SyncCity(playerID, cityID, empire, districtIndex)
     local city = OwnedCity(playerID, cityID)
     if not city then return 0 end
     local snapshot, district, damaged = ReadCity(city, empire, districtIndex)
-    -- A raid on any tier closes the whole Commons until the district is repaired.
+    -- A raid on any tier closes the whole Center until the district is repaired.
     if damaged and district and district.SetPillaged then
         pcall(district.SetPillaged, district, true)
     end
@@ -245,7 +245,7 @@ local function SyncCity(playerID, cityID, empire, districtIndex)
     return decision.level
 end
 
--- Cities that hold a Commons, or still carry its state after losing one.
+-- Cities that hold a Center, or still carry its state after losing one.
 local function CommonsCities(player, districtIndex)
     local found = {}
     if not player.GetCities then return found end

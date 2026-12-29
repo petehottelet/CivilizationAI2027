@@ -1,5 +1,5 @@
--- Anthrocompute Commons: pure participation rules shared by gameplay, the Trust tooltip
--- and the offline tests. Volunteers cannot be conscripted: the Commons contributes only
+-- Anthrocompute Center: pure participation rules shared by gameplay, the Trust tooltip
+-- and the offline tests. Volunteers cannot be conscripted: the Center contributes only
 -- while its city is at least Content and the empire's AI program is trusted and uncoerced.
 -- Native SQL supplies every yield through four internal participation tiers; this module
 -- only decides how many tiers a city holds. All numbers are game abstractions.
@@ -60,7 +60,7 @@ function C.Coercion(snapshot)
 end
 
 -- One step each for 10 and 20 Citizens, one for Happy, two for Ecstatic and one for an
--- active post-labor service, on top of the first tier every active Commons holds.
+-- active post-labor service, on top of the first tier every active Center holds.
 function C.Participation(snapshot)
     local level = 1
     local population = Number(snapshot.population, 0)
@@ -79,7 +79,7 @@ function C.Participation(snapshot)
     return math.max(1, math.min(C.MAX_LEVEL, level))
 end
 
--- Pure decision. A dormant Commons keeps its district and adjacency and loses every tier.
+-- Pure decision. A dormant Center keeps its district and adjacency and loses every tier.
 -- Order: none > pillaged > construction > the first unmet condition > active.
 function C.Resolve(snapshot)
     if not snapshot or not snapshot.hasDistrict then return Result("none", nil, 0) end
@@ -93,7 +93,7 @@ function C.Resolve(snapshot)
     return Result("active", nil, C.Participation(snapshot))
 end
 
--- Trust earned per Standard turn from every active Commons in one empire.
+-- Trust earned per Standard turn from every active Center in one empire.
 function C.TrustGain(totalLevels)
     local total = math.floor(Number(totalLevels, 0))
     if total >= C.TRUST_SHARED_LEVELS then return 2 end

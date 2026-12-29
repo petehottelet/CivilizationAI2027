@@ -1598,7 +1598,7 @@
             <Text>Broadcast Transmitter</Text>
         </Row>
         <Row Tag="LOC_A27_C01_DISTRICT_A27_ANTHROCOMPUTE_COMMONS" Language="en_US">
-            <Text>Anthrocompute Commons</Text>
+            <Text>Anthrocompute Center</Text>
         </Row>
         <Row Tag="LOC_A27_C01_DISTRICT_A27_ANTHROCOMPUTE_TOWER" Language="en_US">
             <Text>Anthrocompute Tower</Text>

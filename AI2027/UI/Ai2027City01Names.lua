@@ -1414,7 +1414,7 @@ productionName("BUILDING_A27_SVALBARD_VAULT", "The Svalbard Digital Vault", "The
 productionName("BUILDING_A27_SYNTHETIC_ASSEMBLY", "Assembly of Synthetic Citizens", "Assembly of Synthetic Citizens")
 productionName("BUILDING_A27_TERAFAB", "Chip Terafab", "Chip Terafab")
 productionName("BUILDING_A27_TRANSMISSION_CENTER", "Broadcast Transmitter", "Broadcast Transmitter")
-productionName("DISTRICT_A27_ANTHROCOMPUTE_COMMONS", "Anthrocompute Commons", "Anthrocompute Commons")
+productionName("DISTRICT_A27_ANTHROCOMPUTE_COMMONS", "Anthrocompute Center", "Anthrocompute Center")
 productionName("DISTRICT_A27_ANTHROCOMPUTE_TOWER", "Anthrocompute Tower", "Anthrocompute Tower")
 productionName("DISTRICT_A27_DARK_FACTORY", "Dark Factory", "Dark Factory")
 productionName("DISTRICT_A27_DATACENTER", "Datacenter", "Datacenter")

@@ -21,7 +21,7 @@ local markers = {
 }
 
 -- Read the installed SQL amounts once. Adjacency grants Science/Production.
--- City 01's player trait, governor imports, wonders and Commons all produce
+-- City 01's player trait, governor imports, wonders and Anthrocompute Centers all produce
 -- independently of this plot and would overstate the district's contribution.
 local amount = {}
 for row in GameInfo.ModifierArguments() do

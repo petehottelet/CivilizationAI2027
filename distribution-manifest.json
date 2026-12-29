@@ -436,8 +436,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_HumanAnthrocompute.sql",
-      "size": 6406,
-      "sha256": "a7ce21bd630f495f213d73d9c6bcca41342b2a4b21356970507d387bbb5bcd65"
+      "size": 6404,
+      "sha256": "df5a5257df181a47c114ed628843c776345008a1d79a414f47daf6e7ddbf4cee"
     },
     {
       "path": "AI2027/Data/Ai2027_HumanAnthrocompute_Icons.sql",
@@ -726,13 +726,13 @@
     },
     {
       "path": "AI2027/Gameplay/Ai2027HumanAnthrocompute.lua",
-      "size": 5468,
-      "sha256": "1ddc0fe1207fd380ae4d599e7a4efe0aa20fe4720a952e9e7bff2e40f60d75e6"
+      "size": 5463,
+      "sha256": "f15bd579292bca8e0a5ecd5bde0d694f53748d3390458f0f8433f29a910eac56"
     },
     {
       "path": "AI2027/Gameplay/Ai2027HumanAnthrocomputeRuntime.lua",
-      "size": 16235,
-      "sha256": "d257cb95e7fb4c0420fd946f22aa0ea9b66e587bc2a3106f4d032e32060a4ce2"
+      "size": 16231,
+      "sha256": "3fb656db7d12875df2451ee418f5f4d4dfe40bb5ee29551e3a2794de4d1fbb7f"
     },
     {
       "path": "AI2027/Gameplay/Ai2027MachineFarm.lua",
@@ -846,8 +846,8 @@
     },
     {
       "path": "AI2027/HumanAnthrocompute.dep",
-      "size": 2440,
-      "sha256": "df6bad4ae8e3aca79bc9c5f566e4646ca1681d42718b3e57b4d611949def8a78"
+      "size": 2439,
+      "sha256": "1b05084ac8dc5d127d7a6f8b5f3a83f498088355653ab566582b51d1f5def459"
     },
     {
       "path": "AI2027/Icons/A27_Anthrocompute_128.dds",
@@ -19131,8 +19131,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_City01Names.xml",
-      "size": 75437,
-      "sha256": "9cb73d356071a066cc7f2cf407237ae8cafeccdc469f8bb5b087b563ebad08e1"
+      "size": 75436,
+      "sha256": "b52700f9e087778e105c5776fb314fb6727bcbafdd4bdd16ad861bbc7493178f"
     },
     {
       "path": "AI2027/Text/Ai2027_Civics.xml",
@@ -19171,8 +19171,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_HumanAnthrocompute.xml",
-      "size": 6142,
-      "sha256": "f2f87c4c443a293ade2ec9ffea2559d98fefec05acc44c06cb5e9d29516bb5e3"
+      "size": 6133,
+      "sha256": "c1785c4287f325fccbea01f014f739782bca2a838a4c63a0f0a7594bfd4c1a7c"
     },
     {
       "path": "AI2027/Text/Ai2027_InfrastructureCivilopedia.xml",
@@ -20271,8 +20271,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027City01Names.lua",
-      "size": 103241,
-      "sha256": "9affee0de188614dc038254ec93f968545672271d5c11691751f8177d93e053c"
+      "size": 103239,
+      "sha256": "458dc6c8306d393acdd5f3b7ac9d9c866039e1a6eb0e7f7ca2101de1fa0c0c83"
     },
     {
       "path": "AI2027/UI/Ai2027City01Seat.lua",
@@ -20316,8 +20316,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027ComputePlotBadges.lua",
-      "size": 8031,
-      "sha256": "2f5e078f2627c71472ce6be140cd55784e66e131518d73ddeeeade294a280937"
+      "size": 8045,
+      "sha256": "c49cab8aac5ddedef464bdd3c96cfb2de8efb536d5ab6800b835e610f060f472"
     },
     {
       "path": "AI2027/UI/Ai2027ComputePlotBadges.xml",

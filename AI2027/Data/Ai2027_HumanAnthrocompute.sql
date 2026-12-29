@@ -1,4 +1,4 @@
--- Anthrocompute Commons: a civic district where citizens volunteer taste and judgment.
+-- Anthrocompute Center: a civic district where citizens volunteer taste and judgment.
 -- The district keeps its adjacency at all times. Its participation tiers are internal
 -- buildings supplied and withdrawn by Ai2027HumanAnthrocomputeRuntime.lua, so every
 -- yield below is native and Lua never adds Culture or Compute directly.
@@ -24,7 +24,7 @@ VALUES
      0, 1, 0, 0, 0, 0, 0, 0, 'PLUNDER_CULTURE', 50, 'NO_DOMAIN',
      'COST_PROGRESSION_NUM_UNDER_AVG_PLUS_TECH', 40, 1, 1, 0, 0, 'ADVISOR_CULTURE');
 
--- City 01 cannot build the Commons: the engine's own exclusion table, as used for Holy Sites.
+-- City 01 cannot build the Center: the engine's own exclusion table, as used for Holy Sites.
 INSERT INTO ExcludedDistricts (DistrictType, TraitType) VALUES
     ('DISTRICT_A27_ANTHROCOMPUTE_COMMONS', 'TRAIT_A27_CITY01');
 
