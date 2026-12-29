@@ -574,6 +574,12 @@
             <File>Data/Ai2027_City01SettlerDrone_Icons.sql</File>
             <File>Data/Ai2027_City01MachineIcons.sql</File>
         </UpdateIcons>
+        <UpdateIcons id="A27_COMPUTE_FONT_ICON">
+            <Properties>
+                <LoadOrder>100</LoadOrder>
+            </Properties>
+            <File>Data/Ai2027_ComputeFont_Icons.sql</File>
+        </UpdateIcons>
         <UpdateIcons id="A27_CITY01_MODE_GAMEPLAY_ICONS">
             <Properties>
                 <LoadOrder>100</LoadOrder>
@@ -2823,6 +2829,7 @@
         <File>Data/Ai2027_City01Colors.sql</File>
         <File>Data/Ai2027_Civilopedia.sql</File>
         <File>Data/Ai2027_Icons.sql</File>
+        <File>Data/Ai2027_ComputeFont_Icons.sql</File>
         <File>Gameplay/Ai2027Core.lua</File>
         <File>Gameplay/Ai2027Civics.lua</File>
         <File>Gameplay/Ai2027Simulacrum.lua</File>

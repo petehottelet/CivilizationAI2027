@@ -16,8 +16,8 @@
     },
     {
       "path": "AI2027/AI2027.modinfo",
-      "size": 482505,
-      "sha256": "f5ed96f66835ddb4bfdf857ca0631a2977f3662eae6a12d701aaac4ac5657f6e"
+      "size": 482785,
+      "sha256": "8fc06cacb2e24ff451aa85279fd3bed3a05f5b3d7e5be77d1592c954a802d478"
     },
     {
       "path": "AI2027/Ai2027.dep",
@@ -326,8 +326,8 @@
     },
     {
       "path": "AI2027/Data/Ai2027_City01Governors.sql",
-      "size": 60419,
-      "sha256": "42f6adc3ece55b6fcfcce228d2267edcbc80b9c2d3bf3d1246b78fc69d019d29"
+      "size": 60733,
+      "sha256": "5469cb557fa8d6d73558227ca35379847278fa973cbe15e778d81d8bb47bfd26"
     },
     {
       "path": "AI2027/Data/Ai2027_City01Governors_Icons.sql",
@@ -378,6 +378,11 @@
       "path": "AI2027/Data/Ai2027_Civilopedia.sql",
       "size": 5026,
       "sha256": "f4a017545861f7cee90ffbb445a4c9d52cd316d34833489c1ddc5b4641d6eb6d"
+    },
+    {
+      "path": "AI2027/Data/Ai2027_ComputeFont_Icons.sql",
+      "size": 660,
+      "sha256": "c27241572c58421de080d9dd410e7100dc76605d156be7470a0fbc8eee690da3"
     },
     {
       "path": "AI2027/Data/Ai2027_Congress.sql",
@@ -11782,7 +11787,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_0_BaseColor_a27_si_hunter_killer_tank_material_0_TintMask",
       "size": 5592576,
-      "sha256": "85a320e8c03f5d726011112d864d30137119e5c7557c925059279caad42089e0"
+      "sha256": "7b492472ca0958370b9e34540fca522564aad1d030960f997dafb5e1bfd5af0b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_a27_si_hunter_killer_tank_material_1_BaseColor_a27_si_hunter_killer_tank_material_1_TintMask",
@@ -18182,7 +18187,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Emissive",
       "size": 2796544,
-      "sha256": "5a5959ce5bba54652b6065bdf3ec62f9c53229303c51d43c2881576b8aeb2eb3"
+      "sha256": "945848dc3ac6663ffd770b3a1de91bc0fa1574f297863a7cea7a7eed65b3df5f"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Gloss",
@@ -18192,7 +18197,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Metalness",
       "size": 2796544,
-      "sha256": "cf13abc39e2aabc5790f58948b8eda80d77849fd3f06e963c649d903a72437f7"
+      "sha256": "a6e9bdfbcda609249e31a19b057d2364fa4aae6f00f757b1a5d8d24f3a09f148"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_a27_si_hunter_killer_tank_material_0_Normal0",
@@ -19266,8 +19271,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 175692,
-      "sha256": "a9e602d23ff31812738010d5b83540ff0bbb9f509e1d190962fb8b637f65c16b"
+      "size": 175693,
+      "sha256": "029bd33368f837a0af2441fee1a908a7d975cc112a05084437cb7fbf07d7a9f2"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
@@ -19316,13 +19321,13 @@
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Begin.dds",
-      "size": 276608,
-      "sha256": "36e958d484ee6d0997b6e7527ba07f879287cf5d6fceba9b609f7f3b74d39b11"
+      "size": 319616,
+      "sha256": "b1fc8135f3bb0452d9ed551c7b0510f5e8ccdfcd287fd0ca3105d42021cd9475"
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Continue.dds",
-      "size": 276608,
-      "sha256": "9a9dd43af0d7a4e66b7994ffdc8201c94645371f292727e0105897938cf7b117"
+      "size": 319616,
+      "sha256": "1ad6b52730fcce0395a4207340862fc431324a82bddb10c44f889a1af46245d9"
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Intercept.dds",
@@ -19331,18 +19336,18 @@
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Loading.dds",
-      "size": 276608,
-      "sha256": "fe817825da5046cd023b5105ee36a7c50168896a9b99088eca549dbf6e3fc3ac"
+      "size": 60860928,
+      "sha256": "67a7a7dae006db2dcd56b33e6acf7dce1fd2d2fe0a9a80c218ac929847fd5996"
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Scene.dds",
-      "size": 8294528,
-      "sha256": "1b6b306707b6049534790e9cb9c8ea69306fca09b0c1525639a36830fa615337"
+      "size": 16588928,
+      "sha256": "f535c55a3f159d3848cd25fe00494002ade6c1bf4bcacd9f1bfb32a85127f609"
     },
     {
       "path": "AI2027/Textures/A27_Commonwealth_Star.dds",
-      "size": 16512,
-      "sha256": "70e50dc2d188f2dab48c2c47d3db4612ba84b6398d43fcf5774f44ec51150c5b"
+      "size": 483968,
+      "sha256": "764d4bee736e580578ecafb621a920b547e465bd72ef4f333354e5674bb95df8"
     },
     {
       "path": "AI2027/Textures/A27_EndGame_ACCORD.dds",
@@ -20501,8 +20506,8 @@
     },
     {
       "path": "AI2027/UI/Ai2027RobotGovernorsPanel.lua",
-      "size": 4134,
-      "sha256": "6ecc7f56cf0bd6f5769a4f0a9e78db66a8c254c7c3929d2e55635bb222f92853"
+      "size": 4308,
+      "sha256": "b1c81d1c1bba07d7dcc40d20a761226173a20a5a1aff4d6ba98b01af6b1d9e30"
     },
     {
       "path": "AI2027/UI/Ai2027RomeGovernors.lua",
@@ -20626,13 +20631,13 @@
     },
     {
       "path": "AI2027/UI/FrontEnd/A27CommonwealthLoad.lua",
-      "size": 5610,
-      "sha256": "ec1cf31d21b8a9caefb74afdf100f582ebba73dcd3c62ab9ba9d3c9fbaefe459"
+      "size": 7357,
+      "sha256": "2ff11582ddbb91580a7ff00625f3fce3132d23f1724a30bf4ea6c8a018373596"
     },
     {
       "path": "AI2027/UI/FrontEnd/A27CommonwealthLoad.xml",
-      "size": 1140,
-      "sha256": "49378203b925ad51fe1920a51e9d4a4faae996cc1f8b28ea33851bde01acbf25"
+      "size": 1851,
+      "sha256": "8a8115d2f590ae1197adaa0ae910653484bf4e63f6a2c0cbc782cce5d6e36bf0"
     },
     {
       "path": "AI2027/UI/FrontEnd/AdvancedSetup.lua",
@@ -20641,8 +20646,8 @@
     },
     {
       "path": "AI2027/UI/FrontEnd/LoadScreen.lua",
-      "size": 26817,
-      "sha256": "b01387adca4ccf980f0d6acfb28afc8835584f20a769ca67edbdfa402c9948f6"
+      "size": 27319,
+      "sha256": "ea356ea76082a63364c1011926695adcce82f0e70a44cd438921c99b53845cf3"
     },
     {
       "path": "AI2027/UI/FrontEnd/MainMenu.lua",
@@ -21025,5 +21030,5 @@
       "sha256": "d2613aa4f09e4c1e0e91b3a25464485905dd65356b2e7b0698c3f0499fa65bd7"
     }
   ],
-  "version": "1.1"
+  "version": "1.2"
 }

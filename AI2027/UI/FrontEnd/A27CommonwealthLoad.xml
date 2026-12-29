@@ -2,15 +2,28 @@
 <Context Name="A27CommonwealthLoad" Size="parent,parent">
     <Box ID="Curtain" Size="parent,parent" Color="8,6,25,255" Hidden="1">
         <Container ID="Stage" Anchor="C,C" Size="1920,1080">
-            <Image ID="Scene" Size="parent,parent" StretchMode="Fill" Sampler="Linear"/>
+            <Group Size="parent,parent" Clip="1">
+                <Image ID="Scene" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+            </Group>
             <Container ID="Viewport" Anchor="L,T" Hidden="1">
                 <Group Size="parent,parent" Clip="1">
                     <Image ID="Film" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
                 </Group>
             </Container>
-            <Image ID="Waiting" StretchMode="Fill" Sampler="Linear"/>
-            <Image ID="Star" StretchMode="Fill" Sampler="Linear"/>
-            <Image ID="Action" Hidden="1" StretchMode="Fill" Sampler="Linear"/>
+            <Group ID="Waiting" Anchor="L,T" Clip="1">
+                <Image ID="LoadingStrip" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+            </Group>
+            <Group ID="Star" Anchor="L,T" Clip="1">
+                <Image ID="StarSprite" Anchor="L,B" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+            </Group>
+            <Container ID="Action" Anchor="L,T" Hidden="1">
+                <Group ID="LeftHalf" Anchor="L,T" Clip="1">
+                    <Image ID="LeftRibbon" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+                </Group>
+                <Group ID="RightHalf" Anchor="R,T" Clip="1">
+                    <Image ID="RightRibbon" Anchor="R,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+                </Group>
+            </Container>
             <Button ID="Start" Hidden="1"/>
             <Image ID="OrbFrame" Anchor="L,T" Size="91,92" Texture="Shell_BeginButtonBacking" Hidden="1">
                 <Button ID="Orb" Anchor="C,C" Size="80,80" Texture="Shell_BeginButton" StateOffsetIncrement="0,80"/>

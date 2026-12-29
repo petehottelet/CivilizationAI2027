@@ -31,6 +31,10 @@ function A27_ShouldDisplayGovernor(governorDef)
     if not governorDef or not governorDef.GovernorType then
         return false
     end
+    -- Older saves can still contain an appointment for an inactive governor.
+    if governorDef.TraitType == "TRAIT_A27_GOVERNOR_INACTIVE" then
+        return false
+    end
     if type(IsCannotAssign) == "function" and IsCannotAssign(governorDef) then
         return true
     end

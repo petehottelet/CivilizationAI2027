@@ -174,7 +174,14 @@ end
 -- ===========================================================================
 -- Keep the stock banner intact underneath the custom scene. If the context
 -- or a texture is missing, the stock Begin Game button is still available.
-local commonwealth, sceneVisible;
+local commonwealth, sceneVisible, showingRome;
+
+local function IsRomeScenario(localPlayer, leaderType, civType)
+	if localPlayer ~= 0 or leaderType ~= "LEADER_TRAJAN" or civType ~= "CIVILIZATION_ROME"
+		or GameConfiguration.IsAnyMultiplayer() then return false; end
+	local flag = GameConfiguration.GetValue("A27_ROME_START");
+	return flag == true or flag == 1 or flag == "1";
+end
 
 local function HideCommonwealth()
 	if commonwealth and sceneVisible then
@@ -183,7 +190,7 @@ local function HideCommonwealth()
 	end
 end
 
-local function PresentCommonwealth()
+local function PresentCommonwealth(rome)
 	local language = Locale.GetCurrentLanguage();
 	if not language or language.Type ~= "en_US" then return false; end
 	if not commonwealth then
@@ -192,6 +199,7 @@ local function PresentCommonwealth()
 	end
 	commonwealth:SetHide(false);
 	local request = {
+		rome = rome,
 		ready = m_isLoadComplete,
 		saved = GameConfiguration.IsSavedGame(),
 		motion = Options.GetUserOption("Interface", "PlayHistoricMomentAnimation") ~= 0,
@@ -201,9 +209,10 @@ local function PresentCommonwealth()
 	return request.visible;
 end
 
-local function TryCommonwealth()
-	local ok, visible = pcall(PresentCommonwealth);
+local function TryCommonwealth(rome)
+	local ok, visible = pcall(PresentCommonwealth, rome);
 	sceneVisible = ok and visible;
+	showingRome = sceneVisible and rome;
 	if commonwealth and not sceneVisible then commonwealth:SetHide(true); end
 	Controls.BackgroundImage:SetHide(sceneVisible == true);
 	return sceneVisible;
@@ -525,8 +534,9 @@ function OnLoadScreenContentReady()
 		local minWidth = math.min(backgroundWidth, screenWidth);
 		Controls.PortraitContainer:SetSizeX( (minWidth*0.5) - ribbonRunsPastCenter );
 		local overseer = leaderType == "LEADER_A27_CITY01" and portraitName == "A27_Leader_Overseer_Loading.dds";
-		if overseer and not isChallengeActive and not m_isResyncLoad and m_city01IntroState ~= "closed"
-			and TryCommonwealth() then
+		local rome = IsRomeScenario(localPlayer, leaderType, civType);
+		if (overseer or rome) and not isChallengeActive and not m_isResyncLoad
+			and m_city01IntroState ~= "closed" and TryCommonwealth(rome) then
 			StopOverseerIdle();
 		elseif overseer then
 			HideCommonwealth();
@@ -710,7 +720,7 @@ function OnLoadGameViewStateDone()
 		Controls.StartLabelButton:SetText(strGameButtonName);
 		Controls.ActivateButton:SetHide(false);
 		Controls.LoadingContainer:SetHide(true);
-		if sceneVisible then TryCommonwealth(); end
+		if sceneVisible then TryCommonwealth(showingRome); end
 		Controls.FadeAnim:SetToBeginning();
 		Controls.FadeAnim:Play();
 		UI.PlaySound("Game_Begin_Button_Appear");

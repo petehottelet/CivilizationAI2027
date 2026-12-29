@@ -1,7 +1,7 @@
--- Own only the painted English City 01 layer. LoadScreen still owns speech,
+-- Own the painted English City 01 and Rome scenes. LoadScreen still owns speech,
 -- keyboard focus, the ready event, and every path that can start a game.
 local scene, elapsed, scale = nil, 0, 1
-local art = { "Scene", "Waiting", "Star", "Action" }
+local art = { "Scene", "LoadingStrip", "StarSprite", "LeftRibbon", "RightRibbon" }
 
 local function pixels(n)
     return math.floor(n * scale + 0.5)
@@ -15,7 +15,7 @@ end
 -- The panel, footer and still remain independent of the optional motion atlas.
 -- The child Group clips one 752x720 cell, with 4 replicated pixels on all edges.
 local film, lastFrame, sheetWidth, sheetHeight
-local fps, introFrames, idleFrames = 18, 36, 72
+local fps, totalFrames = 18, 108
 local columns, rows = 10, 11
 local cellWidth, cellHeight = 760, 728
 local atlasWidth, atlasHeight = columns * cellWidth, rows * cellHeight
@@ -26,11 +26,12 @@ local function tick(t)
     end
     if not film then return end
 
-    -- Break the missiles apart once per load. Stay in the hover as the
-    -- button appears, even if a slow update crosses the loop boundary.
+    -- Rome loops the full six seconds. Intercept plays the first two
+    -- seconds once, then repeats only the hover, even across ready/resize.
+    local introFrames = scene.rome and 0 or 36
     local frame = math.floor(t * fps + 1e-7)
-    if frame >= introFrames then
-        frame = introFrames + (frame - introFrames) % idleFrames
+    if frame >= totalFrames then
+        frame = introFrames + (frame - introFrames) % (totalFrames - introFrames)
     end
     if frame == lastFrame then return end
     local col, row = frame % columns, math.floor(frame / columns)
@@ -41,11 +42,43 @@ local function tick(t)
     lastFrame = frame
 end
 
+local function layoutAction(stageHeight)
+    -- The native 91x92 rim stays at sprite size while the ribbon scales.
+    local radius = 46
+    -- The last medals end at row 877. Divide the remaining space evenly
+    -- above and below the globe, rounding only after scaling the bounds.
+    local center = pixels(438)
+    local mid = math.floor((pixels(877) + stageHeight) / 2 + 0.5)
+    local width, height = pixels(832), pixels(96)
+    -- The label, stars and gold tips share row 41 of the ribbon.
+    local top = mid - math.floor(41 * height / 96 + 0.5)
+    -- Keep the outer 320 design pixels on each side, plus a small gap
+    -- between the letters and the globe. Clip only the empty middle.
+    local half = math.min(math.floor(width / 2), pixels(320 + 7) + radius)
+    Controls.Action:SetSizeVal(2 * half, height)
+    Controls.Action:SetOffsetVal(center - half, top)
+    Controls.LeftHalf:SetSizeVal(half, height)
+    Controls.RightHalf:SetSizeVal(half, height)
+    Controls.LeftRibbon:SetSizeVal(width, height)
+    Controls.RightRibbon:SetSizeVal(width, height)
+
+    -- Center both click targets on the same axis as the painted button.
+    local reach = half - pixels(192)
+    local hitHalfHeight = pixels(27)
+    Controls.Start:SetSizeVal(2 * reach, 2 * hitHalfHeight)
+    Controls.Start:SetOffsetVal(center - reach, mid - hitHalfHeight)
+    Controls.OrbFrame:SetOffsetVal(center - radius, mid - radius)
+end
+
 local function layout()
     local w, h = UIManager:GetScreenSizeVal()
     scale = math.min(w / 1920, h / 1080)
     local stageWidth, stageHeight = pixels(1920), pixels(1080)
     Controls.Stage:SetSizeVal(stageWidth, stageHeight)
+    -- Two stacked paintings share one sheet. Use the rounded stage height
+    -- for both cells so no strip of the other scenario shows on resize.
+    Controls.Scene:SetSizeVal(stageWidth, 2 * stageHeight)
+    Controls.Scene:SetOffsetVal(0, scene.rome and -stageHeight or 0)
     if film then
         local left = pixels(792)
         local width = stageWidth - left
@@ -57,14 +90,10 @@ local function layout()
         lastFrame = nil
     end
     place(Controls.Waiting, 78, 960, 720, 96)
-    place(Controls.Action, 78, 960, 720, 96)
-    place(Controls.Start, 270, 968, 336, 66)
     place(Controls.Star, 455, 983, 64, 64)
-    -- Keep the stock button at its native sprite size. Nest its rim into the
-    -- left point of the banner, clear of the first star and the last medal.
-    local right = pixels(288)
-    local top = math.min(stageHeight - 92, math.max(pixels(935), pixels(1001) - 46))
-    Controls.OrbFrame:SetOffsetVal(right - 91, top)
+    Controls.LoadingStrip:SetSizeVal(pixels(720), pixels(168))
+    Controls.StarSprite:SetSizeVal(pixels(720), pixels(168))
+    layoutAction(stageHeight)
     tick(elapsed)
     Controls.Stage:ReprocessAnchoring()
 end
@@ -87,23 +116,26 @@ end
 
 local function bindFilm()
     local image = Controls.Film
-    return image:SetTexture("A27_Commonwealth_Intercept.dds") ~= false and image:HasTexture()
+    local name = scene.rome and "Loading" or "Intercept"
+    return image:SetTexture("A27_Commonwealth_" .. name .. ".dds") ~= false and image:HasTexture()
 end
 
 local function present(request)
     if not request then close(); return end
+    if scene and (scene.rome ~= request.rome or scene.saved ~= request.saved) then close() end
     if not scene then
         scene, elapsed = request, 0
+        local ribbon = request.saved and "Continue" or "Begin"
         local sources = {
-            Scene="Scene", Waiting="Loading",
-            Star="Star", Action=request.saved and "Continue" or "Begin"
+            Scene="Scene", LoadingStrip="Star", StarSprite="Star",
+            LeftRibbon=ribbon, RightRibbon=ribbon
         }
         for _, id in ipairs(art) do
             local image = Controls[id]
             image:SetTexture("A27_Commonwealth_" .. sources[id] .. ".dds")
             if not image:HasTexture() then close(); return end
         end
-        local label = Locale.Lookup(request.saved and "LOC_CONTINUE_GAME" or "LOC_BEGIN_GAME")
+        local label = Locale.Lookup(request.saved and "LOC_MULTIPLAYER_PLAY_GAME" or "LOC_BEGIN_GAME")
         Controls.Start:SetToolTipString(label)
         Controls.Orb:SetToolTipString(label)
         if request.motion then
