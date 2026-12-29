@@ -46,8 +46,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Buildings.artdef",
-      "size": 131381,
-      "sha256": "a24b7361aae3461f49ab65d252b230812e5ddffb271133ae3c5524993ce743f9"
+      "size": 145533,
+      "sha256": "36405e1d225925a91ef7b946b4af2f1b060b7ff2a3015b20f0491dba9a68a8c2"
     },
     {
       "path": "AI2027/ArtDefs/City01ImprovementLandmarks.artdef",
@@ -91,8 +91,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Districts.artdef",
-      "size": 25698,
-      "sha256": "fb043723fb8eb4d01a6f4c49b50955a1c1abb99a1bb04b93bf7f412fe2b07de2"
+      "size": 30831,
+      "sha256": "3f3d158f293312c539232758e5cd09b4f2bb899383691d5b8497d6658f64d891"
     },
     {
       "path": "AI2027/ArtDefs/FallbackLeaders.artdef",
@@ -136,8 +136,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Landmarks.artdef",
-      "size": 12695918,
-      "sha256": "78ac0baac5a04ca70a34985f4c0c45414eb432ba4d1ffb877abf3c15fb27d436"
+      "size": 12708302,
+      "sha256": "e4a4ddfa03d8f36f5e7ff84aedc03d51c43a4102bdff04e21b111f3db8607297"
     },
     {
       "path": "AI2027/ArtDefs/Leaders.artdef",
@@ -8347,17 +8347,17 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Emissive",
       "size": 44032,
-      "sha256": "31def31ddffd6a2301bf7604a643796ca81d67090c980e0cd93c32ba961db94c"
+      "sha256": "ccbe1724a308df0f0edd4e445acb7ea059b1125c736665eb4713333ddd7cdb15"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Gloss",
       "size": 44032,
-      "sha256": "6e997500de95cef4f9e6c16923c9b01953aaa1b5d1a2d03f4a191d7e7913feab"
+      "sha256": "cd44b1073348c57ad65db6b2ddeafe11109233741752d95262b8e3c2e83bad8d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Metalness",
       "size": 44032,
-      "sha256": "6d9ca94f5bf987cb017a205739b1febaffd026ef469e0fa450f94ab581af53b4"
+      "sha256": "059bb0f274a604df22dd9b6dd426b30b422bebd1274273e55f66867338dd4aeb"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Normal0",
@@ -8382,12 +8382,12 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Gloss",
       "size": 44032,
-      "sha256": "6e997500de95cef4f9e6c16923c9b01953aaa1b5d1a2d03f4a191d7e7913feab"
+      "sha256": "cd44b1073348c57ad65db6b2ddeafe11109233741752d95262b8e3c2e83bad8d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Metalness",
       "size": 44032,
-      "sha256": "87f8b61052facb0d09ad24f462b89eef488405e7ab2d19ee11a18bf637f583b9"
+      "sha256": "b97d1e44e39eba68da7b2396e2aac51b47150fb89b072eb2a0aa671ca3c98177"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Glow_Off_Normal0",
@@ -8422,7 +8422,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Gloss",
       "size": 2796544,
-      "sha256": "a101a876e208f4adcb2e8dc80e0db28a933cb015b2872156b9c8ee67062943ec"
+      "sha256": "86a87777402d31e286d3e3b0d57f8853a5ee50f9f21a430795e40cf09381211b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Surface_Metalness",
@@ -8457,7 +8457,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Gloss",
       "size": 2796544,
-      "sha256": "a101a876e208f4adcb2e8dc80e0db28a933cb015b2872156b9c8ee67062943ec"
+      "sha256": "86a87777402d31e286d3e3b0d57f8853a5ee50f9f21a430795e40cf09381211b"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_GuardianCitadel_Unworked_Metalness",
@@ -9477,7 +9477,7 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Burned_BaseColor_null",
       "size": 2796544,
-      "sha256": "a9f5f72cd0143cedafc4450dda8cf4adc54e5da7ccc0b4aab58e267dc8113972"
+      "sha256": "6c4773825eae47d014488e8eba1640b2e30cd28a0e1a21148f50ca601ca5dcc3"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Deck_BaseColor_null",
@@ -9487,22 +9487,22 @@
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Glow_BaseColor_null",
       "size": 44032,
-      "sha256": "559913735cb6e883f2ee6ba40bb764bae62cd1affee6b73982a121f405574a68"
+      "sha256": "e1d6e615e6104eb406b786c3805eb52689ca895c82795ce499ce759b944b1784"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Glow_Off_BaseColor_null",
       "size": 44032,
-      "sha256": "2d4db567e9d0e183d3fb93ba52953c90569a581f740d8360b19ec6d060c84edc"
+      "sha256": "5ab5f8aab4f86728d7f10982de4b4a8c5e49b17331119c33f48e971b138f4fce"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Surface_BaseColor_null",
       "size": 2796544,
-      "sha256": "4c3339342a8739f91b2a0a23589feeeb80a08bddc11a861980e951b5d177ee63"
+      "sha256": "5471731b0b656d050d3192071e0b924d507afdd2a6813d882de73b7b5e8a4f1d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_GuardianCitadel_Unworked_BaseColor_null",
       "size": 2796544,
-      "sha256": "4c3339342a8739f91b2a0a23589feeeb80a08bddc11a861980e951b5d177ee63"
+      "sha256": "5471731b0b656d050d3192071e0b924d507afdd2a6813d882de73b7b5e8a4f1d"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_HumanAnthrocompute_Burned_BaseColor_null",
@@ -18851,13 +18851,13 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_guardian_citadel.blp",
-      "size": 6258176,
-      "sha256": "86d025c87de1325266abbd8b93d5c3a9489c33d565570fbb977dc9de016fd160"
+      "size": 6268928,
+      "sha256": "a82dad2ed0b11961689cefa147e97ccac61babd1af2b7dae72e61a15aa237708"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_guardian_citadel_sprites.blp",
       "size": 574976,
-      "sha256": "218de007f251d222b9b719c3a0021f278926650c9b31bc945c5b2d35cea8b1d5"
+      "sha256": "8ef927fe3094c44b15c94c304a2b97dc72c6ceb99accedba44d613851a312567"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_harbinger.blp",
