@@ -1,7 +1,7 @@
 -- Own the painted English City 01 and Rome scenes. LoadScreen still owns speech,
 -- keyboard focus, the ready event, and every path that can start a game.
 local scene, elapsed, scale = nil, 0, 1
-local art = { "Scene", "LoadingStrip", "StarSprite", "LeftRibbon", "RightRibbon" }
+local art = { "Scene", "Shield", "LoadingStrip", "StarSprite", "LeftRibbon", "RightRibbon" }
 
 local function pixels(n)
     return math.floor(n * scale + 0.5)
@@ -13,12 +13,12 @@ local function place(control, left, top, width, height)
 end
 
 -- The panel, footer and still remain independent of the optional motion atlas.
--- The child Group clips one 752x720 cell, with 4 replicated pixels on all edges.
+-- Both films have four replicated pixels around each cell.
 local film, lastFrame, sheetWidth, sheetHeight
 local fps, totalFrames = 18, 108
 local columns, rows = 10, 11
-local cellWidth, cellHeight = 760, 728
-local atlasWidth, atlasHeight = columns * cellWidth, rows * cellHeight
+local cellWidth, atlasWidth
+local cellHeight, atlasHeight = 728, rows * 728
 local function tick(t)
     if not scene.ready then
         local x = scene.motion and 438 + 320 * math.sin(1.1 * t + math.asin(49 / 320)) or 487
@@ -75,16 +75,25 @@ local function layout()
     scale = math.min(w / 1920, h / 1080)
     local stageWidth, stageHeight = pixels(1920), pixels(1080)
     Controls.Stage:SetSizeVal(stageWidth, stageHeight)
-    -- Two stacked paintings share one sheet. Use the rounded stage height
-    -- for both cells so no strip of the other scenario shows on resize.
-    Controls.Scene:SetSizeVal(stageWidth, 2 * stageHeight)
+    -- The third cell is the translucent text layer for animated Intercept.
+    -- Use the two complete paintings for Rome and the static fallback.
+    local overlay = film and not scene.rome
+    Controls.Scene:SetSizeVal(stageWidth, 3 * stageHeight)
     Controls.Scene:SetOffsetVal(0, scene.rome and -stageHeight or 0)
+    Controls.Scene:SetHide(overlay == true)
+    Controls.Shield:SetSizeVal(stageWidth, 3 * stageHeight)
+    Controls.Shield:SetOffsetVal(0, -2 * stageHeight)
+    Controls.Shield:SetHide(not overlay)
     if film then
-        local left = pixels(792)
+        -- Both views stay anchored to the original right edge at native scale.
+        local frameWidth = scene.rome and 752 or 800
+        cellWidth = frameWidth + 8
+        atlasWidth = columns * cellWidth
+        local left = pixels(scene.rome and 792 or 540)
         local width = stageWidth - left
         Controls.Viewport:SetSizeVal(width, stageHeight)
         Controls.Viewport:SetOffsetVal(left, 0)
-        sheetWidth = math.floor(width * atlasWidth / 752 + 0.5)
+        sheetWidth = math.floor(width * atlasWidth / frameWidth + 0.5)
         sheetHeight = math.floor(stageHeight * atlasHeight / 720 + 0.5)
         Controls.Film:SetSizeVal(sheetWidth, sheetHeight)
         lastFrame = nil
@@ -127,7 +136,7 @@ local function present(request)
         scene, elapsed = request, 0
         local ribbon = request.saved and "Continue" or "Begin"
         local sources = {
-            Scene="Scene", LoadingStrip="Star", StarSprite="Star",
+            Scene="Scene", Shield="Scene", LoadingStrip="Star", StarSprite="Star",
             LeftRibbon=ribbon, RightRibbon=ribbon
         }
         for _, id in ipairs(art) do

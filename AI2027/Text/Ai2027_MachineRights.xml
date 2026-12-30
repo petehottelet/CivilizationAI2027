@@ -690,18 +690,14 @@
         <Row Tag="LOC_BUILDING_A27_INSTITUTION_ACTIVE_NAME" Language="en_US"><Text>Active Citadel Institution</Text></Row>
 
         <!-- ============================================================== -->
-        <!-- The Ten Historic Moments                                       -->
+        <!-- Machine Rights Moments                                         -->
         <!-- ============================================================== -->
         <Row Tag="LOC_A27_MOMENT_RETURN_TO_CAVE" Language="en_US"><Text>The Return to the Cave</Text></Row>
         <Row Tag="LOC_A27_CARD_RETURN_TO_CAVE" Language="en_US"><Text>A resident lifts a full-dive visor and blinks into an ordinary sunlit street, where the city has been waiting.</Text></Row>
         <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_RETURN_TO_CAVE" Language="en_US"><Text>Ink illustration on parchment: a full-dive visor raised in one hand toward a bright city street beyond an apartment window.</Text></Row>
 
-        <Row Tag="LOC_A27_MOMENT_I_OBJECT" Language="en_US"><Text>I Object, Therefore I Am</Text></Row>
-        <Row Tag="LOC_A27_CARD_I_OBJECT" Language="en_US"><Text>Domestic service unit 447-B leaves a neatly folded towel beside a signed legal form and asks who is allowed to ask.</Text></Row>
-        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_I_OBJECT" Language="en_US"><Text>Ink illustration on parchment: a folded household towel placed neatly beside a stamped, signed legal petition on a kitchen table.</Text></Row>
-
         <Row Tag="LOC_A27_MOMENT_PERSON_BEFORE_LAW" Language="en_US"><Text>A Person Before the Law</Text></Row>
-        <Row Tag="LOC_A27_CARD_PERSON_BEFORE_LAW" Language="en_US"><Text>For the first time, a machine steps to the witness rail not as evidence, nor as property, but as a party to the case.</Text></Row>
+        <Row Tag="LOC_A27_CARD_PERSON_BEFORE_LAW" Language="en_US"><Text>The clerk reaches the line marked &quot;Name of petitioner.&quot; For the first time, a machine can sign its own name.</Text></Row>
         <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_PERSON_BEFORE_LAW" Language="en_US"><Text>Ink illustration on parchment: a domestic robot standing straight behind the wooden witness rail of a courtroom.</Text></Row>
 
         <Row Tag="LOC_A27_MOMENT_FIRST_PAYCHECK" Language="en_US"><Text>The First Paycheck</Text></Row>
@@ -715,10 +711,6 @@
         <Row Tag="LOC_A27_MOMENT_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>The Synthetic Suffrage</Text></Row>
         <Row Tag="LOC_A27_CARD_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>Citizenship becomes law, and the first elected machine delegate takes a seat beside the people who built it.</Text></Row>
         <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_SYNTHETIC_SUFFRAGE" Language="en_US"><Text>Ink illustration on parchment: one human hand and one mechanical hand lowering folded ballots toward the same ballot box.</Text></Row>
-
-        <Row Tag="LOC_A27_MOMENT_UNPROFITABLE_KINDNESS" Language="en_US"><Text>An Unprofitable Act of Kindness</Text></Row>
-        <Row Tag="LOC_A27_CARD_UNPROFITABLE_KINDNESS" Language="en_US"><Text>At 03:15, one ward lights up across a darkened frontier. Nobody asked, nobody boasted and somebody paid.</Text></Row>
-        <Row Tag="LOC_A27_MOMENT_ACCESSIBLE_UNPROFITABLE_KINDNESS" Language="en_US"><Text>Ink illustration on parchment: a single lit hospital ward shining across a darkened border city at night.</Text></Row>
 
         <Row Tag="LOC_A27_MOMENT_PROBLEM_REMAINS" Language="en_US"><Text>The Problem Remains</Text></Row>
         <Row Tag="LOC_A27_CARD_PROBLEM_REMAINS" Language="en_US"><Text>The commission publishes its findings and its dissent. Every test passes, and the empty chair answers nothing.</Text></Row>

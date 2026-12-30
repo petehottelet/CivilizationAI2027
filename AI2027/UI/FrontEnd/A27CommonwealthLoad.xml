@@ -10,6 +10,9 @@
                     <Image ID="Film" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
                 </Group>
             </Container>
+            <Group Size="parent,parent" Clip="1">
+                <Image ID="Shield" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
+            </Group>
             <Group ID="Waiting" Anchor="L,T" Clip="1">
                 <Image ID="LoadingStrip" Anchor="L,T" StretchMode="Fill" Sampler="Linear" ConsumeMouse="0"/>
             </Group>

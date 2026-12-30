@@ -1352,7 +1352,6 @@ local function TickPetition(state, world, ctx)
             state.petition.fired, state.petition.site = true, Site(site)
             OpenCase(state, "PETITION", turn, turn + Scale(R.petition.window, ctx.speed), site,
                 {petitioner = "447-B", pyramid = site.robotsPyramid == true})
-            state.moments.I_OBJECT = true
             if world.firstPetition < 0 then world.firstPetition = turn end
             Log(state, turn, "PETITION_RECEIVED", site.name)
         end
@@ -1455,7 +1454,6 @@ local function TickGift(state, world, ctx, effects)
     local gift = ReserveGift(world, ctx.playerID, clinic, donor, kind, turn, ctx)
     effects.gift = Core.Copy(gift)
     g.lastGift = turn
-    state.moments.UNPROFITABLE_KINDNESS = true
     if headline then
         g.headline = true
         OpenCase(state, "GIFT", turn, turn + Scale(R.gift.window, ctx.speed), nil,
