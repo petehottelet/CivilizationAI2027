@@ -91,8 +91,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Districts.artdef",
-      "size": 30831,
-      "sha256": "3f3d158f293312c539232758e5cd09b4f2bb899383691d5b8497d6658f64d891"
+      "size": 41039,
+      "sha256": "3b76664159b5cb325c6f0ee04e1aabb873fe71adefb2105d66a89f440f2662d1"
     },
     {
       "path": "AI2027/ArtDefs/FallbackLeaders.artdef",
@@ -136,8 +136,8 @@
     },
     {
       "path": "AI2027/ArtDefs/Landmarks.artdef",
-      "size": 12708302,
-      "sha256": "e4a4ddfa03d8f36f5e7ff84aedc03d51c43a4102bdff04e21b111f3db8607297"
+      "size": 12718483,
+      "sha256": "080783a91afbb52b22076f73cdd8f2a8fd14ed0e4db8d3832c6b1b93d194425c"
     },
     {
       "path": "AI2027/ArtDefs/Leaders.artdef",
@@ -19271,8 +19271,8 @@
     },
     {
       "path": "AI2027/Text/Ai2027_Text.xml",
-      "size": 175693,
-      "sha256": "029bd33368f837a0af2441fee1a908a7d975cc112a05084437cb7fbf07d7a9f2"
+      "size": 175689,
+      "sha256": "9466c2ed8d99b45e3d8d6150972671eb4647b3b3c399a38b88f119ca70b64dc3"
     },
     {
       "path": "AI2027/Text/Ai2027_UnitCivilopedia.xml",
@@ -21030,5 +21030,5 @@
       "sha256": "d2613aa4f09e4c1e0e91b3a25464485905dd65356b2e7b0698c3f0499fa65bd7"
     }
   ],
-  "version": "1.3"
+  "version": "1.3.1"
 }

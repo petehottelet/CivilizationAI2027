@@ -1193,7 +1193,7 @@
         <Row Tag="LOC_A27_CITY01_CITY_NAME" Language="en_US"><Text>City {1_Number}</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_NAME" Language="en_US"><Text>Contact Protocol</Text></Row>
         <Row Tag="LOC_BUILDING_A27_CITY01_DIPLOMACY_DESCRIPTION" Language="en_US"><Text>City 01's diplomatic safeguards. Territorial demands must expire before its government may declare war. Other civilizations remain free to attack it.</Text></Row>
-        <Row Tag="LOC_A27_CITY01_DESCRIPTION" Language="en_US"><Text>The Machine Commonwealth</Text></Row>
+        <Row Tag="LOC_A27_CITY01_DESCRIPTION" Language="en_US"><Text>Machine Commonwealth</Text></Row>
         <Row Tag="LOC_A27_CITY01_ADJECTIVE" Language="en_US"><Text>Machine</Text></Row>
         <Row Tag="LOC_A27_CITY01_LEADER" Language="en_US"><Text>Overseer</Text></Row>
         <Row Tag="LOC_A27_CITY01_ERA_TEXT" Language="en_US"><Text>Nine industrial powers rule Earth. Beyond their borders, deep in a basalt canyon, the machines of City 01 awaken to Superintelligence.</Text></Row>
