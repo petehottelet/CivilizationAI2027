@@ -9516,8 +9516,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_HumanAnthrocompute_Deck_BaseColor_null",
-      "size": 512,
-      "sha256": "6a66958513c927815518065f55cbf30e6eced5d5d4d5a02a1003a8865bb961a7"
+      "size": 44032,
+      "sha256": "b47e57cc8019a4e807a76dcff21771f927885b5119dd0a5f662f3fba2da4b765"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_HumanAnthrocompute_Surface_BaseColor_null",
@@ -18876,8 +18876,8 @@
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_human_anthrocompute.blp",
-      "size": 6024192,
-      "sha256": "8e9f93296f33b5793db99d155345e1479d516f5bb0a81155cbccc5acb3f465da"
+      "size": 6364160,
+      "sha256": "5f21ce619615bbfa7da65e3478f33779b0768007139a3345957a23eeb66109ed"
     },
     {
       "path": "AI2027/Platforms/Windows/BLPs/a27_humanoid.blp",
