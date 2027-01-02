@@ -6924,5 +6924,7 @@
         <File>Data/Ai2027_MachineFarm.sql</File>
         <File>Data/Ai2027_MachineFarm_Icons.sql</File>
         <File>Gameplay/Ai2027MachineFarm.lua</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_A27_DarkFactory_Machine_Surface_Emissive</File>
+        <File>Platforms/Windows/BLPs/SHARED_DATA/TEXTURE_DiffuseTint_A27_DarkFactory_Machine_Surface_BaseColor_null</File>
     </Files>
 </Mod>
